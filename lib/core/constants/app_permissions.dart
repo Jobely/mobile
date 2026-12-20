@@ -1,0 +1,26 @@
+/// Clés de permissions (miroir des permissions backend).
+/// Ne sert qu'à masquer/désactiver l'UI : le serveur vérifie toujours.
+abstract final class AppPermissions {
+  static const String employeesView = 'employees.view';
+  static const String employeesCreate = 'employees.create';
+  static const String employeesUpdate = 'employees.update';
+  static const String employeesArchive = 'employees.archive';
+  static const String attendanceView = 'attendance.view';
+  static const String attendanceSubmit = 'attendance.submit';
+  static const String attendanceReview = 'attendance.review';
+  static const String attendanceContest = 'attendance.contest';
+  static const String attendanceApprove = 'attendance.approve';
+  static const String schedulesManage = 'schedules.manage';
+  static const String leaveView = 'leave.view';
+  static const String leaveRequest = 'leave.request';
+  static const String leaveReview = 'leave.review';
+  static const String payrollView = 'payroll.view';
+  static const String payrollCalculate = 'payroll.calculate';
+  static const String payrollValidate = 'payroll.validate';
+  static const String payrollManage = 'payroll.manage';
+  static const String payrollExport = 'payroll.export';
+  static const String reportsView = 'reports.view';
+  static const String organizationManage = 'organization.manage';
+  static const String rolesManage = 'roles.manage';
+  static const String subscriptionsManage = 'subscriptions.manage';
+}

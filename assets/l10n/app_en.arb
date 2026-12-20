@@ -1,0 +1,103 @@
+{
+  "@@locale": "en",
+  "appName": "Jobely",
+  "commonSave": "Save",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonClose": "Close",
+  "commonDelete": "Delete",
+  "commonRetry": "Try again",
+  "commonBack": "Back",
+  "commonLoading": "Loading…",
+  "commonShowPassword": "Show password",
+  "commonHidePassword": "Hide password",
+  "stateEmptyTitle": "Nothing to show yet",
+  "stateErrorTitle": "Something went wrong",
+  "stateErrorGeneric": "The operation could not be completed. Please try again.",
+  "pendingFeatureTitle": "Coming soon",
+  "pendingFeatureMessage": "This screen will be available in an upcoming version.",
+  "failureNetwork": "Unable to connect. Check your network and try again.",
+  "failureInvalidCredentials": "Incorrect email address or password.",
+  "failureInvalidCode": "Invalid or expired code.",
+  "failureRateLimited": "Too many attempts. Please try again in a few minutes.",
+  "failureNotConfigured": "This service is not available yet.",
+  "validationRequired": "This field is required.",
+  "validationEmailInvalid": "Enter a valid email address.",
+  "validationPhoneInvalid": "Enter a valid phone number.",
+  "validationPasswordTooShort": "The password must be at least {min} characters long.",
+  "validationPasswordWeak": "Use at least one uppercase letter and one number.",
+  "validationPasswordMismatch": "The passwords do not match.",
+  "validationCodeInvalid": "Enter all 6 digits of the code.",
+  "validationAmountInvalid": "Enter a valid amount.",
+  "welcomeTitle": "Manage your team, simply.",
+  "welcomeSubtitle": "Hours, leave and payroll in one place, with full confidentiality.",
+  "welcomeStart": "Get started",
+  "welcomeHaveAccount": "I already have an account",
+  "welcomeCardHoursLabel": "Confirmed hours",
+  "welcomeCardHoursValue": "32 h this week",
+  "welcomeCardLeaveLabel": "Leave approved",
+  "welcomeCardLeaveValue": "Jan 4 – 8",
+  "welcomeCardPayrollLabel": "Payroll ready",
+  "welcomeCardPayrollValue": "December 2026",
+  "authLoginTitle": "Welcome back",
+  "authLoginSubtitle": "Sign in to your company workspace.",
+  "authEmailLabel": "Work email address",
+  "authPasswordLabel": "Password",
+  "authForgotPasswordLink": "Forgot your password?",
+  "authLoginButton": "Sign in",
+  "authTwoFactorNotice": "Two-step verification may be required for sensitive access.",
+  "authNewCompanyPrompt": "New company?",
+  "authCreateCompanyLink": "Create my workspace",
+  "authForgotTitle": "Forgot your password",
+  "authForgotSubtitle": "Enter your work email. We will send you a code to reset your password.",
+  "authSendCode": "Send code",
+  "authVerifyTitle": "Check your email",
+  "authVerifySubtitle": "A 6-digit code was sent to {email}.",
+  "authOtpDigitLabel": "Digit {position}",
+  "authResendIn": "Resend code in {time}",
+  "authResendCode": "Resend code",
+  "authVerifyButton": "Verify",
+  "authResetTitle": "New password",
+  "authNewPasswordLabel": "New password",
+  "authConfirmPasswordLabel": "Confirm password",
+  "authRuleMinLength": "{min} characters minimum",
+  "authRuleUpperAndDigit": "One uppercase letter and one number",
+  "authResetButton": "Update",
+  "authUpdatedTitle": "Password updated",
+  "authUpdatedMessage": "Your other sessions have been signed out for your security.",
+  "@validationPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "@authVerifySubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "@authOtpDigitLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "@authResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@authRuleMinLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "@@locale": "fr",
+  "appName": "Jobely",
+  "commonSave": "Enregistrer",
+  "commonCancel": "Annuler",
+  "commonConfirm": "Confirmer",
+  "commonClose": "Fermer",
+  "commonDelete": "Supprimer",
+  "commonRetry": "Réessayer",
+  "commonBack": "Retour",
+  "commonLoading": "Chargement…",
+  "commonShowPassword": "Afficher le mot de passe",
+  "commonHidePassword": "Masquer le mot de passe",
+  "stateEmptyTitle": "Rien à afficher pour le moment",
+  "stateErrorTitle": "Une erreur est survenue",
+  "stateErrorGeneric": "Impossible de terminer l'opération. Veuillez réessayer.",
+  "pendingFeatureTitle": "Bientôt disponible",
+  "pendingFeatureMessage": "Cet écran sera disponible dans une prochaine version.",
+  "failureNetwork": "Connexion impossible. Vérifiez votre réseau et réessayez.",
+  "failureInvalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+  "failureInvalidCode": "Code invalide ou expiré.",
+  "failureRateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+  "failureNotConfigured": "Ce service n'est pas encore disponible.",
+  "validationRequired": "Ce champ est obligatoire.",
+  "validationEmailInvalid": "Saisissez une adresse e-mail valide.",
+  "validationPhoneInvalid": "Saisissez un numéro de téléphone valide.",
+  "validationPasswordTooShort": "Le mot de passe doit contenir au moins {min} caractères.",
+  "@validationPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPasswordWeak": "Utilisez au moins une majuscule et un chiffre.",
+  "validationPasswordMismatch": "Les mots de passe ne correspondent pas.",
+  "validationCodeInvalid": "Saisissez les 6 chiffres du code.",
+  "validationAmountInvalid": "Saisissez un montant valide.",
+  "welcomeTitle": "Gérez votre équipe, simplement.",
+  "welcomeSubtitle": "Heures, congés et paie au même endroit, en toute confidentialité.",
+  "welcomeStart": "Commencer",
+  "welcomeHaveAccount": "J'ai déjà un compte",
+  "welcomeCardHoursLabel": "Heures confirmées",
+  "welcomeCardHoursValue": "32 h cette semaine",
+  "welcomeCardLeaveLabel": "Congé approuvé",
+  "welcomeCardLeaveValue": "4 – 8 janvier",
+  "welcomeCardPayrollLabel": "Paie prête",
+  "welcomeCardPayrollValue": "Décembre 2026",
+  "authLoginTitle": "Bon retour parmi nous",
+  "authLoginSubtitle": "Connectez-vous à l'espace de votre entreprise.",
+  "authEmailLabel": "Adresse e-mail professionnelle",
+  "authPasswordLabel": "Mot de passe",
+  "authForgotPasswordLink": "Mot de passe oublié ?",
+  "authLoginButton": "Se connecter",
+  "authTwoFactorNotice": "Une vérification en deux étapes peut être demandée pour les accès sensibles.",
+  "authNewCompanyPrompt": "Nouvelle entreprise ?",
+  "authCreateCompanyLink": "Créer mon espace",
+  "authForgotTitle": "Mot de passe oublié",
+  "authForgotSubtitle": "Saisissez votre e-mail professionnel. Nous vous enverrons un code pour réinitialiser votre mot de passe.",
+  "authSendCode": "Envoyer le code",
+  "authVerifyTitle": "Vérifiez vos e-mails",
+  "authVerifySubtitle": "Un code à 6 chiffres a été envoyé à {email}.",
+  "@authVerifySubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpDigitLabel": "Chiffre {position}",
+  "@authOtpDigitLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "authResendIn": "Renvoyer le code dans {time}",
+  "@authResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authResendCode": "Renvoyer le code",
+  "authVerifyButton": "Vérifier",
+  "authResetTitle": "Nouveau mot de passe",
+  "authNewPasswordLabel": "Nouveau mot de passe",
+  "authConfirmPasswordLabel": "Confirmer le mot de passe",
+  "authRuleMinLength": "{min} caractères minimum",
+  "@authRuleMinLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "authRuleUpperAndDigit": "Une majuscule et un chiffre",
+  "authResetButton": "Mettre à jour",
+  "authUpdatedTitle": "Mot de passe mis à jour",
+  "authUpdatedMessage": "Vos autres sessions ont été déconnectées pour votre sécurité."
+}
