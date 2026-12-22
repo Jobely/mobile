@@ -1,37 +1,54 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/providers/async_action_notifier.dart';
+import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/authentication/data/unconfigured_auth_repository.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 
 /// À surcharger avec l'implémentation réelle (API) lorsqu'elle sera disponible.
 final Provider<AuthRepository> authRepositoryProvider =
     Provider<AuthRepository>((Ref ref) => const UnconfiguredAuthRepository());
 
-/// Base commune : exécute une action asynchrone et expose chargement / erreur.
-abstract class AuthActionNotifier extends AsyncNotifier<void> {
-  @override
-  FutureOr<void> build() {}
-
-  Future<T?> run<T>(Future<T> Function() action) async {
-    state = const AsyncLoading<void>();
-    T? result;
-    state = await AsyncValue.guard<void>(() async {
-      result = await action();
-    });
-    return state.hasError ? null : result;
-  }
-}
+/// Base commune des actions d'authentification.
+abstract class AuthActionNotifier extends AsyncActionNotifier {}
 
 class SignInController extends AuthActionNotifier {
   Future<bool> submit({required String email, required String password}) async {
-    final bool? ok = await run<bool>(() async {
-      await ref
+    final AppSession? session = await run<AppSession>(
+      () => ref
           .read(authRepositoryProvider)
-          .signIn(email: email.trim(), password: password);
-      return true;
-    });
-    return ok ?? false;
+          .signIn(email: email.trim(), password: password),
+    );
+    if (session == null) return false;
+    ref.read(sessionProvider.notifier).signedIn(session);
+    return true;
+  }
+}
+
+class ActivateAccountController extends AuthActionNotifier {
+  Future<bool> submit({required String token, required String password}) async {
+    final AppSession? session = await run<AppSession>(
+      () => ref
+          .read(authRepositoryProvider)
+          .activateAccount(token: token, password: password),
+    );
+    if (session == null) return false;
+    ref.read(sessionProvider.notifier).signedIn(session);
+    return true;
+  }
+}
+
+class SignOutController extends AuthActionNotifier {
+  /// La session locale est toujours effacée ; le serveur révoque les jetons.
+  Future<void> submit() async {
+    try {
+      await ref.read(authRepositoryProvider).signOut();
+    } catch (_) {
+      // Un échec réseau ne doit pas garder l'utilisateur connecté localement.
+    }
+    ref.read(sessionProvider.notifier).signOut();
   }
 }
 
@@ -78,29 +95,28 @@ class ResetPasswordController extends AuthActionNotifier {
   }
 }
 
-final AsyncNotifierProvider<SignInController, void>
-    signInControllerProvider =
+final AsyncNotifierProvider<SignInController, void> signInControllerProvider =
     AsyncNotifierProvider.autoDispose<SignInController, void>(
-  SignInController.new,
-);
+      SignInController.new,
+    );
 
 final AsyncNotifierProvider<RequestResetController, void>
-    requestResetControllerProvider =
+requestResetControllerProvider =
     AsyncNotifierProvider.autoDispose<RequestResetController, void>(
-  RequestResetController.new,
-);
+      RequestResetController.new,
+    );
 
 final AsyncNotifierProvider<VerifyCodeController, void>
-    verifyCodeControllerProvider =
+verifyCodeControllerProvider =
     AsyncNotifierProvider.autoDispose<VerifyCodeController, void>(
-  VerifyCodeController.new,
-);
+      VerifyCodeController.new,
+    );
 
 final AsyncNotifierProvider<ResetPasswordController, void>
-    resetPasswordControllerProvider =
+resetPasswordControllerProvider =
     AsyncNotifierProvider.autoDispose<ResetPasswordController, void>(
-  ResetPasswordController.new,
-);
+      ResetPasswordController.new,
+    );
 
 /// État du parcours de réinitialisation, conservé en mémoire uniquement
 /// (le jeton n'est jamais persisté ni journalisé).
@@ -124,7 +140,26 @@ class PasswordResetFlow extends Notifier<PasswordResetState> {
 }
 
 final NotifierProvider<PasswordResetFlow, PasswordResetState>
-    passwordResetFlowProvider =
+passwordResetFlowProvider =
     NotifierProvider<PasswordResetFlow, PasswordResetState>(
-  PasswordResetFlow.new,
-);
+      PasswordResetFlow.new,
+    );
+
+final AsyncNotifierProvider<ActivateAccountController, void>
+activateAccountControllerProvider =
+    AsyncNotifierProvider.autoDispose<ActivateAccountController, void>(
+      ActivateAccountController.new,
+    );
+
+final AsyncNotifierProvider<SignOutController, void> signOutControllerProvider =
+    AsyncNotifierProvider.autoDispose<SignOutController, void>(
+      SignOutController.new,
+    );
+
+final FutureProviderFamily<InvitationPreview, String>
+invitationPreviewProvider = FutureProvider.autoDispose
+    .family<InvitationPreview, String>(
+      (Ref ref, String token) =>
+          ref.read(authRepositoryProvider).loadInvitation(token),
+      retry: noRetry,
+    );

@@ -1,5 +1,6 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
 
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({this.failure});
@@ -8,9 +9,17 @@ class FakeAuthRepository implements AuthRepository {
   int signInCalls = 0;
 
   @override
-  Future<void> signIn({required String email, required String password}) async {
+  Future<AppSession> signIn({
+    required String email,
+    required String password,
+  }) async {
     signInCalls++;
     if (failure != null) throw failure!;
+    return const AppSession(
+      userId: 'u1',
+      displayName: 'Amina K.',
+      firstName: 'Amina',
+    );
   }
 
   @override
@@ -34,4 +43,29 @@ class FakeAuthRepository implements AuthRepository {
   }) async {
     if (failure != null) throw failure!;
   }
+
+  @override
+  Future<InvitationPreview> loadInvitation(String token) async {
+    if (failure != null) throw failure!;
+    return const InvitationPreview(
+      companyName: 'Entreprise Démo',
+      email: 'amina@entreprise.com',
+    );
+  }
+
+  @override
+  Future<AppSession> activateAccount({
+    required String token,
+    required String password,
+  }) async {
+    if (failure != null) throw failure!;
+    return const AppSession(
+      userId: 'u1',
+      displayName: 'Amina K.',
+      firstName: 'Amina',
+    );
+  }
+
+  @override
+  Future<void> signOut() async {}
 }

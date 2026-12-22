@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -31,8 +31,9 @@ class AppFormPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget content = Column(
-      crossAxisAlignment:
-          centerContent ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: centerContent
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         ?header,
@@ -47,8 +48,9 @@ class AppFormPage extends StatelessWidget {
           AppSpacing.gapSm,
           Text(
             subtitle!,
-            style: context.textStyles.bodyMedium
-                ?.copyWith(color: context.colors.onSurfaceVariant),
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
         ],
         if (title != null || subtitle != null) AppSpacing.gapXl,
@@ -60,8 +62,9 @@ class AppFormPage extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints:
-                const BoxConstraints(maxWidth: AppDimensions.maxContentWidth),
+            constraints: const BoxConstraints(
+              maxWidth: AppDimensions.maxContentWidth,
+            ),
             child: Column(
               children: <Widget>[
                 if (onBack != null)
@@ -78,25 +81,24 @@ class AppFormPage extends StatelessWidget {
                   child: LayoutBuilder(
                     builder: (BuildContext _, BoxConstraints box) =>
                         SingleChildScrollView(
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.xl,
-                        AppSpacing.sm,
-                        AppSpacing.xl,
-                        AppSpacing.xl,
-                      ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: box.maxHeight -
-                              AppSpacing.sm -
-                              AppSpacing.xl,
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.xl,
+                            AppSpacing.sm,
+                            AppSpacing.xl,
+                            AppSpacing.xl,
+                          ),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight:
+                                  box.maxHeight - AppSpacing.sm - AppSpacing.xl,
+                            ),
+                            child: centerContent
+                                ? Center(child: content)
+                                : content,
+                          ),
                         ),
-                        child: centerContent
-                            ? Center(child: content)
-                            : content,
-                      ),
-                    ),
                   ),
                 ),
                 if (bottom != null)

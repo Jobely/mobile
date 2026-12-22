@@ -1,8 +1,18 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
+import 'package:jobely/core/widgets/app_nav_shell.dart';
 import 'package:jobely/core/widgets/app_pending_page.dart';
+import 'package:jobely/dev/dev_config.dart';
+import 'package:jobely/dev/dev_gallery_page.dart';
+import 'package:jobely/features/assistant/presentation/pages/assistant_page.dart';
+import 'package:jobely/features/attendance/presentation/pages/declare_hours_page.dart';
+import 'package:jobely/features/attendance/presentation/pages/dispute_response_page.dart';
+import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
+import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
+import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/forgot_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/login_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/password_updated_page.dart';
@@ -10,6 +20,39 @@ import 'package:jobely/features/authentication/presentation/pages/reset_password
 import 'package:jobely/features/authentication/presentation/pages/verify_code_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/welcome_page.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
+import 'package:jobely/features/billing_admin/presentation/pages/billing_restricted_page.dart';
+import 'package:jobely/features/billing_admin/presentation/pages/subscription_admin_page.dart';
+import 'package:jobely/features/companies/presentation/pages/create_company_page.dart';
+import 'package:jobely/features/home/presentation/pages/home_page.dart';
+import 'package:jobely/features/leave/presentation/pages/my_leave_page.dart';
+import 'package:jobely/features/leave/presentation/pages/request_leave_page.dart';
+import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
+import 'package:jobely/features/legal/presentation/pages/privacy_policy_page.dart';
+import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/payroll_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/payroll_run_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/payslips_page.dart';
+import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
+import 'package:jobely/features/roles/presentation/pages/roles_page.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/require_permission.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
+import 'package:jobely/features/settings/presentation/pages/settings_page.dart';
+import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/card_payment_page.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/payment_failed_page.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/payment_method_page.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/payment_processing_page.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/plan_selection_page.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/subscription_activated_page.dart';
+import 'package:jobely/features/subscriptions/presentation/pages/trial_activated_page.dart';
+import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
+import 'package:jobely/features/support/presentation/pages/contact_page.dart';
+import 'package:jobely/features/team/presentation/pages/employee_page.dart';
+import 'package:jobely/features/team/presentation/pages/reports_page.dart';
+import 'package:jobely/features/team/presentation/pages/schedule_page.dart';
+import 'package:jobely/features/team/presentation/pages/team_page.dart';
+import 'package:jobely/features/team_invitations/presentation/pages/invite_team_page.dart';
 
 /// Redirection du parcours de réinitialisation : on ne peut pas atteindre une
 /// étape sans avoir validé la précédente.
@@ -23,17 +66,110 @@ String? passwordResetGuard(String location, PasswordResetState flow) {
   return null;
 }
 
-/// Les routes des autres modules seront ajoutées ici, avec garde de session
-/// et de permissions.
+/// Garde du parcours d'abonnement : chaque étape exige que la précédente ait
+/// produit son résultat (formule choisie, essai activé, reçu confirmé).
+String? checkoutGuard(
+  String location, {
+  required PlanSelection selection,
+  required TrialInfo? trial,
+  required PaymentReceipt? receipt,
+}) {
+  switch (location) {
+    case AppRoutes.paymentMethodPath:
+    case AppRoutes.cardPaymentPath:
+      return selection.planId == null ? AppRoutes.plansPath : null;
+    case AppRoutes.trialActivatedPath:
+      return trial == null ? AppRoutes.plansPath : null;
+    case AppRoutes.subscriptionActivatedPath:
+      return receipt == null ? AppRoutes.plansPath : null;
+  }
+  return null;
+}
+
+const List<String> _protectedPrefixes = <String>[
+  AppRoutes.homePath,
+  AppRoutes.notificationsPath,
+  AppRoutes.hoursPath,
+  AppRoutes.leavePath,
+  AppRoutes.payrollPath,
+  AppRoutes.profilePath,
+  AppRoutes.teamPath,
+  AppRoutes.reportsPath,
+  AppRoutes.assistantPath,
+  '/admin',
+  AppRoutes.restrictedPath,
+];
+
+bool _isProtected(String location) {
+  if (location == AppRoutes.inviteTeamPath) return false;
+  return _protectedPrefixes.any(
+    (String p) => location == p || location.startsWith('$p/'),
+  );
+}
+
+/// Garde de session : l'espace connecté exige une session ; en cas de défaut
+/// de paiement, l'administrateur est dirigé vers l'écran de régularisation.
+String? sessionGuard(String location, AppSession? session) {
+  if (!_isProtected(location)) return null;
+  if (session == null) return AppRoutes.loginPath;
+  if (session.billingRestricted &&
+      session.can(AppPermissions.subscriptionsManage) &&
+      location != AppRoutes.restrictedPath) {
+    return AppRoutes.restrictedPath;
+  }
+  return null;
+}
+
+class _RouterRefresh extends ChangeNotifier {
+  void refresh() => notifyListeners();
+}
+
+/// Toutes les routes de l'application (écrans 1 à 46 de la maquette).
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
+  final _RouterRefresh refresh = _RouterRefresh();
+  ref.listen<AppSession?>(
+    sessionProvider,
+    (AppSession? _, AppSession? __) => refresh.refresh(),
+  );
+  ref.onDispose(refresh.dispose);
+
+  Widget guarded(
+    List<String> permissions,
+    Widget child, {
+    bool scaffold = false,
+  }) => RequirePermission(
+    permissions: permissions,
+    scaffold: scaffold,
+    child: child,
+  );
+
   return GoRouter(
-    initialLocation: AppRoutes.welcomePath,
-    redirect: (BuildContext context, GoRouterState state) =>
-        passwordResetGuard(
-      state.matchedLocation,
-      ref.read(passwordResetFlowProvider),
-    ),
+    initialLocation: DevConfig.isActive
+        ? AppRoutes.devGalleryPath
+        : AppRoutes.welcomePath,
+    refreshListenable: refresh,
+    redirect: (BuildContext context, GoRouterState state) {
+      final String location = state.matchedLocation;
+      return passwordResetGuard(
+            location,
+            ref.read(passwordResetFlowProvider),
+          ) ??
+          checkoutGuard(
+            location,
+            selection: ref.read(planSelectionProvider),
+            trial: ref.read(trialControllerProvider).value,
+            receipt: ref.read(paymentControllerProvider).value,
+          ) ??
+          sessionGuard(location, ref.read(sessionProvider));
+    },
     routes: <RouteBase>[
+      if (DevConfig.isActive)
+        GoRoute(
+          path: AppRoutes.devGalleryPath,
+          name: AppRoutes.devGalleryName,
+          builder: (BuildContext c, GoRouterState s) => const DevGalleryPage(),
+        ),
+      // ---- Accès
       GoRoute(
         path: AppRoutes.welcomePath,
         name: AppRoutes.welcomeName,
@@ -58,8 +194,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       GoRoute(
         path: AppRoutes.resetPasswordPath,
         name: AppRoutes.resetPasswordName,
-        builder: (BuildContext c, GoRouterState s) =>
-            const ResetPasswordPage(),
+        builder: (BuildContext c, GoRouterState s) => const ResetPasswordPage(),
       ),
       GoRoute(
         path: AppRoutes.passwordUpdatedPath,
@@ -67,15 +202,253 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) =>
             const PasswordUpdatedPage(),
       ),
-      // Modules suivants (écrans 7+ de la maquette) : en attente.
+      GoRoute(
+        path: AppRoutes.activatePath,
+        name: AppRoutes.activateName,
+        builder: (BuildContext c, GoRouterState s) =>
+            ActivateAccountPage(token: s.uri.queryParameters['token'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.privacyPath,
+        name: AppRoutes.privacyName,
+        builder: (BuildContext c, GoRouterState s) => const PrivacyPolicyPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.contactSalesPath,
+        name: AppRoutes.contactSalesName,
+        builder: (BuildContext c, GoRouterState s) => const ContactPage(),
+      ),
+      // ---- Création d'entreprise, abonnement, invitations
       GoRoute(
         path: AppRoutes.createCompanyPath,
         name: AppRoutes.createCompanyName,
-        builder: (BuildContext c, GoRouterState s) => const AppPendingPage(),
+        builder: (BuildContext c, GoRouterState s) => const CreateCompanyPage(),
       ),
       GoRoute(
-        path: AppRoutes.homePath,
-        name: AppRoutes.homeName,
+        path: AppRoutes.plansPath,
+        name: AppRoutes.plansName,
+        builder: (BuildContext c, GoRouterState s) => const PlanSelectionPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.trialActivatedPath,
+        name: AppRoutes.trialActivatedName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const TrialActivatedPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.paymentMethodPath,
+        name: AppRoutes.paymentMethodName,
+        builder: (BuildContext c, GoRouterState s) => const PaymentMethodPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.cardPaymentPath,
+        name: AppRoutes.cardPaymentName,
+        builder: (BuildContext c, GoRouterState s) => const CardPaymentPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.paymentProcessingPath,
+        name: AppRoutes.paymentProcessingName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const PaymentProcessingPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionActivatedPath,
+        name: AppRoutes.subscriptionActivatedName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const SubscriptionActivatedPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.paymentFailedPath,
+        name: AppRoutes.paymentFailedName,
+        builder: (BuildContext c, GoRouterState s) => const PaymentFailedPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.inviteTeamPath,
+        name: AppRoutes.inviteTeamName,
+        builder: (BuildContext c, GoRouterState s) => const InviteTeamPage(),
+      ),
+      // ---- Espace connecté : onglets (coque de navigation)
+      ShellRoute(
+        builder: (BuildContext c, GoRouterState s, Widget child) =>
+            AppNavShell(location: s.matchedLocation, child: child),
+        routes: <RouteBase>[
+          GoRoute(
+            path: AppRoutes.homePath,
+            name: AppRoutes.homeName,
+            builder: (BuildContext c, GoRouterState s) => const HomePage(),
+          ),
+          GoRoute(
+            path: AppRoutes.notificationsPath,
+            name: AppRoutes.notificationsName,
+            builder: (BuildContext c, GoRouterState s) =>
+                const NotificationsPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.hoursPath,
+            name: AppRoutes.hoursName,
+            builder: (BuildContext c, GoRouterState s) =>
+                const HoursHistoryPage(),
+          ),
+          GoRoute(
+            path: AppRoutes.leavePath,
+            name: AppRoutes.leaveName,
+            builder: (BuildContext c, GoRouterState s) => const MyLeavePage(),
+          ),
+          GoRoute(
+            path: AppRoutes.payrollPath,
+            name: AppRoutes.payrollName,
+            builder: (BuildContext c, GoRouterState s) => guarded(
+              const <String>[AppPermissions.payrollView],
+              const PayrollPage(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.payrollRunPath,
+            name: AppRoutes.payrollRunName,
+            builder: (BuildContext c, GoRouterState s) => guarded(
+              const <String>[AppPermissions.payrollValidate],
+              const PayrollRunPage(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.profilePath,
+            name: AppRoutes.profileName,
+            builder: (BuildContext c, GoRouterState s) => const ProfilePage(),
+          ),
+          GoRoute(
+            path: AppRoutes.teamPath,
+            name: AppRoutes.teamName,
+            builder: (BuildContext c, GoRouterState s) =>
+                guarded(const <String>[
+                  AppPermissions.attendanceReview,
+                  AppPermissions.employeesView,
+                ], const TeamPage()),
+          ),
+          GoRoute(
+            path: AppRoutes.teamLeavePath,
+            name: AppRoutes.teamLeaveName,
+            builder: (BuildContext c, GoRouterState s) => guarded(
+              const <String>[AppPermissions.leaveReview],
+              const TeamLeavePage(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.reportsPath,
+            name: AppRoutes.reportsName,
+            builder: (BuildContext c, GoRouterState s) => guarded(
+              const <String>[AppPermissions.reportsView],
+              const ReportsPage(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.rolesPath,
+            name: AppRoutes.rolesName,
+            builder: (BuildContext c, GoRouterState s) => guarded(
+              const <String>[AppPermissions.rolesManage],
+              const RolesPage(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.settingsPath,
+            name: AppRoutes.settingsName,
+            builder: (BuildContext c, GoRouterState s) => const SettingsPage(),
+          ),
+        ],
+      ),
+      // ---- Espace connecté : écrans plein écran
+      GoRoute(
+        path: AppRoutes.declareHoursPath,
+        name: AppRoutes.declareHoursName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.attendanceSubmit],
+          const DeclareHoursPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.disputePath,
+        name: AppRoutes.disputeName,
+        builder: (BuildContext c, GoRouterState s) =>
+            DisputeResponsePage(entryId: s.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.requestLeavePath,
+        name: AppRoutes.requestLeaveName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveRequest],
+          const RequestLeavePage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.payslipsPath,
+        name: AppRoutes.payslipsName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollView],
+          const PayslipsPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.employeePath,
+        name: AppRoutes.employeeName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[
+            AppPermissions.attendanceReview,
+            AppPermissions.employeesView,
+          ],
+          EmployeePage(employeeId: s.pathParameters['id'] ?? ''),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.teamSchedulePath,
+        name: AppRoutes.teamScheduleName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[
+            AppPermissions.schedulesManage,
+            AppPermissions.attendanceReview,
+          ],
+          const SchedulePage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.assistantPath,
+        name: AppRoutes.assistantName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.reportsView],
+          const AssistantPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionAdminPath,
+        name: AppRoutes.subscriptionAdminName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.subscriptionsManage],
+          const SubscriptionAdminPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.auditPath,
+        name: AppRoutes.auditName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.rolesManage],
+          const AuditPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.restrictedPath,
+        name: AppRoutes.restrictedName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const BillingRestrictedPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.profilePendingPath,
+        name: AppRoutes.profilePendingName,
         builder: (BuildContext c, GoRouterState s) => const AppPendingPage(),
       ),
     ],

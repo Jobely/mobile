@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_color_schemes.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_radius.dart';
@@ -8,16 +8,16 @@ import 'package:jobely/core/theme/app_text_styles.dart';
 
 abstract final class AppTheme {
   static ThemeData light() => _build(
-        AppColorSchemes.light,
-        AppSemanticColors.light,
-        AppColorSchemes.lightBackground,
-      );
+    AppColorSchemes.light,
+    AppSemanticColors.light,
+    AppColorSchemes.lightBackground,
+  );
 
   static ThemeData dark() => _build(
-        AppColorSchemes.dark,
-        AppSemanticColors.dark,
-        AppColorSchemes.darkBackground,
-      );
+    AppColorSchemes.dark,
+    AppSemanticColors.dark,
+    AppColorSchemes.darkBackground,
+  );
 
   static ThemeData _build(
     ColorScheme scheme,
@@ -70,8 +70,9 @@ abstract final class AppTheme {
         errorBorder: border(scheme.error),
         focusedErrorBorder: border(scheme.error, 1.6),
         disabledBorder: border(scheme.outlineVariant),
-        hintStyle: textTheme.bodyLarge
-            ?.copyWith(color: scheme.onSurfaceVariant),
+        hintStyle: textTheme.bodyLarge?.copyWith(
+          color: scheme.onSurfaceVariant,
+        ),
         errorStyle: textTheme.bodySmall?.copyWith(color: scheme.error),
       ),
       filledButtonTheme: const FilledButtonThemeData(style: buttonBase),

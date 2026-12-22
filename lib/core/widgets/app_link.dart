@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 
@@ -17,8 +17,9 @@ class AppLink extends StatelessWidget {
         minimumSize: const Size(0, AppDimensions.minTouchTarget),
         padding: const EdgeInsets.symmetric(horizontal: 4),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        textStyle: context.textStyles.bodyMedium
-            ?.copyWith(fontWeight: FontWeight.w600),
+        textStyle: context.textStyles.bodyMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
       ),
       child: Text(label),
     );

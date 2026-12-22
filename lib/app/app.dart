@@ -1,13 +1,10 @@
-import 'package:cupertino_ui/cupertino_ui.dart'
-    hide GlobalCupertinoLocalizations;
-import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/app/localization/generated/app_localizations.dart';
 import 'package:jobely/app/router/app_router.dart';
 import 'package:jobely/core/theme/app_theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:jobely/dev/dev_overlay.dart';
 
 class JobelyApp extends ConsumerWidget {
   const JobelyApp({super.key});
@@ -18,11 +15,11 @@ class JobelyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (BuildContext ctx) => AppLocalizations.of(ctx).appName,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
-      debugShowCheckedModeBanner: false,
       routerConfig: ref.watch(appRouterProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -31,13 +28,15 @@ class JobelyApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      localeResolutionCallback:
-          (Locale? locale, Iterable<Locale> supported) {
+      localeResolutionCallback: (Locale? locale, Iterable<Locale> supported) {
         for (final Locale s in supported) {
           if (s.languageCode == locale?.languageCode) return s;
         }
         return fallbackLocale;
       },
+      // Accès rapide à la galerie d'écrans, uniquement en mode démo (debug).
+      builder: (BuildContext context, Widget? child) =>
+          DevOverlay(child: child ?? const SizedBox.shrink()),
     );
   }
 }

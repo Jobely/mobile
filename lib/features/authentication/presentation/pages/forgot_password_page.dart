@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
@@ -35,8 +35,9 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final bool ok =
-        await ref.read(requestResetControllerProvider.notifier).submit(_email.text);
+    final bool ok = await ref
+        .read(requestResetControllerProvider.notifier)
+        .submit(_email.text);
     if (ok && mounted) context.push(AppRoutes.verifyCodePath);
   }
 
@@ -65,9 +66,10 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
             autofillHints: const <String>[AutofillHints.email],
-            validator: Validators.compose(
-              <Validator>[Validators.required, Validators.email],
-            ),
+            validator: Validators.compose(<Validator>[
+              Validators.required,
+              Validators.email,
+            ]),
             onSubmitted: (_) => _submit(),
           ),
         ),

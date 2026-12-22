@@ -1,0 +1,93 @@
+import 'dart:math' as math;
+
+import 'package:intl/intl.dart';
+import 'package:jobely/app/localization/generated/app_localizations.dart';
+import 'package:jobely/core/domain/money.dart';
+import 'package:flutter/material.dart';
+
+/// Formats de montants et de dates selon la langue.
+abstract final class AppFormatters {
+  static String money(Money value, String locale) {
+    final NumberFormat format = NumberFormat.currency(
+      locale: locale,
+      name: value.currency,
+    );
+    final int digits = format.decimalDigits ?? 2;
+    return format.format(value.minorUnits / math.pow(10, digits));
+  }
+
+  static String date(DateTime value, String locale) =>
+      DateFormat.yMMMMd(locale).format(value);
+
+  static String _capitalize(String v) =>
+      v.isEmpty ? v : v[0].toUpperCase() + v.substring(1);
+
+  /// « Samedi 19 décembre ».
+  static String weekdayDayMonth(DateTime value, String locale) =>
+      _capitalize(DateFormat.MMMMEEEEd(locale).format(value));
+
+  /// « 15 déc. ».
+  static String dayMonthShort(DateTime value, String locale) =>
+      DateFormat.MMMd(locale).format(value);
+
+  /// « lun. 14 déc. ».
+  static String weekdayDayMonthShort(DateTime value, String locale) =>
+      DateFormat.MMMEd(locale).format(value);
+
+  /// « décembre 2026 » (première lettre en majuscule).
+  static String monthYear(DateTime value, String locale) =>
+      _capitalize(DateFormat.yMMMM(locale).format(value));
+
+  /// « 4 – 8 janv. » (ou avec mois différents : « 28 déc. – 3 janv. »).
+  static String dateRange(DateTime start, DateTime end, String locale) {
+    if (start.month == end.month && start.year == end.year) {
+      return '${DateFormat.d(locale).format(start)} – '
+          '${DateFormat.MMMd(locale).format(end)}';
+    }
+    return '${DateFormat.MMMd(locale).format(start)} – '
+        '${DateFormat.MMMd(locale).format(end)}';
+  }
+
+  /// « 08:30 ».
+  static String time(int hour, int minute, String locale) =>
+      DateFormat.Hm(locale).format(DateTime(2000, 1, 1, hour, minute));
+}
+
+extension FormattersContext on BuildContext {
+  String formatMoney(Money value) =>
+      AppFormatters.money(value, Localizations.localeOf(this).toString());
+
+  String formatDate(DateTime value) =>
+      AppFormatters.date(value, Localizations.localeOf(this).toString());
+
+  String get _locale => Localizations.localeOf(this).toString();
+
+  String formatWeekdayDayMonth(DateTime value) =>
+      AppFormatters.weekdayDayMonth(value, _locale);
+
+  String formatDayMonth(DateTime value) =>
+      AppFormatters.dayMonthShort(value, _locale);
+
+  String formatWeekdayDayMonthShort(DateTime value) =>
+      AppFormatters.weekdayDayMonthShort(value, _locale);
+
+  String formatMonthYear(DateTime value) =>
+      AppFormatters.monthYear(value, _locale);
+
+  String formatDateRange(DateTime start, DateTime end) =>
+      AppFormatters.dateRange(start, end, _locale);
+
+  String formatTime(TimeOfDay value) =>
+      AppFormatters.time(value.hour, value.minute, _locale);
+
+  /// « 7 h 30 » / « 8 h » / « 45 min ».
+  String formatDuration(int minutes) {
+    final l10n = AppLocalizations.of(this);
+    final int h = minutes ~/ 60;
+    final int m = minutes % 60;
+    if (h == 0) return l10n.durationMinutes(m);
+    return m == 0
+        ? l10n.durationHours(h)
+        : l10n.durationHoursMinutes(h, m.toString().padLeft(2, '0'));
+  }
+}

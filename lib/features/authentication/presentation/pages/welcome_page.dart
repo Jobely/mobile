@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
@@ -35,8 +35,9 @@ class WelcomePage extends StatelessWidget {
                     child: LayoutBuilder(
                       builder: (BuildContext _, BoxConstraints box) {
                         final double h = box.maxHeight;
-                        final double cardWidth =
-                            (box.maxWidth * 0.5).clamp(150, 190).toDouble();
+                        final double cardWidth = (box.maxWidth * 0.5)
+                            .clamp(150, 190)
+                            .toDouble();
                         return Stack(
                           children: <Widget>[
                             const Positioned(
@@ -96,8 +97,9 @@ class WelcomePage extends StatelessWidget {
                                   AppSpacing.gapXl,
                                   AppButton(
                                     label: l10n.welcomeStart,
-                                    onPressed: () => context
-                                        .push(AppRoutes.createCompanyPath),
+                                    onPressed: () => context.push(
+                                      AppRoutes.createCompanyPath,
+                                    ),
                                   ),
                                   AppSpacing.gapSm,
                                   SizedBox(

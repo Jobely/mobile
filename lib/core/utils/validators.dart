@@ -11,6 +11,9 @@ enum ValidationError {
   passwordMismatch,
   invalidCode,
   invalidAmount,
+  invalidCardNumber,
+  invalidCardExpiry,
+  invalidSecurityCode,
 }
 
 typedef Validator = ValidationError? Function(String? value);
@@ -78,12 +81,60 @@ abstract final class Validators {
         : ValidationError.invalidCode;
   }
 
+  /// Numéro de carte : 13 à 19 chiffres (espaces tolérés) et clé de Luhn.
+  static ValidationError? cardNumber(String? value) {
+    final String v = (value ?? '').replaceAll(' ', '');
+    if (v.isEmpty) return null;
+    if (!RegExp(r'^[0-9]{13,19}$').hasMatch(v)) {
+      return ValidationError.invalidCardNumber;
+    }
+    int sum = 0;
+    bool doubleIt = false;
+    for (int i = v.length - 1; i >= 0; i--) {
+      int d = int.parse(v[i]);
+      if (doubleIt) {
+        d *= 2;
+        if (d > 9) d -= 9;
+      }
+      sum += d;
+      doubleIt = !doubleIt;
+    }
+    return sum % 10 == 0 ? null : ValidationError.invalidCardNumber;
+  }
+
+  /// Expiration MM/AA, non dépassée à la date [now].
+  static ValidationError? cardExpiryAt(String? value, DateTime now) {
+    final String v = (value ?? '').trim();
+    if (v.isEmpty) return null;
+    final RegExpMatch? m = RegExp(r'^(\d{2})/(\d{2})$').firstMatch(v);
+    if (m == null) return ValidationError.invalidCardExpiry;
+    final int month = int.parse(m.group(1)!);
+    final int year = 2000 + int.parse(m.group(2)!);
+    if (month < 1 || month > 12) return ValidationError.invalidCardExpiry;
+    final bool expired =
+        year < now.year || (year == now.year && month < now.month);
+    return expired ? ValidationError.invalidCardExpiry : null;
+  }
+
+  static ValidationError? cardExpiry(String? value) =>
+      cardExpiryAt(value, DateTime.now());
+
+  static ValidationError? cardSecurityCode(String? value) {
+    final String v = (value ?? '').trim();
+    if (v.isEmpty) return null;
+    return RegExp(r'^[0-9]{3,4}$').hasMatch(v)
+        ? null
+        : ValidationError.invalidSecurityCode;
+  }
+
   /// Montant positif ou nul, séparateur « . » ou « , ».
   static ValidationError? amount(String? value) {
     final String v = (value ?? '').trim();
     if (v.isEmpty) return null;
     final double? parsed = double.tryParse(v.replaceAll(',', '.'));
-    return (parsed == null || parsed < 0) ? ValidationError.invalidAmount : null;
+    return (parsed == null || parsed < 0)
+        ? ValidationError.invalidAmount
+        : null;
   }
 
   /// Exécute les validateurs dans l'ordre et retourne la première erreur.
@@ -100,14 +151,18 @@ abstract final class Validators {
 
 extension ValidationErrorMessage on ValidationError {
   String message(AppLocalizations l10n) => switch (this) {
-        ValidationError.required => l10n.validationRequired,
-        ValidationError.invalidEmail => l10n.validationEmailInvalid,
-        ValidationError.invalidPhone => l10n.validationPhoneInvalid,
-        ValidationError.passwordTooShort =>
-          l10n.validationPasswordTooShort(AppLimits.passwordMinLength),
-        ValidationError.passwordWeak => l10n.validationPasswordWeak,
-        ValidationError.passwordMismatch => l10n.validationPasswordMismatch,
-        ValidationError.invalidCode => l10n.validationCodeInvalid,
-        ValidationError.invalidAmount => l10n.validationAmountInvalid,
-      };
+    ValidationError.required => l10n.validationRequired,
+    ValidationError.invalidEmail => l10n.validationEmailInvalid,
+    ValidationError.invalidPhone => l10n.validationPhoneInvalid,
+    ValidationError.passwordTooShort => l10n.validationPasswordTooShort(
+      AppLimits.passwordMinLength,
+    ),
+    ValidationError.passwordWeak => l10n.validationPasswordWeak,
+    ValidationError.passwordMismatch => l10n.validationPasswordMismatch,
+    ValidationError.invalidCode => l10n.validationCodeInvalid,
+    ValidationError.invalidAmount => l10n.validationAmountInvalid,
+    ValidationError.invalidCardNumber => l10n.validationCardNumberInvalid,
+    ValidationError.invalidCardExpiry => l10n.validationCardExpiryInvalid,
+    ValidationError.invalidSecurityCode => l10n.validationSecurityCodeInvalid,
+  };
 }

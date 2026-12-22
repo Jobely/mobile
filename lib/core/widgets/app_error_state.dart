@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
 

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:jobely/core/constants/app_limits.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
@@ -47,7 +47,8 @@ class _AppOtpFieldState extends State<AppOtpField> {
     super.dispose();
   }
 
-  String get _code => _controllers.map((TextEditingController c) => c.text).join();
+  String get _code =>
+      _controllers.map((TextEditingController c) => c.text).join();
 
   void _onChanged(int index, String value) {
     final String digits = value.replaceAll(RegExp(r'\D'), '');
@@ -98,13 +99,15 @@ class _AppOtpFieldState extends State<AppOtpField> {
                 enabled: widget.enabled,
                 textAlign: TextAlign.center,
                 keyboardType: TextInputType.number,
-                autofillHints:
-                    i == 0 ? const <String>[AutofillHints.oneTimeCode] : null,
+                autofillHints: i == 0
+                    ? const <String>[AutofillHints.oneTimeCode]
+                    : null,
                 inputFormatters: <TextInputFormatter>[
                   FilteringTextInputFormatter.digitsOnly,
                 ],
-                style: context.textStyles.titleLarge
-                    ?.copyWith(fontFeatures: AppTextStyles.tabularFigures),
+                style: context.textStyles.titleLarge?.copyWith(
+                  fontFeatures: AppTextStyles.tabularFigures,
+                ),
                 decoration: const InputDecoration(
                   contentPadding: EdgeInsets.zero,
                 ),

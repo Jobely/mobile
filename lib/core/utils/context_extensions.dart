@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/app/localization/generated/app_localizations.dart';
 import 'package:jobely/core/theme/app_semantic_colors.dart';
 

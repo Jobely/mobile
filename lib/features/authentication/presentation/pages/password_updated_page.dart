@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
@@ -49,8 +49,9 @@ class PasswordUpdatedPage extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 290),
           child: Text(
             l10n.authUpdatedMessage,
-            style: context.textStyles.bodyMedium
-                ?.copyWith(color: context.colors.onSurfaceVariant),
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
             textAlign: TextAlign.center,
           ),
         ),

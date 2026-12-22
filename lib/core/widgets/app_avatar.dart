@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 
@@ -15,8 +15,11 @@ class AppAvatar extends StatelessWidget {
   final double size;
 
   String get _initials {
-    final List<String> parts =
-        name.trim().split(RegExp(r'\s+')).where((String p) => p.isNotEmpty).toList();
+    final List<String> parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((String p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return '?';
     final String first = parts.first.characters.first;
     final String last = parts.length > 1 ? parts.last.characters.first : '';
@@ -34,8 +37,9 @@ class AppAvatar extends StatelessWidget {
         foregroundImage: imageUrl == null ? null : NetworkImage(imageUrl!),
         child: Text(
           _initials,
-          style: context.textStyles.labelMedium
-              ?.copyWith(color: context.colors.onSecondaryContainer),
+          style: context.textStyles.labelMedium?.copyWith(
+            color: context.colors.onSecondaryContainer,
+          ),
         ),
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -49,8 +49,9 @@ class AppTextField extends StatelessWidget {
         ExcludeSemantics(
           child: Text(
             label,
-            style: context.textStyles.labelLarge
-                ?.copyWith(color: context.colors.onSurfaceVariant),
+            style: context.textStyles.labelLarge?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
         ),
         AppSpacing.gapXs,

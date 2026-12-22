@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -29,20 +29,26 @@ class AppButton extends StatelessWidget {
     final Widget content = _content(context);
 
     final Widget button = switch (variant) {
-      AppButtonVariant.primary =>
-        FilledButton(onPressed: effectiveOnPressed, child: content),
+      AppButtonVariant.primary => FilledButton(
+        onPressed: effectiveOnPressed,
+        child: content,
+      ),
       AppButtonVariant.destructive => FilledButton(
-          onPressed: effectiveOnPressed,
-          style: FilledButton.styleFrom(
-            backgroundColor: context.colors.error,
-            foregroundColor: context.colors.onError,
-          ),
-          child: content,
+        onPressed: effectiveOnPressed,
+        style: FilledButton.styleFrom(
+          backgroundColor: context.colors.error,
+          foregroundColor: context.colors.onError,
         ),
-      AppButtonVariant.secondary =>
-        OutlinedButton(onPressed: effectiveOnPressed, child: content),
-      AppButtonVariant.tertiary =>
-        TextButton(onPressed: effectiveOnPressed, child: content),
+        child: content,
+      ),
+      AppButtonVariant.secondary => OutlinedButton(
+        onPressed: effectiveOnPressed,
+        child: content,
+      ),
+      AppButtonVariant.tertiary => TextButton(
+        onPressed: effectiveOnPressed,
+        child: content,
+      ),
     };
 
     return Semantics(

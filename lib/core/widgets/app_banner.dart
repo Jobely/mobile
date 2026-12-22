@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_radius.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
@@ -21,8 +21,11 @@ class AppBanner extends StatelessWidget {
         decoration: BoxDecoration(color: bg, borderRadius: AppRadius.mdAll),
         child: Text(
           message,
-          style: context.textStyles.labelMedium
-              ?.copyWith(color: fg, fontWeight: FontWeight.w400, height: 19 / 12),
+          style: context.textStyles.labelMedium?.copyWith(
+            color: fg,
+            fontWeight: FontWeight.w400,
+            height: 19 / 12,
+          ),
         ),
       ),
     );

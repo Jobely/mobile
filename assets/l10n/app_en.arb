@@ -99,5 +99,602 @@
         "type": "int"
       }
     }
-  }
+  },
+  "commonContinue": "Continue",
+  "commonLater": "Later",
+  "stepProgress": "Step {current} of {total}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "failurePlanLimitReached": "Your plan's collaborator limit has been reached.",
+  "failurePaymentDeclined": "The payment was declined.",
+  "validationCardNumberInvalid": "Invalid card number.",
+  "validationCardExpiryInvalid": "Invalid or expired date.",
+  "validationSecurityCodeInvalid": "Invalid security code.",
+  "companyCreateTitle": "Let's set up your company workspace",
+  "companyCreateSubtitle": "The country is used to prepare leave and payroll rules.",
+  "companyNameLabel": "Company name",
+  "companyCountryLabel": "Country",
+  "companyTimeZoneLabel": "Time zone",
+  "companyHeadcountLabel": "Number of collaborators",
+  "companyHeadcountRange": "{min} to {max}",
+  "@companyHeadcountRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "companyHeadcountOpen": "{min} or more",
+  "@companyHeadcountOpen": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "plansTitle": "Choose your plan",
+  "plansSubtitleMonthly": "{days}-day free trial, no commitment.",
+  "@plansSubtitleMonthly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plansSubtitleAnnual": "Annual billing: {percent}% savings.",
+  "@plansSubtitleAnnual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "plansCycleMonthly": "Monthly",
+  "plansCycleAnnual": "Annual",
+  "plansPerMonth": "/ month",
+  "plansPerYear": "/ year",
+  "plansRecommended": "Recommended",
+  "plansCollaboratorLimit": "Up to {limit} collaborators",
+  "@plansCollaboratorLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plansEnterprisePrompt": "Large enterprise?",
+  "plansContactTeam": "contact the team",
+  "plansTrialLink": "Try free for {days} days · pay later",
+  "@plansTrialLink": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trialActivatedTitle": "{days}-day trial activated",
+  "@trialActivatedTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trialActivatedMessage": "Enjoy Jobely until {date}. No payment is requested now. We will notify you before the trial ends.",
+  "@trialActivatedMessage": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialChoosePlan": "Choose a paid plan",
+  "paymentMethodTitle": "Payment method",
+  "paymentSummaryPlan": "{plan} · {cycle}",
+  "@paymentSummaryPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRenewsOn": "Renews on {date}",
+  "@paymentRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentMethodCard": "Bank card",
+  "paymentMethodCardHint": "Visa, Mastercard",
+  "paymentMethodPaypal": "PayPal",
+  "paymentMethodPaypalHint": "PayPal account",
+  "paymentMethodSepa": "SEPA direct debit",
+  "paymentMethodSepaHint": "Bank mandate",
+  "paymentMethodMobileMoney": "Mobile Money",
+  "paymentMethodMobileMoneyHint": "Pay from your phone",
+  "paymentCardTitle": "Card payment",
+  "cardNumberLabel": "Card number",
+  "cardNumberHint": "1234 1234 1234 1234",
+  "cardHolderLabel": "Name on card",
+  "cardHolderHint": "First Last",
+  "cardExpiryLabel": "Expiry",
+  "cardExpiryHint": "MM/YY",
+  "cardSecurityLabel": "Security code",
+  "cardSecurityHint": "CVC",
+  "cardSecureNotice": "Your card details are processed by a secure payment provider.",
+  "paymentPayButton": "Pay {amount}",
+  "@paymentPayButton": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentProcessingTitle": "Payment in progress…",
+  "paymentProcessingMessage": "Do not close the app. Confirmation from your bank may be requested.",
+  "subscriptionActivatedTitle": "Subscription activated",
+  "subscriptionActivatedMessage": "Your payment has been confirmed. A receipt is sent by email.",
+  "summaryPlan": "Plan",
+  "summaryAmount": "Amount",
+  "summaryNextRenewal": "Next renewal",
+  "subscriptionInviteTeam": "Invite my collaborators",
+  "paymentFailedTitle": "The payment failed",
+  "paymentFailedMessage": "Your payment method was declined. Check the details or try another method.",
+  "paymentChooseOther": "Choose another method",
+  "inviteTitle": "Invite your team",
+  "inviteCapacityLabel": "Collaborators included in the plan",
+  "inviteCapacityValue": "{used} / {limit}",
+  "@inviteCapacityValue": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteEmailLabel": "Email address",
+  "inviteRoleLabel": "Initial role",
+  "inviteSend": "Send invitation",
+  "inviteSkip": "Skip this step · invite later",
+  "inviteStatusAccepted": "Accepted",
+  "inviteStatusPending": "Invitation sent",
+  "inviteStatusExpired": "Expired",
+  "navHome": "Home",
+  "navHours": "Hours",
+  "navLeave": "Leave",
+  "navPay": "Pay",
+  "navProfile": "Profile",
+  "navTeam": "Team",
+  "navReports": "Reports",
+  "navRoles": "Roles",
+  "navSettings": "Settings",
+  "commonSeeAll": "See all",
+  "daysCount": "{count, plural, one{{count} day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes}",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeNow": "Just now",
+  "timeYesterday": "Yesterday",
+  "timeHoursAgo": "{hours} h",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeMinutesAgo": "{minutes} min",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "failureForbidden": "You are not allowed to perform this action.",
+  "failureStepUpRequired": "Stronger authentication is required for this operation.",
+  "failureNetworkTitle": "Unable to connect",
+  "failureNetworkMessage": "Check your connection and try again. No action was recorded.",
+  "forbiddenTitle": "Access not allowed",
+  "forbiddenMessage": "Your role does not allow you to view this screen. Contact an administrator if you think this is a mistake.",
+  "forbiddenPermission": "Required permission: {permission}",
+  "@forbiddenPermission": {
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "forbiddenBackHome": "Back to home",
+  "activateTitle": "Activate your account",
+  "activateSubtitle": "You have been invited to join {company}. Choose your password.",
+  "@activateSubtitle": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "activateChoosePassword": "Choose a password",
+  "activateAcceptPrivacy": "I have read the Jobely privacy policy.",
+  "activateReadPrivacy": "Read the privacy policy",
+  "activateButton": "Activate my account",
+  "privacyTitle": "Privacy policy",
+  "privacyUpdated": "Last updated: {date}",
+  "@privacyUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyUnderstood": "Got it",
+  "contactTitle": "Contact the Jobely team",
+  "contactSubtitle": "We reply within {hours} hours.",
+  "@contactSubtitle": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "contactNameLabel": "Name",
+  "contactMessageLabel": "Message",
+  "contactSend": "Send message",
+  "contactSentTitle": "Message sent",
+  "contactSentMessage": "Thank you! We will reply within {hours} hours.",
+  "@contactSentMessage": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreeting": "Hello, {name} 👋",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodoTitle": "To do",
+  "homeToday": "Today",
+  "homeThisWeek": "This week",
+  "homeWeekOf": "of {total}",
+  "@homeWeekOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLeaveBalance": "Leave balance",
+  "homeLeaveRequestAction": "Request",
+  "homeDeclareHours": "Declare my hours",
+  "assistantTitle": "HR assistant",
+  "assistantNotice": "Answers are suggestions to verify. The assistant respects your permissions.",
+  "assistantEmpty": "Ask a question about hours, leave or your team.",
+  "assistantHint": "Your question",
+  "assistantSend": "Send",
+  "notificationsTitle": "Notifications",
+  "notifFilterAll": "All",
+  "notifFilterUnread": "Unread · {count}",
+  "@notifFilterUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifEmptyTitle": "No notifications",
+  "notifEmptyMessage": "You're all caught up. New items will appear here.",
+  "notifFootnote": "No salary amounts appear in notifications.",
+  "notifCategoryHours": "Hours",
+  "notifCategoryLeave": "Leave",
+  "notifCategoryPayroll": "Pay",
+  "notifCategoryTeam": "Team",
+  "notifCategorySecurity": "Security",
+  "tsStatusSubmitted": "Submitted",
+  "tsStatusConfirmed": "Confirmed",
+  "tsStatusDisputed": "Disputed",
+  "tsStatusCorrectionRequested": "Correction requested",
+  "tsStatusCorrected": "Corrected",
+  "tsStatusClosed": "Closed",
+  "hoursTitle": "My hours",
+  "hoursPreviousWeek": "Previous week",
+  "hoursNextWeek": "Next week",
+  "hoursTotalDeclared": "Total declared: {total}",
+  "@hoursTotalDeclared": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursEmptyTitle": "No hours this week",
+  "hoursEmptyMessage": "Declare your hours so your manager can review them.",
+  "hoursErrorEndBeforeStart": "The end time must be after the start time.",
+  "hoursErrorBreakTooLong": "The break cannot exceed the time worked.",
+  "declareTitle": "Declare hours",
+  "declareDate": "Date",
+  "declareStart": "Start",
+  "declareEnd": "End",
+  "declareBreak": "Break",
+  "declareMinutesUnit": "min",
+  "declareProject": "Project or activity (optional)",
+  "declareComment": "Comment (optional)",
+  "declareEstimatedDuration": "Estimated duration",
+  "declareServerNote": "The official duration is confirmed by the server on submission.",
+  "declareSubmit": "Submit my declaration",
+  "declareFixErrors": "Some information needs fixing. Nothing was sent.",
+  "disputeTitle": "Disputed hours",
+  "disputeOriginal": "Your declaration",
+  "summaryAmountDuration": "Duration",
+  "disputeManagerComment": "Comment from {role}",
+  "@disputeManagerComment": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeManagerDefault": "your manager",
+  "disputeYourResponse": "Your response",
+  "disputeSend": "Send my response",
+  "disputeProposeCorrection": "Propose a correction",
+  "disputeCancelCorrection": "Cancel correction",
+  "leaveTitle": "My leave",
+  "leaveMyRequests": "My requests",
+  "leaveNoRequests": "No requests yet.",
+  "leaveTeamAbsences": "Team absences",
+  "leaveStatusPending": "Pending",
+  "leaveStatusApproved": "Approved",
+  "leaveStatusRejected": "Rejected",
+  "leaveStatusCancelled": "Cancelled",
+  "leaveRequestTitle": "Request leave",
+  "leaveType": "Leave type",
+  "leaveFrom": "From",
+  "leaveTo": "To",
+  "leavePreviewDays": "Days counted",
+  "leavePreviewBalanceAfter": "Balance after request",
+  "leaveApprovalChain": "Approval chain",
+  "leaveRequestSubmit": "Send request",
+  "teamLeaveTitle": "Team leave",
+  "teamLeavePending": "{count, plural, =0{No pending requests} one{1 pending request} other{{count} pending requests}}",
+  "@teamLeavePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamLeaveEmptyTitle": "Nothing to review",
+  "teamLeaveEmptyMessage": "New leave requests will appear here.",
+  "leaveApprove": "Approve",
+  "leaveRefuse": "Refuse",
+  "leaveRefuseTitle": "Refuse the request",
+  "leaveRefuseReason": "Reason for refusal (required)",
+  "payTitle": "My pay",
+  "payInProgress": "In progress",
+  "payEstimateCaption": "Indicative estimate, not contractual.",
+  "payValidatedHours": "Validated hours",
+  "payPendingHours": "Hours awaiting validation",
+  "payMode": "Pay mode",
+  "payModeHourly": "Hourly",
+  "payModeMonthly": "Monthly",
+  "payPendingNotice": "Some hours are not validated yet: the estimate may change.",
+  "payHistory": "History",
+  "payPayslips": "My payslips",
+  "payStatusPaid": "Paid",
+  "payStatusPending": "In progress",
+  "payConfidentialNote": "Only authorised people can see pay. Every access is logged.",
+  "payslipsTitle": "My payslips",
+  "payslipsEmptyTitle": "No payslips",
+  "payslipsEmptyMessage": "Your payslips will appear here once payroll is validated.",
+  "payslipAvailable": "Available",
+  "payslipInValidation": "In validation",
+  "payslipUpcoming": "Upcoming",
+  "payslipDownload": "Download",
+  "payslipReady": "Payslip ready.",
+  "payslipsLoggedNote": "Every view and download is logged.",
+  "profileTitle": "Profile",
+  "profileSecurity": "Security",
+  "profileTwoFactor": "Two-step verification",
+  "profileBiometric": "Biometric unlock",
+  "profileDevices": "Connected devices",
+  "profileChangePassword": "Change password",
+  "profileMyData": "My data",
+  "profileExportData": "Export my data",
+  "profileExportRequested": "Export request recorded.",
+  "profileRectification": "Request a correction",
+  "signOut": "Sign out",
+  "signOutConfirmTitle": "Sign out?",
+  "signOutConfirmMessage": "Your session will be closed on this device.",
+  "teamTitle": "My team",
+  "teamPendingCount": "{count, plural, =0{No declarations to review} one{1 declaration to review} other{{count} declarations to review}}",
+  "@teamPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamEmptyTitle": "All caught up",
+  "teamEmptyMessage": "No declarations to review right now.",
+  "teamConfirm": "Confirm",
+  "teamContest": "Dispute",
+  "teamContestTitle": "Dispute the declaration",
+  "teamContestReason": "Reason for dispute (required)",
+  "employeeTeam": "Team",
+  "employeeManager": "Manager",
+  "employeeContract": "Contract",
+  "employeeArrival": "Start date",
+  "employeeMonthHours": "Hours this month",
+  "employeeDisputed": "Disputed declarations",
+  "employeeCompensation": "Compensation",
+  "employeeRestricted": "Restricted access",
+  "employeeCompensationInPayroll": "Compensation is available in the Payroll module.",
+  "employeePrivacyNote": "Personal data is shown according to your permissions.",
+  "scheduleTitle": "Schedule",
+  "scheduleLeave": "Leave",
+  "reportsTitle": "Reports",
+  "reportsValidatedHours": "Validated hours",
+  "reportsAbsences": "Absences",
+  "reportsWeekly": "Hours per week",
+  "reportsWeekShort": "W{week}",
+  "@reportsWeekShort": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsAnomalies": "Detected anomalies",
+  "reportsToReview": "To review",
+  "reportsChecked": "Checked",
+  "rolesTitle": "Roles and permissions",
+  "rolesRole": "Role",
+  "rolesMembers": "{count, plural, one{1 member} other{{count} members}}",
+  "@rolesMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesScope": "Scope",
+  "rolesPermissions": "Permissions",
+  "rolesSensitiveNotice": "Payroll permissions are sensitive: every change is logged.",
+  "rolesNote": "A role is not an automatic permission: grant only what is needed.",
+  "permEmployeesView": "View employees",
+  "permEmployeesCreate": "Create employees",
+  "permEmployeesUpdate": "Edit employees",
+  "permEmployeesArchive": "Archive employees",
+  "permAttendanceView": "View hours",
+  "permAttendanceSubmit": "Declare own hours",
+  "permAttendanceReview": "Review hours",
+  "permAttendanceApprove": "Approve hours",
+  "permSchedulesManage": "Manage schedules",
+  "permLeaveView": "View leave",
+  "permLeaveRequest": "Request leave",
+  "permLeaveReview": "Review leave",
+  "permPayrollView": "View payroll",
+  "permPayrollCalculate": "Calculate payroll",
+  "permPayrollValidate": "Validate payroll",
+  "permPayrollManage": "Manage payroll",
+  "permPayrollExport": "Export payroll",
+  "permReportsView": "View reports",
+  "permOrganizationManage": "Manage organisation",
+  "permRolesManage": "Manage roles",
+  "permSubscriptionsManage": "Manage subscription",
+  "runTitle": "Payroll validation",
+  "runStepPreparation": "Preparing inputs",
+  "runStepCalculation": "Automatic calculation",
+  "runStepVerification": "Verification",
+  "runStepValidation": "Validation by an authorised person",
+  "runStepPayment": "Payment and reconciliation",
+  "runPayslipsCalculated": "Payslips calculated",
+  "runAnomalies": "Anomalies",
+  "runAnomaliesNotice": "{count, plural, one{1 anomaly must be checked before validation.} other{{count} anomalies must be checked before validation.}}",
+  "@runAnomaliesNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runValidate": "Validate payroll",
+  "runValidateTitle": "Validate this payroll period?",
+  "runValidateMessage": "Stronger authentication may be requested. No payment is executed without this validation.",
+  "runNote": "This validation is logged with your identity and the time.",
+  "subAdminTitle": "Subscription and billing",
+  "subAdminBilling": "Billing",
+  "subAdminNextBilling": "Next billing",
+  "subAdminStatus": "Status",
+  "subAdminStatusActive": "Active",
+  "subAdminStatusCancelled": "Cancelled",
+  "subAdminChangePlan": "Change plan",
+  "subAdminCancel": "Cancel subscription",
+  "subAdminCancelTitle": "Cancel the subscription?",
+  "subAdminCancelMessage": "Your data is kept. You can export it and resubscribe.",
+  "subAdminInvoices": "Invoices",
+  "subAdminInvoicePaid": "Paid",
+  "subAdminInvoiceUnpaid": "Unpaid",
+  "subAdminDataKept": "Company data is never deleted automatically.",
+  "auditTitle": "Audit log",
+  "auditSubtitle": "Sensitive company operations",
+  "auditEmptyTitle": "No entries",
+  "auditEmptyMessage": "Sensitive operations will appear here.",
+  "auditNote": "The log contains no pay amounts.",
+  "auditCategoryPayroll": "Payroll",
+  "auditCategoryRoles": "Roles",
+  "auditCategoryHours": "Hours",
+  "auditCategoryAccess": "Access",
+  "auditCategorySubscription": "Subscription",
+  "restrictedTitle": "Payment required",
+  "restrictedMessage": "Your access is kept until {date}. Update your payment to restore all features.",
+  "@restrictedMessage": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restrictedCapViewData": "View your data",
+  "restrictedCapRegularize": "Update payment",
+  "restrictedCapExport": "Export your data",
+  "restrictedCapCreate": "Create employees",
+  "restrictedUpdatePayment": "Update payment",
+  "restrictedExport": "Export my data",
+  "restrictedNote": "Your data is never deleted because of a payment failure."
 }

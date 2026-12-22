@@ -42,10 +42,7 @@ void main() {
         Validators.password('abcdefghijkl1'),
         ValidationError.passwordWeak,
       );
-      expect(
-        Validators.password('Abcdefghijkl'),
-        ValidationError.passwordWeak,
-      );
+      expect(Validators.password('Abcdefghijkl'), ValidationError.passwordWeak);
       expect(Validators.password('Abcdefghijk1'), isNull);
     });
   });
@@ -88,10 +85,54 @@ void main() {
   });
 
   test('compose retourne la première erreur', () {
-    final Validator v =
-        Validators.compose(<Validator>[Validators.required, Validators.email]);
+    final Validator v = Validators.compose(<Validator>[
+      Validators.required,
+      Validators.email,
+    ]);
     expect(v(''), ValidationError.required);
     expect(v('x'), ValidationError.invalidEmail);
     expect(v('a@b.co'), isNull);
+  });
+
+  group('Validators.cardNumber', () {
+    test('contrôle la longueur et la clé de Luhn', () {
+      expect(Validators.cardNumber('4242 4242 4242 4242'), isNull);
+      expect(
+        Validators.cardNumber('4242 4242 4242 4243'),
+        ValidationError.invalidCardNumber,
+      );
+      expect(Validators.cardNumber('1234'), ValidationError.invalidCardNumber);
+    });
+  });
+
+  group('Validators.cardExpiryAt', () {
+    final DateTime now = DateTime(2026, 12, 21);
+    test('refuse les dates dépassées ou mal formées', () {
+      expect(
+        Validators.cardExpiryAt('11/26', now),
+        ValidationError.invalidCardExpiry,
+      );
+      expect(Validators.cardExpiryAt('12/26', now), isNull);
+      expect(Validators.cardExpiryAt('01/28', now), isNull);
+      expect(
+        Validators.cardExpiryAt('13/28', now),
+        ValidationError.invalidCardExpiry,
+      );
+      expect(
+        Validators.cardExpiryAt('1228', now),
+        ValidationError.invalidCardExpiry,
+      );
+    });
+  });
+
+  group('Validators.cardSecurityCode', () {
+    test('3 ou 4 chiffres', () {
+      expect(Validators.cardSecurityCode('123'), isNull);
+      expect(Validators.cardSecurityCode('1234'), isNull);
+      expect(
+        Validators.cardSecurityCode('12'),
+        ValidationError.invalidSecurityCode,
+      );
+    });
   });
 }

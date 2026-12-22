@@ -1,5 +1,6 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
 
 /// Implémentation temporaire tant que l'API d'authentification n'est pas définie.
 /// Elle échoue explicitement : elle ne simule jamais un succès.
@@ -9,8 +10,10 @@ class UnconfiguredAuthRepository implements AuthRepository {
   static const AppFailure _failure = AppFailure(AppFailureType.notConfigured);
 
   @override
-  Future<void> signIn({required String email, required String password}) =>
-      Future<void>.error(_failure);
+  Future<AppSession> signIn({
+    required String email,
+    required String password,
+  }) => Future<AppSession>.error(_failure);
 
   @override
   Future<void> requestPasswordReset({required String email}) =>
@@ -20,13 +23,24 @@ class UnconfiguredAuthRepository implements AuthRepository {
   Future<String> verifyResetCode({
     required String email,
     required String code,
-  }) =>
-      Future<String>.error(_failure);
+  }) => Future<String>.error(_failure);
 
   @override
   Future<void> resetPassword({
     required String resetToken,
     required String newPassword,
-  }) =>
-      Future<void>.error(_failure);
+  }) => Future<void>.error(_failure);
+
+  @override
+  Future<InvitationPreview> loadInvitation(String token) =>
+      Future<InvitationPreview>.error(_failure);
+
+  @override
+  Future<AppSession> activateAccount({
+    required String token,
+    required String password,
+  }) => Future<AppSession>.error(_failure);
+
+  @override
+  Future<void> signOut() => Future<void>.error(_failure);
 }

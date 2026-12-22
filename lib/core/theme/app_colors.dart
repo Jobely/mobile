@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 /// Palette brute issue de la charte graphique Jobely.
 /// SEUL fichier autorisé à contenir des valeurs hexadécimales.

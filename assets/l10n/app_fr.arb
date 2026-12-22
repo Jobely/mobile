@@ -99,5 +99,602 @@
   "authRuleUpperAndDigit": "Une majuscule et un chiffre",
   "authResetButton": "Mettre à jour",
   "authUpdatedTitle": "Mot de passe mis à jour",
-  "authUpdatedMessage": "Vos autres sessions ont été déconnectées pour votre sécurité."
+  "authUpdatedMessage": "Vos autres sessions ont été déconnectées pour votre sécurité.",
+  "commonContinue": "Continuer",
+  "commonLater": "Plus tard",
+  "stepProgress": "Étape {current} sur {total}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "failurePlanLimitReached": "La limite de collaborateurs de votre formule est atteinte.",
+  "failurePaymentDeclined": "Le paiement a été refusé.",
+  "validationCardNumberInvalid": "Numéro de carte invalide.",
+  "validationCardExpiryInvalid": "Date d'expiration invalide ou dépassée.",
+  "validationSecurityCodeInvalid": "Code de sécurité invalide.",
+  "companyCreateTitle": "Créons l'espace de votre entreprise",
+  "companyCreateSubtitle": "Le pays sert à préparer les règles de congés et de paie.",
+  "companyNameLabel": "Nom de l'entreprise",
+  "companyCountryLabel": "Pays",
+  "companyTimeZoneLabel": "Fuseau horaire",
+  "companyHeadcountLabel": "Nombre de collaborateurs",
+  "companyHeadcountRange": "{min} à {max}",
+  "@companyHeadcountRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "companyHeadcountOpen": "{min} et plus",
+  "@companyHeadcountOpen": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "plansTitle": "Choisissez votre formule",
+  "plansSubtitleMonthly": "Essai gratuit de {days} jours, sans engagement.",
+  "@plansSubtitleMonthly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plansSubtitleAnnual": "Facturation annuelle : {percent} % d'économie.",
+  "@plansSubtitleAnnual": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "plansCycleMonthly": "Mensuel",
+  "plansCycleAnnual": "Annuel",
+  "plansPerMonth": "/ mois",
+  "plansPerYear": "/ an",
+  "plansRecommended": "Recommandée",
+  "plansCollaboratorLimit": "Jusqu'à {limit} collaborateurs",
+  "@plansCollaboratorLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "plansEnterprisePrompt": "Grande entreprise ?",
+  "plansContactTeam": "contacter l'équipe",
+  "plansTrialLink": "Essayer gratuitement {days} jours · payer plus tard",
+  "@plansTrialLink": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trialActivatedTitle": "Essai de {days} jours activé",
+  "@trialActivatedTitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trialActivatedMessage": "Profitez de Jobely jusqu'au {date}. Aucun paiement n'est demandé maintenant. Nous vous prévenons avant la fin de l'essai.",
+  "@trialActivatedMessage": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialChoosePlan": "Choisir une formule payante",
+  "paymentMethodTitle": "Moyen de paiement",
+  "paymentSummaryPlan": "{plan} · {cycle}",
+  "@paymentSummaryPlan": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRenewsOn": "Renouvellement le {date}",
+  "@paymentRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentMethodCard": "Carte bancaire",
+  "paymentMethodCardHint": "Visa, Mastercard",
+  "paymentMethodPaypal": "PayPal",
+  "paymentMethodPaypalHint": "Compte PayPal",
+  "paymentMethodSepa": "Prélèvement SEPA",
+  "paymentMethodSepaHint": "Mandat bancaire",
+  "paymentMethodMobileMoney": "Mobile Money",
+  "paymentMethodMobileMoneyHint": "Paiement depuis votre téléphone",
+  "paymentCardTitle": "Paiement par carte",
+  "cardNumberLabel": "Numéro de carte",
+  "cardNumberHint": "1234 1234 1234 1234",
+  "cardHolderLabel": "Nom sur la carte",
+  "cardHolderHint": "Prénom Nom",
+  "cardExpiryLabel": "Expiration",
+  "cardExpiryHint": "MM/AA",
+  "cardSecurityLabel": "Code de sécurité",
+  "cardSecurityHint": "CVC",
+  "cardSecureNotice": "Vos données de carte sont traitées par un prestataire de paiement sécurisé.",
+  "paymentPayButton": "Payer {amount}",
+  "@paymentPayButton": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentProcessingTitle": "Paiement en cours…",
+  "paymentProcessingMessage": "Ne fermez pas l'application. La confirmation de votre banque peut être demandée.",
+  "subscriptionActivatedTitle": "Abonnement activé",
+  "subscriptionActivatedMessage": "Votre paiement a été confirmé. Un reçu est envoyé par e-mail.",
+  "summaryPlan": "Formule",
+  "summaryAmount": "Montant",
+  "summaryNextRenewal": "Prochain renouvellement",
+  "subscriptionInviteTeam": "Inviter mes collaborateurs",
+  "paymentFailedTitle": "Le paiement a échoué",
+  "paymentFailedMessage": "Votre moyen de paiement a été refusé. Vérifiez les informations ou essayez un autre moyen.",
+  "paymentChooseOther": "Choisir un autre moyen",
+  "inviteTitle": "Invitez votre équipe",
+  "inviteCapacityLabel": "Collaborateurs inclus dans la formule",
+  "inviteCapacityValue": "{used} / {limit}",
+  "@inviteCapacityValue": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteEmailLabel": "Adresse e-mail",
+  "inviteRoleLabel": "Rôle initial",
+  "inviteSend": "Envoyer l'invitation",
+  "inviteSkip": "Passer cette étape · inviter plus tard",
+  "inviteStatusAccepted": "Acceptée",
+  "inviteStatusPending": "Invitation envoyée",
+  "inviteStatusExpired": "Expirée",
+  "navHome": "Accueil",
+  "navHours": "Heures",
+  "navLeave": "Congés",
+  "navPay": "Paie",
+  "navProfile": "Profil",
+  "navTeam": "Équipe",
+  "navReports": "Rapports",
+  "navRoles": "Rôles",
+  "navSettings": "Réglages",
+  "commonSeeAll": "Tout voir",
+  "daysCount": "{count, plural, one{{count} jour} other{{count} jours}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes}",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeNow": "À l'instant",
+  "timeYesterday": "Hier",
+  "timeHoursAgo": "{hours} h",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeMinutesAgo": "{minutes} min",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "failureForbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",
+  "failureStepUpRequired": "Une authentification renforcée est requise pour cette opération.",
+  "failureNetworkTitle": "Connexion impossible",
+  "failureNetworkMessage": "Vérifiez votre connexion puis réessayez. Aucune action n'a été enregistrée.",
+  "forbiddenTitle": "Accès non autorisé",
+  "forbiddenMessage": "Votre rôle ne permet pas de consulter cet écran. Contactez un administrateur si vous pensez que c'est une erreur.",
+  "forbiddenPermission": "Permission requise : {permission}",
+  "@forbiddenPermission": {
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "forbiddenBackHome": "Retour à l'accueil",
+  "activateTitle": "Activez votre compte",
+  "activateSubtitle": "Vous avez été invité(e) à rejoindre {company}. Choisissez votre mot de passe.",
+  "@activateSubtitle": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "activateChoosePassword": "Choisissez un mot de passe",
+  "activateAcceptPrivacy": "J'ai lu la politique de confidentialité de Jobely.",
+  "activateReadPrivacy": "Lire la politique de confidentialité",
+  "activateButton": "Activer mon compte",
+  "privacyTitle": "Politique de confidentialité",
+  "privacyUpdated": "Dernière mise à jour : {date}",
+  "@privacyUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyUnderstood": "J'ai compris",
+  "contactTitle": "Contacter l'équipe Jobely",
+  "contactSubtitle": "Nous répondons sous {hours} heures.",
+  "@contactSubtitle": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "contactNameLabel": "Nom",
+  "contactMessageLabel": "Message",
+  "contactSend": "Envoyer le message",
+  "contactSentTitle": "Message envoyé",
+  "contactSentMessage": "Merci ! Nous vous répondons sous {hours} heures.",
+  "@contactSentMessage": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreeting": "Bonjour, {name} 👋",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodoTitle": "À traiter",
+  "homeToday": "Aujourd'hui",
+  "homeThisWeek": "Cette semaine",
+  "homeWeekOf": "sur {total}",
+  "@homeWeekOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLeaveBalance": "Solde de congés",
+  "homeLeaveRequestAction": "Demander",
+  "homeDeclareHours": "Déclarer mes heures",
+  "assistantTitle": "Assistant RH",
+  "assistantNotice": "Les réponses sont des suggestions à vérifier. L'assistant respecte vos permissions.",
+  "assistantEmpty": "Posez une question sur les heures, les congés ou l'équipe.",
+  "assistantHint": "Votre question",
+  "assistantSend": "Envoyer",
+  "notificationsTitle": "Notifications",
+  "notifFilterAll": "Toutes",
+  "notifFilterUnread": "Non lues · {count}",
+  "@notifFilterUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifEmptyTitle": "Aucune notification",
+  "notifEmptyMessage": "Vous êtes à jour. Les nouveautés apparaîtront ici.",
+  "notifFootnote": "Aucun montant de salaire n'apparaît dans les notifications.",
+  "notifCategoryHours": "Heures",
+  "notifCategoryLeave": "Congés",
+  "notifCategoryPayroll": "Paie",
+  "notifCategoryTeam": "Équipe",
+  "notifCategorySecurity": "Sécurité",
+  "tsStatusSubmitted": "Soumise",
+  "tsStatusConfirmed": "Confirmée",
+  "tsStatusDisputed": "Contestée",
+  "tsStatusCorrectionRequested": "Correction demandée",
+  "tsStatusCorrected": "Corrigée",
+  "tsStatusClosed": "Clôturée",
+  "hoursTitle": "Mes heures",
+  "hoursPreviousWeek": "Semaine précédente",
+  "hoursNextWeek": "Semaine suivante",
+  "hoursTotalDeclared": "Total déclaré : {total}",
+  "@hoursTotalDeclared": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursEmptyTitle": "Aucune heure cette semaine",
+  "hoursEmptyMessage": "Déclarez vos heures pour qu'elles soient contrôlées par votre responsable.",
+  "hoursErrorEndBeforeStart": "L'heure de fin doit être postérieure à l'heure de début.",
+  "hoursErrorBreakTooLong": "La pause ne peut pas dépasser la durée travaillée.",
+  "declareTitle": "Déclarer des heures",
+  "declareDate": "Date",
+  "declareStart": "Début",
+  "declareEnd": "Fin",
+  "declareBreak": "Pause",
+  "declareMinutesUnit": "min",
+  "declareProject": "Projet ou activité (facultatif)",
+  "declareComment": "Commentaire (facultatif)",
+  "declareEstimatedDuration": "Durée estimée",
+  "declareServerNote": "La durée officielle est confirmée par le serveur à l'envoi.",
+  "declareSubmit": "Envoyer ma déclaration",
+  "declareFixErrors": "Certaines informations sont à corriger. Rien n'a été envoyé.",
+  "disputeTitle": "Heures contestées",
+  "disputeOriginal": "Votre déclaration",
+  "summaryAmountDuration": "Durée",
+  "disputeManagerComment": "Commentaire de {role}",
+  "@disputeManagerComment": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "disputeManagerDefault": "votre responsable",
+  "disputeYourResponse": "Votre réponse",
+  "disputeSend": "Envoyer ma réponse",
+  "disputeProposeCorrection": "Proposer une correction",
+  "disputeCancelCorrection": "Annuler la correction",
+  "leaveTitle": "Mes congés",
+  "leaveMyRequests": "Mes demandes",
+  "leaveNoRequests": "Aucune demande pour le moment.",
+  "leaveTeamAbsences": "Absences de l'équipe",
+  "leaveStatusPending": "En attente",
+  "leaveStatusApproved": "Approuvé",
+  "leaveStatusRejected": "Refusé",
+  "leaveStatusCancelled": "Annulé",
+  "leaveRequestTitle": "Demander un congé",
+  "leaveType": "Type de congé",
+  "leaveFrom": "Du",
+  "leaveTo": "Au",
+  "leavePreviewDays": "Jours décomptés",
+  "leavePreviewBalanceAfter": "Solde après demande",
+  "leaveApprovalChain": "Circuit de validation",
+  "leaveRequestSubmit": "Envoyer la demande",
+  "teamLeaveTitle": "Congés de l'équipe",
+  "teamLeavePending": "{count, plural, =0{Aucune demande en attente} one{1 demande en attente} other{{count} demandes en attente}}",
+  "@teamLeavePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamLeaveEmptyTitle": "Aucune demande à traiter",
+  "teamLeaveEmptyMessage": "Les nouvelles demandes de congé apparaîtront ici.",
+  "leaveApprove": "Approuver",
+  "leaveRefuse": "Refuser",
+  "leaveRefuseTitle": "Refuser la demande",
+  "leaveRefuseReason": "Motif du refus (obligatoire)",
+  "payTitle": "Ma paie",
+  "payInProgress": "En cours",
+  "payEstimateCaption": "Estimation indicative, non contractuelle.",
+  "payValidatedHours": "Heures validées",
+  "payPendingHours": "Heures en attente de validation",
+  "payMode": "Mode de rémunération",
+  "payModeHourly": "Horaire",
+  "payModeMonthly": "Mensuel",
+  "payPendingNotice": "Des heures ne sont pas encore validées : l'estimation peut évoluer.",
+  "payHistory": "Historique",
+  "payPayslips": "Mes bulletins",
+  "payStatusPaid": "Versé",
+  "payStatusPending": "En cours",
+  "payConfidentialNote": "Seules les personnes autorisées voient les rémunérations. Chaque consultation est journalisée.",
+  "payslipsTitle": "Mes bulletins",
+  "payslipsEmptyTitle": "Aucun bulletin",
+  "payslipsEmptyMessage": "Vos bulletins apparaîtront ici une fois la paie validée.",
+  "payslipAvailable": "Disponible",
+  "payslipInValidation": "En validation",
+  "payslipUpcoming": "À venir",
+  "payslipDownload": "Télécharger",
+  "payslipReady": "Bulletin prêt.",
+  "payslipsLoggedNote": "Chaque consultation et téléchargement est journalisé.",
+  "profileTitle": "Profil",
+  "profileSecurity": "Sécurité",
+  "profileTwoFactor": "Vérification en deux étapes",
+  "profileBiometric": "Déverrouillage biométrique",
+  "profileDevices": "Appareils connectés",
+  "profileChangePassword": "Changer le mot de passe",
+  "profileMyData": "Mes données",
+  "profileExportData": "Exporter mes données",
+  "profileExportRequested": "Demande d'export enregistrée.",
+  "profileRectification": "Demander une rectification",
+  "signOut": "Se déconnecter",
+  "signOutConfirmTitle": "Se déconnecter ?",
+  "signOutConfirmMessage": "Votre session sera fermée sur cet appareil.",
+  "teamTitle": "Mon équipe",
+  "teamPendingCount": "{count, plural, =0{Aucune déclaration à contrôler} one{1 déclaration à contrôler} other{{count} déclarations à contrôler}}",
+  "@teamPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamEmptyTitle": "Tout est à jour",
+  "teamEmptyMessage": "Aucune déclaration à contrôler pour le moment.",
+  "teamConfirm": "Confirmer",
+  "teamContest": "Contester",
+  "teamContestTitle": "Contester la déclaration",
+  "teamContestReason": "Motif de la contestation (obligatoire)",
+  "employeeTeam": "Équipe",
+  "employeeManager": "Responsable",
+  "employeeContract": "Contrat",
+  "employeeArrival": "Arrivée",
+  "employeeMonthHours": "Heures du mois",
+  "employeeDisputed": "Déclarations contestées",
+  "employeeCompensation": "Rémunération",
+  "employeeRestricted": "Accès restreint",
+  "employeeCompensationInPayroll": "La rémunération se consulte dans le module Paie.",
+  "employeePrivacyNote": "Les données personnelles sont affichées selon vos permissions.",
+  "scheduleTitle": "Planning",
+  "scheduleLeave": "Congé",
+  "reportsTitle": "Rapports",
+  "reportsValidatedHours": "Heures validées",
+  "reportsAbsences": "Absences",
+  "reportsWeekly": "Heures par semaine",
+  "reportsWeekShort": "S{week}",
+  "@reportsWeekShort": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsAnomalies": "Anomalies détectées",
+  "reportsToReview": "À vérifier",
+  "reportsChecked": "Vérifié",
+  "rolesTitle": "Rôles et permissions",
+  "rolesRole": "Rôle",
+  "rolesMembers": "{count, plural, one{1 membre} other{{count} membres}}",
+  "@rolesMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rolesScope": "Périmètre",
+  "rolesPermissions": "Permissions",
+  "rolesSensitiveNotice": "Les permissions de paie sont sensibles : chaque modification est journalisée.",
+  "rolesNote": "Un rôle n'est pas une permission automatique : accordez uniquement le nécessaire.",
+  "permEmployeesView": "Consulter les collaborateurs",
+  "permEmployeesCreate": "Créer des collaborateurs",
+  "permEmployeesUpdate": "Modifier les collaborateurs",
+  "permEmployeesArchive": "Archiver des collaborateurs",
+  "permAttendanceView": "Consulter les heures",
+  "permAttendanceSubmit": "Déclarer ses heures",
+  "permAttendanceReview": "Contrôler les heures",
+  "permAttendanceApprove": "Approuver les heures",
+  "permSchedulesManage": "Gérer les plannings",
+  "permLeaveView": "Consulter les congés",
+  "permLeaveRequest": "Demander des congés",
+  "permLeaveReview": "Valider les congés",
+  "permPayrollView": "Consulter la paie",
+  "permPayrollCalculate": "Calculer la paie",
+  "permPayrollValidate": "Valider la paie",
+  "permPayrollManage": "Gérer la paie",
+  "permPayrollExport": "Exporter la paie",
+  "permReportsView": "Consulter les rapports",
+  "permOrganizationManage": "Gérer l'organisation",
+  "permRolesManage": "Gérer les rôles",
+  "permSubscriptionsManage": "Gérer l'abonnement",
+  "runTitle": "Validation de la paie",
+  "runStepPreparation": "Préparation des éléments",
+  "runStepCalculation": "Calcul automatique",
+  "runStepVerification": "Vérification",
+  "runStepValidation": "Validation par une personne autorisée",
+  "runStepPayment": "Paiement et rapprochement",
+  "runPayslipsCalculated": "Bulletins calculés",
+  "runAnomalies": "Anomalies",
+  "runAnomaliesNotice": "{count, plural, one{1 anomalie doit être vérifiée avant la validation.} other{{count} anomalies doivent être vérifiées avant la validation.}}",
+  "@runAnomaliesNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runValidate": "Valider la paie",
+  "runValidateTitle": "Valider cette période de paie ?",
+  "runValidateMessage": "Une authentification renforcée peut être demandée. Aucun paiement n'est exécuté sans cette validation.",
+  "runNote": "Cette validation est journalisée avec votre identité et l'heure.",
+  "subAdminTitle": "Abonnement et facturation",
+  "subAdminBilling": "Facturation",
+  "subAdminNextBilling": "Prochaine facturation",
+  "subAdminStatus": "Statut",
+  "subAdminStatusActive": "Actif",
+  "subAdminStatusCancelled": "Résilié",
+  "subAdminChangePlan": "Changer de formule",
+  "subAdminCancel": "Résilier l'abonnement",
+  "subAdminCancelTitle": "Résilier l'abonnement ?",
+  "subAdminCancelMessage": "Vos données sont conservées. Vous pourrez les exporter et vous réabonner.",
+  "subAdminInvoices": "Factures",
+  "subAdminInvoicePaid": "Payée",
+  "subAdminInvoiceUnpaid": "Impayée",
+  "subAdminDataKept": "Les données de l'entreprise ne sont jamais supprimées automatiquement.",
+  "auditTitle": "Journal d'audit",
+  "auditSubtitle": "Opérations sensibles de l'entreprise",
+  "auditEmptyTitle": "Aucune entrée",
+  "auditEmptyMessage": "Les opérations sensibles apparaîtront ici.",
+  "auditNote": "Le journal ne contient aucun montant de rémunération.",
+  "auditCategoryPayroll": "Paie",
+  "auditCategoryRoles": "Rôles",
+  "auditCategoryHours": "Heures",
+  "auditCategoryAccess": "Accès",
+  "auditCategorySubscription": "Abonnement",
+  "restrictedTitle": "Paiement requis",
+  "restrictedMessage": "Votre accès est maintenu jusqu'au {date}. Régularisez votre paiement pour retrouver toutes les fonctions.",
+  "@restrictedMessage": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restrictedCapViewData": "Consulter vos données",
+  "restrictedCapRegularize": "Régulariser le paiement",
+  "restrictedCapExport": "Exporter vos données",
+  "restrictedCapCreate": "Créer des collaborateurs",
+  "restrictedUpdatePayment": "Mettre à jour le paiement",
+  "restrictedExport": "Exporter mes données",
+  "restrictedNote": "Vos données ne sont jamais supprimées à cause d'un défaut de paiement."
 }

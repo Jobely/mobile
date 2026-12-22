@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/constants/app_durations.dart';
 import 'package:jobely/core/theme/app_colors.dart';
 import 'package:jobely/core/theme/app_radius.dart';
@@ -30,8 +30,10 @@ class _WelcomeFloatingCardState extends State<WelcomeFloatingCard>
     vsync: this,
     duration: AppDurations.floatingCard,
   );
-  late final Animation<double> _curve =
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
+  late final Animation<double> _curve = CurvedAnimation(
+    parent: _controller,
+    curve: Curves.easeInOut,
+  );
 
   @override
   void didChangeDependencies() {
@@ -72,8 +74,9 @@ class _WelcomeFloatingCardState extends State<WelcomeFloatingCard>
             children: <Widget>[
               Text(
                 widget.label,
-                style: context.textStyles.labelMedium
-                    ?.copyWith(color: AppColors.onInkMuted),
+                style: context.textStyles.labelMedium?.copyWith(
+                  color: AppColors.onInkMuted,
+                ),
               ),
               const SizedBox(height: 2),
               Text(

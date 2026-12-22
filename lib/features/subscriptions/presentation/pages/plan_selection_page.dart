@@ -1,0 +1,196 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/errors/app_failure.dart';
+import 'package:jobely/core/theme/app_spacing.dart';
+import 'package:jobely/core/utils/context_extensions.dart';
+import 'package:jobely/core/utils/formatters.dart';
+import 'package:jobely/core/utils/navigation_extensions.dart';
+import 'package:jobely/core/widgets/app_badge.dart';
+import 'package:jobely/core/widgets/app_button.dart';
+import 'package:jobely/core/widgets/app_empty_state.dart';
+import 'package:jobely/core/widgets/app_error_state.dart';
+import 'package:jobely/core/widgets/app_form_page.dart';
+import 'package:jobely/core/widgets/app_link.dart';
+import 'package:jobely/core/widgets/app_loader.dart';
+import 'package:jobely/core/widgets/app_segmented_control.dart';
+import 'package:jobely/core/widgets/app_selectable_card.dart';
+import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
+import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
+import 'package:jobely/features/subscriptions/presentation/widgets/billing_labels.dart';
+import 'package:jobely/features/subscriptions/presentation/widgets/start_trial_button.dart';
+import 'package:flutter/material.dart';
+
+/// Écrans 8 et 9 · Choix de la formule (mensuel / annuel).
+class PlanSelectionPage extends ConsumerWidget {
+  const PlanSelectionPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final AsyncValue<PlanCatalog> catalog = ref.watch(planCatalogProvider);
+
+    return catalog.when(
+      loading: () => const Scaffold(body: AppLoader()),
+      error: (Object error, StackTrace _) => Scaffold(
+        appBar: AppBar(),
+        body: AppErrorState(
+          message: errorMessage(error, l10n),
+          onRetry: () => ref.invalidate(planCatalogProvider),
+        ),
+      ),
+      data: (PlanCatalog data) {
+        if (data.plans.isEmpty) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: AppEmptyState(title: l10n.stateEmptyTitle),
+          );
+        }
+        final PlanSelection selection = ref.watch(planSelectionProvider);
+        final SubscriptionPlan selected =
+            data.byId(selection.planId) ?? data.recommended!;
+        final BillingCycle cycle = selection.cycle;
+        final int? savings = data.annualSavingsPercent;
+
+        final String? subtitle = cycle == BillingCycle.monthly
+            ? l10n.plansSubtitleMonthly(data.trialDays)
+            : (savings == null ? null : l10n.plansSubtitleAnnual(savings));
+
+        return AppFormPage(
+          onBack: () => context.popOrGo(AppRoutes.createCompanyPath),
+          title: l10n.plansTitle,
+          subtitle: subtitle,
+          bottom: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              AppButton(
+                label: l10n.commonContinue,
+                onPressed: () {
+                  ref
+                      .read(planSelectionProvider.notifier)
+                      .selectPlan(selected.id);
+                  context.push(AppRoutes.paymentMethodPath);
+                },
+              ),
+              AppSpacing.gapSm,
+              const StartTrialButton(),
+            ],
+          ),
+          children: <Widget>[
+            AppSegmentedControl<BillingCycle>(
+              selected: cycle,
+              onChanged: ref.read(planSelectionProvider.notifier).selectCycle,
+              segments: <AppSegment<BillingCycle>>[
+                AppSegment<BillingCycle>(
+                  value: BillingCycle.monthly,
+                  label: BillingCycle.monthly.label(l10n),
+                ),
+                AppSegment<BillingCycle>(
+                  value: BillingCycle.annual,
+                  label: BillingCycle.annual.label(l10n),
+                ),
+              ],
+            ),
+            AppSpacing.gapLg,
+            for (final SubscriptionPlan plan in data.plans) ...<Widget>[
+              _PlanCard(
+                plan: plan,
+                cycle: cycle,
+                selected: plan.id == selected.id,
+                onTap: () => ref
+                    .read(planSelectionProvider.notifier)
+                    .selectPlan(plan.id),
+              ),
+              AppSpacing.gapMd,
+            ],
+            AppSpacing.gapXs,
+            Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  Text(
+                    l10n.plansEnterprisePrompt,
+                    style: context.textStyles.bodyMedium?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
+                  AppLink(
+                    label: l10n.plansContactTeam,
+                    onPressed: () => context.push(AppRoutes.contactSalesPath),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.plan,
+    required this.cycle,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final SubscriptionPlan plan;
+  final BillingCycle cycle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final int? limit = plan.collaboratorLimit;
+    final String details = <String>[
+      if (limit != null) l10n.plansCollaboratorLimit(limit),
+      plan.tagline,
+    ].join(' · ');
+
+    return AppSelectableCard(
+      selected: selected,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+              Text(plan.name, style: context.textStyles.titleMedium),
+              if (plan.isRecommended)
+                AppBadge(label: l10n.plansRecommended, tone: AppTone.info),
+            ],
+          ),
+          AppSpacing.gapSm,
+          Text.rich(
+            TextSpan(
+              text: context.formatMoney(plan.priceFor(cycle)),
+              style: context.textStyles.titleLarge,
+              children: <InlineSpan>[
+                TextSpan(
+                  text: ' ${cycle.perPeriod(l10n)}',
+                  style: context.textStyles.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w400,
+                    color: context.colors.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AppSpacing.gapXs,
+          Text(
+            details,
+            style: context.textStyles.labelLarge?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -223,4 +223,1146 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authUpdatedMessage =>
       'Your other sessions have been signed out for your security.';
+
+  @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get commonLater => 'Later';
+
+  @override
+  String stepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get failurePlanLimitReached =>
+      'Your plan\'s collaborator limit has been reached.';
+
+  @override
+  String get failurePaymentDeclined => 'The payment was declined.';
+
+  @override
+  String get validationCardNumberInvalid => 'Invalid card number.';
+
+  @override
+  String get validationCardExpiryInvalid => 'Invalid or expired date.';
+
+  @override
+  String get validationSecurityCodeInvalid => 'Invalid security code.';
+
+  @override
+  String get companyCreateTitle => 'Let\'s set up your company workspace';
+
+  @override
+  String get companyCreateSubtitle =>
+      'The country is used to prepare leave and payroll rules.';
+
+  @override
+  String get companyNameLabel => 'Company name';
+
+  @override
+  String get companyCountryLabel => 'Country';
+
+  @override
+  String get companyTimeZoneLabel => 'Time zone';
+
+  @override
+  String get companyHeadcountLabel => 'Number of collaborators';
+
+  @override
+  String companyHeadcountRange(int min, int max) {
+    return '$min to $max';
+  }
+
+  @override
+  String companyHeadcountOpen(int min) {
+    return '$min or more';
+  }
+
+  @override
+  String get plansTitle => 'Choose your plan';
+
+  @override
+  String plansSubtitleMonthly(int days) {
+    return '$days-day free trial, no commitment.';
+  }
+
+  @override
+  String plansSubtitleAnnual(int percent) {
+    return 'Annual billing: $percent% savings.';
+  }
+
+  @override
+  String get plansCycleMonthly => 'Monthly';
+
+  @override
+  String get plansCycleAnnual => 'Annual';
+
+  @override
+  String get plansPerMonth => '/ month';
+
+  @override
+  String get plansPerYear => '/ year';
+
+  @override
+  String get plansRecommended => 'Recommended';
+
+  @override
+  String plansCollaboratorLimit(int limit) {
+    return 'Up to $limit collaborators';
+  }
+
+  @override
+  String get plansEnterprisePrompt => 'Large enterprise?';
+
+  @override
+  String get plansContactTeam => 'contact the team';
+
+  @override
+  String plansTrialLink(int days) {
+    return 'Try free for $days days · pay later';
+  }
+
+  @override
+  String trialActivatedTitle(int days) {
+    return '$days-day trial activated';
+  }
+
+  @override
+  String trialActivatedMessage(String date) {
+    return 'Enjoy Jobely until $date. No payment is requested now. We will notify you before the trial ends.';
+  }
+
+  @override
+  String get trialChoosePlan => 'Choose a paid plan';
+
+  @override
+  String get paymentMethodTitle => 'Payment method';
+
+  @override
+  String paymentSummaryPlan(String plan, String cycle) {
+    return '$plan · $cycle';
+  }
+
+  @override
+  String paymentRenewsOn(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String get paymentMethodCard => 'Bank card';
+
+  @override
+  String get paymentMethodCardHint => 'Visa, Mastercard';
+
+  @override
+  String get paymentMethodPaypal => 'PayPal';
+
+  @override
+  String get paymentMethodPaypalHint => 'PayPal account';
+
+  @override
+  String get paymentMethodSepa => 'SEPA direct debit';
+
+  @override
+  String get paymentMethodSepaHint => 'Bank mandate';
+
+  @override
+  String get paymentMethodMobileMoney => 'Mobile Money';
+
+  @override
+  String get paymentMethodMobileMoneyHint => 'Pay from your phone';
+
+  @override
+  String get paymentCardTitle => 'Card payment';
+
+  @override
+  String get cardNumberLabel => 'Card number';
+
+  @override
+  String get cardNumberHint => '1234 1234 1234 1234';
+
+  @override
+  String get cardHolderLabel => 'Name on card';
+
+  @override
+  String get cardHolderHint => 'First Last';
+
+  @override
+  String get cardExpiryLabel => 'Expiry';
+
+  @override
+  String get cardExpiryHint => 'MM/YY';
+
+  @override
+  String get cardSecurityLabel => 'Security code';
+
+  @override
+  String get cardSecurityHint => 'CVC';
+
+  @override
+  String get cardSecureNotice =>
+      'Your card details are processed by a secure payment provider.';
+
+  @override
+  String paymentPayButton(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get paymentProcessingTitle => 'Payment in progress…';
+
+  @override
+  String get paymentProcessingMessage =>
+      'Do not close the app. Confirmation from your bank may be requested.';
+
+  @override
+  String get subscriptionActivatedTitle => 'Subscription activated';
+
+  @override
+  String get subscriptionActivatedMessage =>
+      'Your payment has been confirmed. A receipt is sent by email.';
+
+  @override
+  String get summaryPlan => 'Plan';
+
+  @override
+  String get summaryAmount => 'Amount';
+
+  @override
+  String get summaryNextRenewal => 'Next renewal';
+
+  @override
+  String get subscriptionInviteTeam => 'Invite my collaborators';
+
+  @override
+  String get paymentFailedTitle => 'The payment failed';
+
+  @override
+  String get paymentFailedMessage =>
+      'Your payment method was declined. Check the details or try another method.';
+
+  @override
+  String get paymentChooseOther => 'Choose another method';
+
+  @override
+  String get inviteTitle => 'Invite your team';
+
+  @override
+  String get inviteCapacityLabel => 'Collaborators included in the plan';
+
+  @override
+  String inviteCapacityValue(int used, int limit) {
+    return '$used / $limit';
+  }
+
+  @override
+  String get inviteEmailLabel => 'Email address';
+
+  @override
+  String get inviteRoleLabel => 'Initial role';
+
+  @override
+  String get inviteSend => 'Send invitation';
+
+  @override
+  String get inviteSkip => 'Skip this step · invite later';
+
+  @override
+  String get inviteStatusAccepted => 'Accepted';
+
+  @override
+  String get inviteStatusPending => 'Invitation sent';
+
+  @override
+  String get inviteStatusExpired => 'Expired';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navHours => 'Hours';
+
+  @override
+  String get navLeave => 'Leave';
+
+  @override
+  String get navPay => 'Pay';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get navTeam => 'Team';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get navRoles => 'Roles';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get commonSeeAll => 'See all';
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '$count day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, String minutes) {
+    return '$hours h $minutes';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get timeNow => 'Just now';
+
+  @override
+  String get timeYesterday => 'Yesterday';
+
+  @override
+  String timeHoursAgo(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String timeMinutesAgo(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get failureForbidden => 'You are not allowed to perform this action.';
+
+  @override
+  String get failureStepUpRequired =>
+      'Stronger authentication is required for this operation.';
+
+  @override
+  String get failureNetworkTitle => 'Unable to connect';
+
+  @override
+  String get failureNetworkMessage =>
+      'Check your connection and try again. No action was recorded.';
+
+  @override
+  String get forbiddenTitle => 'Access not allowed';
+
+  @override
+  String get forbiddenMessage =>
+      'Your role does not allow you to view this screen. Contact an administrator if you think this is a mistake.';
+
+  @override
+  String forbiddenPermission(String permission) {
+    return 'Required permission: $permission';
+  }
+
+  @override
+  String get forbiddenBackHome => 'Back to home';
+
+  @override
+  String get activateTitle => 'Activate your account';
+
+  @override
+  String activateSubtitle(String company) {
+    return 'You have been invited to join $company. Choose your password.';
+  }
+
+  @override
+  String get activateChoosePassword => 'Choose a password';
+
+  @override
+  String get activateAcceptPrivacy => 'I have read the Jobely privacy policy.';
+
+  @override
+  String get activateReadPrivacy => 'Read the privacy policy';
+
+  @override
+  String get activateButton => 'Activate my account';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Last updated: $date';
+  }
+
+  @override
+  String get privacyUnderstood => 'Got it';
+
+  @override
+  String get contactTitle => 'Contact the Jobely team';
+
+  @override
+  String contactSubtitle(int hours) {
+    return 'We reply within $hours hours.';
+  }
+
+  @override
+  String get contactNameLabel => 'Name';
+
+  @override
+  String get contactMessageLabel => 'Message';
+
+  @override
+  String get contactSend => 'Send message';
+
+  @override
+  String get contactSentTitle => 'Message sent';
+
+  @override
+  String contactSentMessage(int hours) {
+    return 'Thank you! We will reply within $hours hours.';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hello, $name 👋';
+  }
+
+  @override
+  String get homeTodoTitle => 'To do';
+
+  @override
+  String get homeToday => 'Today';
+
+  @override
+  String get homeThisWeek => 'This week';
+
+  @override
+  String homeWeekOf(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String get homeLeaveBalance => 'Leave balance';
+
+  @override
+  String get homeLeaveRequestAction => 'Request';
+
+  @override
+  String get homeDeclareHours => 'Declare my hours';
+
+  @override
+  String get assistantTitle => 'HR assistant';
+
+  @override
+  String get assistantNotice =>
+      'Answers are suggestions to verify. The assistant respects your permissions.';
+
+  @override
+  String get assistantEmpty =>
+      'Ask a question about hours, leave or your team.';
+
+  @override
+  String get assistantHint => 'Your question';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notifFilterAll => 'All';
+
+  @override
+  String notifFilterUnread(int count) {
+    return 'Unread · $count';
+  }
+
+  @override
+  String get notifEmptyTitle => 'No notifications';
+
+  @override
+  String get notifEmptyMessage =>
+      'You\'re all caught up. New items will appear here.';
+
+  @override
+  String get notifFootnote => 'No salary amounts appear in notifications.';
+
+  @override
+  String get notifCategoryHours => 'Hours';
+
+  @override
+  String get notifCategoryLeave => 'Leave';
+
+  @override
+  String get notifCategoryPayroll => 'Pay';
+
+  @override
+  String get notifCategoryTeam => 'Team';
+
+  @override
+  String get notifCategorySecurity => 'Security';
+
+  @override
+  String get tsStatusSubmitted => 'Submitted';
+
+  @override
+  String get tsStatusConfirmed => 'Confirmed';
+
+  @override
+  String get tsStatusDisputed => 'Disputed';
+
+  @override
+  String get tsStatusCorrectionRequested => 'Correction requested';
+
+  @override
+  String get tsStatusCorrected => 'Corrected';
+
+  @override
+  String get tsStatusClosed => 'Closed';
+
+  @override
+  String get hoursTitle => 'My hours';
+
+  @override
+  String get hoursPreviousWeek => 'Previous week';
+
+  @override
+  String get hoursNextWeek => 'Next week';
+
+  @override
+  String hoursTotalDeclared(String total) {
+    return 'Total declared: $total';
+  }
+
+  @override
+  String get hoursEmptyTitle => 'No hours this week';
+
+  @override
+  String get hoursEmptyMessage =>
+      'Declare your hours so your manager can review them.';
+
+  @override
+  String get hoursErrorEndBeforeStart =>
+      'The end time must be after the start time.';
+
+  @override
+  String get hoursErrorBreakTooLong =>
+      'The break cannot exceed the time worked.';
+
+  @override
+  String get declareTitle => 'Declare hours';
+
+  @override
+  String get declareDate => 'Date';
+
+  @override
+  String get declareStart => 'Start';
+
+  @override
+  String get declareEnd => 'End';
+
+  @override
+  String get declareBreak => 'Break';
+
+  @override
+  String get declareMinutesUnit => 'min';
+
+  @override
+  String get declareProject => 'Project or activity (optional)';
+
+  @override
+  String get declareComment => 'Comment (optional)';
+
+  @override
+  String get declareEstimatedDuration => 'Estimated duration';
+
+  @override
+  String get declareServerNote =>
+      'The official duration is confirmed by the server on submission.';
+
+  @override
+  String get declareSubmit => 'Submit my declaration';
+
+  @override
+  String get declareFixErrors =>
+      'Some information needs fixing. Nothing was sent.';
+
+  @override
+  String get disputeTitle => 'Disputed hours';
+
+  @override
+  String get disputeOriginal => 'Your declaration';
+
+  @override
+  String get summaryAmountDuration => 'Duration';
+
+  @override
+  String disputeManagerComment(String role) {
+    return 'Comment from $role';
+  }
+
+  @override
+  String get disputeManagerDefault => 'your manager';
+
+  @override
+  String get disputeYourResponse => 'Your response';
+
+  @override
+  String get disputeSend => 'Send my response';
+
+  @override
+  String get disputeProposeCorrection => 'Propose a correction';
+
+  @override
+  String get disputeCancelCorrection => 'Cancel correction';
+
+  @override
+  String get leaveTitle => 'My leave';
+
+  @override
+  String get leaveMyRequests => 'My requests';
+
+  @override
+  String get leaveNoRequests => 'No requests yet.';
+
+  @override
+  String get leaveTeamAbsences => 'Team absences';
+
+  @override
+  String get leaveStatusPending => 'Pending';
+
+  @override
+  String get leaveStatusApproved => 'Approved';
+
+  @override
+  String get leaveStatusRejected => 'Rejected';
+
+  @override
+  String get leaveStatusCancelled => 'Cancelled';
+
+  @override
+  String get leaveRequestTitle => 'Request leave';
+
+  @override
+  String get leaveType => 'Leave type';
+
+  @override
+  String get leaveFrom => 'From';
+
+  @override
+  String get leaveTo => 'To';
+
+  @override
+  String get leavePreviewDays => 'Days counted';
+
+  @override
+  String get leavePreviewBalanceAfter => 'Balance after request';
+
+  @override
+  String get leaveApprovalChain => 'Approval chain';
+
+  @override
+  String get leaveRequestSubmit => 'Send request';
+
+  @override
+  String get teamLeaveTitle => 'Team leave';
+
+  @override
+  String teamLeavePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pending requests',
+      one: '1 pending request',
+      zero: 'No pending requests',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teamLeaveEmptyTitle => 'Nothing to review';
+
+  @override
+  String get teamLeaveEmptyMessage => 'New leave requests will appear here.';
+
+  @override
+  String get leaveApprove => 'Approve';
+
+  @override
+  String get leaveRefuse => 'Refuse';
+
+  @override
+  String get leaveRefuseTitle => 'Refuse the request';
+
+  @override
+  String get leaveRefuseReason => 'Reason for refusal (required)';
+
+  @override
+  String get payTitle => 'My pay';
+
+  @override
+  String get payInProgress => 'In progress';
+
+  @override
+  String get payEstimateCaption => 'Indicative estimate, not contractual.';
+
+  @override
+  String get payValidatedHours => 'Validated hours';
+
+  @override
+  String get payPendingHours => 'Hours awaiting validation';
+
+  @override
+  String get payMode => 'Pay mode';
+
+  @override
+  String get payModeHourly => 'Hourly';
+
+  @override
+  String get payModeMonthly => 'Monthly';
+
+  @override
+  String get payPendingNotice =>
+      'Some hours are not validated yet: the estimate may change.';
+
+  @override
+  String get payHistory => 'History';
+
+  @override
+  String get payPayslips => 'My payslips';
+
+  @override
+  String get payStatusPaid => 'Paid';
+
+  @override
+  String get payStatusPending => 'In progress';
+
+  @override
+  String get payConfidentialNote =>
+      'Only authorised people can see pay. Every access is logged.';
+
+  @override
+  String get payslipsTitle => 'My payslips';
+
+  @override
+  String get payslipsEmptyTitle => 'No payslips';
+
+  @override
+  String get payslipsEmptyMessage =>
+      'Your payslips will appear here once payroll is validated.';
+
+  @override
+  String get payslipAvailable => 'Available';
+
+  @override
+  String get payslipInValidation => 'In validation';
+
+  @override
+  String get payslipUpcoming => 'Upcoming';
+
+  @override
+  String get payslipDownload => 'Download';
+
+  @override
+  String get payslipReady => 'Payslip ready.';
+
+  @override
+  String get payslipsLoggedNote => 'Every view and download is logged.';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileSecurity => 'Security';
+
+  @override
+  String get profileTwoFactor => 'Two-step verification';
+
+  @override
+  String get profileBiometric => 'Biometric unlock';
+
+  @override
+  String get profileDevices => 'Connected devices';
+
+  @override
+  String get profileChangePassword => 'Change password';
+
+  @override
+  String get profileMyData => 'My data';
+
+  @override
+  String get profileExportData => 'Export my data';
+
+  @override
+  String get profileExportRequested => 'Export request recorded.';
+
+  @override
+  String get profileRectification => 'Request a correction';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutConfirmTitle => 'Sign out?';
+
+  @override
+  String get signOutConfirmMessage =>
+      'Your session will be closed on this device.';
+
+  @override
+  String get teamTitle => 'My team';
+
+  @override
+  String teamPendingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count declarations to review',
+      one: '1 declaration to review',
+      zero: 'No declarations to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teamEmptyTitle => 'All caught up';
+
+  @override
+  String get teamEmptyMessage => 'No declarations to review right now.';
+
+  @override
+  String get teamConfirm => 'Confirm';
+
+  @override
+  String get teamContest => 'Dispute';
+
+  @override
+  String get teamContestTitle => 'Dispute the declaration';
+
+  @override
+  String get teamContestReason => 'Reason for dispute (required)';
+
+  @override
+  String get employeeTeam => 'Team';
+
+  @override
+  String get employeeManager => 'Manager';
+
+  @override
+  String get employeeContract => 'Contract';
+
+  @override
+  String get employeeArrival => 'Start date';
+
+  @override
+  String get employeeMonthHours => 'Hours this month';
+
+  @override
+  String get employeeDisputed => 'Disputed declarations';
+
+  @override
+  String get employeeCompensation => 'Compensation';
+
+  @override
+  String get employeeRestricted => 'Restricted access';
+
+  @override
+  String get employeeCompensationInPayroll =>
+      'Compensation is available in the Payroll module.';
+
+  @override
+  String get employeePrivacyNote =>
+      'Personal data is shown according to your permissions.';
+
+  @override
+  String get scheduleTitle => 'Schedule';
+
+  @override
+  String get scheduleLeave => 'Leave';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsValidatedHours => 'Validated hours';
+
+  @override
+  String get reportsAbsences => 'Absences';
+
+  @override
+  String get reportsWeekly => 'Hours per week';
+
+  @override
+  String reportsWeekShort(int week) {
+    return 'W$week';
+  }
+
+  @override
+  String get reportsAnomalies => 'Detected anomalies';
+
+  @override
+  String get reportsToReview => 'To review';
+
+  @override
+  String get reportsChecked => 'Checked';
+
+  @override
+  String get rolesTitle => 'Roles and permissions';
+
+  @override
+  String get rolesRole => 'Role';
+
+  @override
+  String rolesMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rolesScope => 'Scope';
+
+  @override
+  String get rolesPermissions => 'Permissions';
+
+  @override
+  String get rolesSensitiveNotice =>
+      'Payroll permissions are sensitive: every change is logged.';
+
+  @override
+  String get rolesNote =>
+      'A role is not an automatic permission: grant only what is needed.';
+
+  @override
+  String get permEmployeesView => 'View employees';
+
+  @override
+  String get permEmployeesCreate => 'Create employees';
+
+  @override
+  String get permEmployeesUpdate => 'Edit employees';
+
+  @override
+  String get permEmployeesArchive => 'Archive employees';
+
+  @override
+  String get permAttendanceView => 'View hours';
+
+  @override
+  String get permAttendanceSubmit => 'Declare own hours';
+
+  @override
+  String get permAttendanceReview => 'Review hours';
+
+  @override
+  String get permAttendanceApprove => 'Approve hours';
+
+  @override
+  String get permSchedulesManage => 'Manage schedules';
+
+  @override
+  String get permLeaveView => 'View leave';
+
+  @override
+  String get permLeaveRequest => 'Request leave';
+
+  @override
+  String get permLeaveReview => 'Review leave';
+
+  @override
+  String get permPayrollView => 'View payroll';
+
+  @override
+  String get permPayrollCalculate => 'Calculate payroll';
+
+  @override
+  String get permPayrollValidate => 'Validate payroll';
+
+  @override
+  String get permPayrollManage => 'Manage payroll';
+
+  @override
+  String get permPayrollExport => 'Export payroll';
+
+  @override
+  String get permReportsView => 'View reports';
+
+  @override
+  String get permOrganizationManage => 'Manage organisation';
+
+  @override
+  String get permRolesManage => 'Manage roles';
+
+  @override
+  String get permSubscriptionsManage => 'Manage subscription';
+
+  @override
+  String get runTitle => 'Payroll validation';
+
+  @override
+  String get runStepPreparation => 'Preparing inputs';
+
+  @override
+  String get runStepCalculation => 'Automatic calculation';
+
+  @override
+  String get runStepVerification => 'Verification';
+
+  @override
+  String get runStepValidation => 'Validation by an authorised person';
+
+  @override
+  String get runStepPayment => 'Payment and reconciliation';
+
+  @override
+  String get runPayslipsCalculated => 'Payslips calculated';
+
+  @override
+  String get runAnomalies => 'Anomalies';
+
+  @override
+  String runAnomaliesNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count anomalies must be checked before validation.',
+      one: '1 anomaly must be checked before validation.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runValidate => 'Validate payroll';
+
+  @override
+  String get runValidateTitle => 'Validate this payroll period?';
+
+  @override
+  String get runValidateMessage =>
+      'Stronger authentication may be requested. No payment is executed without this validation.';
+
+  @override
+  String get runNote =>
+      'This validation is logged with your identity and the time.';
+
+  @override
+  String get subAdminTitle => 'Subscription and billing';
+
+  @override
+  String get subAdminBilling => 'Billing';
+
+  @override
+  String get subAdminNextBilling => 'Next billing';
+
+  @override
+  String get subAdminStatus => 'Status';
+
+  @override
+  String get subAdminStatusActive => 'Active';
+
+  @override
+  String get subAdminStatusCancelled => 'Cancelled';
+
+  @override
+  String get subAdminChangePlan => 'Change plan';
+
+  @override
+  String get subAdminCancel => 'Cancel subscription';
+
+  @override
+  String get subAdminCancelTitle => 'Cancel the subscription?';
+
+  @override
+  String get subAdminCancelMessage =>
+      'Your data is kept. You can export it and resubscribe.';
+
+  @override
+  String get subAdminInvoices => 'Invoices';
+
+  @override
+  String get subAdminInvoicePaid => 'Paid';
+
+  @override
+  String get subAdminInvoiceUnpaid => 'Unpaid';
+
+  @override
+  String get subAdminDataKept => 'Company data is never deleted automatically.';
+
+  @override
+  String get auditTitle => 'Audit log';
+
+  @override
+  String get auditSubtitle => 'Sensitive company operations';
+
+  @override
+  String get auditEmptyTitle => 'No entries';
+
+  @override
+  String get auditEmptyMessage => 'Sensitive operations will appear here.';
+
+  @override
+  String get auditNote => 'The log contains no pay amounts.';
+
+  @override
+  String get auditCategoryPayroll => 'Payroll';
+
+  @override
+  String get auditCategoryRoles => 'Roles';
+
+  @override
+  String get auditCategoryHours => 'Hours';
+
+  @override
+  String get auditCategoryAccess => 'Access';
+
+  @override
+  String get auditCategorySubscription => 'Subscription';
+
+  @override
+  String get restrictedTitle => 'Payment required';
+
+  @override
+  String restrictedMessage(String date) {
+    return 'Your access is kept until $date. Update your payment to restore all features.';
+  }
+
+  @override
+  String get restrictedCapViewData => 'View your data';
+
+  @override
+  String get restrictedCapRegularize => 'Update payment';
+
+  @override
+  String get restrictedCapExport => 'Export your data';
+
+  @override
+  String get restrictedCapCreate => 'Create employees';
+
+  @override
+  String get restrictedUpdatePayment => 'Update payment';
+
+  @override
+  String get restrictedExport => 'Export my data';
+
+  @override
+  String get restrictedNote =>
+      'Your data is never deleted because of a payment failure.';
 }

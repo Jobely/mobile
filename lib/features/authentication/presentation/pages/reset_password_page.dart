@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
@@ -71,9 +71,10 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
                 enabled: !loading,
                 textInputAction: TextInputAction.next,
                 autofillHints: const <String>[AutofillHints.newPassword],
-                validator: Validators.compose(
-                  <Validator>[Validators.required, Validators.password],
-                ),
+                validator: Validators.compose(<Validator>[
+                  Validators.required,
+                  Validators.password,
+                ]),
               ),
               AppSpacing.gapLg,
               AppPasswordField(

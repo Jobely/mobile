@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/widgets/app_button.dart';
@@ -44,8 +44,9 @@ class AppEmptyState extends StatelessWidget {
               AppSpacing.gapSm,
               Text(
                 message!,
-                style: context.textStyles.bodyMedium
-                    ?.copyWith(color: context.colors.onSurfaceVariant),
+                style: context.textStyles.bodyMedium?.copyWith(
+                  color: context.colors.onSurfaceVariant,
+                ),
                 textAlign: TextAlign.center,
               ),
             ],

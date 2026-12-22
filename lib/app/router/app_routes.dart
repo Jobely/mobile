@@ -23,4 +23,108 @@ abstract final class AppRoutes {
 
   static const String homePath = '/home';
   static const String homeName = 'home';
+
+  static const String plansPath = '/subscription/plans';
+  static const String plansName = 'plans';
+
+  static const String trialActivatedPath = '/subscription/trial';
+  static const String trialActivatedName = 'trialActivated';
+
+  static const String paymentMethodPath = '/subscription/payment-method';
+  static const String paymentMethodName = 'paymentMethod';
+
+  static const String cardPaymentPath = '/subscription/card';
+  static const String cardPaymentName = 'cardPayment';
+
+  static const String paymentProcessingPath = '/subscription/processing';
+  static const String paymentProcessingName = 'paymentProcessing';
+
+  static const String subscriptionActivatedPath = '/subscription/activated';
+  static const String subscriptionActivatedName = 'subscriptionActivated';
+
+  static const String paymentFailedPath = '/subscription/failed';
+  static const String paymentFailedName = 'paymentFailed';
+
+  static const String inviteTeamPath = '/team/invite';
+  static const String inviteTeamName = 'inviteTeam';
+
+  static const String contactSalesPath = '/support/contact';
+  static const String contactSalesName = 'contactSales';
+
+  static const String activatePath = '/activate';
+  static const String activateName = 'activate';
+
+  static const String privacyPath = '/privacy';
+  static const String privacyName = 'privacy';
+
+  static const String notificationsPath = '/notifications';
+  static const String notificationsName = 'notifications';
+
+  static const String hoursPath = '/hours';
+  static const String hoursName = 'hours';
+
+  static const String declareHoursPath = '/hours/declare';
+  static const String declareHoursName = 'declareHours';
+
+  static const String disputePath = '/hours/dispute/:id';
+  static const String disputeName = 'dispute';
+  static String disputeLocation(String id) => '/hours/dispute/$id';
+
+  static const String leavePath = '/leave';
+  static const String leaveName = 'leave';
+
+  static const String requestLeavePath = '/leave/request';
+  static const String requestLeaveName = 'requestLeave';
+
+  static const String payrollPath = '/payroll';
+  static const String payrollName = 'payroll';
+
+  static const String payslipsPath = '/payroll/payslips';
+  static const String payslipsName = 'payslips';
+
+  static const String payrollRunPath = '/payroll/run';
+  static const String payrollRunName = 'payrollRun';
+
+  static const String profilePath = '/profile';
+  static const String profileName = 'profile';
+
+  static const String profilePendingPath = '/profile/more';
+  static const String profilePendingName = 'profileMore';
+
+  static const String teamPath = '/team';
+  static const String teamName = 'team';
+
+  static const String teamLeavePath = '/team/leave';
+  static const String teamLeaveName = 'teamLeave';
+
+  static const String teamSchedulePath = '/team/schedule';
+  static const String teamScheduleName = 'teamSchedule';
+
+  static const String employeePath = '/team/member/:id';
+  static const String employeeName = 'employee';
+  static String employeeLocation(String id) => '/team/member/$id';
+
+  static const String reportsPath = '/reports';
+  static const String reportsName = 'reports';
+
+  static const String assistantPath = '/assistant';
+  static const String assistantName = 'assistant';
+
+  static const String rolesPath = '/admin/roles';
+  static const String rolesName = 'roles';
+
+  static const String settingsPath = '/admin/settings';
+  static const String settingsName = 'settings';
+
+  static const String subscriptionAdminPath = '/admin/subscription';
+  static const String subscriptionAdminName = 'subscriptionAdmin';
+
+  static const String auditPath = '/admin/audit';
+  static const String auditName = 'audit';
+
+  static const String restrictedPath = '/billing/restricted';
+  static const String restrictedName = 'restricted';
+
+  static const String devGalleryPath = '/dev/screens';
+  static const String devGalleryName = 'devGallery';
 }

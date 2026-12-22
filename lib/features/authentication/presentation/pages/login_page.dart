@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
@@ -61,8 +61,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         children: <Widget>[
           Text(
             l10n.authNewCompanyPrompt,
-            style: context.textStyles.bodyMedium
-                ?.copyWith(color: context.colors.onSurfaceVariant),
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
           AppLink(
             label: l10n.authCreateCompanyLink,
@@ -84,9 +85,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   autofillHints: const <String>[AutofillHints.email],
-                  validator: Validators.compose(
-                    <Validator>[Validators.required, Validators.email],
-                  ),
+                  validator: Validators.compose(<Validator>[
+                    Validators.required,
+                    Validators.email,
+                  ]),
                 ),
                 AppSpacing.gapLg,
                 AppPasswordField(

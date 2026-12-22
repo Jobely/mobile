@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
@@ -59,16 +59,18 @@ class _VerifyCodePageState extends ConsumerState<VerifyCodePage> {
 
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
-    final bool ok =
-        await ref.read(verifyCodeControllerProvider.notifier).submit(_code);
+    final bool ok = await ref
+        .read(verifyCodeControllerProvider.notifier)
+        .submit(_code);
     if (ok && mounted) context.pushReplacement(AppRoutes.resetPasswordPath);
   }
 
   Future<void> _resend() async {
     final String? email = ref.read(passwordResetFlowProvider).email;
     if (email == null) return;
-    final bool ok =
-        await ref.read(requestResetControllerProvider.notifier).submit(email);
+    final bool ok = await ref
+        .read(requestResetControllerProvider.notifier)
+        .submit(email);
     if (ok && mounted) {
       setState(() => _remaining = AppDurations.otpResendDelay.inSeconds);
       _startTimer();
