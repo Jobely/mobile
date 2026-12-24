@@ -4,6 +4,8 @@ import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/billing_admin/data/unconfigured_billing_repository.dart';
 import 'package:jobely/features/billing_admin/domain/billing_models.dart';
 import 'package:jobely/features/billing_admin/domain/billing_repository.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
+import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 
 final Provider<BillingAdminRepository> billingAdminRepositoryProvider =
     Provider<BillingAdminRepository>(
@@ -11,10 +13,13 @@ final Provider<BillingAdminRepository> billingAdminRepositoryProvider =
     );
 
 final FutureProvider<SubscriptionOverview> subscriptionOverviewProvider =
-    FutureProvider.autoDispose<SubscriptionOverview>(
-      (Ref ref) => ref.read(billingAdminRepositoryProvider).loadSubscription(),
-      retry: noRetry,
-    );
+    FutureProvider.autoDispose<SubscriptionOverview>((Ref ref) {
+      ref
+        ..watch(sessionKeyProvider)
+        // Un paiement confirmé change la date et la formule.
+        ..watch(paymentReceiptProvider);
+      return ref.read(billingAdminRepositoryProvider).loadSubscription();
+    }, retry: noRetry);
 
 final FutureProvider<BillingRestriction> billingRestrictionProvider =
     FutureProvider.autoDispose<BillingRestriction>(

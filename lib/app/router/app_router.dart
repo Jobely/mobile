@@ -86,7 +86,7 @@ String? checkoutGuard(
   switch (location) {
     case AppRoutes.paymentMethodPath:
     case AppRoutes.cardPaymentPath:
-      return selection.planId == null ? AppRoutes.plansPath : null;
+      return selection.isEmpty ? AppRoutes.plansPath : null;
     case AppRoutes.trialActivatedPath:
       return trial == null ? AppRoutes.plansPath : null;
     case AppRoutes.subscriptionActivatedPath:

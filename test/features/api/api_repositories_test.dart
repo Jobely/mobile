@@ -421,6 +421,57 @@ void main() {
       );
     });
 
+    test('renouvellement : devis du serveur, puis facture de renouvellement, '
+        'même si la formule est retirée de la vente ou changée', () async {
+      Future<(CheckoutQuote, FakeApi)> renew(JsonMap? next) async {
+        final FakeApi api = _api(<String, Object? Function(JsonMap)>{
+          'POST /subscription/quote': (_) => <String, dynamic>{
+            'kind': 'renewal',
+            'planId': next == null ? 'retiree' : 'p1',
+            'interval': 'year',
+            'currency': 'XOF',
+            'total': '9840',
+            'credit': '0',
+            'periodStart': '2027-01-04T00:00:00Z',
+            'periodEnd': '2028-01-04T00:00:00Z',
+          },
+          'GET /subscription': (_) => <String, dynamic>{
+            'state': 'active',
+            'plan': <String, dynamic>{'id': 'retiree', 'name': 'Ancienne'},
+            'next': next,
+          },
+          'GET /subscription/plans': (_) => <String, dynamic>{
+            'available': true,
+            'paymentMethods': <String>['mobile_money'],
+            'plans': <JsonMap>[],
+          },
+          'POST /subscription/renew': (_) => <String, dynamic>{
+            'kind': 'renewal',
+            'invoice': _invoice(status: 'paid'),
+          },
+        });
+        final ApiSubscriptionRepository repo = ApiSubscriptionRepository(
+          api.client,
+          openUrl: (_) async => true,
+        );
+        final CheckoutQuote quote = await repo.prepareRenewal();
+        await repo.pay(
+          PaymentRequest(quote: quote, method: PaymentMethodType.mobileMoney),
+        );
+        return (quote, api);
+      }
+
+      final (CheckoutQuote same, FakeApi api) = await renew(null);
+      expect(same.planName, 'Ancienne');
+      expect(same.cycle, BillingCycle.annual);
+      expect(same.amount, const Money(minorUnits: 9840, currency: 'XOF'));
+      expect(api.requests.last.url.path, endsWith('/subscription/renew'));
+      final (CheckoutQuote changed, _) = await renew(<String, dynamic>{
+        'name': 'Basique',
+      });
+      expect(changed.planName, 'Basique');
+    });
+
     test('paiement refusé, ou jamais confirmé : pas de faux succès', () async {
       await expectLater(
         paying(<Object?>[_invoice(lastPayment: 'failed')]).repo.pay(request),

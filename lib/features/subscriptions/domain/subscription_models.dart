@@ -94,6 +94,7 @@ class CheckoutQuote {
     this.startDate,
     this.credit,
     this.hostedPage = false,
+    this.isRenewal = false,
   });
 
   final String planId;
@@ -110,6 +111,9 @@ class CheckoutQuote {
 
   /// Paiement sur la page du prestataire : le moyen se choisit là-bas.
   final bool hostedPage;
+
+  /// Même formule ou changement déjà programmé, pour la période suivante.
+  final bool isRenewal;
 }
 
 /// Données de carte saisies par l'utilisateur. Transmises une seule fois au

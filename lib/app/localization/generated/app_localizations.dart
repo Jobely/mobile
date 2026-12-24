@@ -2854,6 +2854,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.'**
   String get failureTemporaryExpired;
+
+  /// No description provided for @renewalSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre formule {plan} se termine le {date}. Renouvelez-la maintenant : la nouvelle période commence à la fin de celle-ci, vous ne perdez aucun jour.'**
+  String renewalSoon(String plan, String date);
+
+  /// No description provided for @renewalGrace.
+  ///
+  /// In fr, this message translates to:
+  /// **'La période payée de votre formule {plan} est terminée. Renouvelez-la avant le {date} pour éviter le blocage. Vos données sont toujours conservées.'**
+  String renewalGrace(String plan, String date);
+
+  /// No description provided for @renewalButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouveler'**
+  String get renewalButton;
+
+  /// No description provided for @renewalButtonAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouveler pour {amount}'**
+  String renewalButtonAmount(String amount);
 }
 
 class _AppLocalizationsDelegate

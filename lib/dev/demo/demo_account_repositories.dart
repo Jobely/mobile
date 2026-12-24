@@ -200,6 +200,10 @@ class DemoSubscriptionRepository extends DemoBase
     );
   });
 
+  @override
+  Future<CheckoutQuote> prepareRenewal() =>
+      prepareCheckout(planId: 'business', cycle: BillingCycle.annual);
+
   /// Paiement fictif : succès après 1,5 s, ou refus si « échec de paiement » est activé.
   @override
   Future<PaymentReceipt> pay(PaymentRequest request) => simulate(() {

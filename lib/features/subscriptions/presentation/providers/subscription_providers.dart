@@ -20,12 +20,19 @@ final FutureProvider<PlanCatalog> planCatalogProvider =
       return ref.read(subscriptionRepositoryProvider).loadPlans();
     }, retry: noRetry);
 
-/// Choix en cours : cycle de facturation et formule confirmée.
+/// Choix en cours : cycle de facturation et formule confirmée, ou renouvellement.
 class PlanSelection {
-  const PlanSelection({this.cycle = BillingCycle.monthly, this.planId});
+  const PlanSelection({
+    this.cycle = BillingCycle.monthly,
+    this.planId,
+    this.renewal = false,
+  });
 
   final BillingCycle cycle;
   final String? planId;
+  final bool renewal;
+
+  bool get isEmpty => planId == null && !renewal;
 }
 
 class PlanSelectionNotifier extends Notifier<PlanSelection> {
@@ -40,6 +47,8 @@ class PlanSelectionNotifier extends Notifier<PlanSelection> {
 
   void selectPlan(String planId) =>
       state = PlanSelection(cycle: state.cycle, planId: planId);
+
+  void selectRenewal() => state = const PlanSelection(renewal: true);
 }
 
 final NotifierProvider<PlanSelectionNotifier, PlanSelection>
@@ -50,6 +59,9 @@ planSelectionProvider = NotifierProvider<PlanSelectionNotifier, PlanSelection>(
 final FutureProvider<CheckoutQuote> checkoutQuoteProvider =
     FutureProvider.autoDispose<CheckoutQuote>((Ref ref) {
       final PlanSelection selection = ref.watch(planSelectionProvider);
+      if (selection.renewal) {
+        return ref.read(subscriptionRepositoryProvider).prepareRenewal();
+      }
       final String? planId = selection.planId;
       if (planId == null) {
         return Future<CheckoutQuote>.error(
@@ -60,6 +72,21 @@ final FutureProvider<CheckoutQuote> checkoutQuoteProvider =
           .read(subscriptionRepositoryProvider)
           .prepareCheckout(planId: planId, cycle: selection.cycle);
     }, retry: noRetry);
+
+/// Devis affiché avec la proposition de renouvellement, relu après un paiement.
+final FutureProvider<CheckoutQuote> renewalQuoteProvider =
+    FutureProvider.autoDispose<CheckoutQuote>((Ref ref) {
+      ref
+        ..watch(sessionKeyProvider)
+        ..watch(paymentReceiptProvider);
+      return ref.read(subscriptionRepositoryProvider).prepareRenewal();
+    }, retry: noRetry);
+
+/// Dernier paiement confirmé par le serveur.
+final Provider<PaymentReceipt?> paymentReceiptProvider =
+    Provider<PaymentReceipt?>(
+      (Ref ref) => ref.watch(paymentControllerProvider).value,
+    );
 
 class PaymentMethodSelection extends Notifier<PaymentMethodType?> {
   @override

@@ -778,5 +778,36 @@
   "changePasswordDone": "Mot de passe enregistré",
   "failureCurrentPassword": "Le mot de passe actuel est incorrect.",
   "failurePasswordChange": "Choisissez d'abord votre propre mot de passe dans l'application.",
-  "failureTemporaryExpired": "Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise."
+  "failureTemporaryExpired": "Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.",
+  "renewalSoon": "Votre formule {plan} se termine le {date}. Renouvelez-la maintenant : la nouvelle période commence à la fin de celle-ci, vous ne perdez aucun jour.",
+  "@renewalSoon": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalGrace": "La période payée de votre formule {plan} est terminée. Renouvelez-la avant le {date} pour éviter le blocage. Vos données sont toujours conservées.",
+  "@renewalGrace": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalButton": "Renouveler",
+  "renewalButtonAmount": "Renouveler pour {amount}",
+  "@renewalButtonAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

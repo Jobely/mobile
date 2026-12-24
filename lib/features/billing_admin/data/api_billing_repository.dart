@@ -36,6 +36,7 @@ class ApiBillingAdminRepository implements BillingAdminRepository {
         SubscriptionStatus.inactive => null,
       },
       endsAtNextDate: s['cancelAtPeriodEnd'] as bool,
+      renewalDue: s['renewalDue'] == true,
       nextPlanName: next?['name'] as String?,
       nextPlanDate: _date(next?['startsAt']),
       seatsUsed: s['employees'] as int,

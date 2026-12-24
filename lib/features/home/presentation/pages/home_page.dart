@@ -16,6 +16,7 @@ import 'package:jobely/core/widgets/app_progress_bar.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/billing_admin/presentation/widgets/renewal_notice.dart';
 import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
@@ -71,6 +72,10 @@ class HomePage extends ConsumerWidget {
           ),
         ],
         children: <Widget>[
+          const PermissionGate(
+            permission: AppPermissions.subscriptionsManage,
+            child: RenewalNotice(),
+          ),
           if (data.todos.isNotEmpty) ...<Widget>[
             AppSectionHeader(
               title: l10n.homeTodoTitle,
@@ -166,6 +171,7 @@ class _StarterHome extends StatelessWidget {
         firstName.isEmpty ? session?.displayName ?? '' : firstName,
       ),
       children: <Widget>[
+        if (canBilling) const RenewalNotice(),
         if (session?.billingRestricted ?? false)
           AppBanner(
             tone: AppTone.warning,

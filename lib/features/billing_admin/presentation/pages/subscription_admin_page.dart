@@ -20,6 +20,7 @@ import 'package:jobely/core/widgets/app_summary_card.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/billing_admin/domain/billing_models.dart';
 import 'package:jobely/features/billing_admin/presentation/providers/billing_admin_providers.dart';
+import 'package:jobely/features/billing_admin/presentation/widgets/renewal_notice.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
 import 'package:jobely/features/subscriptions/presentation/widgets/billing_labels.dart';
 
@@ -75,6 +76,10 @@ class SubscriptionAdminPage extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               AppButton(
+                // Échéance proche : l'action principale est de renouveler.
+                variant: s.renewalDue
+                    ? AppButtonVariant.secondary
+                    : AppButtonVariant.primary,
                 label: l10n.subAdminChangePlan,
                 onPressed: () => context.push(AppRoutes.plansPath),
               ),
@@ -93,6 +98,7 @@ class SubscriptionAdminPage extends ConsumerWidget {
             ],
           ),
           children: <Widget>[
+            const RenewalNotice(),
             AppSummaryCard(
               entries: <AppSummaryEntry>[
                 AppSummaryEntry(label: l10n.summaryPlan, value: s.planName),

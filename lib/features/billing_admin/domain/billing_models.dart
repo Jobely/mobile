@@ -26,6 +26,7 @@ class SubscriptionOverview {
     this.cycle,
     this.nextDate,
     this.endsAtNextDate = false,
+    this.renewalDue = false,
     this.nextPlanName,
     this.nextPlanDate,
     this.seatLimit,
@@ -42,6 +43,9 @@ class SubscriptionOverview {
 
   /// Résiliation demandée : l'accès s'arrête à [nextDate].
   final bool endsAtNextDate;
+
+  /// Le serveur attend le paiement de la période suivante (échéance proche).
+  final bool renewalDue;
   final String? nextPlanName;
   final DateTime? nextPlanDate;
   final int seatsUsed;

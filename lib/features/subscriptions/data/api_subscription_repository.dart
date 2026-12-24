@@ -90,12 +90,44 @@ class ApiSubscriptionRepository implements SubscriptionRepository {
     final JsonMap plan = (catalog['plans'] as List<dynamic>)
         .cast<JsonMap>()
         .firstWhere((JsonMap p) => p['id'] == planId);
+    return _quote(
+      q,
+      planName: plan['name'] as String,
+      methods: catalog['paymentMethods'] as List<dynamic>,
+    );
+  }
+
+  @override
+  Future<CheckoutQuote> prepareRenewal() async {
+    final JsonMap q = await _api.post('/subscription/quote');
+    final JsonMap subscription = await _api.get('/subscription');
+    final JsonMap catalog = await _api.get('/subscription/plans');
+    // Pas de recherche dans le catalogue : une formule retirée de la vente
+    // reste renouvelable. Formule différente = changement déjà programmé.
+    final JsonMap current = subscription['plan'] as JsonMap;
+    final JsonMap plan = current['id'] == q['planId']
+        ? current
+        : subscription['next'] as JsonMap;
+    return _quote(
+      q,
+      planName: plan['name'] as String,
+      methods: catalog['paymentMethods'] as List<dynamic>,
+      isRenewal: true,
+    );
+  }
+
+  static CheckoutQuote _quote(
+    JsonMap q, {
+    required String planName,
+    required List<dynamic> methods,
+    bool isRenewal = false,
+  }) {
     final String currency = q['currency'] as String;
     final Money credit = Money.parse(q['credit'] as String, currency);
     return CheckoutQuote(
-      planId: planId,
-      planName: plan['name'] as String,
-      cycle: cycle,
+      planId: q['planId'] as String,
+      planName: planName,
+      cycle: _cycle(q['interval']),
       kind: switch (q['kind']) {
         'schedule' => CheckoutKind.scheduled,
         'keep' => CheckoutKind.keep,
@@ -106,8 +138,9 @@ class ApiSubscriptionRepository implements SubscriptionRepository {
       startDate: _date(q['periodStart']),
       renewalDate: _date(q['periodEnd'])!,
       hostedPage: true,
+      isRenewal: isRenewal,
       availableMethods: <PaymentMethodType>[
-        for (final Object? m in catalog['paymentMethods'] as List<dynamic>)
+        for (final Object? m in methods)
           if (m == 'card')
             PaymentMethodType.card
           else if (m == 'mobile_money')
@@ -120,10 +153,12 @@ class ApiSubscriptionRepository implements SubscriptionRepository {
   Future<PaymentReceipt> pay(PaymentRequest request) async {
     final int waiting = ++_waiting;
     final JsonMap? invoice =
-        (await _api.post(
-              '/subscription/change',
-              _change(request.quote.planId, request.quote.cycle),
-            ))['invoice']
+        (request.quote.isRenewal
+                ? await _api.post('/subscription/renew')
+                : await _api.post(
+                    '/subscription/change',
+                    _change(request.quote.planId, request.quote.cycle),
+                  ))['invoice']
             as JsonMap?;
     if (invoice == null) {
       throw const AppFailure(AppFailureType.planUnavailable);
@@ -196,6 +231,9 @@ class ApiSubscriptionRepository implements SubscriptionRepository {
   static String _interval(BillingCycle cycle) =>
       cycle == BillingCycle.annual ? 'year' : 'month';
 
+  static BillingCycle _cycle(Object? interval) =>
+      interval == 'year' ? BillingCycle.annual : BillingCycle.monthly;
+
   static DateTime? _date(Object? value) =>
       value == null ? null : DateTime.parse(value as String).toLocal();
 
@@ -217,9 +255,7 @@ class ApiSubscriptionRepository implements SubscriptionRepository {
 
   static PaymentReceipt _receipt(JsonMap invoice) => PaymentReceipt(
     planName: invoice['plan'] as String,
-    cycle: invoice['interval'] == 'year'
-        ? BillingCycle.annual
-        : BillingCycle.monthly,
+    cycle: _cycle(invoice['interval']),
     amount: Money.parse(
       invoice['total'] as String,
       invoice['currency'] as String,

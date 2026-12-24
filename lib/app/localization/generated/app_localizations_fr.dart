@@ -1584,4 +1584,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureTemporaryExpired =>
       'Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.';
+
+  @override
+  String renewalSoon(String plan, String date) {
+    return 'Votre formule $plan se termine le $date. Renouvelez-la maintenant : la nouvelle période commence à la fin de celle-ci, vous ne perdez aucun jour.';
+  }
+
+  @override
+  String renewalGrace(String plan, String date) {
+    return 'La période payée de votre formule $plan est terminée. Renouvelez-la avant le $date pour éviter le blocage. Vos données sont toujours conservées.';
+  }
+
+  @override
+  String get renewalButton => 'Renouveler';
+
+  @override
+  String renewalButtonAmount(String amount) {
+    return 'Renouveler pour $amount';
+  }
 }

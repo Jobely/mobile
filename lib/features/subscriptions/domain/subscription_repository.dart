@@ -12,6 +12,9 @@ abstract interface class SubscriptionRepository {
     required BillingCycle cycle,
   });
 
+  /// Devis de la période suivante, à la suite de celle en cours.
+  Future<CheckoutQuote> prepareRenewal();
+
   /// Se termine quand le serveur a confirmé (ou refusé) le paiement.
   Future<PaymentReceipt> pay(PaymentRequest request);
 

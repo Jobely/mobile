@@ -740,5 +740,36 @@
   "changePasswordDone": "Password saved",
   "failureCurrentPassword": "The current password is incorrect.",
   "failurePasswordChange": "Choose your own password in the app first.",
-  "failureTemporaryExpired": "Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation."
+  "failureTemporaryExpired": "Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation.",
+  "renewalSoon": "Your {plan} plan ends on {date}. Renew now: the new period starts when this one ends, so you don't lose a single day.",
+  "@renewalSoon": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalGrace": "The paid period of your {plan} plan has ended. Renew before {date} to avoid losing access. Your data is always kept.",
+  "@renewalGrace": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalButton": "Renew",
+  "renewalButtonAmount": "Renew for {amount}",
+  "@renewalButtonAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

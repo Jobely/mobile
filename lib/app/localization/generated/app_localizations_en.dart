@@ -1571,4 +1571,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureTemporaryExpired =>
       'Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation.';
+
+  @override
+  String renewalSoon(String plan, String date) {
+    return 'Your $plan plan ends on $date. Renew now: the new period starts when this one ends, so you don\'t lose a single day.';
+  }
+
+  @override
+  String renewalGrace(String plan, String date) {
+    return 'The paid period of your $plan plan has ended. Renew before $date to avoid losing access. Your data is always kept.';
+  }
+
+  @override
+  String get renewalButton => 'Renew';
+
+  @override
+  String renewalButtonAmount(String amount) {
+    return 'Renew for $amount';
+  }
 }

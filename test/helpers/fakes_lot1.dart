@@ -95,6 +95,10 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
   );
 
   @override
+  Future<CheckoutQuote> prepareRenewal() =>
+      prepareCheckout(planId: 'business', cycle: BillingCycle.annual);
+
+  @override
   Future<PaymentReceipt> pay(PaymentRequest request) async {
     if (failure != null) throw failure!;
     return PaymentReceipt(
