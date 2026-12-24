@@ -13,6 +13,7 @@ import 'package:jobely/features/attendance/presentation/pages/dispute_response_p
 import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
 import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
+import 'package:jobely/features/authentication/presentation/pages/change_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/forgot_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/login_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/password_updated_page.dart';
@@ -106,6 +107,7 @@ const List<String> _protectedPrefixes = <String>[
   AppRoutes.assistantPath,
   '/admin',
   AppRoutes.restrictedPath,
+  AppRoutes.changePasswordPath,
 ];
 
 bool _isProtected(String location) {
@@ -115,14 +117,22 @@ bool _isProtected(String location) {
   );
 }
 
-/// Garde de session : l'espace connecté exige une session ; en cas de défaut
-/// de paiement, l'administrateur est dirigé vers l'écran de régularisation.
+/// Garde de session : l'espace connecté exige une session ; un mot de passe
+/// provisoire se change avant toute autre chose ; en cas de défaut de paiement,
+/// l'administrateur est dirigé vers l'écran de régularisation.
 String? sessionGuard(String location, AppSession? session) {
+  if (session != null && session.passwordChangeRequired) {
+    return location == AppRoutes.changePasswordPath ||
+            location == AppRoutes.privacyPath
+        ? null
+        : AppRoutes.changePasswordPath;
+  }
   if (!_isProtected(location)) return null;
   if (session == null) return AppRoutes.loginPath;
   if (session.billingRestricted &&
       session.can(AppPermissions.subscriptionsManage) &&
-      location != AppRoutes.restrictedPath) {
+      location != AppRoutes.restrictedPath &&
+      location != AppRoutes.changePasswordPath) {
     return AppRoutes.restrictedPath;
   }
   return null;
@@ -220,6 +230,12 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         name: AppRoutes.activateName,
         builder: (BuildContext c, GoRouterState s) =>
             ActivateAccountPage(token: invitationToken(s.uri)),
+      ),
+      GoRoute(
+        path: AppRoutes.changePasswordPath,
+        name: AppRoutes.changePasswordName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const ChangePasswordPage(),
       ),
       GoRoute(
         path: AppRoutes.privacyPath,

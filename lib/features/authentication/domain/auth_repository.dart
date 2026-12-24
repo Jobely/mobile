@@ -29,6 +29,13 @@ abstract interface class AuthRepository {
     String? privacyPolicyVersion,
   });
 
+  /// [current] est inutile si le mot de passe actuel est provisoire.
+  /// Retourne la session à jour ; les autres sessions du compte sont fermées.
+  Future<AppSession> changePassword({
+    required String newPassword,
+    String? current,
+  });
+
   Future<void> signOut();
 
   /// Session conservée sur l'appareil, relue auprès du serveur (droits et

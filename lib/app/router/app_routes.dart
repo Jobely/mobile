@@ -57,6 +57,9 @@ abstract final class AppRoutes {
   static const String activatePath = '/activate';
   static const String activateName = 'activate';
 
+  static const String changePasswordPath = '/password/change';
+  static const String changePasswordName = 'changePassword';
+
   static const String privacyPath = '/privacy';
   static const String privacyName = 'privacy';
 

@@ -1556,4 +1556,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failurePrivacyPolicyChanged =>
       'La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.';
+
+  @override
+  String get changePasswordImposed =>
+      'Vous êtes connecté(e) avec un mot de passe provisoire. Remplacez-le par le vôtre pour accéder à votre espace.';
+
+  @override
+  String get changePasswordOtherSessions =>
+      'Vos autres appareils seront déconnectés.';
+
+  @override
+  String get changePasswordCurrent => 'Mot de passe actuel';
+
+  @override
+  String get changePasswordButton => 'Enregistrer';
+
+  @override
+  String get changePasswordDone => 'Mot de passe enregistré';
+
+  @override
+  String get failureCurrentPassword => 'Le mot de passe actuel est incorrect.';
+
+  @override
+  String get failurePasswordChange =>
+      'Choisissez d\'abord votre propre mot de passe dans l\'application.';
+
+  @override
+  String get failureTemporaryExpired =>
+      'Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.';
 }

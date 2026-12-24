@@ -58,6 +58,35 @@ void main() {
     });
   });
 
+  test('mot de passe provisoire : seul son changement est accessible', () {
+    const AppSession temporary = AppSession(
+      userId: 'u',
+      displayName: 'Afi',
+      firstName: 'Afi',
+      passwordChangeRequired: true,
+    );
+    for (final String path in <String>[
+      AppRoutes.startupPath,
+      AppRoutes.loginPath,
+      AppRoutes.homePath,
+      AppRoutes.plansPath,
+      AppRoutes.inviteTeamPath,
+      AppRoutes.teamPath,
+    ]) {
+      expect(sessionGuard(path, temporary), AppRoutes.changePasswordPath);
+    }
+    expect(sessionGuard(AppRoutes.changePasswordPath, temporary), isNull);
+    expect(sessionGuard(AppRoutes.privacyPath, temporary), isNull);
+    expect(
+      temporary.copyWith(billingRestricted: true).passwordChangeRequired,
+      isTrue,
+    );
+    expect(
+      sessionGuard(AppRoutes.changePasswordPath, null),
+      AppRoutes.loginPath,
+    );
+  });
+
   group('navDestinationsFor', () {
     test('5 onglets collaborateur et responsable, 4 pour paie et admin', () {
       expect(navDestinationsFor(NavProfile.employee), hasLength(5));

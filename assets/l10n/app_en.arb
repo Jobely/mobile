@@ -732,5 +732,13 @@
   "contactCopyEmail": "Copy address",
   "contactEmailCopied": "Address copied",
   "contactNoMailApp": "No mail app could be opened on this device. Copy the address above to write to us.",
-  "failurePrivacyPolicyChanged": "The privacy policy has just changed. Read it again, then tick the box again."
+  "failurePrivacyPolicyChanged": "The privacy policy has just changed. Read it again, then tick the box again.",
+  "changePasswordImposed": "You are signed in with a temporary password. Replace it with your own to open your workspace.",
+  "changePasswordOtherSessions": "Your other devices will be signed out.",
+  "changePasswordCurrent": "Current password",
+  "changePasswordButton": "Save",
+  "changePasswordDone": "Password saved",
+  "failureCurrentPassword": "The current password is incorrect.",
+  "failurePasswordChange": "Choose your own password in the app first.",
+  "failureTemporaryExpired": "Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation."
 }

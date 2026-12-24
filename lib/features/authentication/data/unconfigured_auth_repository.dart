@@ -43,6 +43,12 @@ class UnconfiguredAuthRepository implements AuthRepository {
   }) => Future<AppSession>.error(_failure);
 
   @override
+  Future<AppSession> changePassword({
+    required String newPassword,
+    String? current,
+  }) => Future<AppSession>.error(_failure);
+
+  @override
   Future<void> signOut() => Future<void>.error(_failure);
 
   @override

@@ -2806,6 +2806,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.'**
   String get failurePrivacyPolicyChanged;
+
+  /// No description provided for @changePasswordImposed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes connecté(e) avec un mot de passe provisoire. Remplacez-le par le vôtre pour accéder à votre espace.'**
+  String get changePasswordImposed;
+
+  /// No description provided for @changePasswordOtherSessions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos autres appareils seront déconnectés.'**
+  String get changePasswordOtherSessions;
+
+  /// No description provided for @changePasswordCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe actuel'**
+  String get changePasswordCurrent;
+
+  /// No description provided for @changePasswordButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get changePasswordButton;
+
+  /// No description provided for @changePasswordDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe enregistré'**
+  String get changePasswordDone;
+
+  /// No description provided for @failureCurrentPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe actuel est incorrect.'**
+  String get failureCurrentPassword;
+
+  /// No description provided for @failurePasswordChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez d\'abord votre propre mot de passe dans l\'application.'**
+  String get failurePasswordChange;
+
+  /// No description provided for @failureTemporaryExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.'**
+  String get failureTemporaryExpired;
 }
 
 class _AppLocalizationsDelegate

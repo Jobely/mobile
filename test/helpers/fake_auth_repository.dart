@@ -67,6 +67,19 @@ class FakeAuthRepository implements AuthRepository {
     );
   }
 
+  @override
+  Future<AppSession> changePassword({
+    required String newPassword,
+    String? current,
+  }) async {
+    if (failure != null) throw failure!;
+    return const AppSession(
+      userId: 'u1',
+      displayName: 'Amina K.',
+      firstName: 'Amina',
+    );
+  }
+
   AppSession? restored;
 
   @override

@@ -22,5 +22,6 @@ AppSession sessionFromJson(JsonMap json) {
     teamName: company['displayName'] as String,
     permissions: (json['permissions'] as List<dynamic>).cast<String>().toSet(),
     billingRestricted: !(json['subscriptionActive'] as bool),
+    passwordChangeRequired: json['passwordChangeRequired'] as bool? ?? false,
   );
 }

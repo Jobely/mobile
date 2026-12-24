@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
-import 'package:jobely/core/constants/app_limits.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -16,11 +15,11 @@ import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_link.dart';
 import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_password_field.dart';
-import 'package:jobely/core/widgets/app_requirement_item.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
+import 'package:jobely/features/authentication/presentation/widgets/new_password_fields.dart';
 
 /// Écran 17 · Activation du compte d'un collaborateur invité.
 /// Le jeton vient du lien reçu par e-mail (`/activate#token=…`).
@@ -109,53 +108,22 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
                   enabled: false,
                 ),
                 AppSpacing.gapLg,
-                AppPasswordField(
-                  label: data.accountExists
-                      ? l10n.authPasswordLabel
-                      : l10n.activateChoosePassword,
-                  controller: _password,
-                  enabled: !loading,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: const <String>[AutofillHints.newPassword],
-                  validator: Validators.compose(<Validator>[
-                    Validators.required,
-                    Validators.password,
-                  ]),
-                ),
-                if (!data.accountExists) ...<Widget>[
-                  AppSpacing.gapLg,
+                if (data.accountExists)
                   AppPasswordField(
-                    label: l10n.authConfirmPasswordLabel,
-                    controller: _confirm,
+                    label: l10n.authPasswordLabel,
+                    controller: _password,
                     enabled: !loading,
                     textInputAction: TextInputAction.done,
-                    autofillHints: const <String>[AutofillHints.newPassword],
-                    validator: Validators.compose(<Validator>[
-                      Validators.required,
-                      Validators.sameAs(() => _password.text),
-                    ]),
+                    autofillHints: const <String>[AutofillHints.password],
+                    validator: Validators.required,
+                  )
+                else
+                  NewPasswordFields(
+                    label: l10n.activateChoosePassword,
+                    password: _password,
+                    confirm: _confirm,
+                    enabled: !loading,
                   ),
-                  AppSpacing.gapMd,
-                  ValueListenableBuilder<TextEditingValue>(
-                    valueListenable: _password,
-                    builder: (BuildContext _, TextEditingValue v, Widget? __) =>
-                        Column(
-                          children: <Widget>[
-                            AppRequirementItem(
-                              label: l10n.authRuleMinLength(
-                                AppLimits.passwordMinLength,
-                              ),
-                              isMet: PasswordRules.hasMinLength(v.text),
-                            ),
-                            AppSpacing.gapSm,
-                            AppRequirementItem(
-                              label: l10n.authRuleUpperAndDigit,
-                              isMet: PasswordRules.hasUpperAndDigit(v.text),
-                            ),
-                          ],
-                        ),
-                  ),
-                ],
                 AppSpacing.gapLg,
                 AppCheckboxField(
                   // Nouvelle version de la politique : case décochée.

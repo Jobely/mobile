@@ -1543,4 +1543,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failurePrivacyPolicyChanged =>
       'The privacy policy has just changed. Read it again, then tick the box again.';
+
+  @override
+  String get changePasswordImposed =>
+      'You are signed in with a temporary password. Replace it with your own to open your workspace.';
+
+  @override
+  String get changePasswordOtherSessions =>
+      'Your other devices will be signed out.';
+
+  @override
+  String get changePasswordCurrent => 'Current password';
+
+  @override
+  String get changePasswordButton => 'Save';
+
+  @override
+  String get changePasswordDone => 'Password saved';
+
+  @override
+  String get failureCurrentPassword => 'The current password is incorrect.';
+
+  @override
+  String get failurePasswordChange =>
+      'Choose your own password in the app first.';
+
+  @override
+  String get failureTemporaryExpired =>
+      'Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation.';
 }

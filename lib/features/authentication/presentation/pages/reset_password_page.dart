@@ -2,19 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
-import 'package:jobely/core/constants/app_limits.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
-import 'package:jobely/core/utils/validators.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
-import 'package:jobely/core/widgets/app_password_field.dart';
-import 'package:jobely/core/widgets/app_requirement_item.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
+import 'package:jobely/features/authentication/presentation/widgets/new_password_fields.dart';
 
 /// Écran 5 · Nouveau mot de passe.
 class ResetPasswordPage extends ConsumerStatefulWidget {
@@ -62,54 +59,13 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
       children: <Widget>[
         Form(
           key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              AppPasswordField(
-                label: l10n.authNewPasswordLabel,
-                controller: _password,
-                enabled: !loading,
-                textInputAction: TextInputAction.next,
-                autofillHints: const <String>[AutofillHints.newPassword],
-                validator: Validators.compose(<Validator>[
-                  Validators.required,
-                  Validators.password,
-                ]),
-              ),
-              AppSpacing.gapLg,
-              AppPasswordField(
-                label: l10n.authConfirmPasswordLabel,
-                controller: _confirm,
-                enabled: !loading,
-                textInputAction: TextInputAction.done,
-                autofillHints: const <String>[AutofillHints.newPassword],
-                validator: Validators.compose(<Validator>[
-                  Validators.required,
-                  Validators.sameAs(() => _password.text),
-                ]),
-                onSubmitted: (_) => _submit(),
-              ),
-            ],
+          child: NewPasswordFields(
+            label: l10n.authNewPasswordLabel,
+            password: _password,
+            confirm: _confirm,
+            enabled: !loading,
+            onSubmitted: _submit,
           ),
-        ),
-        AppSpacing.gapLg,
-        ValueListenableBuilder<TextEditingValue>(
-          valueListenable: _password,
-          builder: (BuildContext _, TextEditingValue value, Widget? _) {
-            return Column(
-              children: <Widget>[
-                AppRequirementItem(
-                  label: l10n.authRuleMinLength(AppLimits.passwordMinLength),
-                  isMet: PasswordRules.hasMinLength(value.text),
-                ),
-                AppSpacing.gapSm,
-                AppRequirementItem(
-                  label: l10n.authRuleUpperAndDigit,
-                  isMet: PasswordRules.hasUpperAndDigit(value.text),
-                ),
-              ],
-            );
-          },
         ),
         if (state.hasError && !loading) ...<Widget>[
           AppSpacing.gapLg,

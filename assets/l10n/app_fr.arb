@@ -770,5 +770,13 @@
   "contactCopyEmail": "Copier l'adresse",
   "contactEmailCopied": "Adresse copiée",
   "contactNoMailApp": "Aucune messagerie n'a pu être ouverte sur cet appareil. Copiez l'adresse ci-dessus pour nous écrire.",
-  "failurePrivacyPolicyChanged": "La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau."
+  "failurePrivacyPolicyChanged": "La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.",
+  "changePasswordImposed": "Vous êtes connecté(e) avec un mot de passe provisoire. Remplacez-le par le vôtre pour accéder à votre espace.",
+  "changePasswordOtherSessions": "Vos autres appareils seront déconnectés.",
+  "changePasswordCurrent": "Mot de passe actuel",
+  "changePasswordButton": "Enregistrer",
+  "changePasswordDone": "Mot de passe enregistré",
+  "failureCurrentPassword": "Le mot de passe actuel est incorrect.",
+  "failurePasswordChange": "Choisissez d'abord votre propre mot de passe dans l'application.",
+  "failureTemporaryExpired": "Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise."
 }

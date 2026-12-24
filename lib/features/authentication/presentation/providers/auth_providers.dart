@@ -48,6 +48,19 @@ class ActivateAccountController extends AuthActionNotifier {
   }
 }
 
+class ChangePasswordController extends AuthActionNotifier {
+  Future<bool> submit({required String newPassword, String? current}) async {
+    final AppSession? session = await run<AppSession>(
+      () => ref
+          .read(authRepositoryProvider)
+          .changePassword(newPassword: newPassword, current: current),
+    );
+    if (session == null) return false;
+    ref.read(sessionProvider.notifier).signedIn(session);
+    return true;
+  }
+}
+
 class SignOutController extends AuthActionNotifier {
   /// La session locale est toujours effacée ; le serveur révoque les jetons.
   Future<void> submit() async {
@@ -160,6 +173,12 @@ final AsyncNotifierProvider<ActivateAccountController, void>
 activateAccountControllerProvider =
     AsyncNotifierProvider.autoDispose<ActivateAccountController, void>(
       ActivateAccountController.new,
+    );
+
+final AsyncNotifierProvider<ChangePasswordController, void>
+changePasswordControllerProvider =
+    AsyncNotifierProvider.autoDispose<ChangePasswordController, void>(
+      ChangePasswordController.new,
     );
 
 final AsyncNotifierProvider<SignOutController, void> signOutControllerProvider =

@@ -182,6 +182,66 @@ void main() {
       expect(sent?['privacyPolicyVersion'], 'v2');
     });
 
+    test('mot de passe provisoire : signalé, puis remplacé', () async {
+      final List<JsonMap> sent = <JsonMap>[];
+      final FakeApi api = _api(<String, Object? Function(JsonMap)>{
+        'POST /auth/login': (_) => <String, dynamic>{
+          'status': 'authenticated',
+          ...FakeApi.session(1),
+        },
+        'GET /me': (_) => <String, dynamic>{
+          ..._me,
+          'passwordChangeRequired': sent.isEmpty,
+        },
+        'POST /auth/change-password': (JsonMap b) {
+          sent.add(b);
+          return null;
+        },
+      }, token: null);
+      final ApiAuthRepository repo = ApiAuthRepository(api.client);
+      final AppSession first = await repo.signIn(
+        email: 'a@b.fr',
+        password: 'p',
+      );
+      expect(first.passwordChangeRequired, isTrue);
+      final AppSession next = await repo.changePassword(newPassword: 'Nouveau');
+      expect(next.passwordChangeRequired, isFalse);
+      await repo.changePassword(newPassword: 'Autre', current: 'Nouveau');
+      expect(sent, <JsonMap>[
+        <String, dynamic>{'newPassword': 'Nouveau'},
+        <String, dynamic>{'currentPassword': 'Nouveau', 'newPassword': 'Autre'},
+      ]);
+    });
+
+    for (final (int, String, AppFailureType) c
+        in <(int, String, AppFailureType)>[
+          (
+            403,
+            'temporary_password_expired',
+            AppFailureType.temporaryPasswordExpired,
+          ),
+          (
+            403,
+            'password_change_required',
+            AppFailureType.passwordChangeRequired,
+          ),
+          (
+            400,
+            'current_password_invalid',
+            AppFailureType.currentPasswordInvalid,
+          ),
+        ]) {
+      test('code ${c.$2}', () async {
+        final FakeApi api = _api(<String, Object? Function(JsonMap)>{
+          'POST /auth/login': (_) => (c.$1, c.$2),
+        }, token: null);
+        await expectLater(
+          ApiAuthRepository(api.client).signIn(email: 'a@b.fr', password: 'p'),
+          _fails(c.$3),
+        );
+      });
+    }
+
     test('plusieurs entreprises : refus explicite, aucune session', () async {
       final FakeApi api = _api(<String, Object? Function(JsonMap)>{
         'POST /auth/login': (_) => <String, dynamic>{

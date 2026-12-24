@@ -15,6 +15,7 @@ class AppSession {
     this.teamName,
     this.permissions = const <String>{},
     this.billingRestricted = false,
+    this.passwordChangeRequired = false,
   });
 
   final String userId;
@@ -27,6 +28,9 @@ class AppSession {
 
   /// Abonnement en défaut de paiement : accès restreint progressivement.
   final bool billingRestricted;
+
+  /// Mot de passe provisoire : le serveur refuse tout sauf son changement.
+  final bool passwordChangeRequired;
 
   /// Change quand l'utilisateur ou l'entreprise change (jamais aux rafraîchissements).
   String get key => '$companyId/$userId';
@@ -56,5 +60,6 @@ class AppSession {
         teamName: teamName,
         permissions: permissions ?? this.permissions,
         billingRestricted: billingRestricted ?? this.billingRestricted,
+        passwordChangeRequired: passwordChangeRequired,
       );
 }

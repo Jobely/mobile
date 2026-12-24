@@ -19,7 +19,7 @@ flutter run --dart-define=JOBELY_API_URL=http://10.0.2.2:3000
 | Aucune option | tous les services répondent « pas encore disponible » |
 
 ## Relié à l'API
-Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), contact par la messagerie de l'appareil, profil.
+Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), changement de mot de passe, contact par la messagerie de l'appareil, profil.
 
 **Pas encore dans l'API** (affiché « Bientôt disponible », jamais de fausses données) : heures, congés, paie, équipe, rôles, journal d'audit, notifications, mot de passe oublié, choix de l'entreprise pour un compte rattaché à plusieurs.
 
@@ -27,7 +27,8 @@ Inscription, connexion, reprise de session, déconnexion, formules, devis, paiem
 - `lib/app/api_overrides.dart` relie chaque dépôt à l'API ; un nouveau module s'ajoute là.
 - Jeton de renouvellement dans le trousseau (iOS) ou le Keystore (Android) ; jeton d'accès en mémoire seulement. Un seul renouvellement à la fois : l'API révoque la session si un jeton sert deux fois.
 - Aucun numéro de carte dans l'application : le paiement se fait sur la page du prestataire. `CardPaymentPage` ne sert qu'à la démo.
-- Lien d'invitation : `…/activate#token=…`. En debug, le schéma `jobely://app` est accepté ; en production il faudra un lien `https` vérifié (App Links / Universal Links).
+- L'invité accepte sur la page web de l'API, qui ouvre `jobely://app/login` (Android et iOS, aucun jeton dans le lien) ou le magasin. `…/activate#token=…` reste accepté en debug sur Android ; l'ouvrir directement depuis l'e-mail demandera un lien `https` vérifié (App Links / Universal Links).
+- Mot de passe provisoire (`passwordChangeRequired` de `GET /me`) : `sessionGuard` n'affiche que `ChangePasswordPage`. Le serveur refuse de toute façon le reste.
 
 ## Vérifier
 ```bash

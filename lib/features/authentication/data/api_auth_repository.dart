@@ -81,6 +81,18 @@ class ApiAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<AppSession> changePassword({
+    required String newPassword,
+    String? current,
+  }) async {
+    await _api.post('/auth/change-password', <String, dynamic>{
+      'currentPassword': ?current,
+      'newPassword': newPassword,
+    });
+    return loadNewSession(_api);
+  }
+
+  @override
   Future<void> signOut() async {
     try {
       await _api.post('/auth/logout');
@@ -101,8 +113,8 @@ class ApiAuthRepository implements AuthRepository {
   }
 }
 
-/// Le compte vient d'être créé : si le profil ne peut pas être lu, recommencer
-/// la création échouerait. L'utilisateur est invité à se connecter.
+/// Le compte vient d'être créé, ou son mot de passe changé : si le profil ne peut
+/// pas être lu, recommencer l'opération échouerait. L'utilisateur est invité à se connecter.
 Future<AppSession> loadNewSession(ApiClient api) async {
   try {
     return await loadApiSession(api);

@@ -24,6 +24,9 @@ enum AppFailureType {
   alreadyMember,
   emailNotSent,
   privacyPolicyChanged,
+  currentPasswordInvalid,
+  passwordChangeRequired,
+  temporaryPasswordExpired,
   unknown,
 }
 
@@ -60,6 +63,9 @@ class AppFailure implements Exception {
     AppFailureType.alreadyMember => l10n.failureAlreadyMember,
     AppFailureType.emailNotSent => l10n.failureEmailNotSent,
     AppFailureType.privacyPolicyChanged => l10n.failurePrivacyPolicyChanged,
+    AppFailureType.currentPasswordInvalid => l10n.failureCurrentPassword,
+    AppFailureType.passwordChangeRequired => l10n.failurePasswordChange,
+    AppFailureType.temporaryPasswordExpired => l10n.failureTemporaryExpired,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

@@ -75,6 +75,12 @@ class DemoAuthRepository extends DemoBase implements AuthRepository {
   }) => simulate(() => DemoSessions.employee);
 
   @override
+  Future<AppSession> changePassword({
+    required String newPassword,
+    String? current,
+  }) => simulate(() => DemoSessions.employee);
+
+  @override
   Future<void> signOut() => simulate(() {});
 
   @override
