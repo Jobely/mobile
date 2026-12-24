@@ -18,15 +18,14 @@ final FutureProvider<InvitationOverview> invitationOverviewProvider =
     );
 
 class SendInvitationController extends AsyncActionNotifier {
-  Future<bool> submit({required String email, required String roleId}) async {
-    final bool? ok = await run<bool>(() async {
-      await ref
-          .read(invitationRepositoryProvider)
-          .invite(email: email.trim(), roleId: roleId);
-      return true;
-    });
-    if (ok ?? false) ref.invalidate(invitationOverviewProvider);
-    return ok ?? false;
+  /// `null` en cas d'échec ; `link` est renseigné pour un lien à partager.
+  Future<({String? link})?> submit(InvitationDraft draft) async {
+    final ({String? link})? result = await run<({String? link})>(
+      () async =>
+          (link: await ref.read(invitationRepositoryProvider).invite(draft)),
+    );
+    if (result != null) ref.invalidate(invitationOverviewProvider);
+    return result;
   }
 }
 

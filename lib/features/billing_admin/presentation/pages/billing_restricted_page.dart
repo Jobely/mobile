@@ -15,6 +15,7 @@ import 'package:jobely/core/widgets/app_status_view.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/billing_admin/domain/billing_models.dart';
 import 'package:jobely/features/billing_admin/presentation/providers/billing_admin_providers.dart';
+import 'package:jobely/features/profile/presentation/widgets/sign_out_button.dart';
 
 /// Écran 40 · Accès restreint après un défaut de paiement : les données sont
 /// conservées, la régularisation et l'export restent possibles.
@@ -52,28 +53,32 @@ class BillingRestrictedPage extends ConsumerWidget {
               label: l10n.restrictedUpdatePayment,
               onPressed: () => context.go(AppRoutes.plansPath),
             ),
+            if (r.allows(RestrictedCapability.exportData)) ...<Widget>[
+              AppSpacing.gapSm,
+              AppButton(
+                variant: AppButtonVariant.secondary,
+                label: l10n.restrictedExport,
+                isLoading: busy,
+                onPressed: () async {
+                  final bool ok = await ref
+                      .read(billingActionsControllerProvider.notifier)
+                      .exportData();
+                  if (!context.mounted) return;
+                  if (ok) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.profileExportRequested)),
+                    );
+                  } else {
+                    AppFeedback.showError(
+                      context,
+                      ref.read(billingActionsControllerProvider).error!,
+                    );
+                  }
+                },
+              ),
+            ],
             AppSpacing.gapSm,
-            AppButton(
-              variant: AppButtonVariant.secondary,
-              label: l10n.restrictedExport,
-              isLoading: busy,
-              onPressed: () async {
-                final bool ok = await ref
-                    .read(billingActionsControllerProvider.notifier)
-                    .exportData();
-                if (!context.mounted) return;
-                if (ok) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.profileExportRequested)),
-                  );
-                } else {
-                  AppFeedback.showError(
-                    context,
-                    ref.read(billingActionsControllerProvider).error!,
-                  );
-                }
-              },
-            ),
+            const SignOutButton(),
           ],
         ),
         children: <Widget>[
@@ -81,7 +86,9 @@ class BillingRestrictedPage extends ConsumerWidget {
             icon: Icons.warning_amber_rounded,
             tone: AppTone.warning,
             title: l10n.restrictedTitle,
-            message: l10n.restrictedMessage(context.formatDate(r.graceUntil)),
+            message: r.graceUntil == null
+                ? l10n.restrictedEndedMessage
+                : l10n.restrictedMessage(context.formatDate(r.graceUntil!)),
             extra: SizedBox(
               width: double.infinity,
               child: AppListCard(

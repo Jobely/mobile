@@ -2,16 +2,18 @@ class ProfileOverview {
   const ProfileOverview({
     required this.displayName,
     required this.roleLabel,
-    required this.twoFactorEnabled,
-    required this.biometricEnabled,
-    required this.connectedDevices,
+    this.twoFactorEnabled,
+    this.biometricEnabled,
+    this.connectedDevices,
     this.teamName,
   });
 
   final String displayName;
   final String roleLabel;
   final String? teamName;
-  final bool twoFactorEnabled;
-  final bool biometricEnabled;
-  final int connectedDevices;
+
+  /// `null` = réglage pas encore disponible sur le serveur (ligne masquée).
+  final bool? twoFactorEnabled;
+  final bool? biometricEnabled;
+  final int? connectedDevices;
 }

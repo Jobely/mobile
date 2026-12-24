@@ -16,6 +16,7 @@ import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_segmented_control.dart';
 import 'package:jobely/core/widgets/app_selectable_card.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 import 'package:jobely/features/subscriptions/presentation/widgets/billing_labels.dart';
@@ -50,15 +51,23 @@ class PlanSelectionPage extends ConsumerWidget {
         final PlanSelection selection = ref.watch(planSelectionProvider);
         final SubscriptionPlan selected =
             data.byId(selection.planId) ?? data.recommended!;
-        final BillingCycle cycle = selection.cycle;
+        final BillingCycle cycle = data.hasAnnualPrices
+            ? selection.cycle
+            : BillingCycle.monthly;
         final int? savings = data.annualSavingsPercent;
 
+        final int? trialDays = data.trialDays;
         final String? subtitle = cycle == BillingCycle.monthly
-            ? l10n.plansSubtitleMonthly(data.trialDays)
+            ? (trialDays == null ? null : l10n.plansSubtitleMonthly(trialDays))
             : (savings == null ? null : l10n.plansSubtitleAnnual(savings));
 
         return AppFormPage(
-          onBack: () => context.popOrGo(AppRoutes.createCompanyPath),
+          onBack: () => context.popOrGo(
+            // Une fois l'entreprise créée, on ne revient pas à sa création.
+            ref.read(sessionProvider) == null
+                ? AppRoutes.createCompanyPath
+                : AppRoutes.homePath,
+          ),
           title: l10n.plansTitle,
           subtitle: subtitle,
           bottom: Column(
@@ -78,21 +87,23 @@ class PlanSelectionPage extends ConsumerWidget {
             ],
           ),
           children: <Widget>[
-            AppSegmentedControl<BillingCycle>(
-              selected: cycle,
-              onChanged: ref.read(planSelectionProvider.notifier).selectCycle,
-              segments: <AppSegment<BillingCycle>>[
-                AppSegment<BillingCycle>(
-                  value: BillingCycle.monthly,
-                  label: BillingCycle.monthly.label(l10n),
-                ),
-                AppSegment<BillingCycle>(
-                  value: BillingCycle.annual,
-                  label: BillingCycle.annual.label(l10n),
-                ),
-              ],
-            ),
-            AppSpacing.gapLg,
+            if (data.hasAnnualPrices) ...<Widget>[
+              AppSegmentedControl<BillingCycle>(
+                selected: cycle,
+                onChanged: ref.read(planSelectionProvider.notifier).selectCycle,
+                segments: <AppSegment<BillingCycle>>[
+                  AppSegment<BillingCycle>(
+                    value: BillingCycle.monthly,
+                    label: BillingCycle.monthly.label(l10n),
+                  ),
+                  AppSegment<BillingCycle>(
+                    value: BillingCycle.annual,
+                    label: BillingCycle.annual.label(l10n),
+                  ),
+                ],
+              ),
+              AppSpacing.gapLg,
+            ],
             for (final SubscriptionPlan plan in data.plans) ...<Widget>[
               _PlanCard(
                 plan: plan,
@@ -149,7 +160,7 @@ class _PlanCard extends StatelessWidget {
     final int? limit = plan.collaboratorLimit;
     final String details = <String>[
       if (limit != null) l10n.plansCollaboratorLimit(limit),
-      plan.tagline,
+      if (plan.tagline.isNotEmpty) plan.tagline,
     ].join(' · ');
 
     return AppSelectableCard(

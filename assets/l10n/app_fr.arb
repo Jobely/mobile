@@ -119,7 +119,7 @@
   "validationCardExpiryInvalid": "Date d'expiration invalide ou dépassée.",
   "validationSecurityCodeInvalid": "Code de sécurité invalide.",
   "companyCreateTitle": "Créons l'espace de votre entreprise",
-  "companyCreateSubtitle": "Le pays sert à préparer les règles de congés et de paie.",
+  "companyCreateSubtitle": "Le pays sert à préparer les règles de congés et de paie, et fixe la devise.",
   "companyNameLabel": "Nom de l'entreprise",
   "companyCountryLabel": "Pays",
   "companyTimeZoneLabel": "Fuseau horaire",
@@ -249,7 +249,7 @@
   "paymentProcessingTitle": "Paiement en cours…",
   "paymentProcessingMessage": "Ne fermez pas l'application. La confirmation de votre banque peut être demandée.",
   "subscriptionActivatedTitle": "Abonnement activé",
-  "subscriptionActivatedMessage": "Votre paiement a été confirmé. Un reçu est envoyé par e-mail.",
+  "subscriptionActivatedMessage": "Votre paiement a été confirmé.",
   "summaryPlan": "Formule",
   "summaryAmount": "Montant",
   "summaryNextRenewal": "Prochain renouvellement",
@@ -379,26 +379,8 @@
   },
   "privacyUnderstood": "J'ai compris",
   "contactTitle": "Contacter l'équipe Jobely",
-  "contactSubtitle": "Nous répondons sous {hours} heures.",
-  "@contactSubtitle": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "contactNameLabel": "Nom",
+  "contactSubtitle": "Votre messagerie s'ouvre avec le message prêt à envoyer.",
   "contactMessageLabel": "Message",
-  "contactSend": "Envoyer le message",
-  "contactSentTitle": "Message envoyé",
-  "contactSentMessage": "Merci ! Nous vous répondons sous {hours} heures.",
-  "@contactSentMessage": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
   "homeGreeting": "Bonjour, {name} 👋",
   "@homeGreeting": {
     "placeholders": {
@@ -666,10 +648,10 @@
   "subAdminChangePlan": "Changer de formule",
   "subAdminCancel": "Résilier l'abonnement",
   "subAdminCancelTitle": "Résilier l'abonnement ?",
-  "subAdminCancelMessage": "Vos données sont conservées. Vous pourrez les exporter et vous réabonner.",
+  "subAdminCancelMessage": "Votre accès reste ouvert jusqu'à la fin de la période déjà payée, sans remboursement. Vos données sont conservées et vous pourrez vous réabonner.",
   "subAdminInvoices": "Factures",
   "subAdminInvoicePaid": "Payée",
-  "subAdminInvoiceUnpaid": "Impayée",
+  "subAdminInvoiceUnpaid": "À régler",
   "subAdminDataKept": "Les données de l'entreprise ne sont jamais supprimées automatiquement.",
   "auditTitle": "Journal d'audit",
   "auditSubtitle": "Opérations sensibles de l'entreprise",
@@ -696,5 +678,97 @@
   "restrictedCapCreate": "Créer des collaborateurs",
   "restrictedUpdatePayment": "Mettre à jour le paiement",
   "restrictedExport": "Exporter mes données",
-  "restrictedNote": "Vos données ne sont jamais supprimées à cause d'un défaut de paiement."
+  "restrictedNote": "Vos données ne sont jamais supprimées à cause d'un défaut de paiement.",
+  "failureSessionExpired": "Votre session a expiré. Reconnectez-vous.",
+  "failureEmailUnavailable": "Cette adresse e-mail ne peut pas être utilisée. Si vous avez déjà un compte, connectez-vous.",
+  "failureInvalidData": "Certaines informations ne sont pas valides. Vérifiez votre saisie.",
+  "failureSubscriptionInactive": "L'accès de votre entreprise est suspendu. Contactez votre administrateur.",
+  "failureMultipleCompanies": "Ce compte appartient à plusieurs entreprises. Le choix de l'entreprise n'est pas encore disponible dans l'application.",
+  "failureSignInAgain": "Votre compte est créé. Connectez-vous pour continuer.",
+  "failureAlreadyOnPlan": "Cette formule est déjà la vôtre et la période en cours est payée.",
+  "failurePlanUnavailable": "Ce changement n'est pas possible pour le moment.",
+  "failurePaymentUnavailable": "Le service de paiement ne répond pas. Réessayez dans un instant.",
+  "failurePaymentUnconfirmed": "Votre paiement n'est pas encore confirmé. S'il aboutit, votre abonnement s'activera automatiquement.",
+  "failureInvitationInvalid": "Cette invitation n'est plus valable. Demandez-en une nouvelle à votre administrateur.",
+  "failureAlreadyMember": "Cette personne a déjà un compte dans l'entreprise.",
+  "failureEmailNotSent": "L'e-mail n'a pas pu être envoyé. Créez plutôt un lien à partager.",
+  "companyAccountSection": "Votre compte propriétaire",
+  "firstNameLabel": "Prénom",
+  "lastNameLabel": "Nom",
+  "activateSubtitleExisting": "Vous avez été invité(e) à rejoindre {company}. Saisissez le mot de passe de votre compte Jobely existant.",
+  "@activateSubtitleExisting": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentHostedNotice": "Le paiement se fait sur la page sécurisée de notre prestataire. Jobely ne voit et ne conserve jamais vos informations de carte ou de mobile money.",
+  "paymentHostedWaiting": "Terminez le paiement sur la page ouverte, puis revenez ici. L'abonnement s'active dès que le paiement est confirmé.",
+  "paymentReopen": "Rouvrir la page de paiement",
+  "paymentStopWaiting": "Payer plus tard",
+  "paymentNoProvider": "Le paiement en ligne n'est pas encore ouvert.",
+  "paymentPeriodUntil": "Période payée jusqu'au {date}",
+  "@paymentPeriodUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentCreditLine": "Temps restant déduit : {amount}",
+  "@paymentCreditLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentScheduledNotice": "Ce changement prendra effet le {date}. Il n'y a rien à payer aujourd'hui.",
+  "@paymentScheduledNotice": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentScheduleButton": "Programmer le changement",
+  "paymentKeepNotice": "Vous gardez votre formule actuelle ; le changement prévu est annulé.",
+  "paymentKeepButton": "Garder ma formule",
+  "planChangeSaved": "Votre choix est enregistré.",
+  "subAdminStatusTrial": "Essai gratuit",
+  "subAdminStatusGrace": "Paiement en retard",
+  "subAdminStatusInactive": "Inactif",
+  "subAdminTrialEnd": "Fin de l'essai",
+  "subAdminAccessUntil": "Accès jusqu'au",
+  "subAdminNextPlan": "Prochaine formule",
+  "subAdminNextPlanValue": "{plan}, le {date}",
+  "@subAdminNextPlanValue": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "subAdminResume": "Annuler la résiliation",
+  "restrictedEndedMessage": "L'essai ou l'abonnement de votre entreprise est terminé. Choisissez une formule pour retrouver toutes les fonctions.",
+  "inviteRoleNote": "La personne invitée rejoint l'entreprise comme collaborateur.",
+  "inviteShareLink": "Créer un lien à partager",
+  "inviteLinkTitle": "Lien d'invitation",
+  "inviteLinkMessage": "Ce lien n'est affiché qu'une seule fois. Envoyez-le uniquement à la personne invitée.",
+  "inviteLinkCopy": "Copier le lien",
+  "inviteLinkCopied": "Lien copié",
+  "homeComingSoon": "Les heures, les congés et la paie arrivent dans une prochaine version.",
+  "contactOpenMail": "Ouvrir ma messagerie",
+  "contactTopicPlans": "Offres",
+  "contactTopicSupport": "Assistance",
+  "contactTopicBilling": "Facturation",
+  "contactDirect": "Ou écrivez directement à :",
+  "contactCopyEmail": "Copier l'adresse",
+  "contactEmailCopied": "Adresse copiée",
+  "contactNoMailApp": "Aucune messagerie n'a pu être ouverte sur cet appareil. Copiez l'adresse ci-dessus pour nous écrire.",
+  "failurePrivacyPolicyChanged": "La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau."
 }

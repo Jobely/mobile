@@ -27,6 +27,33 @@ import 'package:jobely/features/subscriptions/presentation/widgets/billing_label
 class SubscriptionAdminPage extends ConsumerWidget {
   const SubscriptionAdminPage({super.key});
 
+  Future<void> _setCancelled(
+    BuildContext context,
+    WidgetRef ref,
+    bool cancelled,
+  ) async {
+    final l10n = context.l10n;
+    if (cancelled) {
+      final bool ok = await AppDialog.confirm(
+        context,
+        title: l10n.subAdminCancelTitle,
+        message: l10n.subAdminCancelMessage,
+        confirmLabel: l10n.subAdminCancel,
+        isDestructive: true,
+      );
+      if (!ok) return;
+    }
+    final bool done = await ref
+        .read(billingActionsControllerProvider.notifier)
+        .setCancelled(cancelled);
+    if (!done && context.mounted) {
+      AppFeedback.showError(
+        context,
+        ref.read(billingActionsControllerProvider).error!,
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -52,50 +79,58 @@ class SubscriptionAdminPage extends ConsumerWidget {
                 onPressed: () => context.push(AppRoutes.plansPath),
               ),
               AppSpacing.gapSm,
-              AppButton(
-                variant: AppButtonVariant.tertiary,
-                label: l10n.subAdminCancel,
-                onPressed: busy || !s.isActive
-                    ? null
-                    : () async {
-                        final bool ok = await AppDialog.confirm(
-                          context,
-                          title: l10n.subAdminCancelTitle,
-                          message: l10n.subAdminCancelMessage,
-                          confirmLabel: l10n.subAdminCancel,
-                          isDestructive: true,
-                        );
-                        if (!ok) return;
-                        final bool done = await ref
-                            .read(billingActionsControllerProvider.notifier)
-                            .cancel();
-                        if (!done && context.mounted) {
-                          AppFeedback.showError(
-                            context,
-                            ref.read(billingActionsControllerProvider).error!,
-                          );
-                        }
-                      },
-              ),
+              // Rien à résilier pendant l'essai : il s'arrête tout seul.
+              if (s.status == SubscriptionStatus.active)
+                AppButton(
+                  variant: AppButtonVariant.tertiary,
+                  label: s.endsAtNextDate
+                      ? l10n.subAdminResume
+                      : l10n.subAdminCancel,
+                  onPressed: busy
+                      ? null
+                      : () => _setCancelled(context, ref, !s.endsAtNextDate),
+                ),
             ],
           ),
           children: <Widget>[
             AppSummaryCard(
               entries: <AppSummaryEntry>[
                 AppSummaryEntry(label: l10n.summaryPlan, value: s.planName),
-                AppSummaryEntry(
-                  label: l10n.subAdminBilling,
-                  value: s.cycle.label(l10n),
-                ),
-                AppSummaryEntry(
-                  label: l10n.subAdminNextBilling,
-                  value: context.formatDate(s.nextBillingDate),
-                ),
+                if (s.cycle case final BillingCycle cycle)
+                  AppSummaryEntry(
+                    label: l10n.subAdminBilling,
+                    value: cycle.label(l10n),
+                  ),
+                if (s.nextDate case final DateTime date)
+                  AppSummaryEntry(
+                    label: switch (s.status) {
+                      SubscriptionStatus.trial => l10n.subAdminTrialEnd,
+                      SubscriptionStatus.active when !s.endsAtNextDate =>
+                        l10n.subAdminNextBilling,
+                      _ => l10n.subAdminAccessUntil,
+                    },
+                    value: context.formatDate(date),
+                  ),
+                if (s.nextPlanName case final String plan)
+                  AppSummaryEntry(
+                    label: l10n.subAdminNextPlan,
+                    value: s.nextPlanDate == null
+                        ? plan
+                        : l10n.subAdminNextPlanValue(
+                            plan,
+                            context.formatDate(s.nextPlanDate!),
+                          ),
+                  ),
                 AppSummaryEntry(
                   label: l10n.subAdminStatus,
-                  value: s.isActive
-                      ? l10n.subAdminStatusActive
-                      : l10n.subAdminStatusCancelled,
+                  value: switch (s.status) {
+                    SubscriptionStatus.trial => l10n.subAdminStatusTrial,
+                    SubscriptionStatus.active when s.endsAtNextDate =>
+                      l10n.subAdminStatusCancelled,
+                    SubscriptionStatus.active => l10n.subAdminStatusActive,
+                    SubscriptionStatus.grace => l10n.subAdminStatusGrace,
+                    SubscriptionStatus.inactive => l10n.subAdminStatusInactive,
+                  },
                 ),
               ],
             ),
@@ -114,23 +149,25 @@ class SubscriptionAdminPage extends ConsumerWidget {
               AppSpacing.gapSm,
               AppProgressBar(value: s.seatsUsed / limit, height: 8),
             ],
-            AppSpacing.gapXl,
-            AppSectionHeader(title: l10n.subAdminInvoices),
-            AppListCard(
-              children: <Widget>[
-                for (final Invoice i in s.invoices)
-                  AppListRow(
-                    title: context.formatMonthYear(i.month),
-                    subtitle: context.formatMoney(i.amount),
-                    trailing: AppBadge(
-                      label: i.paid
-                          ? l10n.subAdminInvoicePaid
-                          : l10n.subAdminInvoiceUnpaid,
-                      tone: i.paid ? AppTone.success : AppTone.error,
+            if (s.invoices.isNotEmpty) ...<Widget>[
+              AppSpacing.gapXl,
+              AppSectionHeader(title: l10n.subAdminInvoices),
+              AppListCard(
+                children: <Widget>[
+                  for (final Invoice i in s.invoices)
+                    AppListRow(
+                      title: context.formatMonthYear(i.month),
+                      subtitle: context.formatMoney(i.amount),
+                      trailing: AppBadge(
+                        label: i.paid
+                            ? l10n.subAdminInvoicePaid
+                            : l10n.subAdminInvoiceUnpaid,
+                        tone: i.paid ? AppTone.success : AppTone.warning,
+                      ),
                     ),
-                  ),
-              ],
-            ),
+                ],
+              ),
+            ],
             AppSpacing.gapLg,
             AppFootnote(l10n.subAdminDataKept),
           ],

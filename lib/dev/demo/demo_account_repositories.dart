@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:jobely/core/domain/money.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/dev/demo/demo_base.dart';
@@ -69,10 +71,14 @@ class DemoAuthRepository extends DemoBase implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
+    String? privacyPolicyVersion,
   }) => simulate(() => DemoSessions.employee);
 
   @override
   Future<void> signOut() => simulate(() {});
+
+  @override
+  Future<AppSession?> restoreSession() async => null;
 }
 
 class DemoCompanyRepository extends DemoBase implements CompanyRepository {
@@ -86,16 +92,19 @@ class DemoCompanyRepository extends DemoBase implements CompanyRepository {
         CountryOption(
           code: 'DE',
           name: 'Allemagne',
+          currency: 'EUR',
           timeZones: <String>['Europe/Berlin'],
         ),
         CountryOption(
           code: 'FR',
           name: 'France',
+          currency: 'EUR',
           timeZones: <String>['Europe/Paris'],
         ),
         CountryOption(
           code: 'TG',
           name: 'Togo',
+          currency: 'XOF',
           timeZones: <String>['Africa/Lome'],
         ),
       ],
@@ -109,7 +118,8 @@ class DemoCompanyRepository extends DemoBase implements CompanyRepository {
   );
 
   @override
-  Future<void> createCompany(CompanyDraft draft) => simulate(() {});
+  Future<AppSession> createCompany(CompanyDraft draft) =>
+      simulate(() => DemoSessions.admin);
 }
 
 class DemoSubscriptionRepository extends DemoBase
@@ -168,7 +178,7 @@ class DemoSubscriptionRepository extends DemoBase
       (SubscriptionPlan p) => p.id == planId,
     );
     return CheckoutQuote(
-      id: 'demo-quote',
+      planId: plan.id,
       planName: plan.name,
       cycle: cycle,
       amount: plan.priceFor(cycle),
@@ -197,6 +207,12 @@ class DemoSubscriptionRepository extends DemoBase
       nextRenewalDate: DemoBase.today.add(const Duration(days: 30)),
     );
   }, delay: const Duration(milliseconds: 1500));
+
+  @override
+  void stopWaiting() {}
+
+  @override
+  Future<void> applyChange(CheckoutQuote quote) => simulate(() {});
 }
 
 class DemoInvitationRepository extends DemoBase
@@ -241,23 +257,24 @@ class DemoInvitationRepository extends DemoBase
   );
 
   @override
-  Future<void> invite({required String email, required String roleId}) =>
-      simulate(() {
-        _items.add(
-          TeamInvitation(
-            id: '${_items.length + 1}',
-            email: email,
-            status: InvitationStatus.pending,
-          ),
-        );
-      });
+  Future<String?> invite(InvitationDraft draft) => simulate(() {
+    _items.add(
+      TeamInvitation(
+        id: '${_items.length + 1}',
+        displayName: '${draft.firstName} ${draft.lastName}',
+        email: draft.email,
+        status: InvitationStatus.pending,
+      ),
+    );
+    return draft.asLink ? 'https://demo.invalid/activate?token=demo' : null;
+  });
 }
 
 class DemoLegalRepository extends DemoBase implements LegalRepository {
   DemoLegalRepository(super.ref);
 
   @override
-  Future<PrivacyPolicy> loadPrivacyPolicy() => simulate(
+  Future<PrivacyPolicy> loadPrivacyPolicy(Locale locale) => simulate(
     () => PrivacyPolicy(
       lastUpdated: DemoBase.today.subtract(const Duration(days: 40)),
       summary: 'Texte de démonstration : le contenu juridique réel est fourni et versionné par le serveur.',
@@ -283,17 +300,9 @@ class DemoSupportRepository extends DemoBase implements SupportRepository {
   DemoSupportRepository(super.ref);
 
   @override
-  Future<ContactInfo> loadContactInfo() => simulate(
-    () => const ContactInfo(
-      responseHours: 48,
-      topics: <ContactTopic>[
-        ContactTopic(id: 'enterprise', label: 'Entreprise'),
-        ContactTopic(id: 'support', label: 'Support'),
-        ContactTopic(id: 'billing', label: 'Facturation'),
-      ],
-    ),
-  );
+  Future<ContactInfo> loadContactInfo() =>
+      simulate(() => const ContactInfo(email: 'contact@atelier-demo.com'));
 
   @override
-  Future<void> sendMessage(ContactMessage message) => simulate(() {});
+  Future<bool> openMessage(ContactMessage message) => simulate(() => true);
 }

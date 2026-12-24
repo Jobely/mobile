@@ -260,7 +260,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get companyCreateSubtitle =>
-      'Le pays sert à préparer les règles de congés et de paie.';
+      'Le pays sert à préparer les règles de congés et de paie, et fixe la devise.';
 
   @override
   String get companyNameLabel => 'Nom de l\'entreprise';
@@ -425,8 +425,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subscriptionActivatedTitle => 'Abonnement activé';
 
   @override
-  String get subscriptionActivatedMessage =>
-      'Votre paiement a été confirmé. Un reçu est envoyé par e-mail.';
+  String get subscriptionActivatedMessage => 'Votre paiement a été confirmé.';
 
   @override
   String get summaryPlan => 'Formule';
@@ -620,26 +619,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get contactTitle => 'Contacter l\'équipe Jobely';
 
   @override
-  String contactSubtitle(int hours) {
-    return 'Nous répondons sous $hours heures.';
-  }
-
-  @override
-  String get contactNameLabel => 'Nom';
+  String get contactSubtitle =>
+      'Votre messagerie s\'ouvre avec le message prêt à envoyer.';
 
   @override
   String get contactMessageLabel => 'Message';
-
-  @override
-  String get contactSend => 'Envoyer le message';
-
-  @override
-  String get contactSentTitle => 'Message envoyé';
-
-  @override
-  String contactSentMessage(int hours) {
-    return 'Merci ! Nous vous répondons sous $hours heures.';
-  }
 
   @override
   String homeGreeting(String name) {
@@ -1302,7 +1286,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subAdminCancelMessage =>
-      'Vos données sont conservées. Vous pourrez les exporter et vous réabonner.';
+      'Votre accès reste ouvert jusqu\'à la fin de la période déjà payée, sans remboursement. Vos données sont conservées et vous pourrez vous réabonner.';
 
   @override
   String get subAdminInvoices => 'Factures';
@@ -1311,7 +1295,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subAdminInvoicePaid => 'Payée';
 
   @override
-  String get subAdminInvoiceUnpaid => 'Impayée';
+  String get subAdminInvoiceUnpaid => 'À régler';
 
   @override
   String get subAdminDataKept =>
@@ -1377,4 +1361,199 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get restrictedNote =>
       'Vos données ne sont jamais supprimées à cause d\'un défaut de paiement.';
+
+  @override
+  String get failureSessionExpired =>
+      'Votre session a expiré. Reconnectez-vous.';
+
+  @override
+  String get failureEmailUnavailable =>
+      'Cette adresse e-mail ne peut pas être utilisée. Si vous avez déjà un compte, connectez-vous.';
+
+  @override
+  String get failureInvalidData =>
+      'Certaines informations ne sont pas valides. Vérifiez votre saisie.';
+
+  @override
+  String get failureSubscriptionInactive =>
+      'L\'accès de votre entreprise est suspendu. Contactez votre administrateur.';
+
+  @override
+  String get failureMultipleCompanies =>
+      'Ce compte appartient à plusieurs entreprises. Le choix de l\'entreprise n\'est pas encore disponible dans l\'application.';
+
+  @override
+  String get failureSignInAgain =>
+      'Votre compte est créé. Connectez-vous pour continuer.';
+
+  @override
+  String get failureAlreadyOnPlan =>
+      'Cette formule est déjà la vôtre et la période en cours est payée.';
+
+  @override
+  String get failurePlanUnavailable =>
+      'Ce changement n\'est pas possible pour le moment.';
+
+  @override
+  String get failurePaymentUnavailable =>
+      'Le service de paiement ne répond pas. Réessayez dans un instant.';
+
+  @override
+  String get failurePaymentUnconfirmed =>
+      'Votre paiement n\'est pas encore confirmé. S\'il aboutit, votre abonnement s\'activera automatiquement.';
+
+  @override
+  String get failureInvitationInvalid =>
+      'Cette invitation n\'est plus valable. Demandez-en une nouvelle à votre administrateur.';
+
+  @override
+  String get failureAlreadyMember =>
+      'Cette personne a déjà un compte dans l\'entreprise.';
+
+  @override
+  String get failureEmailNotSent =>
+      'L\'e-mail n\'a pas pu être envoyé. Créez plutôt un lien à partager.';
+
+  @override
+  String get companyAccountSection => 'Votre compte propriétaire';
+
+  @override
+  String get firstNameLabel => 'Prénom';
+
+  @override
+  String get lastNameLabel => 'Nom';
+
+  @override
+  String activateSubtitleExisting(String company) {
+    return 'Vous avez été invité(e) à rejoindre $company. Saisissez le mot de passe de votre compte Jobely existant.';
+  }
+
+  @override
+  String get paymentHostedNotice =>
+      'Le paiement se fait sur la page sécurisée de notre prestataire. Jobely ne voit et ne conserve jamais vos informations de carte ou de mobile money.';
+
+  @override
+  String get paymentHostedWaiting =>
+      'Terminez le paiement sur la page ouverte, puis revenez ici. L\'abonnement s\'active dès que le paiement est confirmé.';
+
+  @override
+  String get paymentReopen => 'Rouvrir la page de paiement';
+
+  @override
+  String get paymentStopWaiting => 'Payer plus tard';
+
+  @override
+  String get paymentNoProvider =>
+      'Le paiement en ligne n\'est pas encore ouvert.';
+
+  @override
+  String paymentPeriodUntil(String date) {
+    return 'Période payée jusqu\'au $date';
+  }
+
+  @override
+  String paymentCreditLine(String amount) {
+    return 'Temps restant déduit : $amount';
+  }
+
+  @override
+  String paymentScheduledNotice(String date) {
+    return 'Ce changement prendra effet le $date. Il n\'y a rien à payer aujourd\'hui.';
+  }
+
+  @override
+  String get paymentScheduleButton => 'Programmer le changement';
+
+  @override
+  String get paymentKeepNotice =>
+      'Vous gardez votre formule actuelle ; le changement prévu est annulé.';
+
+  @override
+  String get paymentKeepButton => 'Garder ma formule';
+
+  @override
+  String get planChangeSaved => 'Votre choix est enregistré.';
+
+  @override
+  String get subAdminStatusTrial => 'Essai gratuit';
+
+  @override
+  String get subAdminStatusGrace => 'Paiement en retard';
+
+  @override
+  String get subAdminStatusInactive => 'Inactif';
+
+  @override
+  String get subAdminTrialEnd => 'Fin de l\'essai';
+
+  @override
+  String get subAdminAccessUntil => 'Accès jusqu\'au';
+
+  @override
+  String get subAdminNextPlan => 'Prochaine formule';
+
+  @override
+  String subAdminNextPlanValue(String plan, String date) {
+    return '$plan, le $date';
+  }
+
+  @override
+  String get subAdminResume => 'Annuler la résiliation';
+
+  @override
+  String get restrictedEndedMessage =>
+      'L\'essai ou l\'abonnement de votre entreprise est terminé. Choisissez une formule pour retrouver toutes les fonctions.';
+
+  @override
+  String get inviteRoleNote =>
+      'La personne invitée rejoint l\'entreprise comme collaborateur.';
+
+  @override
+  String get inviteShareLink => 'Créer un lien à partager';
+
+  @override
+  String get inviteLinkTitle => 'Lien d\'invitation';
+
+  @override
+  String get inviteLinkMessage =>
+      'Ce lien n\'est affiché qu\'une seule fois. Envoyez-le uniquement à la personne invitée.';
+
+  @override
+  String get inviteLinkCopy => 'Copier le lien';
+
+  @override
+  String get inviteLinkCopied => 'Lien copié';
+
+  @override
+  String get homeComingSoon =>
+      'Les heures, les congés et la paie arrivent dans une prochaine version.';
+
+  @override
+  String get contactOpenMail => 'Ouvrir ma messagerie';
+
+  @override
+  String get contactTopicPlans => 'Offres';
+
+  @override
+  String get contactTopicSupport => 'Assistance';
+
+  @override
+  String get contactTopicBilling => 'Facturation';
+
+  @override
+  String get contactDirect => 'Ou écrivez directement à :';
+
+  @override
+  String get contactCopyEmail => 'Copier l\'adresse';
+
+  @override
+  String get contactEmailCopied => 'Adresse copiée';
+
+  @override
+  String get contactNoMailApp =>
+      'Aucune messagerie n\'a pu être ouverte sur cet appareil. Copiez l\'adresse ci-dessus pour nous écrire.';
+
+  @override
+  String get failurePrivacyPolicyChanged =>
+      'La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.';
 }

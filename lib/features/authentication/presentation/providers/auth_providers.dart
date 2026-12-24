@@ -28,11 +28,19 @@ class SignInController extends AuthActionNotifier {
 }
 
 class ActivateAccountController extends AuthActionNotifier {
-  Future<bool> submit({required String token, required String password}) async {
+  Future<bool> submit({
+    required String token,
+    required String password,
+    String? privacyPolicyVersion,
+  }) async {
     final AppSession? session = await run<AppSession>(
       () => ref
           .read(authRepositoryProvider)
-          .activateAccount(token: token, password: password),
+          .activateAccount(
+            token: token,
+            password: password,
+            privacyPolicyVersion: privacyPolicyVersion,
+          ),
     );
     if (session == null) return false;
     ref.read(sessionProvider.notifier).signedIn(session);
@@ -43,12 +51,15 @@ class ActivateAccountController extends AuthActionNotifier {
 class SignOutController extends AuthActionNotifier {
   /// La session locale est toujours effacée ; le serveur révoque les jetons.
   Future<void> submit() async {
+    // Lu avant l'attente : aucun écran n'observe ce contrôleur, il peut être
+    // libéré pendant l'appel.
+    final SessionNotifier session = ref.read(sessionProvider.notifier);
     try {
       await ref.read(authRepositoryProvider).signOut();
     } catch (_) {
       // Un échec réseau ne doit pas garder l'utilisateur connecté localement.
     }
-    ref.read(sessionProvider.notifier).signOut();
+    session.signOut();
   }
 }
 

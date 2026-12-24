@@ -12,6 +12,6 @@ class UnconfiguredInvitationRepository implements InvitationRepository {
       Future<InvitationOverview>.error(_failure);
 
   @override
-  Future<void> invite({required String email, required String roleId}) =>
-      Future<void>.error(_failure);
+  Future<String?> invite(InvitationDraft draft) =>
+      Future<String?>.error(_failure);
 }

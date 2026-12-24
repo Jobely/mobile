@@ -16,18 +16,14 @@ final FutureProvider<ContactInfo> contactInfoProvider =
       retry: noRetry,
     );
 
-class SendContactController extends AsyncActionNotifier {
-  Future<bool> send(ContactMessage message) async {
-    final bool? ok = await run<bool>(() async {
-      await ref.read(supportRepositoryProvider).sendMessage(message);
-      return true;
-    });
-    return ok ?? false;
-  }
+class OpenContactController extends AsyncActionNotifier {
+  /// `true` = messagerie ouverte, `false` = aucune, `null` = échec.
+  Future<bool?> open(ContactMessage message) =>
+      run<bool>(() => ref.read(supportRepositoryProvider).openMessage(message));
 }
 
-final AsyncNotifierProvider<SendContactController, void>
-sendContactControllerProvider =
-    AsyncNotifierProvider.autoDispose<SendContactController, void>(
-      SendContactController.new,
+final AsyncNotifierProvider<OpenContactController, void>
+openContactControllerProvider =
+    AsyncNotifierProvider.autoDispose<OpenContactController, void>(
+      OpenContactController.new,
     );

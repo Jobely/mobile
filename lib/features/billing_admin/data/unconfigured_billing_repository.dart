@@ -12,6 +12,9 @@ class UnconfiguredBillingAdminRepository implements BillingAdminRepository {
   Future<void> cancelSubscription() => notConfigured();
 
   @override
+  Future<void> resumeSubscription() => notConfigured();
+
+  @override
   Future<BillingRestriction> loadRestriction() => notConfigured();
 
   @override

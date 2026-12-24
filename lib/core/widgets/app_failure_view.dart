@@ -20,6 +20,7 @@ class AppFailureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final bool canPop = GoRouter.maybeOf(context)?.canPop() ?? false;
     final AppFailure? failure = error is AppFailure
         ? error as AppFailure
         : null;
@@ -56,6 +57,29 @@ class AppFailureView extends StatelessWidget {
       );
     }
 
+    // Module pas encore servi par l'API : ce n'est pas une panne.
+    if (failure?.type == AppFailureType.notConfigured) {
+      return Center(
+        child: Padding(
+          padding: AppSpacing.pagePadding,
+          child: AppStatusView(
+            icon: Icons.schedule_rounded,
+            tone: AppTone.info,
+            title: l10n.pendingFeatureTitle,
+            message: l10n.pendingFeatureMessage,
+            extra: canPop
+                ? AppButton(
+                    expanded: false,
+                    variant: AppButtonVariant.tertiary,
+                    label: l10n.commonBack,
+                    onPressed: () => context.popOrGo(AppRoutes.homePath),
+                  )
+                : null,
+          ),
+        ),
+      );
+    }
+
     final bool network = failure?.type == AppFailureType.network;
     return Center(
       child: Padding(
@@ -75,8 +99,8 @@ class AppFailureView extends StatelessWidget {
                   label: l10n.commonRetry,
                   onPressed: onRetry,
                 ),
-              if (onRetry != null && context.canPop()) AppSpacing.gapSm,
-              if (context.canPop())
+              if (onRetry != null && canPop) AppSpacing.gapSm,
+              if (canPop)
                 AppButton(
                   expanded: false,
                   variant: AppButtonVariant.tertiary,

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_limits.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -12,6 +13,9 @@ import 'package:jobely/core/widgets/app_dropdown.dart';
 import 'package:jobely/core/widgets/app_error_state.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_loader.dart';
+import 'package:jobely/core/widgets/app_password_field.dart';
+import 'package:jobely/core/widgets/app_requirement_item.dart';
+import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_step_progress.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
@@ -30,6 +34,10 @@ class CreateCompanyPage extends ConsumerStatefulWidget {
 class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _name = TextEditingController();
+  final TextEditingController _firstName = TextEditingController();
+  final TextEditingController _lastName = TextEditingController();
+  final TextEditingController _email = TextEditingController();
+  final TextEditingController _password = TextEditingController();
   String? _countryCode;
   String? _timeZone;
   String? _headcountId;
@@ -38,6 +46,10 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
   @override
   void dispose() {
     _name.dispose();
+    _firstName.dispose();
+    _lastName.dispose();
+    _email.dispose();
+    _password.dispose();
     super.dispose();
   }
 
@@ -61,7 +73,7 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
         : l10n.companyHeadcountRange(range.min, range.max!);
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit(CompanySetupOptions options) async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final bool ok = await ref
@@ -70,8 +82,17 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
           CompanyDraft(
             name: _name.text.trim(),
             countryCode: _countryCode!,
+            currency: options.countries
+                .firstWhere((CountryOption c) => c.code == _countryCode)
+                .currency,
             timeZone: _timeZone!,
-            headcountRangeId: _headcountId!,
+            headcountRangeId: _headcountId,
+            owner: OwnerDraft(
+              firstName: _firstName.text.trim(),
+              lastName: _lastName.text.trim(),
+              email: _email.text.trim(),
+              password: _password.text,
+            ),
           ),
         );
     if (ok && mounted) context.go(AppRoutes.plansPath);
@@ -111,7 +132,7 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
           bottom: AppButton(
             label: l10n.commonContinue,
             isLoading: loading,
-            onPressed: _submit,
+            onPressed: () => _submit(data),
           ),
           children: <Widget>[
             Form(
@@ -155,20 +176,86 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
                     ],
                     onChanged: (String? tz) => setState(() => _timeZone = tz),
                   ),
-                  AppSpacing.gapLg,
-                  AppDropdown<String>(
-                    label: l10n.companyHeadcountLabel,
+                  if (data.headcountRanges.isNotEmpty) ...<Widget>[
+                    AppSpacing.gapLg,
+                    AppDropdown<String>(
+                      label: l10n.companyHeadcountLabel,
+                      enabled: !loading,
+                      value: _headcountId,
+                      items: <AppDropdownItem<String>>[
+                        for (final HeadcountRange r in data.headcountRanges)
+                          AppDropdownItem<String>(
+                            value: r.id,
+                            label: _headcountLabel(r),
+                          ),
+                      ],
+                      onChanged: (String? id) =>
+                          setState(() => _headcountId = id),
+                    ),
+                  ],
+                  AppSpacing.gapXl,
+                  AppSectionHeader(title: l10n.companyAccountSection),
+                  AppTextField(
+                    label: l10n.firstNameLabel,
+                    controller: _firstName,
                     enabled: !loading,
-                    value: _headcountId,
-                    items: <AppDropdownItem<String>>[
-                      for (final HeadcountRange r in data.headcountRanges)
-                        AppDropdownItem<String>(
-                          value: r.id,
-                          label: _headcountLabel(r),
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const <String>[AutofillHints.givenName],
+                    validator: Validators.required,
+                  ),
+                  AppSpacing.gapLg,
+                  AppTextField(
+                    label: l10n.lastNameLabel,
+                    controller: _lastName,
+                    enabled: !loading,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const <String>[AutofillHints.familyName],
+                    validator: Validators.required,
+                  ),
+                  AppSpacing.gapLg,
+                  AppTextField(
+                    label: l10n.authEmailLabel,
+                    controller: _email,
+                    enabled: !loading,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autofillHints: const <String>[AutofillHints.email],
+                    validator: Validators.compose(<Validator>[
+                      Validators.required,
+                      Validators.email,
+                    ]),
+                  ),
+                  AppSpacing.gapLg,
+                  AppPasswordField(
+                    label: l10n.activateChoosePassword,
+                    controller: _password,
+                    enabled: !loading,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const <String>[AutofillHints.newPassword],
+                    validator: Validators.compose(<Validator>[
+                      Validators.required,
+                      Validators.password,
+                    ]),
+                  ),
+                  AppSpacing.gapMd,
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _password,
+                    builder: (BuildContext _, TextEditingValue v, Widget? __) =>
+                        Column(
+                          children: <Widget>[
+                            AppRequirementItem(
+                              label: l10n.authRuleMinLength(
+                                AppLimits.passwordMinLength,
+                              ),
+                              isMet: PasswordRules.hasMinLength(v.text),
+                            ),
+                            AppSpacing.gapSm,
+                            AppRequirementItem(
+                              label: l10n.authRuleUpperAndDigit,
+                              isMet: PasswordRules.hasUpperAndDigit(v.text),
+                            ),
+                          ],
                         ),
-                    ],
-                    onChanged: (String? id) =>
-                        setState(() => _headcountId = id),
                   ),
                 ],
               ),

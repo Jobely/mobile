@@ -65,7 +65,7 @@ class ProfilePage extends ConsumerWidget {
                       ),
                       Text(
                         <String>[
-                          data.roleLabel,
+                          if (data.roleLabel.isNotEmpty) data.roleLabel,
                           if (data.teamName != null) data.teamName!,
                         ].join(' · '),
                         style: context.textStyles.bodyMedium?.copyWith(
@@ -82,34 +82,37 @@ class ProfilePage extends ConsumerWidget {
           AppSectionHeader(title: l10n.profileSecurity),
           AppListCard(
             children: <Widget>[
-              AppToggleRow(
-                label: l10n.profileTwoFactor,
-                value: data.twoFactorEnabled,
-                onChanged: busy
-                    ? null
-                    : (bool v) => _run(
-                        context,
-                        ref,
-                        (SecuritySettingsController c) => c.setTwoFactor(v),
-                      ),
-              ),
-              AppToggleRow(
-                label: l10n.profileBiometric,
-                value: data.biometricEnabled,
-                onChanged: busy
-                    ? null
-                    : (bool v) => _run(
-                        context,
-                        ref,
-                        (SecuritySettingsController c) => c.setBiometric(v),
-                      ),
-              ),
-              AppListRow(
-                title: l10n.profileDevices,
-                trailing: Text('${data.connectedDevices}'),
-                showChevron: true,
-                onTap: () => context.push(AppRoutes.profilePendingPath),
-              ),
+              if (data.twoFactorEnabled case final bool enabled)
+                AppToggleRow(
+                  label: l10n.profileTwoFactor,
+                  value: enabled,
+                  onChanged: busy
+                      ? null
+                      : (bool v) => _run(
+                          context,
+                          ref,
+                          (SecuritySettingsController c) => c.setTwoFactor(v),
+                        ),
+                ),
+              if (data.biometricEnabled case final bool enabled)
+                AppToggleRow(
+                  label: l10n.profileBiometric,
+                  value: enabled,
+                  onChanged: busy
+                      ? null
+                      : (bool v) => _run(
+                          context,
+                          ref,
+                          (SecuritySettingsController c) => c.setBiometric(v),
+                        ),
+                ),
+              if (data.connectedDevices case final int devices)
+                AppListRow(
+                  title: l10n.profileDevices,
+                  trailing: Text('$devices'),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.profilePendingPath),
+                ),
               AppListRow(
                 title: l10n.profileChangePassword,
                 showChevron: true,

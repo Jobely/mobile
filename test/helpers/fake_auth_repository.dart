@@ -57,6 +57,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
+    String? privacyPolicyVersion,
   }) async {
     if (failure != null) throw failure!;
     return const AppSession(
@@ -64,6 +65,14 @@ class FakeAuthRepository implements AuthRepository {
       displayName: 'Amina K.',
       firstName: 'Amina',
     );
+  }
+
+  AppSession? restored;
+
+  @override
+  Future<AppSession?> restoreSession() async {
+    if (failure != null) throw failure!;
+    return restored;
   }
 
   @override

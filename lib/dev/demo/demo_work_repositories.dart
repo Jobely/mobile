@@ -1,6 +1,5 @@
 import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/domain/money.dart';
-import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/dev/demo/demo_base.dart';
 import 'package:jobely/features/assistant/domain/assistant_repository.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
@@ -741,8 +740,9 @@ class DemoBillingAdminRepository extends DemoBase
     () => SubscriptionOverview(
       planName: 'Business',
       cycle: BillingCycle.annual,
-      isActive: _active,
-      nextBillingDate: DemoBase.today.add(const Duration(days: 200)),
+      status: SubscriptionStatus.active,
+      endsAtNextDate: !_active,
+      nextDate: DemoBase.today.add(const Duration(days: 200)),
       seatsUsed: 12,
       seatLimit: 50,
       invoices: <Invoice>[
@@ -765,6 +765,9 @@ class DemoBillingAdminRepository extends DemoBase
 
   @override
   Future<void> cancelSubscription() => simulate(() => _active = false);
+
+  @override
+  Future<void> resumeSubscription() => simulate(() => _active = true);
 
   @override
   Future<BillingRestriction> loadRestriction() => simulate(

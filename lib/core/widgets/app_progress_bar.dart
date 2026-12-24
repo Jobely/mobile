@@ -29,14 +29,13 @@ class AppProgressBar extends StatelessWidget {
           borderRadius: AppRadius.pillAll,
           child: SizedBox(
             height: height,
+            width: double.infinity,
             child: Stack(
+              fit: StackFit.expand,
               children: <Widget>[
-                Positioned.fill(
-                  child: ColoredBox(
-                    color: trackColor ?? context.colors.outlineVariant,
-                  ),
-                ),
+                ColoredBox(color: trackColor ?? context.colors.outlineVariant),
                 FractionallySizedBox(
+                  alignment: AlignmentDirectional.centerStart,
                   widthFactor: clamped,
                   child: ColoredBox(color: context.colors.primary),
                 ),

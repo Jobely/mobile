@@ -6,8 +6,6 @@ import 'package:jobely/dev/demo/demo_settings.dart';
 import 'package:jobely/features/home/presentation/pages/home_page.dart';
 import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
-import 'package:jobely/features/session/presentation/session_provider.dart';
-import 'package:jobely/dev/demo/demo_sessions.dart';
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/settle.dart';
@@ -76,7 +74,6 @@ void main() {
         demoSettingsProvider.overrideWith(
           () => _Settings(const DemoSettings(failNetwork: true)),
         ),
-        sessionProvider.overrideWith(DemoSessionNotifier.new),
       ],
     );
     await settleDemo(tester);

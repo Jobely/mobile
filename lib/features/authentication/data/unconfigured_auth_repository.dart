@@ -39,8 +39,12 @@ class UnconfiguredAuthRepository implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
+    String? privacyPolicyVersion,
   }) => Future<AppSession>.error(_failure);
 
   @override
   Future<void> signOut() => Future<void>.error(_failure);
+
+  @override
+  Future<AppSession?> restoreSession() async => null;
 }

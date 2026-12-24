@@ -2,6 +2,7 @@ import 'package:jobely/core/domain/money.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/companies/domain/company_repository.dart';
 import 'package:jobely/features/companies/domain/company_setup.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_repository.dart';
 import 'package:jobely/features/team_invitations/domain/invitation_models.dart';
@@ -18,6 +19,7 @@ class FakeCompanyRepository implements CompanyRepository {
           CountryOption(
             code: 'DE',
             name: 'Allemagne',
+            currency: 'EUR',
             timeZones: <String>['Europe/Berlin'],
           ),
         ],
@@ -28,7 +30,15 @@ class FakeCompanyRepository implements CompanyRepository {
       );
 
   @override
-  Future<void> createCompany(CompanyDraft draft) async => created = draft;
+  Future<AppSession> createCompany(CompanyDraft draft) async {
+    created = draft;
+    return const AppSession(
+      userId: 'u1',
+      companyId: 'c1',
+      displayName: 'Awa K.',
+      firstName: 'Awa',
+    );
+  }
 }
 
 class FakeSubscriptionRepository implements SubscriptionRepository {
@@ -73,7 +83,7 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
     required String planId,
     required BillingCycle cycle,
   }) async => CheckoutQuote(
-    id: 'q1',
+    planId: planId,
     planName: 'Business',
     cycle: cycle,
     amount: const Money(minorUnits: 25000, currency: 'EUR'),
@@ -94,6 +104,12 @@ class FakeSubscriptionRepository implements SubscriptionRepository {
       nextRenewalDate: DateTime(2027, 12, 21),
     );
   }
+
+  @override
+  void stopWaiting() {}
+
+  @override
+  Future<void> applyChange(CheckoutQuote quote) async {}
 }
 
 class FakeInvitationRepository implements InvitationRepository {
@@ -101,7 +117,7 @@ class FakeInvitationRepository implements InvitationRepository {
 
   final int usedSeats;
   final int? seatLimit;
-  final List<String> invited = <String>[];
+  final List<InvitationDraft> invited = <InvitationDraft>[];
 
   @override
   Future<InvitationOverview> loadOverview() async => InvitationOverview(
@@ -128,7 +144,8 @@ class FakeInvitationRepository implements InvitationRepository {
   );
 
   @override
-  Future<void> invite({required String email, required String roleId}) async {
-    invited.add(email);
+  Future<String?> invite(InvitationDraft draft) async {
+    invited.add(draft);
+    return draft.asLink ? 'https://app.test/activate?token=abc' : null;
   }
 }

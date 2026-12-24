@@ -1,0 +1,112 @@
+import 'package:jobely/core/errors/app_failure.dart';
+import 'package:jobely/core/network/api_client.dart';
+import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/session/data/api_session.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
+
+class ApiAuthRepository implements AuthRepository {
+  const ApiAuthRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<AppSession> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final JsonMap session = await _api.public(
+      'POST',
+      '/auth/login',
+      body: <String, dynamic>{'email': email, 'password': password},
+    );
+    if (session['status'] != 'authenticated') {
+      throw const AppFailure(AppFailureType.multipleCompanies);
+    }
+    await _api.openSession(session);
+    return loadApiSession(_api);
+  }
+
+  // L'API ne propose pas encore la réinitialisation du mot de passe.
+  @override
+  Future<void> requestPasswordReset({required String email}) => notConfigured();
+
+  @override
+  Future<String> verifyResetCode({
+    required String email,
+    required String code,
+  }) => notConfigured();
+
+  @override
+  Future<void> resetPassword({
+    required String resetToken,
+    required String newPassword,
+  }) => notConfigured();
+
+  @override
+  Future<InvitationPreview> loadInvitation(String token) async {
+    if (token.isEmpty) {
+      throw const AppFailure(AppFailureType.invitationInvalid);
+    }
+    final JsonMap json = await _api.public(
+      'POST',
+      '/invitations/preview',
+      body: <String, dynamic>{'token': token},
+    );
+    return InvitationPreview(
+      companyName: json['companyName'] as String,
+      email: json['email'] as String,
+      accountExists: json['accountExists'] as bool,
+      privacyPolicyVersion: json['privacyPolicyVersion'] as String,
+    );
+  }
+
+  @override
+  Future<AppSession> activateAccount({
+    required String token,
+    required String password,
+    String? privacyPolicyVersion,
+  }) async {
+    await _api.openSession(
+      await _api.public(
+        'POST',
+        '/invitations/accept',
+        body: <String, dynamic>{
+          'token': token,
+          'password': password,
+          'privacyPolicyVersion': privacyPolicyVersion,
+        },
+      ),
+    );
+    return loadNewSession(_api);
+  }
+
+  @override
+  Future<void> signOut() async {
+    try {
+      await _api.post('/auth/logout');
+    } finally {
+      await _api.closeSession();
+    }
+  }
+
+  @override
+  Future<AppSession?> restoreSession() async {
+    if (!await _api.hasSession()) return null;
+    try {
+      return await loadApiSession(_api);
+    } on AppFailure catch (e) {
+      if (e.type == AppFailureType.sessionExpired) return null;
+      rethrow;
+    }
+  }
+}
+
+/// Le compte vient d'être créé : si le profil ne peut pas être lu, recommencer
+/// la création échouerait. L'utilisateur est invité à se connecter.
+Future<AppSession> loadNewSession(ApiClient api) async {
+  try {
+    return await loadApiSession(api);
+  } on AppFailure {
+    throw const AppFailure(AppFailureType.signInAgain);
+  }
+}

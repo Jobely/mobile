@@ -5,5 +5,6 @@ import 'package:jobely/features/team_invitations/domain/invitation_models.dart';
 abstract interface class InvitationRepository {
   Future<InvitationOverview> loadOverview();
 
-  Future<void> invite({required String email, required String roleId});
+  /// Renvoie le lien à partager, affiché une seule fois (`null` = e-mail envoyé).
+  Future<String?> invite(InvitationDraft draft);
 }

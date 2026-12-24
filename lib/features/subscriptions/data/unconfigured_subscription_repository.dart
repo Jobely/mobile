@@ -23,4 +23,10 @@ class UnconfiguredSubscriptionRepository implements SubscriptionRepository {
   @override
   Future<PaymentReceipt> pay(PaymentRequest request) =>
       Future<PaymentReceipt>.error(_failure);
+
+  @override
+  void stopWaiting() {}
+
+  @override
+  Future<void> applyChange(CheckoutQuote quote) => Future<void>.error(_failure);
 }

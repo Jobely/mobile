@@ -7,10 +7,21 @@ import 'package:flutter/material.dart';
 
 /// Formats de montants et de dates selon la langue.
 abstract final class AppFormatters {
+  static const Map<String, String> _symbols = <String, String>{
+    'XOF': 'F CFA',
+    'XAF': 'F CFA',
+  };
+
   static String money(Money value, String locale) {
     final NumberFormat format = NumberFormat.currency(
       locale: locale,
       name: value.currency,
+      symbol:
+          _symbols[value.currency] ??
+          NumberFormat.simpleCurrency(
+            locale: locale,
+            name: value.currency,
+          ).currencySymbol,
     );
     final int digits = format.decimalDigits ?? 2;
     return format.format(value.minorUnits / math.pow(10, digits));

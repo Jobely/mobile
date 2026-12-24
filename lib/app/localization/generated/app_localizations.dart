@@ -542,7 +542,7 @@ abstract class AppLocalizations {
   /// No description provided for @companyCreateSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Le pays sert à préparer les règles de congés et de paie.'**
+  /// **'Le pays sert à préparer les règles de congés et de paie, et fixe la devise.'**
   String get companyCreateSubtitle;
 
   /// No description provided for @companyNameLabel.
@@ -824,7 +824,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionActivatedMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Votre paiement a été confirmé. Un reçu est envoyé par e-mail.'**
+  /// **'Votre paiement a été confirmé.'**
   String get subscriptionActivatedMessage;
 
   /// No description provided for @summaryPlan.
@@ -1148,38 +1148,14 @@ abstract class AppLocalizations {
   /// No description provided for @contactSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Nous répondons sous {hours} heures.'**
-  String contactSubtitle(int hours);
-
-  /// No description provided for @contactNameLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom'**
-  String get contactNameLabel;
+  /// **'Votre messagerie s\'ouvre avec le message prêt à envoyer.'**
+  String get contactSubtitle;
 
   /// No description provided for @contactMessageLabel.
   ///
   /// In fr, this message translates to:
   /// **'Message'**
   String get contactMessageLabel;
-
-  /// No description provided for @contactSend.
-  ///
-  /// In fr, this message translates to:
-  /// **'Envoyer le message'**
-  String get contactSend;
-
-  /// No description provided for @contactSentTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Message envoyé'**
-  String get contactSentTitle;
-
-  /// No description provided for @contactSentMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Merci ! Nous vous répondons sous {hours} heures.'**
-  String contactSentMessage(int hours);
 
   /// No description provided for @homeGreeting.
   ///
@@ -2366,7 +2342,7 @@ abstract class AppLocalizations {
   /// No description provided for @subAdminCancelMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Vos données sont conservées. Vous pourrez les exporter et vous réabonner.'**
+  /// **'Votre accès reste ouvert jusqu\'à la fin de la période déjà payée, sans remboursement. Vos données sont conservées et vous pourrez vous réabonner.'**
   String get subAdminCancelMessage;
 
   /// No description provided for @subAdminInvoices.
@@ -2384,7 +2360,7 @@ abstract class AppLocalizations {
   /// No description provided for @subAdminInvoiceUnpaid.
   ///
   /// In fr, this message translates to:
-  /// **'Impayée'**
+  /// **'À régler'**
   String get subAdminInvoiceUnpaid;
 
   /// No description provided for @subAdminDataKept.
@@ -2506,6 +2482,330 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vos données ne sont jamais supprimées à cause d\'un défaut de paiement.'**
   String get restrictedNote;
+
+  /// No description provided for @failureSessionExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session a expiré. Reconnectez-vous.'**
+  String get failureSessionExpired;
+
+  /// No description provided for @failureEmailUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette adresse e-mail ne peut pas être utilisée. Si vous avez déjà un compte, connectez-vous.'**
+  String get failureEmailUnavailable;
+
+  /// No description provided for @failureInvalidData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Certaines informations ne sont pas valides. Vérifiez votre saisie.'**
+  String get failureInvalidData;
+
+  /// No description provided for @failureSubscriptionInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accès de votre entreprise est suspendu. Contactez votre administrateur.'**
+  String get failureSubscriptionInactive;
+
+  /// No description provided for @failureMultipleCompanies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte appartient à plusieurs entreprises. Le choix de l\'entreprise n\'est pas encore disponible dans l\'application.'**
+  String get failureMultipleCompanies;
+
+  /// No description provided for @failureSignInAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est créé. Connectez-vous pour continuer.'**
+  String get failureSignInAgain;
+
+  /// No description provided for @failureAlreadyOnPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette formule est déjà la vôtre et la période en cours est payée.'**
+  String get failureAlreadyOnPlan;
+
+  /// No description provided for @failurePlanUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce changement n\'est pas possible pour le moment.'**
+  String get failurePlanUnavailable;
+
+  /// No description provided for @failurePaymentUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le service de paiement ne répond pas. Réessayez dans un instant.'**
+  String get failurePaymentUnavailable;
+
+  /// No description provided for @failurePaymentUnconfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre paiement n\'est pas encore confirmé. S\'il aboutit, votre abonnement s\'activera automatiquement.'**
+  String get failurePaymentUnconfirmed;
+
+  /// No description provided for @failureInvitationInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette invitation n\'est plus valable. Demandez-en une nouvelle à votre administrateur.'**
+  String get failureInvitationInvalid;
+
+  /// No description provided for @failureAlreadyMember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne a déjà un compte dans l\'entreprise.'**
+  String get failureAlreadyMember;
+
+  /// No description provided for @failureEmailNotSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'e-mail n\'a pas pu être envoyé. Créez plutôt un lien à partager.'**
+  String get failureEmailNotSent;
+
+  /// No description provided for @companyAccountSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte propriétaire'**
+  String get companyAccountSection;
+
+  /// No description provided for @firstNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom'**
+  String get firstNameLabel;
+
+  /// No description provided for @lastNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get lastNameLabel;
+
+  /// No description provided for @activateSubtitleExisting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez été invité(e) à rejoindre {company}. Saisissez le mot de passe de votre compte Jobely existant.'**
+  String activateSubtitleExisting(String company);
+
+  /// No description provided for @paymentHostedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le paiement se fait sur la page sécurisée de notre prestataire. Jobely ne voit et ne conserve jamais vos informations de carte ou de mobile money.'**
+  String get paymentHostedNotice;
+
+  /// No description provided for @paymentHostedWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminez le paiement sur la page ouverte, puis revenez ici. L\'abonnement s\'active dès que le paiement est confirmé.'**
+  String get paymentHostedWaiting;
+
+  /// No description provided for @paymentReopen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvrir la page de paiement'**
+  String get paymentReopen;
+
+  /// No description provided for @paymentStopWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer plus tard'**
+  String get paymentStopWaiting;
+
+  /// No description provided for @paymentNoProvider.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le paiement en ligne n\'est pas encore ouvert.'**
+  String get paymentNoProvider;
+
+  /// No description provided for @paymentPeriodUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période payée jusqu\'au {date}'**
+  String paymentPeriodUntil(String date);
+
+  /// No description provided for @paymentCreditLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps restant déduit : {amount}'**
+  String paymentCreditLine(String amount);
+
+  /// No description provided for @paymentScheduledNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce changement prendra effet le {date}. Il n\'y a rien à payer aujourd\'hui.'**
+  String paymentScheduledNotice(String date);
+
+  /// No description provided for @paymentScheduleButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer le changement'**
+  String get paymentScheduleButton;
+
+  /// No description provided for @paymentKeepNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous gardez votre formule actuelle ; le changement prévu est annulé.'**
+  String get paymentKeepNotice;
+
+  /// No description provided for @paymentKeepButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garder ma formule'**
+  String get paymentKeepButton;
+
+  /// No description provided for @planChangeSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre choix est enregistré.'**
+  String get planChangeSaved;
+
+  /// No description provided for @subAdminStatusTrial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essai gratuit'**
+  String get subAdminStatusTrial;
+
+  /// No description provided for @subAdminStatusGrace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement en retard'**
+  String get subAdminStatusGrace;
+
+  /// No description provided for @subAdminStatusInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inactif'**
+  String get subAdminStatusInactive;
+
+  /// No description provided for @subAdminTrialEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de l\'essai'**
+  String get subAdminTrialEnd;
+
+  /// No description provided for @subAdminAccessUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès jusqu\'au'**
+  String get subAdminAccessUntil;
+
+  /// No description provided for @subAdminNextPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochaine formule'**
+  String get subAdminNextPlan;
+
+  /// No description provided for @subAdminNextPlanValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{plan}, le {date}'**
+  String subAdminNextPlanValue(String plan, String date);
+
+  /// No description provided for @subAdminResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la résiliation'**
+  String get subAdminResume;
+
+  /// No description provided for @restrictedEndedMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'essai ou l\'abonnement de votre entreprise est terminé. Choisissez une formule pour retrouver toutes les fonctions.'**
+  String get restrictedEndedMessage;
+
+  /// No description provided for @inviteRoleNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne invitée rejoint l\'entreprise comme collaborateur.'**
+  String get inviteRoleNote;
+
+  /// No description provided for @inviteShareLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un lien à partager'**
+  String get inviteShareLink;
+
+  /// No description provided for @inviteLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien d\'invitation'**
+  String get inviteLinkTitle;
+
+  /// No description provided for @inviteLinkMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce lien n\'est affiché qu\'une seule fois. Envoyez-le uniquement à la personne invitée.'**
+  String get inviteLinkMessage;
+
+  /// No description provided for @inviteLinkCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le lien'**
+  String get inviteLinkCopy;
+
+  /// No description provided for @inviteLinkCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien copié'**
+  String get inviteLinkCopied;
+
+  /// No description provided for @homeComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les heures, les congés et la paie arrivent dans une prochaine version.'**
+  String get homeComingSoon;
+
+  /// No description provided for @contactOpenMail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir ma messagerie'**
+  String get contactOpenMail;
+
+  /// No description provided for @contactTopicPlans.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres'**
+  String get contactTopicPlans;
+
+  /// No description provided for @contactTopicSupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assistance'**
+  String get contactTopicSupport;
+
+  /// No description provided for @contactTopicBilling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation'**
+  String get contactTopicBilling;
+
+  /// No description provided for @contactDirect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ou écrivez directement à :'**
+  String get contactDirect;
+
+  /// No description provided for @contactCopyEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier l\'adresse'**
+  String get contactCopyEmail;
+
+  /// No description provided for @contactEmailCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse copiée'**
+  String get contactEmailCopied;
+
+  /// No description provided for @contactNoMailApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune messagerie n\'a pu être ouverte sur cet appareil. Copiez l\'adresse ci-dessus pour nous écrire.'**
+  String get contactNoMailApp;
+
+  /// No description provided for @failurePrivacyPolicyChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.'**
+  String get failurePrivacyPolicyChanged;
 }
 
 class _AppLocalizationsDelegate

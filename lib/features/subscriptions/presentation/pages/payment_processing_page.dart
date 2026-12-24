@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
+import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_status_view.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
@@ -47,14 +49,38 @@ class _PaymentProcessingPageState extends ConsumerState<PaymentProcessingPage> {
           _route(next),
     );
     final l10n = context.l10n;
+    final PaymentController payment = ref.read(
+      paymentControllerProvider.notifier,
+    );
+    final bool hosted = payment.isHosted;
     return PopScope(
       canPop: false,
       child: AppFormPage(
         centerContent: true,
+        bottom: hosted
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  AppButton(
+                    variant: AppButtonVariant.secondary,
+                    label: l10n.paymentReopen,
+                    onPressed: payment.reopen,
+                  ),
+                  AppSpacing.gapSm,
+                  AppButton(
+                    variant: AppButtonVariant.tertiary,
+                    label: l10n.paymentStopWaiting,
+                    onPressed: payment.stopWaiting,
+                  ),
+                ],
+              )
+            : null,
         children: <Widget>[
           AppStatusView.loading(
             title: l10n.paymentProcessingTitle,
-            message: l10n.paymentProcessingMessage,
+            message: hosted
+                ? l10n.paymentHostedWaiting
+                : l10n.paymentProcessingMessage,
           ),
         ],
       ),

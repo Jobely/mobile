@@ -3,6 +3,12 @@
 class Money {
   const Money({required this.minorUnits, required this.currency});
 
+  /// Montant décimal exact envoyé par l'API (« 19.90 », « 9840 »).
+  factory Money.parse(String amount, String currency) => Money(
+    minorUnits: int.parse(amount.replaceFirst('.', '')),
+    currency: currency,
+  );
+
   final int minorUnits;
   final String currency;
 

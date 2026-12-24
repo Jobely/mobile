@@ -23,7 +23,7 @@ import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
 
 /// Écran 17 · Activation du compte d'un collaborateur invité.
-/// Le jeton vient du lien reçu par e-mail (`/activate?token=…`).
+/// Le jeton vient du lien reçu par e-mail (`/activate#token=…`).
 class ActivateAccountPage extends ConsumerStatefulWidget {
   const ActivateAccountPage({required this.token, super.key});
 
@@ -47,13 +47,25 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit(InvitationPreview invitation) async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final bool ok = await ref
         .read(activateAccountControllerProvider.notifier)
-        .submit(token: widget.token, password: _password.text);
-    if (ok && mounted) context.go(AppRoutes.homePath);
+        .submit(
+          token: widget.token,
+          password: _password.text,
+          privacyPolicyVersion: invitation.privacyPolicyVersion,
+        );
+    if (!mounted) return;
+    if (ok) return context.go(AppRoutes.homePath);
+    final Object? error = ref.read(activateAccountControllerProvider).error;
+    if (error is AppFailure &&
+        error.type == AppFailureType.privacyPolicyChanged) {
+      // Nouvelle version à lire : la case est à cocher de nouveau.
+      setState(() => _accepted = false);
+      ref.invalidate(invitationPreviewProvider(widget.token));
+    }
   }
 
   @override
@@ -77,11 +89,13 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
       data: (InvitationPreview data) => AppFormPage(
         header: const AppBrandHeader(),
         title: l10n.activateTitle,
-        subtitle: l10n.activateSubtitle(data.companyName),
+        subtitle: data.accountExists
+            ? l10n.activateSubtitleExisting(data.companyName)
+            : l10n.activateSubtitle(data.companyName),
         bottom: AppButton(
           label: l10n.activateButton,
           isLoading: loading,
-          onPressed: _submit,
+          onPressed: () => _submit(data),
         ),
         children: <Widget>[
           Form(
@@ -96,7 +110,9 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
                 ),
                 AppSpacing.gapLg,
                 AppPasswordField(
-                  label: l10n.activateChoosePassword,
+                  label: data.accountExists
+                      ? l10n.authPasswordLabel
+                      : l10n.activateChoosePassword,
                   controller: _password,
                   enabled: !loading,
                   textInputAction: TextInputAction.next,
@@ -106,40 +122,44 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
                     Validators.password,
                   ]),
                 ),
-                AppSpacing.gapLg,
-                AppPasswordField(
-                  label: l10n.authConfirmPasswordLabel,
-                  controller: _confirm,
-                  enabled: !loading,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const <String>[AutofillHints.newPassword],
-                  validator: Validators.compose(<Validator>[
-                    Validators.required,
-                    Validators.sameAs(() => _password.text),
-                  ]),
-                ),
-                AppSpacing.gapMd,
-                ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: _password,
-                  builder: (BuildContext _, TextEditingValue v, Widget? __) =>
-                      Column(
-                        children: <Widget>[
-                          AppRequirementItem(
-                            label: l10n.authRuleMinLength(
-                              AppLimits.passwordMinLength,
+                if (!data.accountExists) ...<Widget>[
+                  AppSpacing.gapLg,
+                  AppPasswordField(
+                    label: l10n.authConfirmPasswordLabel,
+                    controller: _confirm,
+                    enabled: !loading,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const <String>[AutofillHints.newPassword],
+                    validator: Validators.compose(<Validator>[
+                      Validators.required,
+                      Validators.sameAs(() => _password.text),
+                    ]),
+                  ),
+                  AppSpacing.gapMd,
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _password,
+                    builder: (BuildContext _, TextEditingValue v, Widget? __) =>
+                        Column(
+                          children: <Widget>[
+                            AppRequirementItem(
+                              label: l10n.authRuleMinLength(
+                                AppLimits.passwordMinLength,
+                              ),
+                              isMet: PasswordRules.hasMinLength(v.text),
                             ),
-                            isMet: PasswordRules.hasMinLength(v.text),
-                          ),
-                          AppSpacing.gapSm,
-                          AppRequirementItem(
-                            label: l10n.authRuleUpperAndDigit,
-                            isMet: PasswordRules.hasUpperAndDigit(v.text),
-                          ),
-                        ],
-                      ),
-                ),
+                            AppSpacing.gapSm,
+                            AppRequirementItem(
+                              label: l10n.authRuleUpperAndDigit,
+                              isMet: PasswordRules.hasUpperAndDigit(v.text),
+                            ),
+                          ],
+                        ),
+                  ),
+                ],
                 AppSpacing.gapLg,
                 AppCheckboxField(
+                  // Nouvelle version de la politique : case décochée.
+                  key: ValueKey<String?>(data.privacyPolicyVersion),
                   label: l10n.activateAcceptPrivacy,
                   value: _accepted,
                   enabled: !loading,

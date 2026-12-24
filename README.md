@@ -1,3 +1,36 @@
-# jobely
+# Jobely — application mobile
 
-A new Flutter project.
+Application Flutter de Jobely. Le serveur (`Jobely/api`) décide de tout : prix, droits, limites et paiements.
+
+## Lancer avec l'API locale
+1. Dans le dossier de l'API : `cp .env.example .env` (la première fois), puis `docker compose --profile app up --build`.
+2. Ici, avec un émulateur Android ouvert :
+
+```bash
+flutter run --dart-define=JOBELY_API_URL=http://10.0.2.2:3000
+```
+
+`10.0.2.2` désigne le Mac vu de l'émulateur. Le paiement ouvre une page de test, ou le bac à sable FedaPay si l'API est réglée avec `PAYMENT_PROVIDER=fedapay` : jamais d'argent réel en local.
+
+| Mode | Option |
+|---|---|
+| API | `--dart-define=JOBELY_API_URL=…` (`https` obligatoire hors debug) |
+| Démo, données fictives (debug) | `--dart-define=JOBELY_DEMO=true` (voir `docs/PREVIEW_MODE.md`) |
+| Aucune option | tous les services répondent « pas encore disponible » |
+
+## Relié à l'API
+Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), contact par la messagerie de l'appareil, profil.
+
+**Pas encore dans l'API** (affiché « Bientôt disponible », jamais de fausses données) : heures, congés, paie, équipe, rôles, journal d'audit, notifications, mot de passe oublié, choix de l'entreprise pour un compte rattaché à plusieurs.
+
+## Règles
+- `lib/app/api_overrides.dart` relie chaque dépôt à l'API ; un nouveau module s'ajoute là.
+- Jeton de renouvellement dans le trousseau (iOS) ou le Keystore (Android) ; jeton d'accès en mémoire seulement. Un seul renouvellement à la fois : l'API révoque la session si un jeton sert deux fois.
+- Aucun numéro de carte dans l'application : le paiement se fait sur la page du prestataire. `CardPaymentPage` ne sert qu'à la démo.
+- Lien d'invitation : `…/activate#token=…`. En debug, le schéma `jobely://app` est accepté ; en production il faudra un lien `https` vérifié (App Links / Universal Links).
+
+## Vérifier
+```bash
+flutter analyze
+flutter test
+```

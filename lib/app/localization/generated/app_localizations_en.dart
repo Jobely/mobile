@@ -256,7 +256,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get companyCreateSubtitle =>
-      'The country is used to prepare leave and payroll rules.';
+      'The country is used to prepare leave and payroll rules, and sets the currency.';
 
   @override
   String get companyNameLabel => 'Company name';
@@ -421,8 +421,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionActivatedTitle => 'Subscription activated';
 
   @override
-  String get subscriptionActivatedMessage =>
-      'Your payment has been confirmed. A receipt is sent by email.';
+  String get subscriptionActivatedMessage => 'Your payment has been confirmed.';
 
   @override
   String get summaryPlan => 'Plan';
@@ -614,26 +613,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactTitle => 'Contact the Jobely team';
 
   @override
-  String contactSubtitle(int hours) {
-    return 'We reply within $hours hours.';
-  }
-
-  @override
-  String get contactNameLabel => 'Name';
+  String get contactSubtitle =>
+      'Your mail app opens with the message ready to send.';
 
   @override
   String get contactMessageLabel => 'Message';
-
-  @override
-  String get contactSend => 'Send message';
-
-  @override
-  String get contactSentTitle => 'Message sent';
-
-  @override
-  String contactSentMessage(int hours) {
-    return 'Thank you! We will reply within $hours hours.';
-  }
 
   @override
   String homeGreeting(String name) {
@@ -1292,7 +1276,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subAdminCancelMessage =>
-      'Your data is kept. You can export it and resubscribe.';
+      'Your access stays open until the end of the period already paid, with no refund. Your data is kept and you can resubscribe.';
 
   @override
   String get subAdminInvoices => 'Invoices';
@@ -1301,7 +1285,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subAdminInvoicePaid => 'Paid';
 
   @override
-  String get subAdminInvoiceUnpaid => 'Unpaid';
+  String get subAdminInvoiceUnpaid => 'To pay';
 
   @override
   String get subAdminDataKept => 'Company data is never deleted automatically.';
@@ -1365,4 +1349,198 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get restrictedNote =>
       'Your data is never deleted because of a payment failure.';
+
+  @override
+  String get failureSessionExpired =>
+      'Your session has expired. Please sign in again.';
+
+  @override
+  String get failureEmailUnavailable =>
+      'This email address cannot be used. If you already have an account, sign in.';
+
+  @override
+  String get failureInvalidData =>
+      'Some information is not valid. Please check your entries.';
+
+  @override
+  String get failureSubscriptionInactive =>
+      'Your company\'s access is suspended. Contact your administrator.';
+
+  @override
+  String get failureMultipleCompanies =>
+      'This account belongs to several companies. Choosing a company is not available in the app yet.';
+
+  @override
+  String get failureSignInAgain =>
+      'Your account has been created. Sign in to continue.';
+
+  @override
+  String get failureAlreadyOnPlan =>
+      'You are already on this plan and the current period is paid.';
+
+  @override
+  String get failurePlanUnavailable =>
+      'This change is not possible at the moment.';
+
+  @override
+  String get failurePaymentUnavailable =>
+      'The payment service is not responding. Try again in a moment.';
+
+  @override
+  String get failurePaymentUnconfirmed =>
+      'Your payment is not confirmed yet. If it goes through, your subscription will be activated automatically.';
+
+  @override
+  String get failureInvitationInvalid =>
+      'This invitation is no longer valid. Ask your administrator for a new one.';
+
+  @override
+  String get failureAlreadyMember =>
+      'This person already has an account in the company.';
+
+  @override
+  String get failureEmailNotSent =>
+      'The email could not be sent. Create a link to share instead.';
+
+  @override
+  String get companyAccountSection => 'Your owner account';
+
+  @override
+  String get firstNameLabel => 'First name';
+
+  @override
+  String get lastNameLabel => 'Last name';
+
+  @override
+  String activateSubtitleExisting(String company) {
+    return 'You have been invited to join $company. Enter the password of your existing Jobely account.';
+  }
+
+  @override
+  String get paymentHostedNotice =>
+      'Payment takes place on our provider\'s secure page. Jobely never sees or stores your card or mobile money details.';
+
+  @override
+  String get paymentHostedWaiting =>
+      'Complete the payment on the page that opened, then come back here. The subscription is activated as soon as the payment is confirmed.';
+
+  @override
+  String get paymentReopen => 'Reopen the payment page';
+
+  @override
+  String get paymentStopWaiting => 'Pay later';
+
+  @override
+  String get paymentNoProvider => 'Online payment is not open yet.';
+
+  @override
+  String paymentPeriodUntil(String date) {
+    return 'Period paid until $date';
+  }
+
+  @override
+  String paymentCreditLine(String amount) {
+    return 'Remaining time deducted: $amount';
+  }
+
+  @override
+  String paymentScheduledNotice(String date) {
+    return 'This change will take effect on $date. There is nothing to pay today.';
+  }
+
+  @override
+  String get paymentScheduleButton => 'Schedule the change';
+
+  @override
+  String get paymentKeepNotice =>
+      'You keep your current plan; the scheduled change is cancelled.';
+
+  @override
+  String get paymentKeepButton => 'Keep my plan';
+
+  @override
+  String get planChangeSaved => 'Your choice has been saved.';
+
+  @override
+  String get subAdminStatusTrial => 'Free trial';
+
+  @override
+  String get subAdminStatusGrace => 'Payment overdue';
+
+  @override
+  String get subAdminStatusInactive => 'Inactive';
+
+  @override
+  String get subAdminTrialEnd => 'Trial ends';
+
+  @override
+  String get subAdminAccessUntil => 'Access until';
+
+  @override
+  String get subAdminNextPlan => 'Next plan';
+
+  @override
+  String subAdminNextPlanValue(String plan, String date) {
+    return '$plan, on $date';
+  }
+
+  @override
+  String get subAdminResume => 'Undo cancellation';
+
+  @override
+  String get restrictedEndedMessage =>
+      'Your company\'s trial or subscription has ended. Choose a plan to restore all features.';
+
+  @override
+  String get inviteRoleNote =>
+      'The invited person joins the company as an employee.';
+
+  @override
+  String get inviteShareLink => 'Create a link to share';
+
+  @override
+  String get inviteLinkTitle => 'Invitation link';
+
+  @override
+  String get inviteLinkMessage =>
+      'This link is shown only once. Send it only to the invited person.';
+
+  @override
+  String get inviteLinkCopy => 'Copy link';
+
+  @override
+  String get inviteLinkCopied => 'Link copied';
+
+  @override
+  String get homeComingSoon =>
+      'Hours, leave and payroll are coming in a future version.';
+
+  @override
+  String get contactOpenMail => 'Open my mail app';
+
+  @override
+  String get contactTopicPlans => 'Plans';
+
+  @override
+  String get contactTopicSupport => 'Support';
+
+  @override
+  String get contactTopicBilling => 'Billing';
+
+  @override
+  String get contactDirect => 'Or write directly to:';
+
+  @override
+  String get contactCopyEmail => 'Copy address';
+
+  @override
+  String get contactEmailCopied => 'Address copied';
+
+  @override
+  String get contactNoMailApp =>
+      'No mail app could be opened on this device. Copy the address above to write to us.';
+
+  @override
+  String get failurePrivacyPolicyChanged =>
+      'The privacy policy has just changed. Read it again, then tick the box again.';
 }

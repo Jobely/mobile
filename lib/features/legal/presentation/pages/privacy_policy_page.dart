@@ -19,12 +19,15 @@ class PrivacyPolicyPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final AsyncValue<PrivacyPolicy> policy = ref.watch(privacyPolicyProvider);
+    final Locale locale = Localizations.localeOf(context);
+    final AsyncValue<PrivacyPolicy> policy = ref.watch(
+      privacyPolicyProvider(locale),
+    );
 
     return AppAsyncView<PrivacyPolicy>(
       value: policy,
       scaffoldStates: true,
-      onRetry: () => ref.invalidate(privacyPolicyProvider),
+      onRetry: () => ref.invalidate(privacyPolicyProvider(locale)),
       builder: (BuildContext _, PrivacyPolicy data) => AppFormPage(
         onBack: () => context.popOrGo(AppRoutes.welcomePath),
         title: l10n.privacyTitle,

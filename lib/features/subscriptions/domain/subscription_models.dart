@@ -12,7 +12,8 @@ class SubscriptionPlan {
     required this.name,
     required this.tagline,
     required this.monthlyPrice,
-    required this.annualPrice,
+    this.annualPrice,
+    this.isCurrent = false,
     this.collaboratorLimit,
     this.isRecommended = false,
   });
@@ -21,29 +22,39 @@ class SubscriptionPlan {
   final String name;
   final String tagline;
   final Money monthlyPrice;
-  final Money annualPrice;
+
+  /// `null` = formule vendue au mois seulement.
+  final Money? annualPrice;
+  final bool isCurrent;
 
   /// `null` = illimité.
   final int? collaboratorLimit;
   final bool isRecommended;
 
-  Money priceFor(BillingCycle cycle) =>
-      cycle == BillingCycle.monthly ? monthlyPrice : annualPrice;
+  Money priceFor(BillingCycle cycle) => cycle == BillingCycle.monthly
+      ? monthlyPrice
+      : annualPrice ?? monthlyPrice;
 }
 
 class PlanCatalog {
   const PlanCatalog({
     required this.plans,
-    required this.trialDays,
+    this.trialDays,
     this.annualSavingsPercent,
   });
 
   final List<SubscriptionPlan> plans;
-  final int trialDays;
+
+  /// Jours d'essai restants ; `null` = pas d'essai en cours.
+  final int? trialDays;
   final int? annualSavingsPercent;
+
+  bool get hasAnnualPrices =>
+      plans.any((SubscriptionPlan p) => p.annualPrice != null);
 
   SubscriptionPlan? get recommended =>
       plans.where((SubscriptionPlan p) => p.isRecommended).firstOrNull ??
+      plans.where((SubscriptionPlan p) => p.isCurrent).firstOrNull ??
       plans.firstOrNull;
 
   SubscriptionPlan? byId(String? id) =>
@@ -57,24 +68,48 @@ class TrialInfo {
   final DateTime endsAt;
 }
 
+/// Effet d'un changement de formule, décidé par le serveur.
+enum CheckoutKind {
+  /// À payer maintenant.
+  payment,
+
+  /// Prend effet à la fin de la période payée, sans paiement aujourd'hui.
+  scheduled,
+
+  /// Annule un changement programmé.
+  keep,
+}
+
 /// Devis calculé par le serveur : montant, renouvellement et moyens de paiement
 /// disponibles pour le pays de l'entreprise.
 class CheckoutQuote {
   const CheckoutQuote({
-    required this.id,
+    required this.planId,
     required this.planName,
     required this.cycle,
     required this.amount,
     required this.renewalDate,
     required this.availableMethods,
+    this.kind = CheckoutKind.payment,
+    this.startDate,
+    this.credit,
+    this.hostedPage = false,
   });
 
-  final String id;
+  final String planId;
   final String planName;
   final BillingCycle cycle;
   final Money amount;
   final DateTime renewalDate;
   final List<PaymentMethodType> availableMethods;
+  final CheckoutKind kind;
+  final DateTime? startDate;
+
+  /// Temps restant de la formule actuelle, déjà déduit du montant.
+  final Money? credit;
+
+  /// Paiement sur la page du prestataire : le moyen se choisit là-bas.
+  final bool hostedPage;
 }
 
 /// Données de carte saisies par l'utilisateur. Transmises une seule fois au
@@ -97,13 +132,9 @@ class CardInput {
 }
 
 class PaymentRequest {
-  const PaymentRequest({
-    required this.quoteId,
-    required this.method,
-    this.card,
-  });
+  const PaymentRequest({required this.quote, required this.method, this.card});
 
-  final String quoteId;
+  final CheckoutQuote quote;
   final PaymentMethodType method;
   final CardInput? card;
 }

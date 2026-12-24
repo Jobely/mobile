@@ -4,6 +4,8 @@ import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/companies/data/unconfigured_company_repository.dart';
 import 'package:jobely/features/companies/domain/company_repository.dart';
 import 'package:jobely/features/companies/domain/company_setup.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 
 /// À surcharger avec l'implémentation réelle (API).
 final Provider<CompanyRepository> companyRepositoryProvider =
@@ -19,11 +21,12 @@ final FutureProvider<CompanySetupOptions> companySetupOptionsProvider =
 
 class CreateCompanyController extends AsyncActionNotifier {
   Future<bool> submit(CompanyDraft draft) async {
-    final bool? ok = await run<bool>(() async {
-      await ref.read(companyRepositoryProvider).createCompany(draft);
-      return true;
-    });
-    return ok ?? false;
+    final AppSession? session = await run<AppSession>(
+      () => ref.read(companyRepositoryProvider).createCompany(draft),
+    );
+    if (session == null) return false;
+    ref.read(sessionProvider.notifier).signedIn(session);
+    return true;
   }
 }
 

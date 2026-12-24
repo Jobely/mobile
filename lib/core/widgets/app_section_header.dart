@@ -23,9 +23,11 @@ class AppSectionHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Semantics(
-            header: true,
-            child: Text(title, style: context.textStyles.titleMedium),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(title, style: context.textStyles.titleMedium),
+            ),
           ),
           if (actionLabel != null)
             AppLink(label: actionLabel!, onPressed: onAction),

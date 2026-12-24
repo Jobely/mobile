@@ -1,5 +1,8 @@
 /// Chemins et noms de routes centralisés.
 abstract final class AppRoutes {
+  static const String startupPath = '/start';
+  static const String startupName = 'startup';
+
   static const String welcomePath = '/welcome';
   static const String welcomeName = 'welcome';
 

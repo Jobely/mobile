@@ -14,6 +14,25 @@ class TeamInvitation {
   final String? displayName;
 }
 
+/// Personne à inviter : sa fiche est créée avant l'envoi de l'invitation.
+class InvitationDraft {
+  const InvitationDraft({
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.roleId,
+    this.asLink = false,
+  });
+
+  final String firstName;
+  final String lastName;
+  final String email;
+  final String roleId;
+
+  /// Lien à partager soi-même au lieu d'un e-mail.
+  final bool asLink;
+}
+
 class InvitableRole {
   const InvitableRole({required this.id, required this.label});
 

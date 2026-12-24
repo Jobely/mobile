@@ -10,7 +10,21 @@ class SessionNotifier extends Notifier<AppSession?> {
   void signedIn(AppSession session) => state = session;
 
   void signOut() => state = null;
+
+  /// Le serveur a refusé une opération faute d'abonnement actif.
+  void restrictBilling() {
+    final AppSession? session = state;
+    if (session != null && !session.billingRestricted) {
+      state = session.copyWith(billingRestricted: true);
+    }
+  }
 }
 
 final NotifierProvider<SessionNotifier, AppSession?> sessionProvider =
     NotifierProvider<SessionNotifier, AppSession?>(SessionNotifier.new);
+
+/// À observer par les états conservés en mémoire : ils repartent de zéro quand
+/// l'utilisateur ou l'entreprise change (aucune donnée d'une autre entreprise).
+final Provider<String?> sessionKeyProvider = Provider<String?>(
+  (Ref ref) => ref.watch(sessionProvider.select((AppSession? s) => s?.key)),
+);

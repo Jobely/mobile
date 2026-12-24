@@ -35,6 +35,7 @@ import 'package:jobely/features/payroll/presentation/pages/payslips_page.dart';
 import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
 import 'package:jobely/features/roles/presentation/pages/roles_page.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/pages/startup_page.dart';
 import 'package:jobely/features/session/presentation/require_permission.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/settings/presentation/pages/settings_page.dart';
@@ -65,6 +66,13 @@ String? passwordResetGuard(String location, PasswordResetState flow) {
   }
   return null;
 }
+
+/// Jeton du lien d'invitation. Il est dans le fragment (`#token=…`), que les
+/// navigateurs n'envoient jamais aux serveurs.
+String invitationToken(Uri uri) =>
+    Uri.splitQueryString(uri.fragment)['token'] ??
+    uri.queryParameters['token'] ??
+    '';
 
 /// Garde du parcours d'abonnement : chaque étape exige que la précédente ait
 /// produit son résultat (formule choisie, essai activé, reçu confirmé).
@@ -146,7 +154,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
   return GoRouter(
     initialLocation: DevConfig.isActive
         ? AppRoutes.devGalleryPath
-        : AppRoutes.welcomePath,
+        : AppRoutes.startupPath,
     refreshListenable: refresh,
     redirect: (BuildContext context, GoRouterState state) {
       final String location = state.matchedLocation;
@@ -170,6 +178,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           builder: (BuildContext c, GoRouterState s) => const DevGalleryPage(),
         ),
       // ---- Accès
+      GoRoute(
+        path: AppRoutes.startupPath,
+        name: AppRoutes.startupName,
+        builder: (BuildContext c, GoRouterState s) => const StartupPage(),
+      ),
       GoRoute(
         path: AppRoutes.welcomePath,
         name: AppRoutes.welcomeName,
@@ -206,7 +219,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.activatePath,
         name: AppRoutes.activateName,
         builder: (BuildContext c, GoRouterState s) =>
-            ActivateAccountPage(token: s.uri.queryParameters['token'] ?? ''),
+            ActivateAccountPage(token: invitationToken(s.uri)),
       ),
       GoRoute(
         path: AppRoutes.privacyPath,

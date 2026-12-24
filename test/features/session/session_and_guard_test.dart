@@ -15,6 +15,15 @@ void main() {
     });
   });
 
+  test("le jeton d'invitation est lu dans le fragment du lien", () {
+    expect(
+      invitationToken(Uri.parse('https://app.test/activate#token=abc')),
+      'abc',
+    );
+    expect(invitationToken(Uri.parse('/activate?token=abc')), 'abc');
+    expect(invitationToken(Uri.parse('/activate')), '');
+  });
+
   group('sessionGuard', () {
     test("renvoie vers la connexion sans session sur l'espace connecté", () {
       expect(sessionGuard(AppRoutes.homePath, null), AppRoutes.loginPath);

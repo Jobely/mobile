@@ -3,11 +3,15 @@ class CountryOption {
   const CountryOption({
     required this.code,
     required this.name,
+    required this.currency,
     required this.timeZones,
   });
 
   final String code;
   final String name;
+
+  /// Devise par défaut de l'entreprise (ISO 4217).
+  final String currency;
   final List<String> timeZones;
 }
 
@@ -29,6 +33,8 @@ class CompanySetupOptions {
   });
 
   final List<CountryOption> countries;
+
+  /// Vide : la question n'est pas posée.
   final List<HeadcountRange> headcountRanges;
   final String? defaultCountryCode;
 }
@@ -37,12 +43,34 @@ class CompanyDraft {
   const CompanyDraft({
     required this.name,
     required this.countryCode,
+    required this.currency,
     required this.timeZone,
-    required this.headcountRangeId,
+    required this.owner,
+    this.headcountRangeId,
   });
 
   final String name;
   final String countryCode;
+  final String currency;
   final String timeZone;
-  final String headcountRangeId;
+  final OwnerDraft owner;
+  final String? headcountRangeId;
+}
+
+/// Compte du propriétaire, créé en même temps que l'entreprise.
+class OwnerDraft {
+  const OwnerDraft({
+    required this.firstName,
+    required this.lastName,
+    required this.email,
+    required this.password,
+  });
+
+  final String firstName;
+  final String lastName;
+  final String email;
+  final String password;
+
+  @override
+  String toString() => 'OwnerDraft(***)';
 }

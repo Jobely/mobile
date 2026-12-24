@@ -9,5 +9,5 @@ class UnconfiguredSupportRepository implements SupportRepository {
   Future<ContactInfo> loadContactInfo() => notConfigured();
 
   @override
-  Future<void> sendMessage(ContactMessage message) => notConfigured();
+  Future<bool> openMessage(ContactMessage message) => notConfigured();
 }

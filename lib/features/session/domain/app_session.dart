@@ -11,6 +11,7 @@ class AppSession {
     required this.displayName,
     required this.firstName,
     this.roleLabel = '',
+    this.companyId = '',
     this.teamName,
     this.permissions = const <String>{},
     this.billingRestricted = false,
@@ -20,11 +21,15 @@ class AppSession {
   final String displayName;
   final String firstName;
   final String roleLabel;
+  final String companyId;
   final String? teamName;
   final Set<String> permissions;
 
   /// Abonnement en défaut de paiement : accès restreint progressivement.
   final bool billingRestricted;
+
+  /// Change quand l'utilisateur ou l'entreprise change (jamais aux rafraîchissements).
+  String get key => '$companyId/$userId';
 
   bool can(String permission) => permissions.contains(permission);
 
@@ -47,6 +52,7 @@ class AppSession {
         displayName: displayName,
         firstName: firstName,
         roleLabel: roleLabel,
+        companyId: companyId,
         teamName: teamName,
         permissions: permissions ?? this.permissions,
         billingRestricted: billingRestricted ?? this.billingRestricted,

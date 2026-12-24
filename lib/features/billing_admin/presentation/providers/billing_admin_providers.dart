@@ -23,9 +23,12 @@ final FutureProvider<BillingRestriction> billingRestrictionProvider =
     );
 
 class BillingActionsController extends AsyncActionNotifier {
-  Future<bool> cancel() async {
+  Future<bool> setCancelled(bool cancelled) async {
     final bool? ok = await run<bool>(() async {
-      await ref.read(billingAdminRepositoryProvider).cancelSubscription();
+      final BillingAdminRepository repo = ref.read(
+        billingAdminRepositoryProvider,
+      );
+      await (cancelled ? repo.cancelSubscription() : repo.resumeSubscription());
       return true;
     });
     if (ok ?? false) ref.invalidate(subscriptionOverviewProvider);

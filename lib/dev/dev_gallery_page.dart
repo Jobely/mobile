@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,14 +32,14 @@ class DevGalleryPage extends ConsumerWidget {
 
   static Future<void> _startPayment(WidgetRef ref) async {
     await _selectPlan(ref);
-    ref
-        .read(paymentControllerProvider.notifier)
-        .pay(
-          const PaymentRequest(
-            quoteId: 'demo-quote',
-            method: PaymentMethodType.card,
-          ),
-        );
+    final CheckoutQuote quote = await ref
+        .read(subscriptionRepositoryProvider)
+        .prepareCheckout(planId: 'business', cycle: BillingCycle.monthly);
+    unawaited(
+      ref
+          .read(paymentControllerProvider.notifier)
+          .pay(PaymentRequest(quote: quote, method: PaymentMethodType.card)),
+    );
   }
 
   static final List<(String, List<_Screen>)>

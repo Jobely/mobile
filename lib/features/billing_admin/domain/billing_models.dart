@@ -15,21 +15,35 @@ class Invoice {
   final bool paid;
 }
 
+enum SubscriptionStatus { trial, active, grace, inactive }
+
 class SubscriptionOverview {
   const SubscriptionOverview({
     required this.planName,
-    required this.cycle,
-    required this.isActive,
-    required this.nextBillingDate,
+    required this.status,
     required this.seatsUsed,
     required this.invoices,
+    this.cycle,
+    this.nextDate,
+    this.endsAtNextDate = false,
+    this.nextPlanName,
+    this.nextPlanDate,
     this.seatLimit,
   });
 
   final String planName;
-  final BillingCycle cycle;
-  final bool isActive;
-  final DateTime nextBillingDate;
+  final SubscriptionStatus status;
+
+  /// `null` pendant l'essai : rien n'est encore facturé.
+  final BillingCycle? cycle;
+
+  /// Fin de l'essai, prochaine facturation ou, après résiliation, fin d'accès.
+  final DateTime? nextDate;
+
+  /// Résiliation demandée : l'accès s'arrête à [nextDate].
+  final bool endsAtNextDate;
+  final String? nextPlanName;
+  final DateTime? nextPlanDate;
   final int seatsUsed;
   final int? seatLimit;
   final List<Invoice> invoices;
@@ -47,11 +61,13 @@ class CapabilityState {
 /// Restriction progressive après un défaut de paiement : les données ne sont
 /// jamais supprimées.
 class BillingRestriction {
-  const BillingRestriction({
-    required this.graceUntil,
-    required this.capabilities,
-  });
+  const BillingRestriction({required this.capabilities, this.graceUntil});
 
-  final DateTime graceUntil;
+  /// `null` = l'accès est déjà fermé.
+  final DateTime? graceUntil;
   final List<CapabilityState> capabilities;
+
+  bool allows(RestrictedCapability capability) => capabilities.any(
+    (CapabilityState c) => c.capability == capability && c.available,
+  );
 }

@@ -12,5 +12,13 @@ abstract interface class SubscriptionRepository {
     required BillingCycle cycle,
   });
 
+  /// Se termine quand le serveur a confirmé (ou refusé) le paiement.
   Future<PaymentReceipt> pay(PaymentRequest request);
+
+  /// Cesse d'attendre un paiement ; s'il aboutit quand même, le serveur active
+  /// l'abonnement.
+  void stopWaiting();
+
+  /// Enregistre un changement sans paiement (`scheduled` ou `keep`).
+  Future<void> applyChange(CheckoutQuote quote);
 }

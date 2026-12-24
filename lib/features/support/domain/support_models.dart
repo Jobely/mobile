@@ -1,28 +1,18 @@
-class ContactTopic {
-  const ContactTopic({required this.id, required this.label});
-
-  final String id;
-  final String label;
-}
-
 class ContactInfo {
-  const ContactInfo({required this.responseHours, required this.topics});
+  const ContactInfo({required this.email});
 
-  /// Délai de réponse annoncé (configurable côté serveur).
-  final int responseHours;
-  final List<ContactTopic> topics;
+  /// Adresse de l'équipe (configurée côté serveur).
+  final String email;
 }
 
 class ContactMessage {
   const ContactMessage({
-    required this.topicId,
-    required this.name,
-    required this.email,
-    required this.message,
+    required this.to,
+    required this.subject,
+    required this.body,
   });
 
-  final String topicId;
-  final String name;
-  final String email;
-  final String message;
+  final String to;
+  final String subject;
+  final String body;
 }

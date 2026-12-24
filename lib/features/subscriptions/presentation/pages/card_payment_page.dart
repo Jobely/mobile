@@ -50,7 +50,7 @@ class _CardPaymentPageState extends ConsumerState<CardPaymentPage> {
         .read(paymentControllerProvider.notifier)
         .pay(
           PaymentRequest(
-            quoteId: quote.id,
+            quote: quote,
             method: PaymentMethodType.card,
             card: CardInput(
               number: _number.text.replaceAll(' ', ''),

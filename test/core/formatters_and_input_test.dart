@@ -12,6 +12,17 @@ void main() {
     );
   });
 
+  test('francs CFA sans décimales, euros avec leur symbole', () {
+    String format(int minor, String currency) => AppFormatters.money(
+      Money(minorUnits: minor, currency: currency),
+      'fr',
+    ).replaceAll(RegExp(r'\s'), ' ');
+    expect(format(9840, 'XOF'), '9 840 F CFA');
+    expect(format(1500, 'EUR'), '15,00 €');
+    expect(Money.parse('15.00', 'EUR').minorUnits, 1500);
+    expect(Money.parse('9840', 'XOF').minorUnits, 9840);
+  });
+
   test('groupe les chiffres de la carte par 4', () {
     const CardNumberFormatter f = CardNumberFormatter();
     final TextEditingValue out = f.formatEditUpdate(

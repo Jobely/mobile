@@ -1,0 +1,94 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/network/api_client.dart';
+import 'package:jobely/core/network/api_config.dart';
+import 'package:jobely/core/network/token_store.dart';
+import 'package:jobely/features/authentication/data/api_auth_repository.dart';
+import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
+import 'package:jobely/features/billing_admin/data/api_billing_repository.dart';
+import 'package:jobely/features/billing_admin/presentation/providers/billing_admin_providers.dart';
+import 'package:jobely/features/companies/data/api_company_repository.dart';
+import 'package:jobely/features/companies/presentation/providers/company_providers.dart';
+import 'package:jobely/features/legal/data/api_legal_repository.dart';
+import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
+import 'package:jobely/features/profile/data/api_profile_repository.dart';
+import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
+import 'package:jobely/features/subscriptions/data/api_subscription_repository.dart';
+import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
+import 'package:jobely/features/support/data/api_support_repository.dart';
+import 'package:jobely/features/support/presentation/providers/support_providers.dart';
+import 'package:jobely/features/team_invitations/data/api_invitation_repository.dart';
+import 'package:jobely/features/team_invitations/presentation/providers/invitation_providers.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Relie les dépôts à l'API. Les modules absents de l'API gardent leur dépôt
+/// « non configuré » et s'affichent comme « bientôt disponibles ».
+List<Override> apiOverrides() => <Override>[
+  apiClientProvider.overrideWith(
+    (Ref ref) => ApiClient(
+      baseUrl: ApiConfig.baseUrl,
+      tokens: const SecureTokenStore(),
+      onSessionExpired: () => ref.read(sessionProvider.notifier).signOut(),
+      onSubscriptionInactive: () =>
+          ref.read(sessionProvider.notifier).restrictBilling(),
+    ),
+  ),
+  authRepositoryProvider.overrideWith(
+    (Ref ref) => ApiAuthRepository(ref.watch(apiClientProvider)),
+  ),
+  companyRepositoryProvider.overrideWith(
+    (Ref ref) => ApiCompanyRepository(ref.watch(apiClientProvider)),
+  ),
+  subscriptionRepositoryProvider.overrideWith(
+    (Ref ref) => ApiSubscriptionRepository(
+      ref.watch(apiClientProvider),
+      openUrl: _openPaymentPage,
+      onPaid: _closePaymentPage,
+    ),
+  ),
+  billingAdminRepositoryProvider.overrideWith(
+    (Ref ref) => ApiBillingAdminRepository(ref.watch(apiClientProvider)),
+  ),
+  invitationRepositoryProvider.overrideWith(
+    (Ref ref) => ApiInvitationRepository(ref.watch(apiClientProvider)),
+  ),
+  legalRepositoryProvider.overrideWith(
+    (Ref ref) => ApiLegalRepository(ref.watch(apiClientProvider)),
+  ),
+  supportRepositoryProvider.overrideWith(
+    (Ref ref) =>
+        ApiSupportRepository(ref.watch(apiClientProvider), openUrl: _openMail),
+  ),
+  profileRepositoryProvider.overrideWith(
+    (Ref ref) => ApiProfileRepository(ref.watch(apiClientProvider)),
+  ),
+];
+
+/// Navigateur de l'appareil, qui montre l'adresse du prestataire.
+Future<bool> _openPaymentPage(Uri url) async {
+  if (!url.isScheme('https') && !(kDebugMode && url.isScheme('http'))) {
+    return false;
+  }
+  try {
+    return await launchUrl(url, mode: LaunchMode.inAppBrowserView);
+  } on Exception {
+    return false;
+  }
+}
+
+/// Messagerie de l'appareil : l'utilisateur relit et envoie lui-même.
+Future<bool> _openMail(Uri url) async {
+  try {
+    return await launchUrl(url, mode: LaunchMode.externalApplication);
+  } on Exception {
+    return false;
+  }
+}
+
+Future<void> _closePaymentPage() async {
+  if (await supportsCloseForLaunchMode(LaunchMode.inAppBrowserView)) {
+    await closeInAppWebView();
+  }
+}

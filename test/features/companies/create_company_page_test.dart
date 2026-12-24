@@ -7,7 +7,7 @@ import '../../helpers/fakes_lot1.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
-  testWidgets("exige le nom et l'effectif avant de continuer", (
+  testWidgets("exige toutes les informations avant de continuer", (
     WidgetTester tester,
   ) async {
     final FakeCompanyRepository repo = FakeCompanyRepository();
@@ -22,7 +22,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Continuer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ce champ est obligatoire.'), findsNWidgets(2));
+    expect(find.text('Ce champ est obligatoire.'), findsNWidgets(6));
     expect(repo.created, isNull);
   });
 

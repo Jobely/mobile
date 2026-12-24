@@ -4,4 +4,17 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Debug seulement : API locale en http, et liens d'invitation jobely://app/activate#token=…
+         En production : https uniquement et lien https vérifié (App Links). -->
+    <application android:usesCleartextTraffic="true">
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="jobely" android:host="app"/>
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>

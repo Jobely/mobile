@@ -3,16 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/constants/app_permissions.dart';
+import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
+import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_metric_card.dart';
 import 'package:jobely/core/widgets/app_progress_bar.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
+import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
@@ -43,6 +46,11 @@ class HomePage extends ConsumerWidget {
     final l10n = context.l10n;
     final AppSession? session = ref.watch(sessionProvider);
     final AsyncValue<HomeOverview> overview = ref.watch(homeOverviewProvider);
+
+    final Object? error = overview.error;
+    if (error is AppFailure && error.type == AppFailureType.notConfigured) {
+      return _StarterHome(session: session);
+    }
 
     return AppAsyncView<HomeOverview>(
       value: overview,
@@ -133,6 +141,62 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Accueil tant que le serveur ne fournit ni heures ni congés : aucune donnée
+/// inventée, seulement les actions réellement disponibles.
+class _StarterHome extends StatelessWidget {
+  const _StarterHome({required this.session});
+
+  final AppSession? session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final bool canInvite =
+        session?.can(AppPermissions.employeesCreate) ?? false;
+    final bool canBilling =
+        session?.can(AppPermissions.subscriptionsManage) ?? false;
+    final String firstName = session?.firstName ?? '';
+    return AppTabPage(
+      subtitle: session?.teamName,
+      title: l10n.homeGreeting(
+        firstName.isEmpty ? session?.displayName ?? '' : firstName,
+      ),
+      children: <Widget>[
+        if (session?.billingRestricted ?? false)
+          AppBanner(
+            tone: AppTone.warning,
+            message: l10n.failureSubscriptionInactive,
+          )
+        else
+          AppBanner(message: l10n.homeComingSoon),
+        if (canInvite || canBilling) ...<Widget>[
+          AppSpacing.gapXl,
+          AppListCard(
+            children: <Widget>[
+              if (canInvite)
+                AppListRow(
+                  title: l10n.inviteTitle,
+                  leading: const AppIconBadge(
+                    icon: Icons.person_add_alt_1_outlined,
+                  ),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.inviteTeamPath),
+                ),
+              if (canBilling)
+                AppListRow(
+                  title: l10n.subAdminTitle,
+                  leading: const AppIconBadge(icon: Icons.credit_card_outlined),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.subscriptionAdminPath),
+                ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }

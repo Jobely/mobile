@@ -11,6 +11,7 @@ import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_card.dart';
 import 'package:jobely/core/widgets/app_dropdown.dart';
 import 'package:jobely/core/widgets/app_error_state.dart';
+import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_progress_bar.dart';
@@ -20,6 +21,7 @@ import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/team_invitations/domain/invitation_models.dart';
 import 'package:jobely/features/team_invitations/presentation/providers/invitation_providers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Écran 16 · Invitation de l'équipe (étape 3 sur 3).
 class InviteTeamPage extends ConsumerStatefulWidget {
@@ -31,23 +33,74 @@ class InviteTeamPage extends ConsumerStatefulWidget {
 
 class _InviteTeamPageState extends ConsumerState<InviteTeamPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController _firstName = TextEditingController();
+  final TextEditingController _lastName = TextEditingController();
   final TextEditingController _email = TextEditingController();
   String? _roleId;
 
   @override
   void dispose() {
+    _firstName.dispose();
+    _lastName.dispose();
     _email.dispose();
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit({bool asLink = false}) async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final bool ok = await ref
+    final ({String? link})? sent = await ref
         .read(sendInvitationControllerProvider.notifier)
-        .submit(email: _email.text, roleId: _roleId!);
-    if (ok && mounted) _email.clear();
+        .submit(
+          InvitationDraft(
+            firstName: _firstName.text.trim(),
+            lastName: _lastName.text.trim(),
+            email: _email.text.trim(),
+            roleId: _roleId!,
+            asLink: asLink,
+          ),
+        );
+    if (sent == null || !mounted) return;
+    _firstName.clear();
+    _lastName.clear();
+    _email.clear();
+    _formKey.currentState?.reset(); // pas d'erreur sur un formulaire vidé
+    if (sent.link case final String link) await _showLink(link);
   }
+
+  /// Le serveur ne garde pas le lien : il n'est affiché qu'ici, une fois.
+  Future<void> _showLink(String link) => showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (BuildContext dialog) => AlertDialog(
+      title: Text(context.l10n.inviteLinkTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(context.l10n.inviteLinkMessage),
+          AppSpacing.gapMd,
+          SelectableText(link),
+        ],
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(dialog).pop(),
+          child: Text(context.l10n.commonClose),
+        ),
+        FilledButton(
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: link));
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.l10n.inviteLinkCopied)),
+            );
+          },
+          child: Text(context.l10n.inviteLinkCopy),
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -73,9 +126,12 @@ class _InviteTeamPageState extends ConsumerState<InviteTeamPage> {
         );
         final bool loading = send.isLoading;
         final int? limit = data.seatLimit;
+        final bool fromApp = ModalRoute.canPopOf(context) ?? false;
 
         return AppFormPage(
-          header: const AppStepProgress(current: 3, total: 3),
+          // Ouvert depuis l'accueil : ce n'est plus une étape de l'inscription.
+          onBack: fromApp ? () => context.pop() : null,
+          header: fromApp ? null : const AppStepProgress(current: 3, total: 3),
           title: l10n.inviteTitle,
           bottom: Column(
             mainAxisSize: MainAxisSize.min,
@@ -87,10 +143,20 @@ class _InviteTeamPageState extends ConsumerState<InviteTeamPage> {
               ),
               AppSpacing.gapSm,
               AppButton(
-                variant: AppButtonVariant.tertiary,
-                label: l10n.inviteSkip,
-                onPressed: () => context.go(AppRoutes.homePath),
+                variant: AppButtonVariant.secondary,
+                label: l10n.inviteShareLink,
+                onPressed: data.isFull || loading
+                    ? null
+                    : () => _submit(asLink: true),
               ),
+              if (!fromApp) ...<Widget>[
+                AppSpacing.gapSm,
+                AppButton(
+                  variant: AppButtonVariant.tertiary,
+                  label: l10n.inviteSkip,
+                  onPressed: () => context.go(AppRoutes.homePath),
+                ),
+              ],
             ],
           ),
           children: <Widget>[
@@ -143,6 +209,22 @@ class _InviteTeamPageState extends ConsumerState<InviteTeamPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   AppTextField(
+                    label: l10n.firstNameLabel,
+                    controller: _firstName,
+                    enabled: !loading && !data.isFull,
+                    textInputAction: TextInputAction.next,
+                    validator: Validators.required,
+                  ),
+                  AppSpacing.gapLg,
+                  AppTextField(
+                    label: l10n.lastNameLabel,
+                    controller: _lastName,
+                    enabled: !loading && !data.isFull,
+                    textInputAction: TextInputAction.next,
+                    validator: Validators.required,
+                  ),
+                  AppSpacing.gapLg,
+                  AppTextField(
                     label: l10n.inviteEmailLabel,
                     controller: _email,
                     enabled: !loading && !data.isFull,
@@ -155,16 +237,19 @@ class _InviteTeamPageState extends ConsumerState<InviteTeamPage> {
                     onSubmitted: (_) => data.isFull ? null : _submit(),
                   ),
                   AppSpacing.gapLg,
-                  AppDropdown<String>(
-                    label: l10n.inviteRoleLabel,
-                    enabled: !loading && !data.isFull,
-                    value: _roleId,
-                    items: <AppDropdownItem<String>>[
-                      for (final InvitableRole r in data.roles)
-                        AppDropdownItem<String>(value: r.id, label: r.label),
-                    ],
-                    onChanged: (String? id) => setState(() => _roleId = id),
-                  ),
+                  if (data.roles.length > 1)
+                    AppDropdown<String>(
+                      label: l10n.inviteRoleLabel,
+                      enabled: !loading && !data.isFull,
+                      value: _roleId,
+                      items: <AppDropdownItem<String>>[
+                        for (final InvitableRole r in data.roles)
+                          AppDropdownItem<String>(value: r.id, label: r.label),
+                      ],
+                      onChanged: (String? id) => setState(() => _roleId = id),
+                    )
+                  else
+                    AppFootnote(l10n.inviteRoleNote),
                 ],
               ),
             ),

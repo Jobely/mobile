@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/widgets/app_button.dart';
@@ -20,6 +21,12 @@ class PaymentFailedPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final PaymentMethodType? method = ref.watch(paymentMethodSelectionProvider);
+    final bool hosted = ref.read(paymentControllerProvider.notifier).isHosted;
+    final Object? error = ref.watch(paymentControllerProvider).error;
+    // Un refus et une panne ne se disent pas de la même façon.
+    final bool declined =
+        error == null ||
+        error is AppFailure && error.type == AppFailureType.paymentDeclined;
 
     return AppFormPage(
       centerContent: true,
@@ -31,21 +38,23 @@ class PaymentFailedPage extends ConsumerWidget {
             onPressed: () {
               ref.read(paymentControllerProvider.notifier).reset();
               context.go(
-                method == PaymentMethodType.card
+                method == PaymentMethodType.card && !hosted
                     ? AppRoutes.cardPaymentPath
                     : AppRoutes.paymentMethodPath,
               );
             },
           ),
-          AppSpacing.gapSm,
-          AppButton(
-            variant: AppButtonVariant.secondary,
-            label: l10n.paymentChooseOther,
-            onPressed: () {
-              ref.read(paymentControllerProvider.notifier).reset();
-              context.go(AppRoutes.paymentMethodPath);
-            },
-          ),
+          if (!hosted) ...<Widget>[
+            AppSpacing.gapSm,
+            AppButton(
+              variant: AppButtonVariant.secondary,
+              label: l10n.paymentChooseOther,
+              onPressed: () {
+                ref.read(paymentControllerProvider.notifier).reset();
+                context.go(AppRoutes.paymentMethodPath);
+              },
+            ),
+          ],
           AppSpacing.gapSm,
           const StartTrialButton(),
         ],
@@ -55,7 +64,9 @@ class PaymentFailedPage extends ConsumerWidget {
           icon: Icons.close_rounded,
           tone: AppTone.error,
           title: l10n.paymentFailedTitle,
-          message: l10n.paymentFailedMessage,
+          message: declined
+              ? l10n.paymentFailedMessage
+              : errorMessage(error, l10n),
         ),
       ],
     );

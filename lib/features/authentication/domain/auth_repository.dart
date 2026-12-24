@@ -26,14 +26,30 @@ abstract interface class AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
+    String? privacyPolicyVersion,
   });
 
   Future<void> signOut();
+
+  /// Session conservée sur l'appareil, relue auprès du serveur (droits et
+  /// abonnement à jour). `null` = personne n'est connecté.
+  Future<AppSession?> restoreSession();
 }
 
 class InvitationPreview {
-  const InvitationPreview({required this.companyName, required this.email});
+  const InvitationPreview({
+    required this.companyName,
+    required this.email,
+    this.accountExists = false,
+    this.privacyPolicyVersion,
+  });
 
   final String companyName;
   final String email;
+
+  /// L'invité a déjà un compte Jobely : son mot de passe actuel est demandé.
+  final bool accountExists;
+
+  /// Version de la politique que l'invité déclare avoir lue, à renvoyer.
+  final String? privacyPolicyVersion;
 }
