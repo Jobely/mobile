@@ -45,6 +45,16 @@
   "emailVerifiedDone": "Email address confirmed.",
   "emailChangeTitle": "Correct the address",
   "emailChangeMessage": "A code will be sent to the new address. It replaces the old one once the code is entered.",
+  "emailChangePageTitle": "Change email address",
+  "emailChangePageMessage": "Your current address is {email}. A code will be sent to the new one, which replaces it once the code is entered. You will then sign in with the new address.",
+  "@emailChangePageMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailNewLabel": "New email address",
   "emailUnverifiedNotice": "Confirm your address {email}: it lets you recover your account if you forget your password.",
   "@emailUnverifiedNotice": {
     "placeholders": {
@@ -550,6 +560,8 @@
   "profileTwoFactor": "Two-step verification",
   "profileBiometric": "Biometric unlock",
   "profileDevices": "Connected devices",
+  "profileEmail": "Email address",
+  "profileEmailToConfirm": "To confirm",
   "profileChangePassword": "Change password",
   "profileMyData": "My data",
   "profileExportData": "Export my data",

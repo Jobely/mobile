@@ -63,6 +63,9 @@ abstract final class AppRoutes {
   static const String verifyEmailPath = '/email/verify';
   static const String verifyEmailName = 'verifyEmail';
 
+  static const String changeEmailPath = '/email/change';
+  static const String changeEmailName = 'changeEmail';
+
   static const String privacyPath = '/privacy';
   static const String privacyName = 'privacy';
 

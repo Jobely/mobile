@@ -281,6 +281,24 @@ abstract class AppLocalizations {
   /// **'Un code sera envoyé à la nouvelle adresse. Elle remplacera l\'ancienne une fois le code saisi.'**
   String get emailChangeMessage;
 
+  /// No description provided for @emailChangePageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer d\'adresse e-mail'**
+  String get emailChangePageTitle;
+
+  /// No description provided for @emailChangePageMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre adresse actuelle est {email}. Un code sera envoyé à la nouvelle, qui la remplacera une fois le code saisi. Vous vous connecterez alors avec la nouvelle adresse.'**
+  String emailChangePageMessage(String email);
+
+  /// No description provided for @emailNewLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle adresse e-mail'**
+  String get emailNewLabel;
+
   /// No description provided for @emailUnverifiedNotice.
   ///
   /// In fr, this message translates to:
@@ -1744,6 +1762,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Appareils connectés'**
   String get profileDevices;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get profileEmail;
+
+  /// No description provided for @profileEmailToConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'À confirmer'**
+  String get profileEmailToConfirm;
 
   /// No description provided for @profileChangePassword.
   ///

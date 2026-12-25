@@ -16,6 +16,8 @@ import 'package:jobely/core/widgets/app_toggle_row.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/profile/presentation/widgets/sign_out_button.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 
 /// Écran 29 · Profil et sécurité.
 class ProfilePage extends ConsumerWidget {
@@ -40,6 +42,7 @@ class ProfilePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final AppSession? session = ref.watch(sessionProvider);
     final AsyncValue<ProfileOverview> profile = ref.watch(profileProvider);
     final bool busy = ref.watch(securitySettingsControllerProvider).isLoading;
 
@@ -118,6 +121,20 @@ class ProfilePage extends ConsumerWidget {
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.notificationSettingsPath),
               ),
+              if (session != null)
+                AppListRow(
+                  title: l10n.profileEmail,
+                  subtitle: session.email,
+                  trailing: session.emailVerified
+                      ? null
+                      : Text(l10n.profileEmailToConfirm),
+                  showChevron: true,
+                  onTap: () => context.push(
+                    session.emailVerified
+                        ? AppRoutes.changeEmailPath
+                        : AppRoutes.verifyEmailPath,
+                  ),
+                ),
               AppListRow(
                 title: l10n.profileChangePassword,
                 showChevron: true,

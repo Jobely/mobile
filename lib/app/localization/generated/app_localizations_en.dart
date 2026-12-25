@@ -118,6 +118,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'A code will be sent to the new address. It replaces the old one once the code is entered.';
 
   @override
+  String get emailChangePageTitle => 'Change email address';
+
+  @override
+  String emailChangePageMessage(String email) {
+    return 'Your current address is $email. A code will be sent to the new one, which replaces it once the code is entered. You will then sign in with the new address.';
+  }
+
+  @override
+  String get emailNewLabel => 'New email address';
+
+  @override
   String emailUnverifiedNotice(String email) {
     return 'Confirm your address $email: it lets you recover your account if you forget your password.';
   }
@@ -963,6 +974,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDevices => 'Connected devices';
+
+  @override
+  String get profileEmail => 'Email address';
+
+  @override
+  String get profileEmailToConfirm => 'To confirm';
 
   @override
   String get profileChangePassword => 'Change password';

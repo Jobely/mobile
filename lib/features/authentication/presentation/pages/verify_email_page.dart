@@ -17,8 +17,9 @@ import 'package:jobely/features/authentication/presentation/widgets/confirm_pass
 import 'package:jobely/features/authentication/presentation/widgets/new_email_dialog.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 
-/// Vérification de l'adresse du compte. Étape facultative de l'inscription
-/// (« Plus tard »), ou ouverte depuis un rappel. Un code part à l'ouverture,
+/// Saisie du code qui vérifie l'adresse du compte. Étape facultative de
+/// l'inscription (« Plus tard »), ou ouverte depuis un rappel, le profil ou un
+/// changement d'adresse. Un code part à l'ouverture,
 /// sauf s'il en existe un récent.
 class VerifyEmailPage extends ConsumerStatefulWidget {
   const VerifyEmailPage({super.key});
@@ -62,7 +63,9 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
       return true;
     }
     final Object? error = ref.read(sendEmailCodeControllerProvider).error;
-    if (error is AppFailure &&
+    final bool waiting = ref.read(sessionProvider)?.emailVerified == false;
+    if (waiting &&
+        error is AppFailure &&
         error.type == AppFailureType.emailAlreadyVerified) {
       // Fait depuis un autre appareil.
       ref.read(sessionProvider.notifier).emailVerified();

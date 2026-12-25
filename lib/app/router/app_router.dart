@@ -14,6 +14,7 @@ import 'package:jobely/features/attendance/presentation/pages/hours_history_page
 import 'package:jobely/features/attendance/presentation/pages/month_closing_page.dart';
 import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
+import 'package:jobely/features/authentication/presentation/pages/change_email_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/change_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/forgot_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/login_page.dart';
@@ -128,6 +129,7 @@ const List<String> _protectedPrefixes = <String>[
   AppRoutes.restrictedPath,
   AppRoutes.changePasswordPath,
   AppRoutes.verifyEmailPath,
+  AppRoutes.changeEmailPath,
 ];
 
 bool _isProtected(String location) {
@@ -280,6 +282,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.verifyEmailPath,
         name: AppRoutes.verifyEmailName,
         builder: (BuildContext c, GoRouterState s) => const VerifyEmailPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.changeEmailPath,
+        name: AppRoutes.changeEmailName,
+        builder: (BuildContext c, GoRouterState s) => const ChangeEmailPage(),
       ),
       GoRoute(
         path: AppRoutes.privacyPath,
