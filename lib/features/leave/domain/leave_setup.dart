@@ -22,12 +22,16 @@ class LeaveBalance {
     required this.typeId,
     required this.name,
     required this.days,
+    this.pendingDays = 0,
     this.daysPerMonth,
   });
 
   final String typeId;
   final String name;
   final double days;
+
+  /// Réservés par les demandes en attente, pas encore retirés de [days].
+  final double pendingDays;
   final double? daysPerMonth;
 }
 

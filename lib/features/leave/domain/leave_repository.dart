@@ -25,21 +25,30 @@ abstract interface class LeaveRepository {
 
   Future<void> removeHoliday(String id);
 
-  Future<LeaveOverview> loadOverview();
-
   Future<List<LeaveType>> loadTypes();
 
   Future<LeavePreview> preview(LeaveRequestDraft draft);
 
-  Future<void> submit(LeaveRequestDraft draft);
+  Future<void> submit(LeaveRequestDraft draft, {String? comment});
 
-  /// Demandes en attente pour le valideur connecté.
-  Future<List<LeaveApproval>> loadApprovals();
+  /// Demandes d'un collaborateur ; sans [employeeId], celles de l'utilisateur.
+  Future<List<LeaveRequest>> loadRequests({String? employeeId});
 
-  /// Un refus exige une justification visible par le collaborateur.
-  Future<void> decide({
-    required String requestId,
-    required bool approve,
-    String? reason,
-  });
+  Future<LeaveDetails> loadRequest(String id);
+
+  /// Demandes que l'utilisateur peut accorder ou refuser.
+  Future<List<LeaveRequest>> loadToDecide();
+
+  Future<int> countToDecide();
+
+  /// Absences accordées des collaborateurs encadrés, bornes incluses.
+  Future<List<LeaveRequest>> loadAbsences(DateTime from, DateTime to);
+
+  Future<void> approve(String id);
+
+  /// Le motif est lu par le collaborateur.
+  Future<void> reject(String id, {required String reason});
+
+  /// Retirer une demande en attente, ou annuler une absence (motif exigé).
+  Future<void> cancel(String id, {String? reason});
 }

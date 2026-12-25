@@ -1,11 +1,10 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/network/api_client.dart';
-import 'package:jobely/features/leave/data/unconfigured_leave_repository.dart';
+import 'package:jobely/features/leave/domain/leave_models.dart';
+import 'package:jobely/features/leave/domain/leave_repository.dart';
 import 'package:jobely/features/leave/domain/leave_setup.dart';
 
-/// Organisation des congés et soldes. Les demandes ne sont pas encore servies
-/// par l'API : elles gardent le comportement « non configuré ».
-class ApiLeaveRepository extends UnconfiguredLeaveRepository {
+class ApiLeaveRepository implements LeaveRepository {
   const ApiLeaveRepository(this._api);
 
   final ApiClient _api;
@@ -84,6 +83,185 @@ class ApiLeaveRepository extends UnconfiguredLeaveRepository {
   @override
   Future<void> removeHoliday(String id) => _api.delete('/leave/holidays/$id');
 
+  @override
+  Future<List<LeaveType>> loadTypes() async => <LeaveType>[
+    for (final JsonMap t in _items(await _api.get('/leave/types')))
+      LeaveType(
+        id: t['id'] as String,
+        label: t['name'] as String,
+        needsApproval: t['needsApproval'] as bool,
+      ),
+  ];
+
+  @override
+  Future<LeavePreview> preview(LeaveRequestDraft draft) async {
+    final JsonMap json = await _api.post(
+      '/leave/requests/preview',
+      _draft(draft),
+    );
+    final JsonMap? balance = json['balance'] as JsonMap?;
+    return LeavePreview(
+      days: _days(json['days']),
+      immediate: json['immediate'] as bool,
+      balanceDays: balance == null ? null : _days(balance['current']),
+      balanceAfterDays: balance == null ? null : _days(balance['after']),
+      issues: <LeaveIssue>[
+        for (final JsonMap i in _items(json, 'issues'))
+          LeaveIssue(switch (i['code']) {
+            'no_counted_day' => LeaveIssueType.noCountedDay,
+            'too_old' => LeaveIssueType.tooOld,
+            'overlap' => LeaveIssueType.overlap,
+            'balance_insufficient' => LeaveIssueType.balanceInsufficient,
+            'hours_declared' => LeaveIssueType.hoursDeclared,
+            _ => throw const AppFailure(AppFailureType.unknown),
+          }, blocking: i['blocking'] as bool),
+      ],
+    );
+  }
+
+  @override
+  Future<void> submit(LeaveRequestDraft draft, {String? comment}) =>
+      _api.post('/leave/requests', <String, dynamic>{
+        ..._draft(draft),
+        if (comment != null) 'comment': comment,
+      });
+
+  @override
+  Future<List<LeaveRequest>> loadRequests({String? employeeId}) async =>
+      _requests(
+        await _api.get(
+          '/leave/requests',
+          query: employeeId == null
+              ? null
+              : <String, String>{'employeeId': employeeId},
+        ),
+      );
+
+  @override
+  Future<LeaveDetails> loadRequest(String id) async {
+    final JsonMap json = await _api.get('/leave/requests/$id');
+    return LeaveDetails(
+      request: _request(json),
+      history: <LeaveEvent>[
+        for (final JsonMap e in _items(json, 'history'))
+          LeaveEvent(
+            type: switch (e['type']) {
+              'submitted' => LeaveEventType.submitted,
+              'declared' => LeaveEventType.declared,
+              'recorded' => LeaveEventType.recorded,
+              'approved' => LeaveEventType.approved,
+              'rejected' => LeaveEventType.rejected,
+              'withdrawn' => LeaveEventType.withdrawn,
+              'canceled' => LeaveEventType.cancelled,
+              _ => throw const AppFailure(AppFailureType.unknown),
+            },
+            at: DateTime.parse(e['at'] as String).toLocal(),
+            by: e['by'] as String?,
+            comment: e['comment'] as String?,
+          ),
+      ],
+    );
+  }
+
+  @override
+  Future<List<LeaveRequest>> loadToDecide() async =>
+      _requests(await _api.get('/leave/requests/review'));
+
+  @override
+  Future<int> countToDecide() async =>
+      (await _api.get('/leave/todo'))['toReview'] as int;
+
+  @override
+  Future<List<LeaveRequest>> loadAbsences(DateTime from, DateTime to) async =>
+      _requests(
+        await _api.get(
+          '/leave/absences',
+          query: <String, String>{'from': _day(from), 'to': _day(to)},
+        ),
+      );
+
+  @override
+  Future<void> approve(String id) =>
+      _api.post('/leave/requests/$id/approve', const <String, dynamic>{});
+
+  @override
+  Future<void> reject(String id, {required String reason}) => _api.post(
+    '/leave/requests/$id/reject',
+    <String, dynamic>{'reason': reason},
+  );
+
+  @override
+  Future<void> cancel(String id, {String? reason}) => _api.post(
+    '/leave/requests/$id/cancel',
+    <String, dynamic>{if (reason != null) 'reason': reason},
+  );
+
+  static JsonMap _draft(LeaveRequestDraft d) => <String, dynamic>{
+    'typeId': d.typeId,
+    'start': _day(d.start),
+    'end': _day(d.end),
+    'startHalf': d.startHalf,
+    'endHalf': d.endHalf,
+    if (d.employeeId != null) 'employeeId': d.employeeId,
+  };
+
+  static Iterable<JsonMap> _items(JsonMap json, [String key = 'items']) =>
+      (json[key] as List<dynamic>).cast();
+
+  static double _days(Object? v) => (v! as num).toDouble();
+
+  static String _name(JsonMap e) => '${e['firstName']} ${e['lastName']}';
+
+  static List<LeaveRequest> _requests(JsonMap json) => <LeaveRequest>[
+    for (final JsonMap r in _items(json)) _request(r),
+  ];
+
+  static LeaveRequest _request(JsonMap r) {
+    final JsonMap employee = r['employee'] as JsonMap;
+    final JsonMap? advice = r['advice'] as JsonMap?;
+    return LeaveRequest(
+      id: r['id'] as String,
+      employeeId: employee['id'] as String,
+      employeeName: _name(employee),
+      typeLabel: r['typeName'] as String?,
+      start: DateTime.parse(r['start'] as String),
+      startHalf: r['startHalf'] as bool,
+      end: DateTime.parse(r['end'] as String),
+      endHalf: r['endHalf'] as bool,
+      days: _days(r['days']),
+      status: switch (r['status']) {
+        'pending' => LeaveStatus.pending,
+        'approved' => LeaveStatus.approved,
+        'rejected' => LeaveStatus.rejected,
+        'canceled' => LeaveStatus.cancelled,
+        'withdrawn' => LeaveStatus.withdrawn,
+        _ => throw const AppFailure(AppFailureType.unknown),
+      },
+      declared: r['declared'] as bool,
+      comment: r['comment'] as String?,
+      own: r['own'] as bool,
+      canDecide: r['canDecide'] as bool,
+      canWithdraw: r['canWithdraw'] as bool,
+      canCancel: r['canCancel'] as bool,
+      advice: advice == null
+          ? null
+          : LeaveAdvice(
+              balanceInsufficient: advice['balanceInsufficient'] as bool,
+              hoursDeclared: advice['hoursDeclared'] as bool,
+              absentCount: advice['absentCount'] as int,
+              absent: <TeamAbsence>[
+                for (final JsonMap a in _items(advice, 'absent'))
+                  TeamAbsence(
+                    name: _name(a),
+                    start: DateTime.parse(a['start'] as String),
+                    end: DateTime.parse(a['end'] as String),
+                    pending: a['pending'] as bool,
+                  ),
+              ],
+            ),
+    );
+  }
+
   static JsonMap _rules(LeaveTypeRules t) => <String, dynamic>{
     'name': t.name,
     'isPaid': t.isPaid,
@@ -124,6 +302,7 @@ class ApiLeaveRepository extends UnconfiguredLeaveRepository {
           typeId: b['typeId'] as String,
           name: b['name'] as String,
           days: (b['days'] as num).toDouble(),
+          pendingDays: (b['pendingDays'] as num).toDouble(),
           daysPerMonth: (b['daysPerMonth'] as num?)?.toDouble(),
         ),
     ],

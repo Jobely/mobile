@@ -21,6 +21,7 @@ import 'package:jobely/features/attendance/presentation/providers/attendance_pro
 import 'package:jobely/features/billing_admin/presentation/widgets/renewal_notice.dart';
 import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
+import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
@@ -169,6 +170,9 @@ class _StarterHome extends StatelessWidget {
     final bool canDeclare =
         !(session?.billingRestricted ?? false) &&
         (session?.can(AppPermissions.attendanceSubmit) ?? false);
+    final bool canLeave =
+        !(session?.billingRestricted ?? false) &&
+        (session?.can(AppPermissions.leaveRequest) ?? false);
     final String firstName = session?.firstName ?? '';
     return AppTabPage(
       subtitle: session?.teamName,
@@ -184,8 +188,8 @@ class _StarterHome extends StatelessWidget {
           )
         else
           AppBanner(message: l10n.homeComingSoon),
-        if (!(session?.billingRestricted ?? false)) const _HoursTodo(),
-        if (canDeclare || canInvite || canBilling) ...<Widget>[
+        if (!(session?.billingRestricted ?? false)) const _Todo(),
+        if (canDeclare || canLeave || canInvite || canBilling) ...<Widget>[
           AppSpacing.gapXl,
           AppListCard(
             children: <Widget>[
@@ -203,6 +207,15 @@ class _StarterHome extends StatelessWidget {
                   onTap: () => context.go(AppRoutes.hoursPath),
                 ),
               ],
+              if (canLeave)
+                AppListRow(
+                  title: l10n.leaveTitle,
+                  leading: const AppIconBadge(
+                    icon: Icons.beach_access_outlined,
+                  ),
+                  showChevron: true,
+                  onTap: () => context.go(AppRoutes.leavePath),
+                ),
               if (canInvite)
                 AppListRow(
                   title: l10n.inviteTitle,
@@ -227,44 +240,54 @@ class _StarterHome extends StatelessWidget {
   }
 }
 
-/// Heures renvoyées à corriger et heures d'équipe à contrôler.
-class _HoursTodo extends ConsumerWidget {
-  const _HoursTodo();
+/// Heures renvoyées à corriger, heures d'équipe à contrôler, congés à décider.
+class _Todo extends ConsumerWidget {
+  const _Todo();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.can(AppPermissions.attendanceView)) return const SizedBox.shrink();
-    // En cas d'échec, l'accueil reste utilisable : les écrans dédiés diront pourquoi.
-    final HoursTodo? todo = ref.watch(hoursTodoProvider).value;
-    if (todo == null || (todo.toReview == 0 && todo.toAnswer.isEmpty)) {
-      return const SizedBox.shrink();
-    }
     final l10n = context.l10n;
+    // En cas d'échec, l'accueil reste utilisable : les écrans dédiés diront pourquoi.
+    final HoursTodo? hours = ref.can(AppPermissions.attendanceView)
+        ? ref.watch(hoursTodoProvider).value
+        : null;
+    final int leaves = ref.can(AppPermissions.leaveReview)
+        ? ref.watch(leaveTodoProvider).value ?? 0
+        : 0;
+    final List<Widget> rows = <Widget>[
+      if (hours != null) ...<Widget>[
+        for (final ({DateTime date, String id}) e in hours.toAnswer)
+          AppListRow(
+            title: l10n.homeHoursToAnswer,
+            subtitle: context.formatWeekdayDayMonth(e.date),
+            leading: const AppIconBadge(icon: Icons.reply_rounded),
+            showChevron: true,
+            onTap: () => context.push(AppRoutes.hoursEntryLocation(e.id)),
+          ),
+        if (hours.toReview > 0)
+          AppListRow(
+            title: l10n.teamPendingCount(hours.toReview),
+            leading: const AppIconBadge(icon: Icons.fact_check_outlined),
+            showChevron: true,
+            onTap: () => context.go(AppRoutes.teamPath),
+          ),
+      ],
+      if (leaves > 0)
+        AppListRow(
+          title: l10n.homeLeaveToDecide(leaves),
+          leading: const AppIconBadge(icon: Icons.beach_access_outlined),
+          showChevron: true,
+          onTap: () => context.go(AppRoutes.teamLeavePath),
+        ),
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           AppSectionHeader(title: l10n.homeTodoTitle),
-          AppListCard(
-            children: <Widget>[
-              for (final ({DateTime date, String id}) e in todo.toAnswer)
-                AppListRow(
-                  title: l10n.homeHoursToAnswer,
-                  subtitle: context.formatWeekdayDayMonth(e.date),
-                  leading: const AppIconBadge(icon: Icons.reply_rounded),
-                  showChevron: true,
-                  onTap: () => context.push(AppRoutes.hoursEntryLocation(e.id)),
-                ),
-              if (todo.toReview > 0)
-                AppListRow(
-                  title: l10n.teamPendingCount(todo.toReview),
-                  leading: const AppIconBadge(icon: Icons.fact_check_outlined),
-                  showChevron: true,
-                  onTap: () => context.go(AppRoutes.teamPath),
-                ),
-            ],
-          ),
+          AppListCard(children: rows),
         ],
       ),
     );

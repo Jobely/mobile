@@ -61,6 +61,7 @@ class _Server {
         'typeId': 'paid',
         'name': 'Congé payé',
         'days': balance,
+        'pendingDays': 3,
         'daysPerMonth': 2.5,
       },
     ],
@@ -96,6 +97,19 @@ class _Server {
     }
     if (path == '/leave/balances') {
       return (200, _account(r.url.queryParameters['employeeId'] ?? 'me'));
+    }
+    if (path == '/leave/requests') {
+      return (200, <String, dynamic>{'items': <JsonMap>[]});
+    }
+    if (path == '/employees/m1') {
+      return (
+        200,
+        <String, dynamic>{
+          'id': 'm1',
+          'firstName': 'Kossi',
+          'lastName': 'Mensah',
+        },
+      );
     }
     if (path.startsWith('/leave/holidays')) {
       if (r.method == 'POST') {
@@ -173,13 +187,15 @@ void main() {
       },
     );
     expect(find.text('−1,5 jour'), findsOneWidget);
-    expect(find.text('2,5 jours par mois'), findsOneWidget);
+    expect(
+      find.text("3 jours en attente d'accord · 2,5 jours par mois"),
+      findsOneWidget,
+    );
     expect(find.text('+2,5 jours'), findsOneWidget);
     expect(find.text('−4 jours'), findsOneWidget);
     expect(find.textContaining('Solde de départ'), findsOneWidget);
     expect(find.textContaining('Amina Koffi'), findsOneWidget);
-    // Les demandes n'existent pas encore côté serveur : pas de bouton trompeur.
-    expect(find.text('Demander un congé'), findsNothing);
+    expect(find.text('Nouvelle absence'), findsOneWidget);
     expect(find.text('Corriger le solde'), findsNothing);
   });
 

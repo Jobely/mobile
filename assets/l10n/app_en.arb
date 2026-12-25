@@ -462,20 +462,19 @@
   "summaryAmountDuration": "Duration",
   "disputeManagerDefault": "your manager",
   "leaveTitle": "My leave",
-  "leaveMyRequests": "My requests",
-  "leaveNoRequests": "No requests yet.",
+  "leaveMyRequests": "My absences",
+  "leaveNoRequests": "No absence yet.",
   "leaveTeamAbsences": "Team absences",
   "leaveStatusPending": "Pending",
   "leaveStatusApproved": "Approved",
-  "leaveStatusRejected": "Rejected",
+  "leaveStatusRejected": "Refused",
   "leaveStatusCancelled": "Cancelled",
-  "leaveRequestTitle": "Request leave",
-  "leaveType": "Leave type",
+  "leaveRequestTitle": "New absence",
+  "leaveType": "Absence type",
   "leaveFrom": "From",
   "leaveTo": "To",
   "leavePreviewDays": "Days counted",
   "leavePreviewBalanceAfter": "Balance after request",
-  "leaveApprovalChain": "Approval chain",
   "leaveRequestSubmit": "Send request",
   "teamLeaveTitle": "Team leave",
   "teamLeavePending": "{count, plural, =0{No pending requests} one{1 pending request} other{{count} pending requests}}",
@@ -486,8 +485,6 @@
       }
     }
   },
-  "teamLeaveEmptyTitle": "Nothing to review",
-  "teamLeaveEmptyMessage": "New leave requests will appear here.",
   "leaveApprove": "Approve",
   "leaveRefuse": "Refuse",
   "leaveRefuseTitle": "Refuse the request",
@@ -706,7 +703,7 @@
   "inviteLinkMessage": "This link is shown only once. Send it only to the invited person.",
   "inviteLinkCopy": "Copy link",
   "inviteLinkCopied": "Link copied",
-  "homeComingSoon": "Leave and payroll are coming in a future version.",
+  "homeComingSoon": "Payroll is coming in a future version.",
   "contactOpenMail": "Open my mail app",
   "contactTopicPlans": "Plans",
   "contactTopicSupport": "Support",
@@ -957,5 +954,78 @@
   "validationDaysInvalid": "Enter a valid number of days, for example 2.5.",
   "failureLeaveOwnBalance": "Your balance must be adjusted by someone else.",
   "failureLeaveTypeNameTaken": "An absence type already has this name.",
-  "failureHolidayExists": "A public holiday is already recorded on this date."
+  "failureHolidayExists": "A public holiday is already recorded on this date.",
+  "leaveMorning": "morning",
+  "leaveAfternoon": "afternoon",
+  "leaveFullDay": "Full day",
+  "leaveTypeHidden": "Absence",
+  "leaveTypeHiddenHint": "The type of this absence is confidential.",
+  "leaveFromAfternoon": "from the afternoon",
+  "leaveUntilNoon": "until noon",
+  "leaveStartsAfternoon": "Starts in the afternoon",
+  "leaveEndsNoon": "Ends at noon",
+  "leaveComment": "Message (optional)",
+  "leaveCommentHint": "Read by your manager, HR and the owner. Please leave out any medical detail.",
+  "leaveCommentForOther": "Reason (visible to the employee)",
+  "leaveRecordSubmit": "Record the absence",
+  "leaveImmediate": "This absence will be recorded right away, with no approval to wait for.",
+  "leaveWaits": "Your manager, HR or the owner will decide.",
+  "leaveIssueNoDay": "No day is counted on these dates (public holidays or uncounted days).",
+  "leaveIssueTooOld": "These dates are too old for this absence type. Ask HR or the owner.",
+  "leaveIssueOverlap": "An absence already exists on these dates.",
+  "leaveIssueBalance": "The balance does not cover the whole absence.",
+  "leaveIssueBalanceBlocked": "The balance is too low for this absence type. Another type may be possible, such as unpaid leave.",
+  "leaveIssueHours": "Hours are already declared in this period.",
+  "leaveAdviceAbsent": "{count, plural, one{1 colleague absent or asking for these dates:} other{{count} colleagues absent or asking for these dates:}}",
+  "@leaveAdviceAbsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveAdvicePending": "request pending",
+  "leaveAdviceMore": "{count, plural, one{and 1 other} other{and {count} others}}",
+  "@leaveAdviceMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveStatusDeclared": "Declared",
+  "leaveStatusWithdrawn": "Withdrawn",
+  "leaveWithdraw": "Withdraw my request",
+  "leaveCancel": "Cancel this absence",
+  "leaveCancelReason": "Reason (kept in the history)",
+  "leaveCancelAsk": "To cancel an approved absence, ask your manager.",
+  "leaveEventSubmitted": "Request sent",
+  "leaveEventDeclared": "Absence declared",
+  "leaveEventRecorded": "Absence recorded",
+  "leaveEventApproved": "Request approved",
+  "leaveEventRejected": "Request refused",
+  "leaveEventWithdrawn": "Request withdrawn",
+  "leaveEventCancelled": "Absence cancelled",
+  "leaveNoAbsence": "No absence in the next 30 days.",
+  "leavePendingDays": "{days} awaiting approval",
+  "@leavePendingDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "memberLeaveTitle": "Leave and absences",
+  "memberLeaveRecord": "Record an absence",
+  "memberLeaveEmpty": "No absence recorded.",
+  "homeLeaveToDecide": "{count, plural, one{1 leave request to review} other{{count} leave requests to review}}",
+  "@homeLeaveToDecide": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureLeaveNotActionable": "This request has just been handled or can no longer be cancelled.",
+  "failureLeaveOwnRequest": "Your request must be handled by someone else."
 }

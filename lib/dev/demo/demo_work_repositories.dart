@@ -381,127 +381,195 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
       simulate(() => _holidays.removeWhere((Holiday h) => h.id == id));
 
   late final List<LeaveRequest> _requests = <LeaveRequest>[
-    LeaveRequest(
-      id: 'l1',
-      typeLabel: 'Congé payé',
-      start: DemoBase.today.add(const Duration(days: 30)),
-      end: DemoBase.today.add(const Duration(days: 34)),
-      days: 5,
-      status: LeaveStatus.pending,
+    _request('l1', 'm1', 'Amina Koffi', 30, 34, LeaveStatus.pending, own: true),
+    _request(
+      'l2',
+      'm1',
+      'Amina Koffi',
+      -60,
+      -58,
+      LeaveStatus.approved,
+      own: true,
     ),
-    LeaveRequest(
-      id: 'l2',
-      typeLabel: 'Congé payé',
-      start: DemoBase.today.subtract(const Duration(days: 60)),
-      end: DemoBase.today.subtract(const Duration(days: 58)),
-      days: 3,
-      status: LeaveStatus.approved,
+    _request(
+      'l3',
+      'm1',
+      'Amina Koffi',
+      -120,
+      -120,
+      LeaveStatus.rejected,
+      own: true,
     ),
-    LeaveRequest(
-      id: 'l3',
-      typeLabel: 'Congé sans solde',
-      start: DemoBase.today.subtract(const Duration(days: 120)),
-      end: DemoBase.today.subtract(const Duration(days: 120)),
-      days: 1,
-      status: LeaveStatus.rejected,
+    _request(
+      'a1',
+      'm2',
+      'Sara Mensah',
+      14,
+      18,
+      LeaveStatus.pending,
+      advice: LeaveAdvice(
+        absentCount: 1,
+        absent: <TeamAbsence>[
+          TeamAbsence(name: 'Kossi Adjei', start: _day(16), end: _day(17)),
+        ],
+      ),
+    ),
+    _request(
+      'a2',
+      'm3',
+      'Paul Adjei',
+      40,
+      41,
+      LeaveStatus.pending,
+      advice: const LeaveAdvice(),
     ),
   ];
 
-  late final List<LeaveApproval> _approvals = <LeaveApproval>[
-    LeaveApproval(
-      id: 'a1',
-      employeeName: 'Sara Mensah',
-      start: DemoBase.today.add(const Duration(days: 14)),
-      end: DemoBase.today.add(const Duration(days: 18)),
-      days: 5,
-      conflictNote:
-          'Amina K. est déjà absente sur une partie de cette période.',
-    ),
-    LeaveApproval(
-      id: 'a2',
-      employeeName: 'Paul Adjei',
-      start: DemoBase.today.add(const Duration(days: 40)),
-      end: DemoBase.today.add(const Duration(days: 41)),
-      days: 2,
-    ),
-  ];
+  static DateTime _day(int offset) =>
+      DemoBase.today.add(Duration(days: offset));
 
-  @override
-  Future<LeaveOverview> loadOverview() => simulate(
-    () => LeaveOverview(
-      requests: settings.emptyData
-          ? const <LeaveRequest>[]
-          : List<LeaveRequest>.of(_requests),
-      teamAbsences: <TeamAbsence>[
-        TeamAbsence(
-          name: 'Sara Mensah',
-          start: DemoBase.today.add(const Duration(days: 3)),
-          end: DemoBase.today.add(const Duration(days: 5)),
-        ),
-      ],
-    ),
+  static LeaveRequest _request(
+    String id,
+    String employeeId,
+    String name,
+    int start,
+    int end,
+    LeaveStatus status, {
+    String type = 'Congé payé',
+    bool own = false,
+    LeaveAdvice? advice,
+  }) => LeaveRequest(
+    id: id,
+    employeeId: employeeId,
+    employeeName: name,
+    typeLabel: type,
+    start: _day(start),
+    end: _day(end),
+    days: end - start + 1,
+    status: status,
+    own: own,
+    canDecide: !own && status == LeaveStatus.pending,
+    canWithdraw: own && status == LeaveStatus.pending,
+    canCancel: !own && status == LeaveStatus.approved,
+    advice: advice,
   );
+
+  void _setStatus(String id, LeaveStatus status) {
+    final int i = _requests.indexWhere((LeaveRequest r) => r.id == id);
+    final LeaveRequest r = _requests[i];
+    _requests[i] = LeaveRequest(
+      id: r.id,
+      employeeId: r.employeeId,
+      employeeName: r.employeeName,
+      typeLabel: r.typeLabel,
+      start: r.start,
+      end: r.end,
+      days: r.days,
+      status: status,
+      own: r.own,
+      canCancel: !r.own && status == LeaveStatus.approved,
+    );
+  }
+
+  List<LeaveRequest> _where(bool Function(LeaveRequest r) test) =>
+      settings.emptyData
+      ? const <LeaveRequest>[]
+      : _requests.where(test).toList();
 
   @override
   Future<List<LeaveType>> loadTypes() => simulate(
-    () => const <LeaveType>[
-      LeaveType(id: 'paid', label: 'Congé payé'),
-      LeaveType(id: 'unpaid', label: 'Congé sans solde'),
-      LeaveType(id: 'sick', label: 'Maladie'),
+    () => <LeaveType>[
+      for (final LeaveTypeRules t in _types)
+        LeaveType(id: t.id!, label: t.name, needsApproval: t.needsApproval),
     ],
   );
 
   @override
   Future<LeavePreview> preview(LeaveRequestDraft draft) => simulate(() {
-    final int days = draft.end.difference(draft.start).inDays + 1;
+    final double days = draft.end.difference(draft.start).inDays + 1;
     return LeavePreview(
       days: days,
-      balanceBeforeDays: 12,
-      balanceAfterDays: 12 - days,
-      chain: const <ApprovalStep>[
-        ApprovalStep(
-          label: "Chef d'équipe",
-          status: ApprovalStepStatus.pending,
-        ),
-        ApprovalStep(
-          label: 'Responsable RH',
-          status: ApprovalStepStatus.upcoming,
-        ),
-      ],
+      immediate: draft.employeeId != null || draft.typeId == 'sick',
+      balanceDays: draft.typeId == 'paid' ? 12 : null,
+      balanceAfterDays: draft.typeId == 'paid' ? 12 - days : null,
     );
   });
 
   @override
-  Future<void> submit(LeaveRequestDraft draft) => simulate(() {
-    _requests.insert(
+  Future<void> submit(LeaveRequestDraft draft, {String? comment}) => simulate(
+    () => _requests.insert(
       0,
       LeaveRequest(
         id: 'l${_requests.length + 1}',
-        typeLabel: 'Congé payé',
+        employeeId: draft.employeeId ?? 'm1',
+        employeeName: 'Amina Koffi',
+        typeLabel: _types
+            .firstWhere((LeaveTypeRules t) => t.id == draft.typeId)
+            .name,
         start: draft.start,
         end: draft.end,
         days: draft.end.difference(draft.start).inDays + 1,
-        status: LeaveStatus.pending,
+        status: draft.employeeId == null && draft.typeId == 'paid'
+            ? LeaveStatus.pending
+            : LeaveStatus.approved,
+        own: draft.employeeId == null,
+        canWithdraw: draft.employeeId == null,
+        comment: comment,
       ),
-    );
-  });
+    ),
+  );
 
   @override
-  Future<List<LeaveApproval>> loadApprovals() => simulate(
-    () => settings.emptyData
-        ? const <LeaveApproval>[]
-        : List<LeaveApproval>.of(_approvals),
+  Future<List<LeaveRequest>> loadRequests({String? employeeId}) => simulate(
+    () => _where(
+      (LeaveRequest r) =>
+          employeeId == null ? r.own : r.employeeId == employeeId,
+    ),
+  );
+
+  @override
+  Future<LeaveDetails> loadRequest(String id) => simulate(
+    () => LeaveDetails(
+      request: _requests.firstWhere((LeaveRequest r) => r.id == id),
+      history: <LeaveEvent>[
+        LeaveEvent(type: LeaveEventType.submitted, at: DemoBase.today),
+      ],
+    ),
+  );
+
+  @override
+  Future<List<LeaveRequest>> loadToDecide() => simulate(
+    () => _where((LeaveRequest r) => r.canDecide),
     permission: 'leave.review',
   );
 
   @override
-  Future<void> decide({
-    required String requestId,
-    required bool approve,
-    String? reason,
-  }) => simulate(
-    () => _approvals.removeWhere((LeaveApproval a) => a.id == requestId),
-  );
+  Future<int> countToDecide() =>
+      simulate(() => _where((LeaveRequest r) => r.canDecide).length);
+
+  @override
+  Future<List<LeaveRequest>> loadAbsences(DateTime from, DateTime to) =>
+      simulate(
+        () => _where(
+          (LeaveRequest r) =>
+              !r.own &&
+              r.status == LeaveStatus.approved &&
+              !r.end.isBefore(from) &&
+              !r.start.isAfter(to),
+        ),
+      );
+
+  @override
+  Future<void> approve(String id) =>
+      simulate(() => _setStatus(id, LeaveStatus.approved));
+
+  @override
+  Future<void> reject(String id, {required String reason}) =>
+      simulate(() => _setStatus(id, LeaveStatus.rejected));
+
+  @override
+  Future<void> cancel(String id, {String? reason}) =>
+      simulate(() => _setStatus(id, LeaveStatus.cancelled));
 }
 
 class DemoPayrollRepository extends DemoBase implements PayrollRepository {

@@ -802,10 +802,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaveTitle => 'Mes congés';
 
   @override
-  String get leaveMyRequests => 'Mes demandes';
+  String get leaveMyRequests => 'Mes absences';
 
   @override
-  String get leaveNoRequests => 'Aucune demande pour le moment.';
+  String get leaveNoRequests => 'Aucune absence pour le moment.';
 
   @override
   String get leaveTeamAbsences => 'Absences de l\'équipe';
@@ -814,19 +814,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaveStatusPending => 'En attente';
 
   @override
-  String get leaveStatusApproved => 'Approuvé';
+  String get leaveStatusApproved => 'Accordée';
 
   @override
-  String get leaveStatusRejected => 'Refusé';
+  String get leaveStatusRejected => 'Refusée';
 
   @override
-  String get leaveStatusCancelled => 'Annulé';
+  String get leaveStatusCancelled => 'Annulée';
 
   @override
-  String get leaveRequestTitle => 'Demander un congé';
+  String get leaveRequestTitle => 'Nouvelle absence';
 
   @override
-  String get leaveType => 'Type de congé';
+  String get leaveType => 'Type d\'absence';
 
   @override
   String get leaveFrom => 'Du';
@@ -839,9 +839,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leavePreviewBalanceAfter => 'Solde après demande';
-
-  @override
-  String get leaveApprovalChain => 'Circuit de validation';
 
   @override
   String get leaveRequestSubmit => 'Envoyer la demande';
@@ -862,14 +859,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get teamLeaveEmptyTitle => 'Aucune demande à traiter';
-
-  @override
-  String get teamLeaveEmptyMessage =>
-      'Les nouvelles demandes de congé apparaîtront ici.';
-
-  @override
-  String get leaveApprove => 'Approuver';
+  String get leaveApprove => 'Accorder';
 
   @override
   String get leaveRefuse => 'Refuser';
@@ -1493,8 +1483,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get inviteLinkCopied => 'Lien copié';
 
   @override
-  String get homeComingSoon =>
-      'Les congés et la paie arrivent dans une prochaine version.';
+  String get homeComingSoon => 'La paie arrive dans une prochaine version.';
 
   @override
   String get contactOpenMail => 'Ouvrir ma messagerie';
@@ -2067,4 +2056,176 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureHolidayExists =>
       'Un jour férié est déjà enregistré à cette date.';
+
+  @override
+  String get leaveMorning => 'matin';
+
+  @override
+  String get leaveAfternoon => 'après-midi';
+
+  @override
+  String get leaveFullDay => 'Journée';
+
+  @override
+  String get leaveTypeHidden => 'Absence';
+
+  @override
+  String get leaveTypeHiddenHint =>
+      'Le type de cette absence est confidentiel.';
+
+  @override
+  String get leaveFromAfternoon => 'à partir de l\'après-midi';
+
+  @override
+  String get leaveUntilNoon => 'jusqu\'à midi';
+
+  @override
+  String get leaveStartsAfternoon => 'Commence l\'après-midi';
+
+  @override
+  String get leaveEndsNoon => 'Finit à midi';
+
+  @override
+  String get leaveComment => 'Message (facultatif)';
+
+  @override
+  String get leaveCommentHint =>
+      'Lu par votre responsable, les RH et le propriétaire. N\'y mettez pas de détail médical.';
+
+  @override
+  String get leaveCommentForOther => 'Motif (visible par le collaborateur)';
+
+  @override
+  String get leaveRecordSubmit => 'Enregistrer l\'absence';
+
+  @override
+  String get leaveImmediate =>
+      'Cette absence sera enregistrée aussitôt, sans accord à attendre.';
+
+  @override
+  String get leaveWaits =>
+      'Votre responsable, les RH ou le propriétaire décidera.';
+
+  @override
+  String get leaveIssueNoDay =>
+      'Aucun jour n\'est décompté à ces dates (jours fériés ou non décomptés).';
+
+  @override
+  String get leaveIssueTooOld =>
+      'Ces dates sont trop anciennes pour ce type d\'absence. Voyez avec les RH ou le propriétaire.';
+
+  @override
+  String get leaveIssueOverlap => 'Une absence existe déjà à ces dates.';
+
+  @override
+  String get leaveIssueBalance => 'Le solde ne couvre pas toute cette absence.';
+
+  @override
+  String get leaveIssueBalanceBlocked =>
+      'Le solde est insuffisant pour ce type d\'absence. Un autre type est peut-être possible, par exemple un congé sans solde.';
+
+  @override
+  String get leaveIssueHours =>
+      'Des heures sont déjà déclarées sur cette période.';
+
+  @override
+  String leaveAdviceAbsent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count collègues absents ou en demande à ces dates :',
+      one: '1 collègue absent ou en demande à ces dates :',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveAdvicePending => 'demande en attente';
+
+  @override
+  String leaveAdviceMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'et $count autres',
+      one: 'et 1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveStatusDeclared => 'Déclarée';
+
+  @override
+  String get leaveStatusWithdrawn => 'Retirée';
+
+  @override
+  String get leaveWithdraw => 'Retirer ma demande';
+
+  @override
+  String get leaveCancel => 'Annuler cette absence';
+
+  @override
+  String get leaveCancelReason => 'Motif (conservé dans l\'historique)';
+
+  @override
+  String get leaveCancelAsk =>
+      'Pour annuler une absence accordée, adressez-vous à votre responsable.';
+
+  @override
+  String get leaveEventSubmitted => 'Demande envoyée';
+
+  @override
+  String get leaveEventDeclared => 'Absence déclarée';
+
+  @override
+  String get leaveEventRecorded => 'Absence enregistrée';
+
+  @override
+  String get leaveEventApproved => 'Demande accordée';
+
+  @override
+  String get leaveEventRejected => 'Demande refusée';
+
+  @override
+  String get leaveEventWithdrawn => 'Demande retirée';
+
+  @override
+  String get leaveEventCancelled => 'Absence annulée';
+
+  @override
+  String get leaveNoAbsence => 'Aucune absence dans les 30 prochains jours.';
+
+  @override
+  String leavePendingDays(String days) {
+    return '$days en attente d\'accord';
+  }
+
+  @override
+  String get memberLeaveTitle => 'Congés et absences';
+
+  @override
+  String get memberLeaveRecord => 'Enregistrer une absence';
+
+  @override
+  String get memberLeaveEmpty => 'Aucune absence enregistrée.';
+
+  @override
+  String homeLeaveToDecide(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes d\'absence à traiter',
+      one: '1 demande d\'absence à traiter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get failureLeaveNotActionable =>
+      'Cette demande vient d\'être traitée ou ne peut plus être annulée.';
+
+  @override
+  String get failureLeaveOwnRequest =>
+      'Votre demande doit être traitée par quelqu\'un d\'autre.';
 }

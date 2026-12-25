@@ -38,10 +38,14 @@ void main() {
     expect(find.text('Sara Mensah'), findsOneWidget);
     expect(find.text('Paul Adjei'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Approuver').first);
+    final Finder approve = find.widgetWithText(FilledButton, 'Accorder');
+    expect(approve, findsNWidgets(2));
+    await tester.tap(approve.first);
     await settleDemo(tester);
 
-    expect(find.text('Sara Mensah'), findsNothing);
+    // La demande accordée quitte la liste et rejoint les absences à venir.
+    expect(approve, findsOneWidget);
+    expect(find.text('Sara Mensah'), findsOneWidget);
     expect(find.text('Paul Adjei'), findsOneWidget);
   });
 

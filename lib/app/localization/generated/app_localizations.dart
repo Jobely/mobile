@@ -1472,13 +1472,13 @@ abstract class AppLocalizations {
   /// No description provided for @leaveMyRequests.
   ///
   /// In fr, this message translates to:
-  /// **'Mes demandes'**
+  /// **'Mes absences'**
   String get leaveMyRequests;
 
   /// No description provided for @leaveNoRequests.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune demande pour le moment.'**
+  /// **'Aucune absence pour le moment.'**
   String get leaveNoRequests;
 
   /// No description provided for @leaveTeamAbsences.
@@ -1496,31 +1496,31 @@ abstract class AppLocalizations {
   /// No description provided for @leaveStatusApproved.
   ///
   /// In fr, this message translates to:
-  /// **'Approuvé'**
+  /// **'Accordée'**
   String get leaveStatusApproved;
 
   /// No description provided for @leaveStatusRejected.
   ///
   /// In fr, this message translates to:
-  /// **'Refusé'**
+  /// **'Refusée'**
   String get leaveStatusRejected;
 
   /// No description provided for @leaveStatusCancelled.
   ///
   /// In fr, this message translates to:
-  /// **'Annulé'**
+  /// **'Annulée'**
   String get leaveStatusCancelled;
 
   /// No description provided for @leaveRequestTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Demander un congé'**
+  /// **'Nouvelle absence'**
   String get leaveRequestTitle;
 
   /// No description provided for @leaveType.
   ///
   /// In fr, this message translates to:
-  /// **'Type de congé'**
+  /// **'Type d\'absence'**
   String get leaveType;
 
   /// No description provided for @leaveFrom.
@@ -1547,12 +1547,6 @@ abstract class AppLocalizations {
   /// **'Solde après demande'**
   String get leavePreviewBalanceAfter;
 
-  /// No description provided for @leaveApprovalChain.
-  ///
-  /// In fr, this message translates to:
-  /// **'Circuit de validation'**
-  String get leaveApprovalChain;
-
   /// No description provided for @leaveRequestSubmit.
   ///
   /// In fr, this message translates to:
@@ -1571,22 +1565,10 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Aucune demande en attente} one{1 demande en attente} other{{count} demandes en attente}}'**
   String teamLeavePending(int count);
 
-  /// No description provided for @teamLeaveEmptyTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune demande à traiter'**
-  String get teamLeaveEmptyTitle;
-
-  /// No description provided for @teamLeaveEmptyMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les nouvelles demandes de congé apparaîtront ici.'**
-  String get teamLeaveEmptyMessage;
-
   /// No description provided for @leaveApprove.
   ///
   /// In fr, this message translates to:
-  /// **'Approuver'**
+  /// **'Accorder'**
   String get leaveApprove;
 
   /// No description provided for @leaveRefuse.
@@ -2684,7 +2666,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeComingSoon.
   ///
   /// In fr, this message translates to:
-  /// **'Les congés et la paie arrivent dans une prochaine version.'**
+  /// **'La paie arrive dans une prochaine version.'**
   String get homeComingSoon;
 
   /// No description provided for @contactOpenMail.
@@ -3682,6 +3664,276 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Un jour férié est déjà enregistré à cette date.'**
   String get failureHolidayExists;
+
+  /// No description provided for @leaveMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'matin'**
+  String get leaveMorning;
+
+  /// No description provided for @leaveAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'après-midi'**
+  String get leaveAfternoon;
+
+  /// No description provided for @leaveFullDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journée'**
+  String get leaveFullDay;
+
+  /// No description provided for @leaveTypeHidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence'**
+  String get leaveTypeHidden;
+
+  /// No description provided for @leaveTypeHiddenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le type de cette absence est confidentiel.'**
+  String get leaveTypeHiddenHint;
+
+  /// No description provided for @leaveFromAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'à partir de l\'après-midi'**
+  String get leaveFromAfternoon;
+
+  /// No description provided for @leaveUntilNoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'jusqu\'à midi'**
+  String get leaveUntilNoon;
+
+  /// No description provided for @leaveStartsAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commence l\'après-midi'**
+  String get leaveStartsAfternoon;
+
+  /// No description provided for @leaveEndsNoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finit à midi'**
+  String get leaveEndsNoon;
+
+  /// No description provided for @leaveComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message (facultatif)'**
+  String get leaveComment;
+
+  /// No description provided for @leaveCommentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu par votre responsable, les RH et le propriétaire. N\'y mettez pas de détail médical.'**
+  String get leaveCommentHint;
+
+  /// No description provided for @leaveCommentForOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (visible par le collaborateur)'**
+  String get leaveCommentForOther;
+
+  /// No description provided for @leaveRecordSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer l\'absence'**
+  String get leaveRecordSubmit;
+
+  /// No description provided for @leaveImmediate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette absence sera enregistrée aussitôt, sans accord à attendre.'**
+  String get leaveImmediate;
+
+  /// No description provided for @leaveWaits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre responsable, les RH ou le propriétaire décidera.'**
+  String get leaveWaits;
+
+  /// No description provided for @leaveIssueNoDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jour n\'est décompté à ces dates (jours fériés ou non décomptés).'**
+  String get leaveIssueNoDay;
+
+  /// No description provided for @leaveIssueTooOld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces dates sont trop anciennes pour ce type d\'absence. Voyez avec les RH ou le propriétaire.'**
+  String get leaveIssueTooOld;
+
+  /// No description provided for @leaveIssueOverlap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une absence existe déjà à ces dates.'**
+  String get leaveIssueOverlap;
+
+  /// No description provided for @leaveIssueBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le solde ne couvre pas toute cette absence.'**
+  String get leaveIssueBalance;
+
+  /// No description provided for @leaveIssueBalanceBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le solde est insuffisant pour ce type d\'absence. Un autre type est peut-être possible, par exemple un congé sans solde.'**
+  String get leaveIssueBalanceBlocked;
+
+  /// No description provided for @leaveIssueHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des heures sont déjà déclarées sur cette période.'**
+  String get leaveIssueHours;
+
+  /// No description provided for @leaveAdviceAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{1 collègue absent ou en demande à ces dates :} other{{count} collègues absents ou en demande à ces dates :}}'**
+  String leaveAdviceAbsent(int count);
+
+  /// No description provided for @leaveAdvicePending.
+  ///
+  /// In fr, this message translates to:
+  /// **'demande en attente'**
+  String get leaveAdvicePending;
+
+  /// No description provided for @leaveAdviceMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{et 1 autre} other{et {count} autres}}'**
+  String leaveAdviceMore(int count);
+
+  /// No description provided for @leaveStatusDeclared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarée'**
+  String get leaveStatusDeclared;
+
+  /// No description provided for @leaveStatusWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirée'**
+  String get leaveStatusWithdrawn;
+
+  /// No description provided for @leaveWithdraw.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ma demande'**
+  String get leaveWithdraw;
+
+  /// No description provided for @leaveCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler cette absence'**
+  String get leaveCancel;
+
+  /// No description provided for @leaveCancelReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (conservé dans l\'historique)'**
+  String get leaveCancelReason;
+
+  /// No description provided for @leaveCancelAsk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour annuler une absence accordée, adressez-vous à votre responsable.'**
+  String get leaveCancelAsk;
+
+  /// No description provided for @leaveEventSubmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée'**
+  String get leaveEventSubmitted;
+
+  /// No description provided for @leaveEventDeclared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence déclarée'**
+  String get leaveEventDeclared;
+
+  /// No description provided for @leaveEventRecorded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence enregistrée'**
+  String get leaveEventRecorded;
+
+  /// No description provided for @leaveEventApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande accordée'**
+  String get leaveEventApproved;
+
+  /// No description provided for @leaveEventRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande refusée'**
+  String get leaveEventRejected;
+
+  /// No description provided for @leaveEventWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande retirée'**
+  String get leaveEventWithdrawn;
+
+  /// No description provided for @leaveEventCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence annulée'**
+  String get leaveEventCancelled;
+
+  /// No description provided for @leaveNoAbsence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune absence dans les 30 prochains jours.'**
+  String get leaveNoAbsence;
+
+  /// No description provided for @leavePendingDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} en attente d\'accord'**
+  String leavePendingDays(String days);
+
+  /// No description provided for @memberLeaveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Congés et absences'**
+  String get memberLeaveTitle;
+
+  /// No description provided for @memberLeaveRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer une absence'**
+  String get memberLeaveRecord;
+
+  /// No description provided for @memberLeaveEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune absence enregistrée.'**
+  String get memberLeaveEmpty;
+
+  /// No description provided for @homeLeaveToDecide.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{1 demande d\'absence à traiter} other{{count} demandes d\'absence à traiter}}'**
+  String homeLeaveToDecide(int count);
+
+  /// No description provided for @failureLeaveNotActionable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande vient d\'être traitée ou ne peut plus être annulée.'**
+  String get failureLeaveNotActionable;
+
+  /// No description provided for @failureLeaveOwnRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre demande doit être traitée par quelqu\'un d\'autre.'**
+  String get failureLeaveOwnRequest;
 }
 
 class _AppLocalizationsDelegate

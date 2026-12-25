@@ -10,13 +10,28 @@ import 'package:jobely/features/leave/domain/leave_setup.dart';
 final Provider<LeaveRepository> leaveRepositoryProvider =
     Provider<LeaveRepository>((Ref ref) => const UnconfiguredLeaveRepository());
 
+/// Change après chaque opération : soldes, listes et compteurs se rechargent.
+class LeaveRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+final NotifierProvider<LeaveRevision, int> leaveRevisionProvider =
+    NotifierProvider<LeaveRevision, int>(LeaveRevision.new);
+
 /// Soldes d'un collaborateur ; `null` : l'utilisateur connecté.
 final FutureProviderFamily<LeaveAccount, String?> leaveAccountProvider =
-    FutureProvider.autoDispose.family<LeaveAccount, String?>(
-      (Ref ref, String? employeeId) =>
-          ref.read(leaveRepositoryProvider).loadAccount(employeeId: employeeId),
-      retry: noRetry,
-    );
+    FutureProvider.autoDispose.family<LeaveAccount, String?>((
+      Ref ref,
+      String? employeeId,
+    ) {
+      ref.watch(leaveRevisionProvider);
+      return ref
+          .read(leaveRepositoryProvider)
+          .loadAccount(employeeId: employeeId);
+    }, retry: noRetry);
 
 final FutureProvider<LeaveSettings> leaveSettingsProvider =
     FutureProvider.autoDispose<LeaveSettings>(
@@ -83,25 +98,60 @@ leaveSetupControllerProvider =
       LeaveSetupController.new,
     );
 
-final FutureProvider<LeaveOverview> leaveOverviewProvider =
-    FutureProvider.autoDispose<LeaveOverview>(
-      (Ref ref) => ref.read(leaveRepositoryProvider).loadOverview(),
-      retry: noRetry,
-    );
-
 final FutureProvider<List<LeaveType>> leaveTypesProvider =
     FutureProvider.autoDispose<List<LeaveType>>(
       (Ref ref) => ref.read(leaveRepositoryProvider).loadTypes(),
       retry: noRetry,
     );
 
-final FutureProvider<List<LeaveApproval>> leaveApprovalsProvider =
-    FutureProvider.autoDispose<List<LeaveApproval>>(
-      (Ref ref) => ref.read(leaveRepositoryProvider).loadApprovals(),
-      retry: noRetry,
-    );
+/// Demandes d'un collaborateur ; `null` : l'utilisateur connecté.
+final FutureProviderFamily<List<LeaveRequest>, String?> leaveRequestsProvider =
+    FutureProvider.autoDispose.family<List<LeaveRequest>, String?>((
+      Ref ref,
+      String? employeeId,
+    ) {
+      ref.watch(leaveRevisionProvider);
+      return ref
+          .read(leaveRepositoryProvider)
+          .loadRequests(employeeId: employeeId);
+    }, retry: noRetry);
 
-/// Aperçu serveur d'une demande (solde après demande, circuit de validation).
+final FutureProviderFamily<LeaveDetails, String> leaveRequestProvider =
+    FutureProvider.autoDispose.family<LeaveDetails, String>((
+      Ref ref,
+      String id,
+    ) {
+      ref.watch(leaveRevisionProvider);
+      return ref.read(leaveRepositoryProvider).loadRequest(id);
+    }, retry: noRetry);
+
+final FutureProvider<List<LeaveRequest>> leaveToDecideProvider =
+    FutureProvider.autoDispose<List<LeaveRequest>>((Ref ref) {
+      ref.watch(leaveRevisionProvider);
+      return ref.read(leaveRepositoryProvider).loadToDecide();
+    }, retry: noRetry);
+
+final FutureProvider<int> leaveTodoProvider = FutureProvider.autoDispose<int>((
+  Ref ref,
+) {
+  ref.watch(leaveRevisionProvider);
+  return ref.read(leaveRepositoryProvider).countToDecide();
+}, retry: noRetry);
+
+/// Absences de l'équipe sur les 30 prochains jours.
+final FutureProvider<List<LeaveRequest>> teamAbsencesProvider =
+    FutureProvider.autoDispose<List<LeaveRequest>>((Ref ref) {
+      ref.watch(leaveRevisionProvider);
+      final DateTime now = DateTime.now();
+      return ref
+          .read(leaveRepositoryProvider)
+          .loadAbsences(
+            DateTime(now.year, now.month, now.day),
+            DateTime(now.year, now.month, now.day + 30),
+          );
+    }, retry: noRetry);
+
+/// Aperçu serveur d'une demande : jours décomptés, solde, avertissements.
 final FutureProviderFamily<LeavePreview, LeaveRequestDraft>
 leavePreviewProvider = FutureProvider.autoDispose
     .family<LeavePreview, LeaveRequestDraft>(
@@ -110,42 +160,35 @@ leavePreviewProvider = FutureProvider.autoDispose
       retry: noRetry,
     );
 
-class SubmitLeaveController extends AsyncActionNotifier {
-  Future<bool> submit(LeaveRequestDraft draft) async {
-    final bool? ok = await run<bool>(() async {
-      await ref.read(leaveRepositoryProvider).submit(draft);
-      return true;
-    });
-    if (ok ?? false) ref.invalidate(leaveOverviewProvider);
-    return ok ?? false;
+/// Demander, décider, annuler.
+class LeaveController extends AsyncActionNotifier {
+  LeaveRepository get _repository => ref.read(leaveRepositoryProvider);
+
+  Future<bool> submit(LeaveRequestDraft draft, {String? comment}) =>
+      _do(() => _repository.submit(draft, comment: comment));
+
+  Future<bool> approve(String id) => _do(() => _repository.approve(id));
+
+  Future<bool> reject(String id, String reason) =>
+      _do(() => _repository.reject(id, reason: reason));
+
+  Future<bool> cancel(String id, {String? reason}) =>
+      _do(() => _repository.cancel(id, reason: reason));
+
+  Future<bool> _do(Future<void> Function() action) async {
+    final bool ok =
+        await run<bool>(() async {
+          await action();
+          return true;
+        }) ??
+        false;
+    // Même après un refus : la demande a pu être traitée par quelqu'un d'autre.
+    ref.read(leaveRevisionProvider.notifier).bump();
+    return ok;
   }
 }
 
-final AsyncNotifierProvider<SubmitLeaveController, void>
-submitLeaveControllerProvider =
-    AsyncNotifierProvider.autoDispose<SubmitLeaveController, void>(
-      SubmitLeaveController.new,
-    );
-
-class LeaveDecisionController extends AsyncActionNotifier {
-  Future<bool> decide({
-    required String requestId,
-    required bool approve,
-    String? reason,
-  }) async {
-    final bool? ok = await run<bool>(() async {
-      await ref
-          .read(leaveRepositoryProvider)
-          .decide(requestId: requestId, approve: approve, reason: reason);
-      return true;
-    });
-    if (ok ?? false) ref.invalidate(leaveApprovalsProvider);
-    return ok ?? false;
-  }
-}
-
-final AsyncNotifierProvider<LeaveDecisionController, void>
-leaveDecisionControllerProvider =
-    AsyncNotifierProvider.autoDispose<LeaveDecisionController, void>(
-      LeaveDecisionController.new,
+final AsyncNotifierProvider<LeaveController, void> leaveControllerProvider =
+    AsyncNotifierProvider.autoDispose<LeaveController, void>(
+      LeaveController.new,
     );

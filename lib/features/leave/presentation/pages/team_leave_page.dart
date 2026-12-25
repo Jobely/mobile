@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
+import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/feedback.dart';
@@ -8,114 +12,167 @@ import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_card.dart';
-import 'package:jobely/core/widgets/app_empty_state.dart';
-import 'package:jobely/core/widgets/app_reason_sheet.dart';
+import 'package:jobely/core/widgets/app_list.dart';
+import 'package:jobely/core/widgets/app_loader.dart';
+import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/leave/domain/leave_models.dart';
+import 'package:jobely/features/leave/presentation/leave_format.dart';
+import 'package:jobely/features/leave/presentation/pages/leave_request_page.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
+import 'package:jobely/features/leave/presentation/widgets/leave_advice_view.dart';
+import 'package:jobely/features/leave/presentation/widgets/leave_request_list.dart';
+import 'package:jobely/features/session/presentation/permission_gate.dart';
 
-/// Écran 31 · Valider les congés de l'équipe (refus avec justification).
+/// Écran 31 · Congés de l'équipe : demandes à traiter et absences à venir.
 class TeamLeavePage extends ConsumerWidget {
   const TeamLeavePage({super.key});
-
-  Future<void> _decide(
-    BuildContext context,
-    WidgetRef ref,
-    LeaveApproval a, {
-    required bool approve,
-  }) async {
-    String? reason;
-    if (!approve) {
-      reason = await AppReasonSheet.show(
-        context,
-        title: context.l10n.leaveRefuseTitle,
-        fieldLabel: context.l10n.leaveRefuseReason,
-        confirmLabel: context.l10n.leaveRefuse,
-        destructive: true,
-      );
-      if (reason == null) return;
-    }
-    final bool ok = await ref
-        .read(leaveDecisionControllerProvider.notifier)
-        .decide(requestId: a.id, approve: approve, reason: reason);
-    if (!ok && context.mounted) {
-      AppFeedback.showError(
-        context,
-        ref.read(leaveDecisionControllerProvider).error!,
-      );
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final AsyncValue<List<LeaveApproval>> items = ref.watch(
-      leaveApprovalsProvider,
-    );
-    final bool busy = ref.watch(leaveDecisionControllerProvider).isLoading;
+    // L'action échoue ici si la demande vient d'être traitée ailleurs.
+    ref.listen(leaveControllerProvider, (_, AsyncValue<void> next) {
+      if (next.hasError && !next.isLoading) {
+        AppFeedback.showError(context, next.error!);
+      }
+    });
 
-    return AppAsyncView<List<LeaveApproval>>(
-      value: items,
-      onRetry: () => ref.invalidate(leaveApprovalsProvider),
-      builder: (BuildContext _, List<LeaveApproval> data) => AppTabPage(
+    return AppAsyncView<List<LeaveRequest>>(
+      value: ref.watch(leaveToDecideProvider),
+      onRetry: () => ref.invalidate(leaveToDecideProvider),
+      builder: (BuildContext _, List<LeaveRequest> data) => AppTabPage(
         title: l10n.teamLeaveTitle,
-        subtitle: l10n.teamLeavePending(data.length),
-        onRefresh: () => ref.refresh(leaveApprovalsProvider.future),
+        onRefresh: () {
+          ref.invalidate(teamAbsencesProvider);
+          return ref.refresh(leaveToDecideProvider.future);
+        },
         children: <Widget>[
-          if (data.isEmpty)
-            SizedBox(
-              height: 320,
-              child: AppEmptyState(
-                emoji: '✅',
-                title: l10n.teamLeaveEmptyTitle,
-                message: l10n.teamLeaveEmptyMessage,
-              ),
-            ),
-          for (final LeaveApproval a in data) ...<Widget>[
-            AppCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(a.employeeName, style: context.textStyles.titleMedium),
-                  Text(
-                    '${context.formatDateRange(a.start, a.end)} · ${l10n.daysCount(a.days)}',
-                    style: context.textStyles.labelLarge?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                    ),
+          if (ref.can(AppPermissions.leaveRequest)) ...<Widget>[
+            AppListCard(
+              children: <Widget>[
+                AppListRow(
+                  title: l10n.leaveTitle,
+                  leading: const AppIconBadge(
+                    icon: Icons.beach_access_outlined,
                   ),
-                  if (a.conflictNote != null) ...<Widget>[
-                    AppSpacing.gapMd,
-                    AppBanner(tone: AppTone.warning, message: a.conflictNote!),
-                  ],
-                  AppSpacing.gapLg,
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: AppButton(
-                          variant: AppButtonVariant.secondary,
-                          label: l10n.leaveRefuse,
-                          onPressed: busy
-                              ? null
-                              : () => _decide(context, ref, a, approve: false),
-                        ),
-                      ),
-                      AppSpacing.gapMd,
-                      Expanded(
-                        child: AppButton(
-                          label: l10n.leaveApprove,
-                          onPressed: busy
-                              ? null
-                              : () => _decide(context, ref, a, approve: true),
-                        ),
-                      ),
-                    ],
+                  showChevron: true,
+                  onTap: () => context.go(AppRoutes.leavePath),
+                ),
+              ],
+            ),
+            AppSpacing.gapXl,
+          ],
+          AppSectionHeader(title: l10n.teamLeavePending(data.length)),
+          for (final LeaveRequest r in data) ...<Widget>[
+            _RequestCard(request: r),
+            AppSpacing.gapMd,
+          ],
+          AppSpacing.gapLg,
+          AppSectionHeader(title: l10n.leaveTeamAbsences),
+          ...ref
+              .watch(teamAbsencesProvider)
+              .when(
+                loading: () => const <Widget>[AppLoader()],
+                error: (Object e, StackTrace _) => <Widget>[
+                  AppBanner(
+                    tone: AppTone.error,
+                    message: errorMessage(e, l10n),
+                  ),
+                ],
+                data: (List<LeaveRequest> absences) => <Widget>[
+                  LeaveRequestList(
+                    requests: absences,
+                    emptyMessage: l10n.leaveNoAbsence,
+                    showNames: true,
                   ),
                 ],
               ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RequestCard extends ConsumerWidget {
+  const _RequestCard({required this.request});
+
+  final LeaveRequest request;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final LeaveRequest r = request;
+    final bool busy = ref.watch(leaveControllerProvider).isLoading;
+    final LeaveController controller = ref.read(
+      leaveControllerProvider.notifier,
+    );
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          InkWell(
+            onTap: () => context.push(AppRoutes.leaveRequestLocation(r.id)),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        r.employeeName,
+                        style: context.textStyles.titleMedium,
+                      ),
+                      Text(
+                        <String>[
+                          if (r.typeLabel != null) r.typeLabel!,
+                          context.formatLeaveDates(r),
+                          context.formatDays(r.days),
+                        ].join(' · '),
+                        style: context.textStyles.labelLarge?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      if (r.comment != null) ...<Widget>[
+                        AppSpacing.gapXs,
+                        Text(
+                          l10n.hoursQuote(r.comment!),
+                          style: context.textStyles.bodyMedium,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: context.colors.onSurfaceVariant,
+                ),
+              ],
             ),
-            AppSpacing.gapMd,
-          ],
+          ),
+          if (r.advice != null) LeaveAdviceView(advice: r.advice!),
+          AppSpacing.gapLg,
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: AppButton(
+                  variant: AppButtonVariant.secondary,
+                  label: l10n.leaveRefuse,
+                  onPressed: busy
+                      ? null
+                      : () => rejectLeave(context, controller, r.id),
+                ),
+              ),
+              AppSpacing.gapMd,
+              Expanded(
+                child: AppButton(
+                  label: l10n.leaveApprove,
+                  onPressed: busy ? null : () => controller.approve(r.id),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

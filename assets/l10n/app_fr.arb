@@ -462,20 +462,19 @@
   "summaryAmountDuration": "Durée",
   "disputeManagerDefault": "votre responsable",
   "leaveTitle": "Mes congés",
-  "leaveMyRequests": "Mes demandes",
-  "leaveNoRequests": "Aucune demande pour le moment.",
+  "leaveMyRequests": "Mes absences",
+  "leaveNoRequests": "Aucune absence pour le moment.",
   "leaveTeamAbsences": "Absences de l'équipe",
   "leaveStatusPending": "En attente",
-  "leaveStatusApproved": "Approuvé",
-  "leaveStatusRejected": "Refusé",
-  "leaveStatusCancelled": "Annulé",
-  "leaveRequestTitle": "Demander un congé",
-  "leaveType": "Type de congé",
+  "leaveStatusApproved": "Accordée",
+  "leaveStatusRejected": "Refusée",
+  "leaveStatusCancelled": "Annulée",
+  "leaveRequestTitle": "Nouvelle absence",
+  "leaveType": "Type d'absence",
   "leaveFrom": "Du",
   "leaveTo": "Au",
   "leavePreviewDays": "Jours décomptés",
   "leavePreviewBalanceAfter": "Solde après demande",
-  "leaveApprovalChain": "Circuit de validation",
   "leaveRequestSubmit": "Envoyer la demande",
   "teamLeaveTitle": "Congés de l'équipe",
   "teamLeavePending": "{count, plural, =0{Aucune demande en attente} one{1 demande en attente} other{{count} demandes en attente}}",
@@ -486,9 +485,7 @@
       }
     }
   },
-  "teamLeaveEmptyTitle": "Aucune demande à traiter",
-  "teamLeaveEmptyMessage": "Les nouvelles demandes de congé apparaîtront ici.",
-  "leaveApprove": "Approuver",
+  "leaveApprove": "Accorder",
   "leaveRefuse": "Refuser",
   "leaveRefuseTitle": "Refuser la demande",
   "leaveRefuseReason": "Motif du refus (obligatoire)",
@@ -744,7 +741,7 @@
   "inviteLinkMessage": "Ce lien n'est affiché qu'une seule fois. Envoyez-le uniquement à la personne invitée.",
   "inviteLinkCopy": "Copier le lien",
   "inviteLinkCopied": "Lien copié",
-  "homeComingSoon": "Les congés et la paie arrivent dans une prochaine version.",
+  "homeComingSoon": "La paie arrive dans une prochaine version.",
   "contactOpenMail": "Ouvrir ma messagerie",
   "contactTopicPlans": "Offres",
   "contactTopicSupport": "Assistance",
@@ -995,5 +992,78 @@
   "validationDaysInvalid": "Indiquez un nombre de jours valide, par exemple 2,5.",
   "failureLeaveOwnBalance": "Votre solde doit être corrigé par quelqu'un d'autre.",
   "failureLeaveTypeNameTaken": "Un type d'absence porte déjà ce nom.",
-  "failureHolidayExists": "Un jour férié est déjà enregistré à cette date."
+  "failureHolidayExists": "Un jour férié est déjà enregistré à cette date.",
+  "leaveMorning": "matin",
+  "leaveAfternoon": "après-midi",
+  "leaveFullDay": "Journée",
+  "leaveTypeHidden": "Absence",
+  "leaveTypeHiddenHint": "Le type de cette absence est confidentiel.",
+  "leaveFromAfternoon": "à partir de l'après-midi",
+  "leaveUntilNoon": "jusqu'à midi",
+  "leaveStartsAfternoon": "Commence l'après-midi",
+  "leaveEndsNoon": "Finit à midi",
+  "leaveComment": "Message (facultatif)",
+  "leaveCommentHint": "Lu par votre responsable, les RH et le propriétaire. N'y mettez pas de détail médical.",
+  "leaveCommentForOther": "Motif (visible par le collaborateur)",
+  "leaveRecordSubmit": "Enregistrer l'absence",
+  "leaveImmediate": "Cette absence sera enregistrée aussitôt, sans accord à attendre.",
+  "leaveWaits": "Votre responsable, les RH ou le propriétaire décidera.",
+  "leaveIssueNoDay": "Aucun jour n'est décompté à ces dates (jours fériés ou non décomptés).",
+  "leaveIssueTooOld": "Ces dates sont trop anciennes pour ce type d'absence. Voyez avec les RH ou le propriétaire.",
+  "leaveIssueOverlap": "Une absence existe déjà à ces dates.",
+  "leaveIssueBalance": "Le solde ne couvre pas toute cette absence.",
+  "leaveIssueBalanceBlocked": "Le solde est insuffisant pour ce type d'absence. Un autre type est peut-être possible, par exemple un congé sans solde.",
+  "leaveIssueHours": "Des heures sont déjà déclarées sur cette période.",
+  "leaveAdviceAbsent": "{count, plural, one{1 collègue absent ou en demande à ces dates :} other{{count} collègues absents ou en demande à ces dates :}}",
+  "@leaveAdviceAbsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveAdvicePending": "demande en attente",
+  "leaveAdviceMore": "{count, plural, one{et 1 autre} other{et {count} autres}}",
+  "@leaveAdviceMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveStatusDeclared": "Déclarée",
+  "leaveStatusWithdrawn": "Retirée",
+  "leaveWithdraw": "Retirer ma demande",
+  "leaveCancel": "Annuler cette absence",
+  "leaveCancelReason": "Motif (conservé dans l'historique)",
+  "leaveCancelAsk": "Pour annuler une absence accordée, adressez-vous à votre responsable.",
+  "leaveEventSubmitted": "Demande envoyée",
+  "leaveEventDeclared": "Absence déclarée",
+  "leaveEventRecorded": "Absence enregistrée",
+  "leaveEventApproved": "Demande accordée",
+  "leaveEventRejected": "Demande refusée",
+  "leaveEventWithdrawn": "Demande retirée",
+  "leaveEventCancelled": "Absence annulée",
+  "leaveNoAbsence": "Aucune absence dans les 30 prochains jours.",
+  "leavePendingDays": "{days} en attente d'accord",
+  "@leavePendingDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "memberLeaveTitle": "Congés et absences",
+  "memberLeaveRecord": "Enregistrer une absence",
+  "memberLeaveEmpty": "Aucune absence enregistrée.",
+  "homeLeaveToDecide": "{count, plural, one{1 demande d'absence à traiter} other{{count} demandes d'absence à traiter}}",
+  "@homeLeaveToDecide": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureLeaveNotActionable": "Cette demande vient d'être traitée ou ne peut plus être annulée.",
+  "failureLeaveOwnRequest": "Votre demande doit être traitée par quelqu'un d'autre."
 }

@@ -41,6 +41,10 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'period_has_pending': AppFailureType.monthPending,
   'period_not_ended': AppFailureType.monthNotEnded,
   'period_not_closed': AppFailureType.monthNotClosed,
+  'leave_balance_insufficient': AppFailureType.leaveBalance,
+  'leave_overlap': AppFailureType.leaveOverlap,
+  'leave_not_actionable': AppFailureType.leaveNotActionable,
+  'own_leave_forbidden': AppFailureType.leaveOwnRequest,
   'own_balance_forbidden': AppFailureType.leaveOwnBalance,
   'leave_type_name_taken': AppFailureType.leaveTypeNameTaken,
   'holiday_exists': AppFailureType.holidayExists,
@@ -50,6 +54,8 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
 const Map<String, AppFailureType> _rules = <String, AppFailureType>{
   'notInFuture': AppFailureType.hoursInFuture,
   'tooOld': AppFailureType.hoursTooOld,
+  'leaveTooOld': AppFailureType.leaveTooOld,
+  'noCountedDay': AppFailureType.leaveNoCountedDay,
 };
 
 AppFailure apiFailure(int status, Object? code, [Object? fields]) {

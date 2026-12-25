@@ -7,26 +7,40 @@ class UnconfiguredLeaveRepository implements LeaveRepository {
   const UnconfiguredLeaveRepository();
 
   @override
-  Future<LeaveOverview> loadOverview() => notConfigured();
-
-  @override
   Future<List<LeaveType>> loadTypes() => notConfigured();
 
   @override
   Future<LeavePreview> preview(LeaveRequestDraft draft) => notConfigured();
 
   @override
-  Future<void> submit(LeaveRequestDraft draft) => notConfigured();
+  Future<void> submit(LeaveRequestDraft draft, {String? comment}) =>
+      notConfigured();
 
   @override
-  Future<List<LeaveApproval>> loadApprovals() => notConfigured();
+  Future<List<LeaveRequest>> loadRequests({String? employeeId}) =>
+      notConfigured();
 
   @override
-  Future<void> decide({
-    required String requestId,
-    required bool approve,
-    String? reason,
-  }) => notConfigured();
+  Future<LeaveDetails> loadRequest(String id) => notConfigured();
+
+  @override
+  Future<List<LeaveRequest>> loadToDecide() => notConfigured();
+
+  @override
+  Future<int> countToDecide() => notConfigured();
+
+  @override
+  Future<List<LeaveRequest>> loadAbsences(DateTime from, DateTime to) =>
+      notConfigured();
+
+  @override
+  Future<void> approve(String id) => notConfigured();
+
+  @override
+  Future<void> reject(String id, {required String reason}) => notConfigured();
+
+  @override
+  Future<void> cancel(String id, {String? reason}) => notConfigured();
 
   @override
   Future<LeaveAccount> loadAccount({String? employeeId}) => notConfigured();

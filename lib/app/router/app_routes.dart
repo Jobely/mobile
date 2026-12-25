@@ -86,6 +86,10 @@ abstract final class AppRoutes {
   static const String requestLeavePath = '/leave/request';
   static const String requestLeaveName = 'requestLeave';
 
+  static const String leaveRequestPath = '/leave/request/:id';
+  static const String leaveRequestName = 'leaveRequest';
+  static String leaveRequestLocation(String id) => '/leave/request/$id';
+
   static const String leaveSettingsPath = '/leave/settings';
   static const String leaveSettingsName = 'leaveSettings';
 
@@ -137,6 +141,11 @@ abstract final class AppRoutes {
   static const String memberLeavePath = '/team/member/:id/leave';
   static const String memberLeaveName = 'memberLeave';
   static String memberLeaveLocation(String id) => '/team/member/$id/leave';
+
+  static const String requestLeaveForPath = '/team/member/:id/leave/new';
+  static const String requestLeaveForName = 'requestLeaveFor';
+  static String requestLeaveForLocation(String id) =>
+      '/team/member/$id/leave/new';
 
   static const String declareForPath = '/team/member/:id/declare';
   static const String declareForName = 'declareFor';

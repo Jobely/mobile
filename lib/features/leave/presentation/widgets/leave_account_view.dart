@@ -25,14 +25,23 @@ class LeaveBalanceCards extends StatelessWidget {
           AppMetricCard(
             label: b.name,
             value: context.formatDays(b.days),
-            caption: b.daysPerMonth == null
-                ? null
-                : l10n.leavePerMonth(context.formatDays(b.daysPerMonth!)),
+            caption: _caption(context, b),
           ),
         ],
       ],
     );
   }
+}
+
+String? _caption(BuildContext context, LeaveBalance b) {
+  final l10n = context.l10n;
+  final String text = <String>[
+    if (b.pendingDays > 0)
+      l10n.leavePendingDays(context.formatDays(b.pendingDays)),
+    if (b.daysPerMonth != null)
+      l10n.leavePerMonth(context.formatDays(b.daysPerMonth!)),
+  ].join(' · ');
+  return text.isEmpty ? null : text;
 }
 
 /// Crédits, congés pris et corrections, avec leur auteur et leur motif.

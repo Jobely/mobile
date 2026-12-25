@@ -27,6 +27,7 @@ import 'package:jobely/features/billing_admin/presentation/pages/subscription_ad
 import 'package:jobely/features/companies/presentation/pages/create_company_page.dart';
 import 'package:jobely/features/home/presentation/pages/home_page.dart';
 import 'package:jobely/features/leave/presentation/pages/holidays_page.dart';
+import 'package:jobely/features/leave/presentation/pages/leave_request_page.dart';
 import 'package:jobely/features/leave/presentation/pages/leave_settings_page.dart';
 import 'package:jobely/features/leave/presentation/pages/leave_type_page.dart';
 import 'package:jobely/features/leave/presentation/pages/member_leave_page.dart';
@@ -422,6 +423,24 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         ),
       ),
       GoRoute(
+        path: AppRoutes.leaveRequestPath,
+        name: AppRoutes.leaveRequestName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveView],
+          LeaveRequestPage(requestId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.requestLeaveForPath,
+        name: AppRoutes.requestLeaveForName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveReview],
+          RequestLeaveForPage(employeeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.leaveSettingsPath,
         name: AppRoutes.leaveSettingsName,
         builder: (BuildContext c, GoRouterState s) => guarded(
@@ -452,7 +471,10 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.memberLeavePath,
         name: AppRoutes.memberLeaveName,
         builder: (BuildContext c, GoRouterState s) => guarded(
-          const <String>[AppPermissions.leaveAdjustBalance],
+          const <String>[
+            AppPermissions.leaveReview,
+            AppPermissions.leaveAdjustBalance,
+          ],
           MemberLeavePage(employeeId: s.pathParameters['id']!),
           scaffold: true,
         ),

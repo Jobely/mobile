@@ -795,10 +795,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaveTitle => 'My leave';
 
   @override
-  String get leaveMyRequests => 'My requests';
+  String get leaveMyRequests => 'My absences';
 
   @override
-  String get leaveNoRequests => 'No requests yet.';
+  String get leaveNoRequests => 'No absence yet.';
 
   @override
   String get leaveTeamAbsences => 'Team absences';
@@ -810,16 +810,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaveStatusApproved => 'Approved';
 
   @override
-  String get leaveStatusRejected => 'Rejected';
+  String get leaveStatusRejected => 'Refused';
 
   @override
   String get leaveStatusCancelled => 'Cancelled';
 
   @override
-  String get leaveRequestTitle => 'Request leave';
+  String get leaveRequestTitle => 'New absence';
 
   @override
-  String get leaveType => 'Leave type';
+  String get leaveType => 'Absence type';
 
   @override
   String get leaveFrom => 'From';
@@ -832,9 +832,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leavePreviewBalanceAfter => 'Balance after request';
-
-  @override
-  String get leaveApprovalChain => 'Approval chain';
 
   @override
   String get leaveRequestSubmit => 'Send request';
@@ -853,12 +850,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get teamLeaveEmptyTitle => 'Nothing to review';
-
-  @override
-  String get teamLeaveEmptyMessage => 'New leave requests will appear here.';
 
   @override
   String get leaveApprove => 'Approve';
@@ -1480,8 +1471,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteLinkCopied => 'Link copied';
 
   @override
-  String get homeComingSoon =>
-      'Leave and payroll are coming in a future version.';
+  String get homeComingSoon => 'Payroll is coming in a future version.';
 
   @override
   String get contactOpenMail => 'Open my mail app';
@@ -2054,4 +2044,174 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureHolidayExists =>
       'A public holiday is already recorded on this date.';
+
+  @override
+  String get leaveMorning => 'morning';
+
+  @override
+  String get leaveAfternoon => 'afternoon';
+
+  @override
+  String get leaveFullDay => 'Full day';
+
+  @override
+  String get leaveTypeHidden => 'Absence';
+
+  @override
+  String get leaveTypeHiddenHint => 'The type of this absence is confidential.';
+
+  @override
+  String get leaveFromAfternoon => 'from the afternoon';
+
+  @override
+  String get leaveUntilNoon => 'until noon';
+
+  @override
+  String get leaveStartsAfternoon => 'Starts in the afternoon';
+
+  @override
+  String get leaveEndsNoon => 'Ends at noon';
+
+  @override
+  String get leaveComment => 'Message (optional)';
+
+  @override
+  String get leaveCommentHint =>
+      'Read by your manager, HR and the owner. Please leave out any medical detail.';
+
+  @override
+  String get leaveCommentForOther => 'Reason (visible to the employee)';
+
+  @override
+  String get leaveRecordSubmit => 'Record the absence';
+
+  @override
+  String get leaveImmediate =>
+      'This absence will be recorded right away, with no approval to wait for.';
+
+  @override
+  String get leaveWaits => 'Your manager, HR or the owner will decide.';
+
+  @override
+  String get leaveIssueNoDay =>
+      'No day is counted on these dates (public holidays or uncounted days).';
+
+  @override
+  String get leaveIssueTooOld =>
+      'These dates are too old for this absence type. Ask HR or the owner.';
+
+  @override
+  String get leaveIssueOverlap => 'An absence already exists on these dates.';
+
+  @override
+  String get leaveIssueBalance =>
+      'The balance does not cover the whole absence.';
+
+  @override
+  String get leaveIssueBalanceBlocked =>
+      'The balance is too low for this absence type. Another type may be possible, such as unpaid leave.';
+
+  @override
+  String get leaveIssueHours => 'Hours are already declared in this period.';
+
+  @override
+  String leaveAdviceAbsent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count colleagues absent or asking for these dates:',
+      one: '1 colleague absent or asking for these dates:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveAdvicePending => 'request pending';
+
+  @override
+  String leaveAdviceMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count others',
+      one: 'and 1 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveStatusDeclared => 'Declared';
+
+  @override
+  String get leaveStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get leaveWithdraw => 'Withdraw my request';
+
+  @override
+  String get leaveCancel => 'Cancel this absence';
+
+  @override
+  String get leaveCancelReason => 'Reason (kept in the history)';
+
+  @override
+  String get leaveCancelAsk =>
+      'To cancel an approved absence, ask your manager.';
+
+  @override
+  String get leaveEventSubmitted => 'Request sent';
+
+  @override
+  String get leaveEventDeclared => 'Absence declared';
+
+  @override
+  String get leaveEventRecorded => 'Absence recorded';
+
+  @override
+  String get leaveEventApproved => 'Request approved';
+
+  @override
+  String get leaveEventRejected => 'Request refused';
+
+  @override
+  String get leaveEventWithdrawn => 'Request withdrawn';
+
+  @override
+  String get leaveEventCancelled => 'Absence cancelled';
+
+  @override
+  String get leaveNoAbsence => 'No absence in the next 30 days.';
+
+  @override
+  String leavePendingDays(String days) {
+    return '$days awaiting approval';
+  }
+
+  @override
+  String get memberLeaveTitle => 'Leave and absences';
+
+  @override
+  String get memberLeaveRecord => 'Record an absence';
+
+  @override
+  String get memberLeaveEmpty => 'No absence recorded.';
+
+  @override
+  String homeLeaveToDecide(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leave requests to review',
+      one: '1 leave request to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get failureLeaveNotActionable =>
+      'This request has just been handled or can no longer be cancelled.';
+
+  @override
+  String get failureLeaveOwnRequest =>
+      'Your request must be handled by someone else.';
 }
