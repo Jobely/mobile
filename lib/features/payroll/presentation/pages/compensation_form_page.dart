@@ -202,7 +202,7 @@ class _FormState extends ConsumerState<_Form> {
                     _type.withUnit(
                       l10n,
                       context.formatMoney(
-                        Money.parse(_padded(amount, _decimals), currency),
+                        Money.typed(amount, currency, _decimals),
                       ),
                     ),
                   ),
@@ -253,13 +253,5 @@ class _FormState extends ConsumerState<_Form> {
         ],
       ],
     );
-  }
-
-  /// « 12.5 » → « 12.50 » : `Money.parse` attend toutes les décimales.
-  static String _padded(String amount, int decimals) {
-    if (decimals == 0) return amount;
-    final List<String> parts = amount.split('.');
-    return '${parts.first}.'
-        '${(parts.length > 1 ? parts[1] : '').padRight(decimals, '0')}';
   }
 }

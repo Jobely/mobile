@@ -20,7 +20,7 @@ import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';
 import 'package:jobely/features/payroll/domain/compensation_repository.dart';
-import 'package:jobely/features/payroll/domain/payroll_models.dart';
+import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
 import 'package:jobely/features/profile/domain/profile_repository.dart';
@@ -584,97 +584,148 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
 class DemoPayrollRepository extends DemoBase implements PayrollRepository {
   DemoPayrollRepository(super.ref);
 
-  static DateTime _month(int back) {
+  static Money _eur(int amount) =>
+      Money(minorUnits: amount * 100, currency: 'EUR');
+
+  static DateTime get _last {
     final DateTime n = DemoBase.today;
-    return DateTime(n.year, n.month - back);
+    return DateTime(n.year, n.month - 1);
   }
 
+  static PayItem _item(
+    String id,
+    String name,
+    int total,
+    PayStatus status, {
+    List<PayAlert> alerts = const <PayAlert>[],
+  }) => PayItem(
+    employeeId: id,
+    name: name,
+    status: status,
+    total: _eur(total),
+    alerts: alerts,
+    version: id,
+    canValidate: status != PayStatus.validated,
+  );
+
+  static List<PayItem> get _items => <PayItem>[
+    _item(
+      'm1',
+      'Amina Koffi',
+      2140,
+      PayStatus.open,
+      alerts: const <PayAlert>[PayAlert(PayAlertKind.hoursPending, 2)],
+    ),
+    _item('m2', 'Sara Mensah', 1850, PayStatus.validated),
+  ];
+
+  static List<PayLine> get _lines => <PayLine>[
+    PayLine(
+      key: 'comp-1',
+      kind: PayLineKind.compensation,
+      type: CompensationType.monthly,
+      amount: _eur(2040),
+      proposed: _eur(2040),
+      rate: _eur(2040),
+      editable: PayLineField.amount,
+    ),
+    PayLine(
+      key: 'extra-1',
+      kind: PayLineKind.bonus,
+      label: 'Prime de panier',
+      amount: _eur(100),
+      editable: PayLineField.remove,
+    ),
+  ];
+
   @override
-  Future<PayrollEstimate> loadEstimate() => simulate(
-    () => PayrollEstimate(
-      month: _month(0),
-      estimatedAmount: const Money(minorUnits: 214000, currency: 'EUR'),
-      validatedMinutes: 118 * 60,
-      pendingMinutes: 9 * 60 + 30,
-      payMode: PayMode.hourly,
-      history: <PayrollHistoryItem>[
-        PayrollHistoryItem(month: _month(1), paid: true),
-        PayrollHistoryItem(month: _month(2), paid: true),
-        PayrollHistoryItem(month: _month(3), paid: true),
+  Future<PayMonth> loadMonth(DateTime month) => simulate(() {
+    final List<PayItem> items = settings.emptyData ? <PayItem>[] : _items;
+    return PayMonth(
+      month: month,
+      total: _eur(items.isEmpty ? 0 : 3990),
+      items: items,
+      others: const <({String id, String name})>[
+        (id: 'm3', name: 'Paul Adjei'),
+      ],
+    );
+  }, permission: 'payroll.estimate.view');
+
+  @override
+  Future<PaySheet> loadSheet(DateTime month, String employeeId) => simulate(
+    () => PaySheet(
+      item: _items.firstWhere(
+        (PayItem i) => i.employeeId == employeeId,
+        orElse: () => _items.first,
+      ),
+      month: month,
+      canEdit: employeeId == 'm1',
+      lines: _lines,
+    ),
+    permission: 'payroll.estimate.view',
+  );
+
+  @override
+  Future<void> setLine(
+    DateTime month,
+    String employeeId,
+    String key,
+    PayLineInput input,
+  ) => simulate(() {});
+
+  @override
+  Future<void> clearLine(DateTime month, String employeeId, String key) =>
+      simulate(() {});
+
+  @override
+  Future<void> addExtra(
+    DateTime month,
+    String employeeId, {
+    required PayLineKind kind,
+    required String label,
+    required String amount,
+  }) => simulate(() {});
+
+  @override
+  Future<void> prepare(DateTime month, List<PayItem> items) => simulate(() {});
+
+  @override
+  Future<void> validate(DateTime month, List<PayItem> items) => simulate(() {});
+
+  @override
+  Future<PayrollSettings> loadSettings() => simulate(
+    () => const PayrollSettings(
+      fourEyes: false,
+      employeeSeesEstimate: false,
+      overtimeWeeklyHours: 40,
+    ),
+  );
+
+  @override
+  Future<void> saveSettings(PayrollSettings settings, {bool? fourEyes}) =>
+      simulate(() {});
+
+  @override
+  Future<OwnPays> loadOwn() => simulate(
+    () => OwnPays(
+      items: <OwnPay>[
+        if (!settings.emptyData)
+          OwnPay(month: _last, total: _eur(2140), validatedAt: DemoBase.today),
       ],
     ),
-    permission: 'payroll.view',
+    permission: 'payroll.own.view',
   );
 
   @override
-  Future<List<Payslip>> loadPayslips() => simulate(
-    () => settings.emptyData
-        ? const <Payslip>[]
-        : <Payslip>[
-            Payslip(
-              id: 'p0',
-              month: _month(0),
-              status: PayslipStatus.inValidation,
-            ),
-            Payslip(
-              id: 'p1',
-              month: _month(1),
-              status: PayslipStatus.available,
-            ),
-            Payslip(
-              id: 'p2',
-              month: _month(2),
-              status: PayslipStatus.available,
-            ),
-            Payslip(
-              id: 'p3',
-              month: _month(3),
-              status: PayslipStatus.available,
-            ),
-          ],
-    permission: 'payroll.view',
-  );
-
-  @override
-  Future<Uri> requestPayslipDownload(String payslipId) =>
-      simulate(() => Uri.parse('https://example.invalid/payslips/$payslipId'));
-
-  @override
-  Future<PayrollRun> loadRun() => simulate(
-    () => PayrollRun(
-      id: 'run-1',
-      month: _month(0),
-      payslipsCalculated: 12,
-      anomalies: 2,
-      canValidate: true,
-      steps: const <PayrollStep>[
-        PayrollStep(
-          kind: PayrollStepKind.preparation,
-          state: PayrollStepState.done,
-        ),
-        PayrollStep(
-          kind: PayrollStepKind.calculation,
-          state: PayrollStepState.done,
-        ),
-        PayrollStep(
-          kind: PayrollStepKind.verification,
-          state: PayrollStepState.current,
-        ),
-        PayrollStep(
-          kind: PayrollStepKind.validation,
-          state: PayrollStepState.upcoming,
-        ),
-        PayrollStep(
-          kind: PayrollStepKind.payment,
-          state: PayrollStepState.upcoming,
-        ),
-      ],
+  Future<OwnPay> loadOwnMonth(DateTime month) => simulate(
+    () => OwnPay(
+      month: month,
+      total: _eur(2140),
+      validatedAt: DemoBase.today,
+      lines: _lines,
     ),
-    permission: 'payroll.validate',
+    permission: 'payroll.own.view',
   );
-
-  @override
-  Future<void> validateRun(String runId) => simulate(() {});
 }
 
 class DemoHomeRepository extends DemoBase implements HomeRepository {
@@ -694,7 +745,7 @@ class DemoHomeRepository extends DemoBase implements HomeRepository {
                 targetId: 'e-disputed',
               ),
               HomeTodo(
-                title: 'Bulletin disponible',
+                title: 'Paie validée',
                 subtitle: 'Le mois dernier',
                 kind: HomeTodoKind.payslip,
               ),
@@ -736,8 +787,8 @@ class DemoNotificationRepository extends DemoBase
       AppNotification(
         id: 'n3',
         category: NotificationCategory.payroll,
-        title: 'Bulletin disponible',
-        body: 'Le bulletin du mois dernier est prêt.',
+        title: 'Paie validée',
+        body: 'Votre paie du mois dernier est consultable.',
         createdAt: now.subtract(const Duration(days: 1, hours: 3)),
         isUnread: true,
       ),

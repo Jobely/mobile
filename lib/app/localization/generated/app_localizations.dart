@@ -1595,137 +1595,17 @@ abstract class AppLocalizations {
   /// **'Ma paie'**
   String get payTitle;
 
-  /// No description provided for @payInProgress.
-  ///
-  /// In fr, this message translates to:
-  /// **'En cours'**
-  String get payInProgress;
-
   /// No description provided for @payEstimateCaption.
   ///
   /// In fr, this message translates to:
-  /// **'Estimation indicative, non contractuelle.'**
+  /// **'Estimation indicative : elle peut changer jusqu\'à la validation.'**
   String get payEstimateCaption;
-
-  /// No description provided for @payValidatedHours.
-  ///
-  /// In fr, this message translates to:
-  /// **'Heures validées'**
-  String get payValidatedHours;
-
-  /// No description provided for @payPendingHours.
-  ///
-  /// In fr, this message translates to:
-  /// **'Heures en attente de validation'**
-  String get payPendingHours;
-
-  /// No description provided for @payMode.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mode de rémunération'**
-  String get payMode;
-
-  /// No description provided for @payModeHourly.
-  ///
-  /// In fr, this message translates to:
-  /// **'Horaire'**
-  String get payModeHourly;
-
-  /// No description provided for @payModeMonthly.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mensuel'**
-  String get payModeMonthly;
-
-  /// No description provided for @payPendingNotice.
-  ///
-  /// In fr, this message translates to:
-  /// **'Des heures ne sont pas encore validées : l\'estimation peut évoluer.'**
-  String get payPendingNotice;
 
   /// No description provided for @payHistory.
   ///
   /// In fr, this message translates to:
   /// **'Historique'**
   String get payHistory;
-
-  /// No description provided for @payPayslips.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mes bulletins'**
-  String get payPayslips;
-
-  /// No description provided for @payStatusPaid.
-  ///
-  /// In fr, this message translates to:
-  /// **'Versé'**
-  String get payStatusPaid;
-
-  /// No description provided for @payStatusPending.
-  ///
-  /// In fr, this message translates to:
-  /// **'En cours'**
-  String get payStatusPending;
-
-  /// No description provided for @payConfidentialNote.
-  ///
-  /// In fr, this message translates to:
-  /// **'Seules les personnes autorisées voient les rémunérations. Chaque consultation est journalisée.'**
-  String get payConfidentialNote;
-
-  /// No description provided for @payslipsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mes bulletins'**
-  String get payslipsTitle;
-
-  /// No description provided for @payslipsEmptyTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun bulletin'**
-  String get payslipsEmptyTitle;
-
-  /// No description provided for @payslipsEmptyMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vos bulletins apparaîtront ici une fois la paie validée.'**
-  String get payslipsEmptyMessage;
-
-  /// No description provided for @payslipAvailable.
-  ///
-  /// In fr, this message translates to:
-  /// **'Disponible'**
-  String get payslipAvailable;
-
-  /// No description provided for @payslipInValidation.
-  ///
-  /// In fr, this message translates to:
-  /// **'En validation'**
-  String get payslipInValidation;
-
-  /// No description provided for @payslipUpcoming.
-  ///
-  /// In fr, this message translates to:
-  /// **'À venir'**
-  String get payslipUpcoming;
-
-  /// No description provided for @payslipDownload.
-  ///
-  /// In fr, this message translates to:
-  /// **'Télécharger'**
-  String get payslipDownload;
-
-  /// No description provided for @payslipReady.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bulletin prêt.'**
-  String get payslipReady;
-
-  /// No description provided for @payslipsLoggedNote.
-  ///
-  /// In fr, this message translates to:
-  /// **'Chaque consultation et téléchargement est journalisé.'**
-  String get payslipsLoggedNote;
 
   /// No description provided for @profileTitle.
   ///
@@ -1960,84 +1840,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le propriétaire a tous les droits. Le responsable d\'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.'**
   String get rolesNote;
-
-  /// No description provided for @runTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Validation de la paie'**
-  String get runTitle;
-
-  /// No description provided for @runStepPreparation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Préparation des éléments'**
-  String get runStepPreparation;
-
-  /// No description provided for @runStepCalculation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Calcul automatique'**
-  String get runStepCalculation;
-
-  /// No description provided for @runStepVerification.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vérification'**
-  String get runStepVerification;
-
-  /// No description provided for @runStepValidation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Validation par une personne autorisée'**
-  String get runStepValidation;
-
-  /// No description provided for @runStepPayment.
-  ///
-  /// In fr, this message translates to:
-  /// **'Paiement et rapprochement'**
-  String get runStepPayment;
-
-  /// No description provided for @runPayslipsCalculated.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bulletins calculés'**
-  String get runPayslipsCalculated;
-
-  /// No description provided for @runAnomalies.
-  ///
-  /// In fr, this message translates to:
-  /// **'Anomalies'**
-  String get runAnomalies;
-
-  /// No description provided for @runAnomaliesNotice.
-  ///
-  /// In fr, this message translates to:
-  /// **'{count, plural, one{1 anomalie doit être vérifiée avant la validation.} other{{count} anomalies doivent être vérifiées avant la validation.}}'**
-  String runAnomaliesNotice(int count);
-
-  /// No description provided for @runValidate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Valider la paie'**
-  String get runValidate;
-
-  /// No description provided for @runValidateTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Valider cette période de paie ?'**
-  String get runValidateTitle;
-
-  /// No description provided for @runValidateMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Une authentification renforcée peut être demandée. Aucun paiement n\'est exécuté sans cette validation.'**
-  String get runValidateMessage;
-
-  /// No description provided for @runNote.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette validation est journalisée avec votre identité et l\'heure.'**
-  String get runNote;
 
   /// No description provided for @subAdminTitle.
   ///
@@ -2500,12 +2302,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Lien copié'**
   String get inviteLinkCopied;
-
-  /// No description provided for @homeComingSoon.
-  ///
-  /// In fr, this message translates to:
-  /// **'La paie arrive dans une prochaine version.'**
-  String get homeComingSoon;
 
   /// No description provided for @contactOpenMail.
   ///
@@ -4390,6 +4186,660 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Historique ({count})'**
   String compensationHistory(int count);
+
+  /// No description provided for @payTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total à payer'**
+  String get payTotal;
+
+  /// No description provided for @payEstimate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Estimation'**
+  String get payEstimate;
+
+  /// No description provided for @payRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif de paie'**
+  String get payRecap;
+
+  /// No description provided for @payOwnEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune paie validée'**
+  String get payOwnEmpty;
+
+  /// No description provided for @payOwnEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre paie apparaîtra ici une fois validée par votre entreprise.'**
+  String get payOwnEmptyHint;
+
+  /// No description provided for @payOwnValidatedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée le {date}'**
+  String payOwnValidatedOn(String date);
+
+  /// No description provided for @payMonthTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie du mois'**
+  String get payMonthTitle;
+
+  /// No description provided for @payMonthNotEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois n\'est pas terminé : les montants peuvent encore changer.'**
+  String get payMonthNotEnded;
+
+  /// No description provided for @payHoursNotClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les heures de ce mois ne sont pas clôturées. Vous pouvez valider quand même : un écart sera proposé le mois suivant.'**
+  String get payHoursNotClosed;
+
+  /// No description provided for @payMonthEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à payer ce mois-ci'**
+  String get payMonthEmpty;
+
+  /// No description provided for @payMonthEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les personnes ayant une rémunération apparaissent ici.'**
+  String get payMonthEmptyHint;
+
+  /// No description provided for @payMonthTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total du mois'**
+  String get payMonthTotal;
+
+  /// No description provided for @payMonthValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paies validées'**
+  String get payMonthValidated;
+
+  /// No description provided for @payMonthProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {total}'**
+  String payMonthProgress(int done, int total);
+
+  /// No description provided for @payMonthOthers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à payer'**
+  String get payMonthOthers;
+
+  /// No description provided for @payMonthOthersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bénévoles, forfaits sans versement ce mois-ci, personnes sans rémunération. Ouvrez une fiche pour ajouter une prime ou des frais.'**
+  String get payMonthOthersHint;
+
+  /// No description provided for @payStatusOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'À valider'**
+  String get payStatusOpen;
+
+  /// No description provided for @payStatusReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prête'**
+  String get payStatusReady;
+
+  /// No description provided for @payStatusOutdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'À revoir'**
+  String get payStatusOutdated;
+
+  /// No description provided for @payStatusIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'À compléter'**
+  String get payStatusIncomplete;
+
+  /// No description provided for @payStatusValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée'**
+  String get payStatusValidated;
+
+  /// No description provided for @payValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Valider 1 paie} other{Valider {count} paies}}'**
+  String payValidate(int count);
+
+  /// No description provided for @payPrepare.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Signaler 1 paie comme prête} other{Signaler {count} paies comme prêtes}}'**
+  String payPrepare(int count);
+
+  /// No description provided for @payValidateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider {count} paies ?'**
+  String payValidateTitle(int count);
+
+  /// No description provided for @payValidateOneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la paie de {name} ?'**
+  String payValidateOneTitle(String name);
+
+  /// No description provided for @payValidateMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month}, total : {amount}.\n\nUne paie validée ne change plus et la personne peut la consulter. Une erreur se corrige le mois suivant. Aucun argent n\'est versé par Jobely.'**
+  String payValidateMessage(String amount, String month);
+
+  /// No description provided for @payValidateConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get payValidateConfirm;
+
+  /// No description provided for @payAlertQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une quantité ou des heures restent à saisir.'**
+  String get payAlertQuantity;
+
+  /// No description provided for @payAlertSeveralHourly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plusieurs rémunérations à l\'heure : répartissez les heures.'**
+  String get payAlertSeveralHourly;
+
+  /// No description provided for @payAlertNoHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune heure validée ce mois-ci.'**
+  String get payAlertNoHours;
+
+  /// No description provided for @payAlertHoursPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Une déclaration d\'heures n\'est pas validée.} other{{count} déclarations d\'heures ne sont pas validées.}}'**
+  String payAlertHoursPending(int count);
+
+  /// No description provided for @payAlertLeavePending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Une demande d\'absence est en attente.} other{{count} demandes d\'absence sont en attente.}}'**
+  String payAlertLeavePending(int count);
+
+  /// No description provided for @payAlertOvertime.
+  ///
+  /// In fr, this message translates to:
+  /// **'{duration} au-delà de la semaine habituelle, sans majoration calculée.'**
+  String payAlertOvertime(String duration);
+
+  /// No description provided for @payAlertFixedExceeded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le forfait convenu est dépassé.'**
+  String get payAlertFixedExceeded;
+
+  /// No description provided for @payAlertNegative.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les retenues dépassent ce qui est dû.'**
+  String get payAlertNegative;
+
+  /// No description provided for @payAlertChangedSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des données ont changé depuis la validation.'**
+  String get payAlertChangedSince;
+
+  /// No description provided for @payGap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des données ont changé depuis la validation : un écart de {amount} sera proposé sur un mois suivant.'**
+  String payGap(String amount);
+
+  /// No description provided for @payOutdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des données ont changé depuis la préparation : relisez cette paie, puis signalez-la de nouveau.'**
+  String get payOutdated;
+
+  /// No description provided for @payReadOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez consulter cette paie, pas la modifier.'**
+  String get payReadOnly;
+
+  /// No description provided for @paySheetEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à payer ce mois-ci'**
+  String get paySheetEmpty;
+
+  /// No description provided for @paySheetEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez ajouter une prime ou un remboursement de frais.'**
+  String get paySheetEmptyHint;
+
+  /// No description provided for @paySheetCompensation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la rémunération'**
+  String get paySheetCompensation;
+
+  /// No description provided for @payPreparedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalée prête par {name} le {date}.'**
+  String payPreparedBy(String name, String date);
+
+  /// No description provided for @payValidatedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validée par {name} le {date}.'**
+  String payValidatedBy(String name, String date);
+
+  /// No description provided for @payValidatedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une paie validée ne change plus. Une erreur se corrige le mois suivant.'**
+  String get payValidatedNote;
+
+  /// No description provided for @payLineAbsence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence non payée'**
+  String get payLineAbsence;
+
+  /// No description provided for @payLineOvertime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures supplémentaires'**
+  String get payLineOvertime;
+
+  /// No description provided for @payLineAdjustment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régularisation'**
+  String get payLineAdjustment;
+
+  /// No description provided for @payLineAdjustmentOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régularisation : {month}'**
+  String payLineAdjustmentOf(String month);
+
+  /// No description provided for @payLineToFill.
+  ///
+  /// In fr, this message translates to:
+  /// **'À saisir'**
+  String get payLineToFill;
+
+  /// No description provided for @payLineChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifié · calculé : {amount}'**
+  String payLineChanged(String amount);
+
+  /// No description provided for @payLineDismissed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart de {amount} écarté'**
+  String payLineDismissed(String amount);
+
+  /// No description provided for @payPercentMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'majoration de {percent} %'**
+  String payPercentMore(String percent);
+
+  /// No description provided for @payMissions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Missions : {count}'**
+  String payMissions(String count);
+
+  /// No description provided for @payAbsenceDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} sur {total} jours travaillés'**
+  String payAbsenceDays(String days, String total);
+
+  /// No description provided for @payProrata.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} sur {total} jours travaillés · {amount} pour un mois complet'**
+  String payProrata(String days, String total, String amount);
+
+  /// No description provided for @payFixedProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Convenu : {agreed} · déjà validé : {paid}'**
+  String payFixedProgress(String agreed, String paid);
+
+  /// No description provided for @payLineDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de jours'**
+  String get payLineDays;
+
+  /// No description provided for @payLineMissions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de missions'**
+  String get payLineMissions;
+
+  /// No description provided for @payLineHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures'**
+  String get payLineHours;
+
+  /// No description provided for @payLineMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes'**
+  String get payLineMinutes;
+
+  /// No description provided for @payLineZeroHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez 0 pour ne rien payer sur cette ligne.'**
+  String get payLineZeroHint;
+
+  /// No description provided for @payLineFixedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à verser ce mois-ci, 0 pour rien.'**
+  String get payLineFixedHint;
+
+  /// No description provided for @payLineAbsenceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à retirer, sans signe. Saisissez 0 pour ne rien retirer.'**
+  String get payLineAbsenceHint;
+
+  /// No description provided for @payReasonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le motif reste interne : la personne ne le voit pas.'**
+  String get payReasonHint;
+
+  /// No description provided for @payLineReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir au calcul : {amount}'**
+  String payLineReset(String amount);
+
+  /// No description provided for @payLineErase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la saisie'**
+  String get payLineErase;
+
+  /// No description provided for @payLineRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cette ligne'**
+  String get payLineRemove;
+
+  /// No description provided for @payAdjustmentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des données de ce mois ont changé après sa validation. L\'écart est réglé ici, sauf si vous l\'écartez.'**
+  String get payAdjustmentHint;
+
+  /// No description provided for @payAdjustmentDismissed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez écarté cet écart : il ne sera plus proposé.'**
+  String get payAdjustmentDismissed;
+
+  /// No description provided for @payAdjustmentDismiss.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écarter cet écart'**
+  String get payAdjustmentDismiss;
+
+  /// No description provided for @payAdjustmentRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre cet écart'**
+  String get payAdjustmentRestore;
+
+  /// No description provided for @payExtraAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une ligne'**
+  String get payExtraAdd;
+
+  /// No description provided for @payExtraKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de ligne'**
+  String get payExtraKind;
+
+  /// No description provided for @payExtraBonus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prime'**
+  String get payExtraBonus;
+
+  /// No description provided for @payExtraReimbursement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursement de frais'**
+  String get payExtraReimbursement;
+
+  /// No description provided for @payExtraAdvance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avance déjà versée'**
+  String get payExtraAdvance;
+
+  /// No description provided for @payExtraDeduction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue'**
+  String get payExtraDeduction;
+
+  /// No description provided for @payExtraBonusHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'ajoute au total.'**
+  String get payExtraBonusHint;
+
+  /// No description provided for @payExtraReimbursementHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'ajoute au total : de l\'argent avancé par la personne.'**
+  String get payExtraReimbursementHint;
+
+  /// No description provided for @payExtraAdvanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se retire du total : la personne l\'a déjà reçue.'**
+  String get payExtraAdvanceHint;
+
+  /// No description provided for @payExtraDeductionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se retire du total. Vérifiez qu\'elle est permise par la loi et le contrat.'**
+  String get payExtraDeductionHint;
+
+  /// No description provided for @payExtraLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intitulé'**
+  String get payExtraLabel;
+
+  /// No description provided for @payExtraLabelHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : prime de fin d\'année'**
+  String get payExtraLabelHint;
+
+  /// No description provided for @payExtraVisible.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne verra cet intitulé.'**
+  String get payExtraVisible;
+
+  /// No description provided for @payExtraConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get payExtraConfirm;
+
+  /// No description provided for @paySettingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages de la paie'**
+  String get paySettingsTitle;
+
+  /// No description provided for @paySettingsEstimate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrer une estimation'**
+  String get paySettingsEstimate;
+
+  /// No description provided for @paySettingsEstimateHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chacun voit une estimation de sa paie du mois en cours, avant validation.'**
+  String get paySettingsEstimateHint;
+
+  /// No description provided for @paySettingsFourEyes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double validation'**
+  String get paySettingsFourEyes;
+
+  /// No description provided for @paySettingsFourEyesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une personne prépare, une autre valide.'**
+  String get paySettingsFourEyesHint;
+
+  /// No description provided for @paySettingsFourEyesOwner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une personne prépare, une autre valide. Seul le propriétaire peut changer ce choix.'**
+  String get paySettingsFourEyesOwner;
+
+  /// No description provided for @paySettingsWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures habituelles par semaine'**
+  String get paySettingsWeekly;
+
+  /// No description provided for @paySettingsWeeklyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au-delà, les heures sont signalées comme supplémentaires.'**
+  String get paySettingsWeeklyHint;
+
+  /// No description provided for @paySettingsPercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Majoration des heures supplémentaires, en % (facultatif)'**
+  String get paySettingsPercent;
+
+  /// No description provided for @paySettingsPercentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour qu\'elles soient seulement signalées. Elle s\'applique aux personnes payées à l\'heure.'**
+  String get paySettingsPercentHint;
+
+  /// No description provided for @paySettingsInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez les nombres saisis : 1 à 168 heures, 0 à 500 %.'**
+  String get paySettingsInvalid;
+
+  /// No description provided for @paySettingsNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces réglages ne changent pas les paies déjà validées.'**
+  String get paySettingsNote;
+
+  /// No description provided for @failurePayValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette paie est déjà validée : elle ne change plus.'**
+  String get failurePayValidated;
+
+  /// No description provided for @failurePayChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des données viennent de changer. Relisez la paie, puis validez de nouveau.'**
+  String get failurePayChanged;
+
+  /// No description provided for @failurePayIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il reste des éléments à compléter avant de valider.'**
+  String get failurePayIncomplete;
+
+  /// No description provided for @failurePayNotPrepared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette paie doit d\'abord être signalée comme prête.'**
+  String get failurePayNotPrepared;
+
+  /// No description provided for @failurePaySecondPerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez préparé cette paie : une autre personne doit la valider.'**
+  String get failurePaySecondPerson;
+
+  /// No description provided for @failurePayTooManyLines.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de lignes ajoutées ce mois-ci.'**
+  String get failurePayTooManyLines;
+
+  /// No description provided for @payValidateThis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider cette paie'**
+  String get payValidateThis;
+
+  /// No description provided for @payPrepareThis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler comme prête'**
+  String get payPrepareThis;
+
+  /// No description provided for @payWaitingOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une autre personne autorisée doit maintenant valider les paies prêtes.'**
+  String get payWaitingOther;
+
+  /// No description provided for @payLineCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant actuel : {amount}'**
+  String payLineCurrent(String amount);
+
+  /// No description provided for @payOwnTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get payOwnTotal;
 }
 
 class _AppLocalizationsDelegate

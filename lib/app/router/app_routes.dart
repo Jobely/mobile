@@ -128,11 +128,24 @@ abstract final class AppRoutes {
   static String changeCompensationLocation(String id, String item) =>
       '/team/compensations/$id/change/$item';
 
-  static const String payslipsPath = '/payroll/payslips';
-  static const String payslipsName = 'payslips';
+  static const String ownPayPath = '/payroll/mine/:month';
+  static const String ownPayName = 'ownPay';
+  static String ownPayLocation(DateTime month) =>
+      '/payroll/mine/${_month(month)}';
 
-  static const String payrollRunPath = '/payroll/run';
-  static const String payrollRunName = 'payrollRun';
+  static const String payMonthPath = '/team/payroll';
+  static const String payMonthName = 'payMonth';
+
+  static const String payrollSettingsPath = '/team/payroll/settings';
+  static const String payrollSettingsName = 'payrollSettings';
+
+  static const String paySheetPath = '/team/payroll/:month/:id';
+  static const String paySheetName = 'paySheet';
+  static String paySheetLocation(DateTime month, String id) =>
+      '/team/payroll/${_month(month)}/$id';
+
+  /// Mois dans une adresse : « 2026-11 ».
+  static String _month(DateTime m) => m.toIso8601String().substring(0, 7);
 
   static const String profilePath = '/profile';
   static const String profileName = 'profile';

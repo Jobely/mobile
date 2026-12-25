@@ -48,7 +48,6 @@ abstract final class DemoSessions {
       AppPermissions.payrollEstimateView,
       AppPermissions.compensationConfigure,
       AppPermissions.payrollView,
-      AppPermissions.payrollCalculate,
       AppPermissions.payrollValidate,
       AppPermissions.payrollExport,
       AppPermissions.reportsView,

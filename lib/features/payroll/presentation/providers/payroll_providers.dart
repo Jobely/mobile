@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
+import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/payroll/data/unconfigured_payroll_repository.dart';
-import 'package:jobely/features/payroll/domain/payroll_models.dart';
+import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
 
 final Provider<PayrollRepository> payrollRepositoryProvider =
@@ -10,49 +12,101 @@ final Provider<PayrollRepository> payrollRepositoryProvider =
       (Ref ref) => const UnconfiguredPayrollRepository(),
     );
 
-final FutureProvider<PayrollEstimate> payrollEstimateProvider =
-    FutureProvider.autoDispose<PayrollEstimate>(
-      (Ref ref) => ref.read(payrollRepositoryProvider).loadEstimate(),
+/// Une personne, un mois (son premier jour).
+typedef PayKey = ({DateTime month, String employeeId});
+
+/// Mois de paie affiché (par défaut : le mois précédent).
+final NotifierProvider<MonthCursor, DateTime> payMonthCursorProvider =
+    NotifierProvider.autoDispose<MonthCursor, DateTime>(MonthCursor.new);
+
+final FutureProvider<PayMonth> payMonthProvider =
+    FutureProvider.autoDispose<PayMonth>(
+      (Ref ref) => ref
+          .read(payrollRepositoryProvider)
+          .loadMonth(ref.watch(payMonthCursorProvider)),
       retry: noRetry,
     );
 
-final FutureProvider<List<Payslip>> payslipsProvider =
-    FutureProvider.autoDispose<List<Payslip>>(
-      (Ref ref) => ref.read(payrollRepositoryProvider).loadPayslips(),
+final FutureProviderFamily<PaySheet, PayKey> paySheetProvider = FutureProvider
+    .autoDispose
+    .family<PaySheet, PayKey>(
+      (Ref ref, PayKey k) =>
+          ref.read(payrollRepositoryProvider).loadSheet(k.month, k.employeeId),
       retry: noRetry,
     );
 
-final FutureProvider<PayrollRun> payrollRunProvider =
-    FutureProvider.autoDispose<PayrollRun>(
-      (Ref ref) => ref.read(payrollRepositoryProvider).loadRun(),
+final FutureProvider<PayrollSettings> payrollSettingsProvider =
+    FutureProvider.autoDispose<PayrollSettings>(
+      (Ref ref) => ref.read(payrollRepositoryProvider).loadSettings(),
       retry: noRetry,
     );
 
-class PayslipDownloadController extends AsyncActionNotifier {
-  Future<Uri?> request(String payslipId) => run<Uri>(
-    () => ref.read(payrollRepositoryProvider).requestPayslipDownload(payslipId),
+final FutureProvider<OwnPays> ownPaysProvider =
+    FutureProvider.autoDispose<OwnPays>(
+      (Ref ref) => ref.read(payrollRepositoryProvider).loadOwn(),
+      retry: noRetry,
+    );
+
+final FutureProviderFamily<OwnPay, DateTime> ownPayProvider = FutureProvider
+    .autoDispose
+    .family<OwnPay, DateTime>(
+      (Ref ref, DateTime month) =>
+          ref.read(payrollRepositoryProvider).loadOwnMonth(month),
+      retry: noRetry,
+    );
+
+class PayrollController extends AsyncActionNotifier {
+  /// Échec de la dernière action, pour redemander le mot de passe si besoin.
+  Object? get failure => state.error;
+
+  Future<bool> setLine(PayKey k, String key, PayLineInput input) => _do(
+    (PayrollRepository r) => r.setLine(k.month, k.employeeId, key, input),
   );
-}
 
-final AsyncNotifierProvider<PayslipDownloadController, void>
-payslipDownloadControllerProvider =
-    AsyncNotifierProvider.autoDispose<PayslipDownloadController, void>(
-      PayslipDownloadController.new,
-    );
+  Future<bool> clearLine(PayKey k, String key) =>
+      _do((PayrollRepository r) => r.clearLine(k.month, k.employeeId, key));
 
-class ValidatePayrollController extends AsyncActionNotifier {
-  Future<bool> validate(String runId) async {
+  Future<bool> addExtra(
+    PayKey k, {
+    required PayLineKind kind,
+    required String label,
+    required String amount,
+  }) => _do(
+    (PayrollRepository r) => r.addExtra(
+      k.month,
+      k.employeeId,
+      kind: kind,
+      label: label,
+      amount: amount,
+    ),
+  );
+
+  Future<bool> prepare(DateTime month, List<PayItem> items) =>
+      _do((PayrollRepository r) => r.prepare(month, items));
+
+  Future<bool> validate(DateTime month, List<PayItem> items) =>
+      _do((PayrollRepository r) => r.validate(month, items));
+
+  Future<bool> saveSettings(PayrollSettings settings, {bool? fourEyes}) => _do(
+    (PayrollRepository r) => r.saveSettings(settings, fourEyes: fourEyes),
+  );
+
+  Future<bool> _do(Future<void> Function(PayrollRepository) action) async {
     final bool? ok = await run<bool>(() async {
-      await ref.read(payrollRepositoryProvider).validateRun(runId);
+      await action(ref.read(payrollRepositoryProvider));
       return true;
     });
-    if (ok ?? false) ref.invalidate(payrollRunProvider);
+    if (!ref.mounted) return ok ?? false;
+    // Après un refus aussi : la paie a pu changer entre-temps.
+    ref
+      ..invalidate(payMonthProvider)
+      ..invalidate(paySheetProvider)
+      ..invalidate(payrollSettingsProvider);
     return ok ?? false;
   }
 }
 
-final AsyncNotifierProvider<ValidatePayrollController, void>
-validatePayrollControllerProvider =
-    AsyncNotifierProvider.autoDispose<ValidatePayrollController, void>(
-      ValidatePayrollController.new,
+final AsyncNotifierProvider<PayrollController, void> payrollControllerProvider =
+    AsyncNotifierProvider.autoDispose<PayrollController, void>(
+      PayrollController.new,
     );

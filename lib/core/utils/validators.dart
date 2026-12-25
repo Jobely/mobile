@@ -41,15 +41,19 @@ double? parseDays(
 }
 
 /// Montant positif saisi librement (« 150 000 », « 12,50 »), rendu sous la forme
-/// attendue par l'API ; `null` s'il est vide, nul ou ambigu.
-String? parseAmount(String? value, {required int decimals}) {
+/// attendue par l'API ; `null` s'il est vide, ambigu ou nul (sauf [allowZero]).
+String? parseAmount(
+  String? value, {
+  required int decimals,
+  bool allowZero = false,
+}) {
   final String v = (value ?? '')
       .replaceAll(RegExp(r'\s'), '') // espaces insécables compris
       .replaceAll(',', '.');
   final RegExp shape = decimals == 0
       ? RegExp(r'^\d{1,10}$')
       : RegExp('^\\d{1,10}(\\.\\d{1,$decimals})?\$');
-  return shape.hasMatch(v) && double.parse(v) > 0 ? v : null;
+  return shape.hasMatch(v) && (allowZero || double.parse(v) > 0) ? v : null;
 }
 
 /// Validateurs réutilisables (aucune dépendance UI). Le backend revalide toujours.

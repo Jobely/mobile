@@ -37,7 +37,7 @@ class HomePage extends ConsumerWidget {
           context.push(AppRoutes.hoursEntryLocation(todo.targetId!));
         }
       case HomeTodoKind.payslip:
-        context.go(AppRoutes.payslipsPath);
+        context.go(AppRoutes.payrollPath);
       case HomeTodoKind.leaveRequest:
         context.go(AppRoutes.teamLeavePath);
       case HomeTodoKind.other:
@@ -173,6 +173,9 @@ class _StarterHome extends StatelessWidget {
     final bool canLeave =
         !(session?.billingRestricted ?? false) &&
         (session?.can(AppPermissions.leaveRequest) ?? false);
+    final bool canPay =
+        !(session?.billingRestricted ?? false) &&
+        (session?.can(AppPermissions.payrollView) ?? false);
     final String firstName = session?.firstName ?? '';
     return AppTabPage(
       subtitle: session?.teamName,
@@ -185,11 +188,13 @@ class _StarterHome extends StatelessWidget {
           AppBanner(
             tone: AppTone.warning,
             message: l10n.failureSubscriptionInactive,
-          )
-        else
-          AppBanner(message: l10n.homeComingSoon),
+          ),
         if (!(session?.billingRestricted ?? false)) const _Todo(),
-        if (canDeclare || canLeave || canInvite || canBilling) ...<Widget>[
+        if (canDeclare ||
+            canLeave ||
+            canPay ||
+            canInvite ||
+            canBilling) ...<Widget>[
           AppSpacing.gapXl,
           AppListCard(
             children: <Widget>[
@@ -215,6 +220,13 @@ class _StarterHome extends StatelessWidget {
                   ),
                   showChevron: true,
                   onTap: () => context.go(AppRoutes.leavePath),
+                ),
+              if (canPay)
+                AppListRow(
+                  title: l10n.payTitle,
+                  leading: const AppIconBadge(icon: Icons.payments_outlined),
+                  showChevron: true,
+                  onTap: () => context.go(AppRoutes.payrollPath),
                 ),
               if (canInvite)
                 AppListRow(

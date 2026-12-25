@@ -13,13 +13,20 @@ abstract final class AppFormatters {
   };
 
   static String money(Money value, String locale) {
+    final String symbol = currencySymbol(value.currency, locale);
     final NumberFormat format = NumberFormat.currency(
       locale: locale,
       name: value.currency,
-      symbol: currencySymbol(value.currency, locale),
+      symbol: symbol,
     );
     final int digits = format.decimalDigits ?? 2;
-    return format.format(value.minorUnits / math.pow(10, digits));
+    // En anglais, « F CFA158,889 » serait illisible ; « €19.90 » reste correct.
+    return format
+        .format(value.minorUnits / math.pow(10, digits))
+        .replaceFirstMapped(
+          RegExp('([A-Za-z])(?=\\d)'),
+          (Match m) => '${m[1]}\u00A0',
+        );
   }
 
   static String currencySymbol(String currency, String locale) =>

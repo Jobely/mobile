@@ -16,6 +16,7 @@ import 'package:jobely/core/widgets/app_dialog.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_list.dart';
+import 'package:jobely/core/widgets/app_month_picker.dart';
 import 'package:jobely/core/widgets/app_reason_sheet.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_summary_card.dart';
@@ -153,7 +154,15 @@ class _MonthView extends ConsumerWidget {
               onPressed: data.canClose ? () => _close(context, ref) : null,
             ),
       children: <Widget>[
-        _MonthPicker(closed: data.closed),
+        AppMonthPicker(
+          month: ref.watch(monthCursorProvider),
+          onPrevious: ref.read(monthCursorProvider.notifier).previous,
+          onNext: ref.read(monthCursorProvider.notifier).next,
+          badge: AppBadge(
+            label: data.closed ? l10n.closingStatusClosed : l10n.closingOpen,
+            tone: data.closed ? AppTone.success : AppTone.neutral,
+          ),
+        ),
         AppSpacing.gapLg,
         if (action.hasError && !loading) ...<Widget>[
           AppBanner(
@@ -275,50 +284,4 @@ String? _subtitle(BuildContext context, MonthMember m) {
       '${a.typeName ?? l10n.leaveTypeHidden} · ${context.formatDays(a.days)}',
   ];
   return lines.isEmpty ? null : lines.join('\n');
-}
-
-/// Mois affiché et son état ; pas de mois à venir.
-class _MonthPicker extends ConsumerWidget {
-  const _MonthPicker({required this.closed});
-
-  final bool closed;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final DateTime month = ref.watch(monthCursorProvider);
-    final MonthCursor cursor = ref.read(monthCursorProvider.notifier);
-    final DateTime now = DateTime.now();
-    final bool last = !month.isBefore(DateTime(now.year, now.month));
-    return Row(
-      children: <Widget>[
-        IconButton(
-          tooltip: l10n.closingPreviousMonth,
-          icon: const Icon(Icons.chevron_left_rounded),
-          onPressed: cursor.previous,
-        ),
-        Expanded(
-          child: Column(
-            children: <Widget>[
-              Text(
-                context.formatMonthYear(month),
-                textAlign: TextAlign.center,
-                style: context.textStyles.titleMedium,
-              ),
-              AppSpacing.gapXs,
-              AppBadge(
-                label: closed ? l10n.closingStatusClosed : l10n.closingOpen,
-                tone: closed ? AppTone.success : AppTone.neutral,
-              ),
-            ],
-          ),
-        ),
-        IconButton(
-          tooltip: l10n.closingNextMonth,
-          icon: const Icon(Icons.chevron_right_rounded),
-          onPressed: last ? null : cursor.next,
-        ),
-      ],
-    );
-  }
 }

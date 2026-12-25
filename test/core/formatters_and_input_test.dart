@@ -10,6 +10,10 @@ void main() {
       AppFormatters.money(const Money(minorUnits: 1990, currency: 'EUR'), 'en'),
       contains('19.90'),
     );
+    expect(
+      AppFormatters.money(const Money(minorUnits: 9840, currency: 'XOF'), 'en'),
+      'F CFA\u00A09,840',
+    );
   });
 
   test('francs CFA sans décimales, euros avec leur symbole', () {

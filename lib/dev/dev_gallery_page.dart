@@ -141,7 +141,6 @@ class DevGalleryPage extends ConsumerWidget {
         const _Screen(26, 'Mes congés', AppRoutes.leavePath),
         const _Screen(25, 'Demander un congé', AppRoutes.requestLeavePath),
         const _Screen(27, 'Ma paie', AppRoutes.payrollPath),
-        const _Screen(28, 'Mes bulletins', AppRoutes.payslipsPath),
         const _Screen(29, 'Profil', AppRoutes.profilePath),
       ],
     ),
@@ -160,7 +159,7 @@ class DevGalleryPage extends ConsumerWidget {
       'Administration et paie',
       <_Screen>[
         const _Screen(36, 'Rôles et permissions', AppRoutes.rolesPath),
-        const _Screen(37, 'Validation de la paie', AppRoutes.payrollRunPath),
+        const _Screen(37, 'Paie du mois', AppRoutes.payMonthPath),
         const _Screen(38, 'Abonnement', AppRoutes.subscriptionAdminPath),
         const _Screen(39, "Journal d'audit", AppRoutes.auditPath),
         const _Screen(40, 'Accès restreint', AppRoutes.restrictedPath),

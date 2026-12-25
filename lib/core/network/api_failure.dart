@@ -58,6 +58,12 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'payroll_not_configured': AppFailureType.notConfigured,
   'payroll_key_mismatch': AppFailureType.notConfigured,
   'member_without_account': AppFailureType.managerNoAccount,
+  'pay_validated': AppFailureType.payValidated,
+  'pay_changed': AppFailureType.payChanged,
+  'pay_incomplete': AppFailureType.payIncomplete,
+  'pay_not_prepared': AppFailureType.payNotPrepared,
+  'second_person_required': AppFailureType.paySecondPerson,
+  'too_many_lines': AppFailureType.payTooManyLines,
   'owner_has_all_rights': AppFailureType.ownerHasAllRights,
 };
 

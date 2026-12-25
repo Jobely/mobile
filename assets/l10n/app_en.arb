@@ -490,28 +490,8 @@
   "leaveRefuseTitle": "Refuse the request",
   "leaveRefuseReason": "Reason for refusal (required)",
   "payTitle": "My pay",
-  "payInProgress": "In progress",
-  "payEstimateCaption": "Indicative estimate, not contractual.",
-  "payValidatedHours": "Validated hours",
-  "payPendingHours": "Hours awaiting validation",
-  "payMode": "Pay mode",
-  "payModeHourly": "Hourly",
-  "payModeMonthly": "Monthly",
-  "payPendingNotice": "Some hours are not validated yet: the estimate may change.",
+  "payEstimateCaption": "Indicative estimate: it may change until payroll is approved.",
   "payHistory": "History",
-  "payPayslips": "My payslips",
-  "payStatusPaid": "Paid",
-  "payStatusPending": "In progress",
-  "payConfidentialNote": "Only authorised people can see pay. Every access is logged.",
-  "payslipsTitle": "My payslips",
-  "payslipsEmptyTitle": "No payslips",
-  "payslipsEmptyMessage": "Your payslips will appear here once payroll is validated.",
-  "payslipAvailable": "Available",
-  "payslipInValidation": "In validation",
-  "payslipUpcoming": "Upcoming",
-  "payslipDownload": "Download",
-  "payslipReady": "Payslip ready.",
-  "payslipsLoggedNote": "Every view and download is logged.",
   "profileTitle": "Profile",
   "profileSecurity": "Security",
   "profileTwoFactor": "Two-step verification",
@@ -565,26 +545,6 @@
   "reportsChecked": "Checked",
   "rolesTitle": "Responsibilities",
   "rolesNote": "The owner has every right. A team's manager is chosen from each employee's file. Every change is logged.",
-  "runTitle": "Payroll validation",
-  "runStepPreparation": "Preparing inputs",
-  "runStepCalculation": "Automatic calculation",
-  "runStepVerification": "Verification",
-  "runStepValidation": "Validation by an authorised person",
-  "runStepPayment": "Payment and reconciliation",
-  "runPayslipsCalculated": "Payslips calculated",
-  "runAnomalies": "Anomalies",
-  "runAnomaliesNotice": "{count, plural, one{1 anomaly must be checked before validation.} other{{count} anomalies must be checked before validation.}}",
-  "@runAnomaliesNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "runValidate": "Validate payroll",
-  "runValidateTitle": "Validate this payroll period?",
-  "runValidateMessage": "Stronger authentication may be requested. No payment is executed without this validation.",
-  "runNote": "This validation is logged with your identity and the time.",
   "subAdminTitle": "Subscription and billing",
   "subAdminBilling": "Billing",
   "subAdminNextBilling": "Next billing",
@@ -669,7 +629,6 @@
   "inviteLinkMessage": "This link is shown only once. Send it only to the invited person.",
   "inviteLinkCopy": "Copy link",
   "inviteLinkCopied": "Link copied",
-  "homeComingSoon": "Payroll is coming in a future version.",
   "contactOpenMail": "Open my mail app",
   "contactTopicPlans": "Plans",
   "contactTopicSupport": "Support",
@@ -1267,5 +1226,299 @@
         "type": "int"
       }
     }
-  }
+  },
+  "payTotal": "Total to pay",
+  "payEstimate": "Estimate",
+  "payRecap": "Pay summary",
+  "payOwnEmpty": "No approved pay yet",
+  "payOwnEmptyHint": "Your pay will appear here once your company has approved it.",
+  "payOwnValidatedOn": "Approved on {date}",
+  "@payOwnValidatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payMonthTitle": "Monthly payroll",
+  "payMonthNotEnded": "This month is not over: amounts may still change.",
+  "payHoursNotClosed": "This month's hours are not closed. You can still approve: any difference will be proposed the following month.",
+  "payMonthEmpty": "Nothing to pay this month",
+  "payMonthEmptyHint": "People with a pay arrangement appear here.",
+  "payMonthTotal": "Month total",
+  "payMonthValidated": "Approved",
+  "payMonthProgress": "{done} of {total}",
+  "@payMonthProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "payMonthOthers": "Nothing to pay",
+  "payMonthOthersHint": "Volunteers, fixed prices with no payment this month, people without pay. Open a person to add a bonus or expenses.",
+  "payStatusOpen": "To approve",
+  "payStatusReady": "Ready",
+  "payStatusOutdated": "To review",
+  "payStatusIncomplete": "Incomplete",
+  "payStatusValidated": "Approved",
+  "payValidate": "{count, plural, =1{Approve 1 pay} other{Approve {count} pays}}",
+  "@payValidate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payPrepare": "{count, plural, =1{Mark 1 pay as ready} other{Mark {count} pays as ready}}",
+  "@payPrepare": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payValidateTitle": "Approve {count} pays?",
+  "@payValidateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payValidateOneTitle": "Approve {name}'s pay?",
+  "@payValidateOneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidateMessage": "{month}, total: {amount}.\n\nAn approved pay no longer changes and the person can see it. Mistakes are corrected the following month. Jobely does not transfer any money.",
+  "@payValidateMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidateConfirm": "Approve",
+  "payAlertQuantity": "A quantity or hours still need to be entered.",
+  "payAlertSeveralHourly": "Several hourly rates: split the hours between them.",
+  "payAlertNoHours": "No approved hours this month.",
+  "payAlertHoursPending": "{count, plural, =1{One hours entry is not approved.} other{{count} hours entries are not approved.}}",
+  "@payAlertHoursPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payAlertLeavePending": "{count, plural, =1{One absence request is pending.} other{{count} absence requests are pending.}}",
+  "@payAlertLeavePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payAlertOvertime": "{duration} beyond the usual week, no premium calculated.",
+  "@payAlertOvertime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "payAlertFixedExceeded": "The agreed fixed price is exceeded.",
+  "payAlertNegative": "Deductions exceed what is due.",
+  "payAlertChangedSince": "Data has changed since approval.",
+  "payGap": "Data has changed since approval: a difference of {amount} will be proposed in a following month.",
+  "@payGap": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payOutdated": "Data has changed since this was prepared: review it, then mark it as ready again.",
+  "payReadOnly": "You can view this pay but not change it.",
+  "paySheetEmpty": "Nothing to pay this month",
+  "paySheetEmptyHint": "You can add a bonus or an expense refund.",
+  "paySheetCompensation": "View pay arrangement",
+  "payPreparedBy": "Marked as ready by {name} on {date}.",
+  "@payPreparedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidatedBy": "Approved by {name} on {date}.",
+  "@payValidatedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidatedNote": "An approved pay no longer changes. Mistakes are corrected the following month.",
+  "payLineAbsence": "Unpaid absence",
+  "payLineOvertime": "Overtime",
+  "payLineAdjustment": "Adjustment",
+  "payLineAdjustmentOf": "Adjustment: {month}",
+  "@payLineAdjustmentOf": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineToFill": "To enter",
+  "payLineChanged": "Changed · calculated: {amount}",
+  "@payLineChanged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineDismissed": "Difference of {amount} dismissed",
+  "@payLineDismissed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPercentMore": "{percent}% premium",
+  "@payPercentMore": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "payMissions": "Assignments: {count}",
+  "@payMissions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "payAbsenceDays": "{days} out of {total} working days",
+  "@payAbsenceDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "payProrata": "{days} of {total} working days · {amount} for a full month",
+  "@payProrata": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payFixedProgress": "Agreed: {agreed} · already approved: {paid}",
+  "@payFixedProgress": {
+    "placeholders": {
+      "agreed": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineDays": "Number of days",
+  "payLineMissions": "Number of assignments",
+  "payLineHours": "Hours",
+  "payLineMinutes": "Minutes",
+  "payLineZeroHint": "Enter 0 to pay nothing on this line.",
+  "payLineFixedHint": "Amount to pay this month, 0 for none.",
+  "payLineAbsenceHint": "Amount to take off, without a sign. Enter 0 to take nothing off.",
+  "payReasonHint": "The reason stays internal: the person does not see it.",
+  "payLineReset": "Back to calculated: {amount}",
+  "@payLineReset": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineErase": "Clear entry",
+  "payLineRemove": "Remove this line",
+  "payAdjustmentHint": "Data for that month changed after approval. The difference is settled here unless you dismiss it.",
+  "payAdjustmentDismissed": "You dismissed this difference: it will not be proposed again.",
+  "payAdjustmentDismiss": "Dismiss this difference",
+  "payAdjustmentRestore": "Restore this difference",
+  "payExtraAdd": "Add a line",
+  "payExtraKind": "Line type",
+  "payExtraBonus": "Bonus",
+  "payExtraReimbursement": "Expense refund",
+  "payExtraAdvance": "Advance already paid",
+  "payExtraDeduction": "Deduction",
+  "payExtraBonusHint": "Added to the total.",
+  "payExtraReimbursementHint": "Added to the total: money the person paid upfront.",
+  "payExtraAdvanceHint": "Taken off the total: the person has already received it.",
+  "payExtraDeductionHint": "Taken off the total. Check that the law and the contract allow it.",
+  "payExtraLabel": "Label",
+  "payExtraLabelHint": "E.g. year-end bonus",
+  "payExtraVisible": "The person will see this label.",
+  "payExtraConfirm": "Add",
+  "paySettingsTitle": "Payroll settings",
+  "paySettingsEstimate": "Show an estimate",
+  "paySettingsEstimateHint": "Everyone sees an estimate of their pay for the current month, before approval.",
+  "paySettingsFourEyes": "Two-person approval",
+  "paySettingsFourEyesHint": "One person prepares, another approves.",
+  "paySettingsFourEyesOwner": "One person prepares, another approves. Only the owner can change this.",
+  "paySettingsWeekly": "Usual hours per week",
+  "paySettingsWeeklyHint": "Beyond this, hours are flagged as overtime.",
+  "paySettingsPercent": "Overtime premium, in % (optional)",
+  "paySettingsPercentHint": "Leave empty to only flag them. Applies to people paid by the hour.",
+  "paySettingsInvalid": "Check the numbers entered: 1 to 168 hours, 0 to 500%.",
+  "paySettingsNote": "These settings do not change pays that are already approved.",
+  "failurePayValidated": "This pay is already approved: it no longer changes.",
+  "failurePayChanged": "Data has just changed. Review the pay, then approve again.",
+  "failurePayIncomplete": "Some items must be completed before approval.",
+  "failurePayNotPrepared": "This pay must be marked as ready first.",
+  "failurePaySecondPerson": "You prepared this pay: someone else must approve it.",
+  "failurePayTooManyLines": "Too many lines added this month.",
+  "payValidateThis": "Approve this pay",
+  "payPrepareThis": "Mark as ready",
+  "payWaitingOther": "Another authorised person must now approve the pays marked as ready.",
+  "payLineCurrent": "Current amount: {amount}",
+  "@payLineCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payOwnTotal": "Total"
 }

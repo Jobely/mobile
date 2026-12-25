@@ -266,7 +266,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await pumpApp(tester, const Scaffold(body: HomePage()));
-    expect(find.textContaining('prochaine version'), findsOneWidget);
+    expect(find.textContaining('Bonjour'), findsOneWidget);
     expect(find.text('Cette semaine'), findsNothing);
   });
 

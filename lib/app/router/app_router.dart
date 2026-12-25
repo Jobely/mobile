@@ -40,9 +40,10 @@ import 'package:jobely/features/notifications/presentation/pages/notifications_p
 import 'package:jobely/features/payroll/presentation/pages/compensation_form_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/compensations_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/member_compensation_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/pay_month_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/pay_sheet_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_page.dart';
-import 'package:jobely/features/payroll/presentation/pages/payroll_run_page.dart';
-import 'package:jobely/features/payroll/presentation/pages/payslips_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/payroll_settings_page.dart';
 import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
 import 'package:jobely/features/roles/presentation/pages/employee_roles_page.dart';
 import 'package:jobely/features/roles/presentation/pages/roles_page.dart';
@@ -149,6 +150,15 @@ String? sessionGuard(String location, AppSession? session) {
     return AppRoutes.restrictedPath;
   }
   return null;
+}
+
+/// Mois d'une adresse (« 2026-11 ») ; `null` s'il est mal écrit.
+DateTime? _monthOf(GoRouterState s) {
+  final RegExpMatch? m = RegExp(r'^(20\d{2})-(0[1-9]|1[0-2])$')
+      .firstMatch(s.pathParameters['month'] ?? '');
+  return m == null
+      ? null
+      : DateTime(int.parse(m.group(1)!), int.parse(m.group(2)!));
 }
 
 class _RouterRefresh extends ChangeNotifier {
@@ -353,11 +363,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             ),
           ),
           GoRoute(
-            path: AppRoutes.payrollRunPath,
-            name: AppRoutes.payrollRunName,
+            path: AppRoutes.payMonthPath,
+            name: AppRoutes.payMonthName,
             builder: (BuildContext c, GoRouterState s) => guarded(
-              const <String>[AppPermissions.payrollValidate],
-              const PayrollRunPage(),
+              const <String>[AppPermissions.payrollEstimateView],
+              const PayMonthPage(),
             ),
           ),
           GoRoute(
@@ -503,11 +513,36 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         ),
       ),
       GoRoute(
-        path: AppRoutes.payslipsPath,
-        name: AppRoutes.payslipsName,
+        path: AppRoutes.ownPayPath,
+        name: AppRoutes.ownPayName,
+        redirect: (BuildContext c, GoRouterState s) =>
+            _monthOf(s) == null ? AppRoutes.payrollPath : null,
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.payrollView],
-          const PayslipsPage(),
+          OwnPayPage(month: _monthOf(s)!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.payrollSettingsPath,
+        name: AppRoutes.payrollSettingsName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollEstimateView],
+          const PayrollSettingsPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.paySheetPath,
+        name: AppRoutes.paySheetName,
+        redirect: (BuildContext c, GoRouterState s) =>
+            _monthOf(s) == null ? AppRoutes.payMonthPath : null,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollEstimateView],
+          PaySheetPage(
+            month: _monthOf(s)!,
+            employeeId: s.pathParameters['id']!,
+          ),
           scaffold: true,
         ),
       ),

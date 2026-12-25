@@ -490,28 +490,8 @@
   "leaveRefuseTitle": "Refuser la demande",
   "leaveRefuseReason": "Motif du refus (obligatoire)",
   "payTitle": "Ma paie",
-  "payInProgress": "En cours",
-  "payEstimateCaption": "Estimation indicative, non contractuelle.",
-  "payValidatedHours": "Heures validées",
-  "payPendingHours": "Heures en attente de validation",
-  "payMode": "Mode de rémunération",
-  "payModeHourly": "Horaire",
-  "payModeMonthly": "Mensuel",
-  "payPendingNotice": "Des heures ne sont pas encore validées : l'estimation peut évoluer.",
+  "payEstimateCaption": "Estimation indicative : elle peut changer jusqu'à la validation.",
   "payHistory": "Historique",
-  "payPayslips": "Mes bulletins",
-  "payStatusPaid": "Versé",
-  "payStatusPending": "En cours",
-  "payConfidentialNote": "Seules les personnes autorisées voient les rémunérations. Chaque consultation est journalisée.",
-  "payslipsTitle": "Mes bulletins",
-  "payslipsEmptyTitle": "Aucun bulletin",
-  "payslipsEmptyMessage": "Vos bulletins apparaîtront ici une fois la paie validée.",
-  "payslipAvailable": "Disponible",
-  "payslipInValidation": "En validation",
-  "payslipUpcoming": "À venir",
-  "payslipDownload": "Télécharger",
-  "payslipReady": "Bulletin prêt.",
-  "payslipsLoggedNote": "Chaque consultation et téléchargement est journalisé.",
   "profileTitle": "Profil",
   "profileSecurity": "Sécurité",
   "profileTwoFactor": "Vérification en deux étapes",
@@ -565,26 +545,6 @@
   "reportsChecked": "Vérifié",
   "rolesTitle": "Responsabilités",
   "rolesNote": "Le propriétaire a tous les droits. Le responsable d'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.",
-  "runTitle": "Validation de la paie",
-  "runStepPreparation": "Préparation des éléments",
-  "runStepCalculation": "Calcul automatique",
-  "runStepVerification": "Vérification",
-  "runStepValidation": "Validation par une personne autorisée",
-  "runStepPayment": "Paiement et rapprochement",
-  "runPayslipsCalculated": "Bulletins calculés",
-  "runAnomalies": "Anomalies",
-  "runAnomaliesNotice": "{count, plural, one{1 anomalie doit être vérifiée avant la validation.} other{{count} anomalies doivent être vérifiées avant la validation.}}",
-  "@runAnomaliesNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "runValidate": "Valider la paie",
-  "runValidateTitle": "Valider cette période de paie ?",
-  "runValidateMessage": "Une authentification renforcée peut être demandée. Aucun paiement n'est exécuté sans cette validation.",
-  "runNote": "Cette validation est journalisée avec votre identité et l'heure.",
   "subAdminTitle": "Abonnement et facturation",
   "subAdminBilling": "Facturation",
   "subAdminNextBilling": "Prochaine facturation",
@@ -707,7 +667,6 @@
   "inviteLinkMessage": "Ce lien n'est affiché qu'une seule fois. Envoyez-le uniquement à la personne invitée.",
   "inviteLinkCopy": "Copier le lien",
   "inviteLinkCopied": "Lien copié",
-  "homeComingSoon": "La paie arrive dans une prochaine version.",
   "contactOpenMail": "Ouvrir ma messagerie",
   "contactTopicPlans": "Offres",
   "contactTopicSupport": "Assistance",
@@ -1305,5 +1264,299 @@
         "type": "int"
       }
     }
-  }
+  },
+  "payTotal": "Total à payer",
+  "payEstimate": "Estimation",
+  "payRecap": "Récapitulatif de paie",
+  "payOwnEmpty": "Aucune paie validée",
+  "payOwnEmptyHint": "Votre paie apparaîtra ici une fois validée par votre entreprise.",
+  "payOwnValidatedOn": "Validée le {date}",
+  "@payOwnValidatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payMonthTitle": "Paie du mois",
+  "payMonthNotEnded": "Ce mois n'est pas terminé : les montants peuvent encore changer.",
+  "payHoursNotClosed": "Les heures de ce mois ne sont pas clôturées. Vous pouvez valider quand même : un écart sera proposé le mois suivant.",
+  "payMonthEmpty": "Rien à payer ce mois-ci",
+  "payMonthEmptyHint": "Les personnes ayant une rémunération apparaissent ici.",
+  "payMonthTotal": "Total du mois",
+  "payMonthValidated": "Paies validées",
+  "payMonthProgress": "{done} sur {total}",
+  "@payMonthProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "payMonthOthers": "Rien à payer",
+  "payMonthOthersHint": "Bénévoles, forfaits sans versement ce mois-ci, personnes sans rémunération. Ouvrez une fiche pour ajouter une prime ou des frais.",
+  "payStatusOpen": "À valider",
+  "payStatusReady": "Prête",
+  "payStatusOutdated": "À revoir",
+  "payStatusIncomplete": "À compléter",
+  "payStatusValidated": "Validée",
+  "payValidate": "{count, plural, =1{Valider 1 paie} other{Valider {count} paies}}",
+  "@payValidate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payPrepare": "{count, plural, =1{Signaler 1 paie comme prête} other{Signaler {count} paies comme prêtes}}",
+  "@payPrepare": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payValidateTitle": "Valider {count} paies ?",
+  "@payValidateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payValidateOneTitle": "Valider la paie de {name} ?",
+  "@payValidateOneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidateMessage": "{month}, total : {amount}.\n\nUne paie validée ne change plus et la personne peut la consulter. Une erreur se corrige le mois suivant. Aucun argent n'est versé par Jobely.",
+  "@payValidateMessage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidateConfirm": "Valider",
+  "payAlertQuantity": "Une quantité ou des heures restent à saisir.",
+  "payAlertSeveralHourly": "Plusieurs rémunérations à l'heure : répartissez les heures.",
+  "payAlertNoHours": "Aucune heure validée ce mois-ci.",
+  "payAlertHoursPending": "{count, plural, =1{Une déclaration d'heures n'est pas validée.} other{{count} déclarations d'heures ne sont pas validées.}}",
+  "@payAlertHoursPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payAlertLeavePending": "{count, plural, =1{Une demande d'absence est en attente.} other{{count} demandes d'absence sont en attente.}}",
+  "@payAlertLeavePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payAlertOvertime": "{duration} au-delà de la semaine habituelle, sans majoration calculée.",
+  "@payAlertOvertime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "payAlertFixedExceeded": "Le forfait convenu est dépassé.",
+  "payAlertNegative": "Les retenues dépassent ce qui est dû.",
+  "payAlertChangedSince": "Des données ont changé depuis la validation.",
+  "payGap": "Des données ont changé depuis la validation : un écart de {amount} sera proposé sur un mois suivant.",
+  "@payGap": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payOutdated": "Des données ont changé depuis la préparation : relisez cette paie, puis signalez-la de nouveau.",
+  "payReadOnly": "Vous pouvez consulter cette paie, pas la modifier.",
+  "paySheetEmpty": "Rien à payer ce mois-ci",
+  "paySheetEmptyHint": "Vous pouvez ajouter une prime ou un remboursement de frais.",
+  "paySheetCompensation": "Voir la rémunération",
+  "payPreparedBy": "Signalée prête par {name} le {date}.",
+  "@payPreparedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidatedBy": "Validée par {name} le {date}.",
+  "@payValidatedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payValidatedNote": "Une paie validée ne change plus. Une erreur se corrige le mois suivant.",
+  "payLineAbsence": "Absence non payée",
+  "payLineOvertime": "Heures supplémentaires",
+  "payLineAdjustment": "Régularisation",
+  "payLineAdjustmentOf": "Régularisation : {month}",
+  "@payLineAdjustmentOf": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineToFill": "À saisir",
+  "payLineChanged": "Modifié · calculé : {amount}",
+  "@payLineChanged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineDismissed": "Écart de {amount} écarté",
+  "@payLineDismissed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPercentMore": "majoration de {percent} %",
+  "@payPercentMore": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "payMissions": "Missions : {count}",
+  "@payMissions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "payAbsenceDays": "{days} sur {total} jours travaillés",
+  "@payAbsenceDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "payProrata": "{days} sur {total} jours travaillés · {amount} pour un mois complet",
+  "@payProrata": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payFixedProgress": "Convenu : {agreed} · déjà validé : {paid}",
+  "@payFixedProgress": {
+    "placeholders": {
+      "agreed": {
+        "type": "String"
+      },
+      "paid": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineDays": "Nombre de jours",
+  "payLineMissions": "Nombre de missions",
+  "payLineHours": "Heures",
+  "payLineMinutes": "Minutes",
+  "payLineZeroHint": "Saisissez 0 pour ne rien payer sur cette ligne.",
+  "payLineFixedHint": "Montant à verser ce mois-ci, 0 pour rien.",
+  "payLineAbsenceHint": "Montant à retirer, sans signe. Saisissez 0 pour ne rien retirer.",
+  "payReasonHint": "Le motif reste interne : la personne ne le voit pas.",
+  "payLineReset": "Revenir au calcul : {amount}",
+  "@payLineReset": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineErase": "Effacer la saisie",
+  "payLineRemove": "Retirer cette ligne",
+  "payAdjustmentHint": "Des données de ce mois ont changé après sa validation. L'écart est réglé ici, sauf si vous l'écartez.",
+  "payAdjustmentDismissed": "Vous avez écarté cet écart : il ne sera plus proposé.",
+  "payAdjustmentDismiss": "Écarter cet écart",
+  "payAdjustmentRestore": "Reprendre cet écart",
+  "payExtraAdd": "Ajouter une ligne",
+  "payExtraKind": "Type de ligne",
+  "payExtraBonus": "Prime",
+  "payExtraReimbursement": "Remboursement de frais",
+  "payExtraAdvance": "Avance déjà versée",
+  "payExtraDeduction": "Retenue",
+  "payExtraBonusHint": "S'ajoute au total.",
+  "payExtraReimbursementHint": "S'ajoute au total : de l'argent avancé par la personne.",
+  "payExtraAdvanceHint": "Se retire du total : la personne l'a déjà reçue.",
+  "payExtraDeductionHint": "Se retire du total. Vérifiez qu'elle est permise par la loi et le contrat.",
+  "payExtraLabel": "Intitulé",
+  "payExtraLabelHint": "Ex. : prime de fin d'année",
+  "payExtraVisible": "La personne verra cet intitulé.",
+  "payExtraConfirm": "Ajouter",
+  "paySettingsTitle": "Réglages de la paie",
+  "paySettingsEstimate": "Montrer une estimation",
+  "paySettingsEstimateHint": "Chacun voit une estimation de sa paie du mois en cours, avant validation.",
+  "paySettingsFourEyes": "Double validation",
+  "paySettingsFourEyesHint": "Une personne prépare, une autre valide.",
+  "paySettingsFourEyesOwner": "Une personne prépare, une autre valide. Seul le propriétaire peut changer ce choix.",
+  "paySettingsWeekly": "Heures habituelles par semaine",
+  "paySettingsWeeklyHint": "Au-delà, les heures sont signalées comme supplémentaires.",
+  "paySettingsPercent": "Majoration des heures supplémentaires, en % (facultatif)",
+  "paySettingsPercentHint": "Laissez vide pour qu'elles soient seulement signalées. Elle s'applique aux personnes payées à l'heure.",
+  "paySettingsInvalid": "Vérifiez les nombres saisis : 1 à 168 heures, 0 à 500 %.",
+  "paySettingsNote": "Ces réglages ne changent pas les paies déjà validées.",
+  "failurePayValidated": "Cette paie est déjà validée : elle ne change plus.",
+  "failurePayChanged": "Des données viennent de changer. Relisez la paie, puis validez de nouveau.",
+  "failurePayIncomplete": "Il reste des éléments à compléter avant de valider.",
+  "failurePayNotPrepared": "Cette paie doit d'abord être signalée comme prête.",
+  "failurePaySecondPerson": "Vous avez préparé cette paie : une autre personne doit la valider.",
+  "failurePayTooManyLines": "Trop de lignes ajoutées ce mois-ci.",
+  "payValidateThis": "Valider cette paie",
+  "payPrepareThis": "Signaler comme prête",
+  "payWaitingOther": "Une autre personne autorisée doit maintenant valider les paies prêtes.",
+  "payLineCurrent": "Montant actuel : {amount}",
+  "@payLineCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payOwnTotal": "Total"
 }

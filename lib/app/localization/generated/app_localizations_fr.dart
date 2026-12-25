@@ -874,74 +874,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payTitle => 'Ma paie';
 
   @override
-  String get payInProgress => 'En cours';
-
-  @override
-  String get payEstimateCaption => 'Estimation indicative, non contractuelle.';
-
-  @override
-  String get payValidatedHours => 'Heures validées';
-
-  @override
-  String get payPendingHours => 'Heures en attente de validation';
-
-  @override
-  String get payMode => 'Mode de rémunération';
-
-  @override
-  String get payModeHourly => 'Horaire';
-
-  @override
-  String get payModeMonthly => 'Mensuel';
-
-  @override
-  String get payPendingNotice =>
-      'Des heures ne sont pas encore validées : l\'estimation peut évoluer.';
+  String get payEstimateCaption =>
+      'Estimation indicative : elle peut changer jusqu\'à la validation.';
 
   @override
   String get payHistory => 'Historique';
-
-  @override
-  String get payPayslips => 'Mes bulletins';
-
-  @override
-  String get payStatusPaid => 'Versé';
-
-  @override
-  String get payStatusPending => 'En cours';
-
-  @override
-  String get payConfidentialNote =>
-      'Seules les personnes autorisées voient les rémunérations. Chaque consultation est journalisée.';
-
-  @override
-  String get payslipsTitle => 'Mes bulletins';
-
-  @override
-  String get payslipsEmptyTitle => 'Aucun bulletin';
-
-  @override
-  String get payslipsEmptyMessage =>
-      'Vos bulletins apparaîtront ici une fois la paie validée.';
-
-  @override
-  String get payslipAvailable => 'Disponible';
-
-  @override
-  String get payslipInValidation => 'En validation';
-
-  @override
-  String get payslipUpcoming => 'À venir';
-
-  @override
-  String get payslipDownload => 'Télécharger';
-
-  @override
-  String get payslipReady => 'Bulletin prêt.';
-
-  @override
-  String get payslipsLoggedNote =>
-      'Chaque consultation et téléchargement est journalisé.';
 
   @override
   String get profileTitle => 'Profil';
@@ -1074,55 +1011,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rolesNote =>
       'Le propriétaire a tous les droits. Le responsable d\'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.';
-
-  @override
-  String get runTitle => 'Validation de la paie';
-
-  @override
-  String get runStepPreparation => 'Préparation des éléments';
-
-  @override
-  String get runStepCalculation => 'Calcul automatique';
-
-  @override
-  String get runStepVerification => 'Vérification';
-
-  @override
-  String get runStepValidation => 'Validation par une personne autorisée';
-
-  @override
-  String get runStepPayment => 'Paiement et rapprochement';
-
-  @override
-  String get runPayslipsCalculated => 'Bulletins calculés';
-
-  @override
-  String get runAnomalies => 'Anomalies';
-
-  @override
-  String runAnomaliesNotice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count anomalies doivent être vérifiées avant la validation.',
-      one: '1 anomalie doit être vérifiée avant la validation.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get runValidate => 'Valider la paie';
-
-  @override
-  String get runValidateTitle => 'Valider cette période de paie ?';
-
-  @override
-  String get runValidateMessage =>
-      'Une authentification renforcée peut être demandée. Aucun paiement n\'est exécuté sans cette validation.';
-
-  @override
-  String get runNote =>
-      'Cette validation est journalisée avec votre identité et l\'heure.';
 
   @override
   String get subAdminTitle => 'Abonnement et facturation';
@@ -1390,9 +1278,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inviteLinkCopied => 'Lien copié';
-
-  @override
-  String get homeComingSoon => 'La paie arrive dans une prochaine version.';
 
   @override
   String get contactOpenMail => 'Ouvrir ma messagerie';
@@ -2548,4 +2433,434 @@ class AppLocalizationsFr extends AppLocalizations {
   String compensationHistory(int count) {
     return 'Historique ($count)';
   }
+
+  @override
+  String get payTotal => 'Total à payer';
+
+  @override
+  String get payEstimate => 'Estimation';
+
+  @override
+  String get payRecap => 'Récapitulatif de paie';
+
+  @override
+  String get payOwnEmpty => 'Aucune paie validée';
+
+  @override
+  String get payOwnEmptyHint =>
+      'Votre paie apparaîtra ici une fois validée par votre entreprise.';
+
+  @override
+  String payOwnValidatedOn(String date) {
+    return 'Validée le $date';
+  }
+
+  @override
+  String get payMonthTitle => 'Paie du mois';
+
+  @override
+  String get payMonthNotEnded =>
+      'Ce mois n\'est pas terminé : les montants peuvent encore changer.';
+
+  @override
+  String get payHoursNotClosed =>
+      'Les heures de ce mois ne sont pas clôturées. Vous pouvez valider quand même : un écart sera proposé le mois suivant.';
+
+  @override
+  String get payMonthEmpty => 'Rien à payer ce mois-ci';
+
+  @override
+  String get payMonthEmptyHint =>
+      'Les personnes ayant une rémunération apparaissent ici.';
+
+  @override
+  String get payMonthTotal => 'Total du mois';
+
+  @override
+  String get payMonthValidated => 'Paies validées';
+
+  @override
+  String payMonthProgress(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String get payMonthOthers => 'Rien à payer';
+
+  @override
+  String get payMonthOthersHint =>
+      'Bénévoles, forfaits sans versement ce mois-ci, personnes sans rémunération. Ouvrez une fiche pour ajouter une prime ou des frais.';
+
+  @override
+  String get payStatusOpen => 'À valider';
+
+  @override
+  String get payStatusReady => 'Prête';
+
+  @override
+  String get payStatusOutdated => 'À revoir';
+
+  @override
+  String get payStatusIncomplete => 'À compléter';
+
+  @override
+  String get payStatusValidated => 'Validée';
+
+  @override
+  String payValidate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Valider $count paies',
+      one: 'Valider 1 paie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payPrepare(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Signaler $count paies comme prêtes',
+      one: 'Signaler 1 paie comme prête',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payValidateTitle(int count) {
+    return 'Valider $count paies ?';
+  }
+
+  @override
+  String payValidateOneTitle(String name) {
+    return 'Valider la paie de $name ?';
+  }
+
+  @override
+  String payValidateMessage(String amount, String month) {
+    return '$month, total : $amount.\n\nUne paie validée ne change plus et la personne peut la consulter. Une erreur se corrige le mois suivant. Aucun argent n\'est versé par Jobely.';
+  }
+
+  @override
+  String get payValidateConfirm => 'Valider';
+
+  @override
+  String get payAlertQuantity => 'Une quantité ou des heures restent à saisir.';
+
+  @override
+  String get payAlertSeveralHourly =>
+      'Plusieurs rémunérations à l\'heure : répartissez les heures.';
+
+  @override
+  String get payAlertNoHours => 'Aucune heure validée ce mois-ci.';
+
+  @override
+  String payAlertHoursPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations d\'heures ne sont pas validées.',
+      one: 'Une déclaration d\'heures n\'est pas validée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payAlertLeavePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes d\'absence sont en attente.',
+      one: 'Une demande d\'absence est en attente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payAlertOvertime(String duration) {
+    return '$duration au-delà de la semaine habituelle, sans majoration calculée.';
+  }
+
+  @override
+  String get payAlertFixedExceeded => 'Le forfait convenu est dépassé.';
+
+  @override
+  String get payAlertNegative => 'Les retenues dépassent ce qui est dû.';
+
+  @override
+  String get payAlertChangedSince =>
+      'Des données ont changé depuis la validation.';
+
+  @override
+  String payGap(String amount) {
+    return 'Des données ont changé depuis la validation : un écart de $amount sera proposé sur un mois suivant.';
+  }
+
+  @override
+  String get payOutdated =>
+      'Des données ont changé depuis la préparation : relisez cette paie, puis signalez-la de nouveau.';
+
+  @override
+  String get payReadOnly =>
+      'Vous pouvez consulter cette paie, pas la modifier.';
+
+  @override
+  String get paySheetEmpty => 'Rien à payer ce mois-ci';
+
+  @override
+  String get paySheetEmptyHint =>
+      'Vous pouvez ajouter une prime ou un remboursement de frais.';
+
+  @override
+  String get paySheetCompensation => 'Voir la rémunération';
+
+  @override
+  String payPreparedBy(String name, String date) {
+    return 'Signalée prête par $name le $date.';
+  }
+
+  @override
+  String payValidatedBy(String name, String date) {
+    return 'Validée par $name le $date.';
+  }
+
+  @override
+  String get payValidatedNote =>
+      'Une paie validée ne change plus. Une erreur se corrige le mois suivant.';
+
+  @override
+  String get payLineAbsence => 'Absence non payée';
+
+  @override
+  String get payLineOvertime => 'Heures supplémentaires';
+
+  @override
+  String get payLineAdjustment => 'Régularisation';
+
+  @override
+  String payLineAdjustmentOf(String month) {
+    return 'Régularisation : $month';
+  }
+
+  @override
+  String get payLineToFill => 'À saisir';
+
+  @override
+  String payLineChanged(String amount) {
+    return 'Modifié · calculé : $amount';
+  }
+
+  @override
+  String payLineDismissed(String amount) {
+    return 'Écart de $amount écarté';
+  }
+
+  @override
+  String payPercentMore(String percent) {
+    return 'majoration de $percent %';
+  }
+
+  @override
+  String payMissions(String count) {
+    return 'Missions : $count';
+  }
+
+  @override
+  String payAbsenceDays(String days, String total) {
+    return '$days sur $total jours travaillés';
+  }
+
+  @override
+  String payProrata(String days, String total, String amount) {
+    return '$days sur $total jours travaillés · $amount pour un mois complet';
+  }
+
+  @override
+  String payFixedProgress(String agreed, String paid) {
+    return 'Convenu : $agreed · déjà validé : $paid';
+  }
+
+  @override
+  String get payLineDays => 'Nombre de jours';
+
+  @override
+  String get payLineMissions => 'Nombre de missions';
+
+  @override
+  String get payLineHours => 'Heures';
+
+  @override
+  String get payLineMinutes => 'Minutes';
+
+  @override
+  String get payLineZeroHint =>
+      'Saisissez 0 pour ne rien payer sur cette ligne.';
+
+  @override
+  String get payLineFixedHint => 'Montant à verser ce mois-ci, 0 pour rien.';
+
+  @override
+  String get payLineAbsenceHint =>
+      'Montant à retirer, sans signe. Saisissez 0 pour ne rien retirer.';
+
+  @override
+  String get payReasonHint =>
+      'Le motif reste interne : la personne ne le voit pas.';
+
+  @override
+  String payLineReset(String amount) {
+    return 'Revenir au calcul : $amount';
+  }
+
+  @override
+  String get payLineErase => 'Effacer la saisie';
+
+  @override
+  String get payLineRemove => 'Retirer cette ligne';
+
+  @override
+  String get payAdjustmentHint =>
+      'Des données de ce mois ont changé après sa validation. L\'écart est réglé ici, sauf si vous l\'écartez.';
+
+  @override
+  String get payAdjustmentDismissed =>
+      'Vous avez écarté cet écart : il ne sera plus proposé.';
+
+  @override
+  String get payAdjustmentDismiss => 'Écarter cet écart';
+
+  @override
+  String get payAdjustmentRestore => 'Reprendre cet écart';
+
+  @override
+  String get payExtraAdd => 'Ajouter une ligne';
+
+  @override
+  String get payExtraKind => 'Type de ligne';
+
+  @override
+  String get payExtraBonus => 'Prime';
+
+  @override
+  String get payExtraReimbursement => 'Remboursement de frais';
+
+  @override
+  String get payExtraAdvance => 'Avance déjà versée';
+
+  @override
+  String get payExtraDeduction => 'Retenue';
+
+  @override
+  String get payExtraBonusHint => 'S\'ajoute au total.';
+
+  @override
+  String get payExtraReimbursementHint =>
+      'S\'ajoute au total : de l\'argent avancé par la personne.';
+
+  @override
+  String get payExtraAdvanceHint =>
+      'Se retire du total : la personne l\'a déjà reçue.';
+
+  @override
+  String get payExtraDeductionHint =>
+      'Se retire du total. Vérifiez qu\'elle est permise par la loi et le contrat.';
+
+  @override
+  String get payExtraLabel => 'Intitulé';
+
+  @override
+  String get payExtraLabelHint => 'Ex. : prime de fin d\'année';
+
+  @override
+  String get payExtraVisible => 'La personne verra cet intitulé.';
+
+  @override
+  String get payExtraConfirm => 'Ajouter';
+
+  @override
+  String get paySettingsTitle => 'Réglages de la paie';
+
+  @override
+  String get paySettingsEstimate => 'Montrer une estimation';
+
+  @override
+  String get paySettingsEstimateHint =>
+      'Chacun voit une estimation de sa paie du mois en cours, avant validation.';
+
+  @override
+  String get paySettingsFourEyes => 'Double validation';
+
+  @override
+  String get paySettingsFourEyesHint =>
+      'Une personne prépare, une autre valide.';
+
+  @override
+  String get paySettingsFourEyesOwner =>
+      'Une personne prépare, une autre valide. Seul le propriétaire peut changer ce choix.';
+
+  @override
+  String get paySettingsWeekly => 'Heures habituelles par semaine';
+
+  @override
+  String get paySettingsWeeklyHint =>
+      'Au-delà, les heures sont signalées comme supplémentaires.';
+
+  @override
+  String get paySettingsPercent =>
+      'Majoration des heures supplémentaires, en % (facultatif)';
+
+  @override
+  String get paySettingsPercentHint =>
+      'Laissez vide pour qu\'elles soient seulement signalées. Elle s\'applique aux personnes payées à l\'heure.';
+
+  @override
+  String get paySettingsInvalid =>
+      'Vérifiez les nombres saisis : 1 à 168 heures, 0 à 500 %.';
+
+  @override
+  String get paySettingsNote =>
+      'Ces réglages ne changent pas les paies déjà validées.';
+
+  @override
+  String get failurePayValidated =>
+      'Cette paie est déjà validée : elle ne change plus.';
+
+  @override
+  String get failurePayChanged =>
+      'Des données viennent de changer. Relisez la paie, puis validez de nouveau.';
+
+  @override
+  String get failurePayIncomplete =>
+      'Il reste des éléments à compléter avant de valider.';
+
+  @override
+  String get failurePayNotPrepared =>
+      'Cette paie doit d\'abord être signalée comme prête.';
+
+  @override
+  String get failurePaySecondPerson =>
+      'Vous avez préparé cette paie : une autre personne doit la valider.';
+
+  @override
+  String get failurePayTooManyLines => 'Trop de lignes ajoutées ce mois-ci.';
+
+  @override
+  String get payValidateThis => 'Valider cette paie';
+
+  @override
+  String get payPrepareThis => 'Signaler comme prête';
+
+  @override
+  String get payWaitingOther =>
+      'Une autre personne autorisée doit maintenant valider les paies prêtes.';
+
+  @override
+  String payLineCurrent(String amount) {
+    return 'Montant actuel : $amount';
+  }
+
+  @override
+  String get payOwnTotal => 'Total';
 }
