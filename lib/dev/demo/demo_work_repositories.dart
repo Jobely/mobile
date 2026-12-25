@@ -20,6 +20,8 @@ import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';
 import 'package:jobely/features/payroll/domain/compensation_repository.dart';
+import 'package:jobely/features/payroll/domain/contribution.dart';
+import 'package:jobely/features/payroll/domain/contribution_repository.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
@@ -1137,6 +1139,45 @@ class DemoCompensationRepository extends DemoBase
     String compensationId,
     DateTime? endedOn,
   ) => simulate(() {});
+}
+
+/// Valeurs inventées pour la démonstration : aucun taux réel.
+class DemoContributionRepository extends DemoBase
+    implements ContributionRepository {
+  DemoContributionRepository(super.ref);
+
+  static final List<ContributionVersion> _history = <ContributionVersion>[
+    ContributionVersion(
+      from: DateTime(DemoBase.today.year - 1),
+      name: 'Cotisation exemple',
+      mode: ContributionMode.percent,
+      employee: '1',
+      employer: '2.5',
+      types: const <CompensationType>[CompensationType.monthly],
+      excluded: const <PersonRef>[(id: 'm3', name: 'Paul Adjei')],
+    ),
+  ];
+
+  @override
+  Future<Contributions> load() => simulate(
+    () => Contributions(
+      currency: 'EUR',
+      items: <Contribution>[
+        if (!settings.emptyData)
+          Contribution(id: 'k1', current: _history.first, history: _history),
+      ],
+    ),
+    permission: 'payroll.estimate.view',
+  );
+
+  @override
+  Future<void> create(ContributionDraft draft) => simulate(() {});
+
+  @override
+  Future<void> change(String id, ContributionDraft draft) => simulate(() {});
+
+  @override
+  Future<void> end(String id, DateTime from) => simulate(() {});
 }
 
 class DemoBillingAdminRepository extends DemoBase

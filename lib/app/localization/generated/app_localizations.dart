@@ -4840,6 +4840,354 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Total'**
   String get payOwnTotal;
+
+  /// No description provided for @contributionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cotisations'**
+  String get contributionsTitle;
+
+  /// No description provided for @contributionsNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobely ne fournit aucun taux : saisissez ceux de votre pays, vérifiés auprès de votre caisse ou de votre comptable.'**
+  String get contributionsNote;
+
+  /// No description provided for @contributionsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune cotisation'**
+  String get contributionsEmpty;
+
+  /// No description provided for @contributionsEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien n\'est obligatoire. Créez celles que votre entreprise retient ou paie.'**
+  String get contributionsEmptyHint;
+
+  /// No description provided for @contributionsStopped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêtées'**
+  String get contributionsStopped;
+
+  /// No description provided for @contributionAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une cotisation'**
+  String get contributionAdd;
+
+  /// No description provided for @contributionChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get contributionChange;
+
+  /// No description provided for @contributionEmployee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateur : {value}'**
+  String contributionEmployee(String value);
+
+  /// No description provided for @contributionEmployer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entreprise : {value}'**
+  String contributionEmployer(String value);
+
+  /// No description provided for @contributionPercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} %'**
+  String contributionPercent(String value);
+
+  /// No description provided for @contributionOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur : {types}'**
+  String contributionOn(String types);
+
+  /// No description provided for @contributionBonuses.
+  ///
+  /// In fr, this message translates to:
+  /// **'primes'**
+  String get contributionBonuses;
+
+  /// No description provided for @contributionCeilingOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plafond : {amount} par mois'**
+  String contributionCeilingOf(String amount);
+
+  /// No description provided for @contributionExcept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauf : {names}'**
+  String contributionExcept(String names);
+
+  /// No description provided for @contributionSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appliquée depuis : {month}'**
+  String contributionSince(String month);
+
+  /// No description provided for @contributionFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir de : {month}'**
+  String contributionFrom(String month);
+
+  /// No description provided for @contributionStoppedFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne s\'applique plus à partir de : {month}'**
+  String contributionStoppedFrom(String month);
+
+  /// No description provided for @contributionEndTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter cette cotisation'**
+  String get contributionEndTitle;
+
+  /// No description provided for @contributionEndMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Premier mois où elle ne s\'applique plus'**
+  String get contributionEndMonth;
+
+  /// No description provided for @contributionMistakeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle ne comptera pour aucun mois.'**
+  String get contributionMistakeHint;
+
+  /// No description provided for @contributionEndNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'arrêt est définitif, mais rien n\'est supprimé. Les paies déjà validées ne changent pas.'**
+  String get contributionEndNote;
+
+  /// No description provided for @contributionName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la cotisation'**
+  String get contributionName;
+
+  /// No description provided for @contributionNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : caisse de retraite'**
+  String get contributionNameHint;
+
+  /// No description provided for @contributionModePercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourcentage'**
+  String get contributionModePercent;
+
+  /// No description provided for @contributionModeFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant fixe'**
+  String get contributionModeFixed;
+
+  /// No description provided for @contributionModePercentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculée sur la rémunération du mois.'**
+  String get contributionModePercentHint;
+
+  /// No description provided for @contributionModeFixedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le même montant chaque mois, pour chaque personne concernée.'**
+  String get contributionModeFixedHint;
+
+  /// No description provided for @contributionShareEmployee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part retenue au collaborateur'**
+  String get contributionShareEmployee;
+
+  /// No description provided for @contributionShareEmployer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part payée par l\'entreprise'**
+  String get contributionShareEmployer;
+
+  /// No description provided for @contributionShareHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplissez au moins une des deux parts.'**
+  String get contributionShareHint;
+
+  /// No description provided for @contributionCeiling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plafond mensuel, facultatif'**
+  String get contributionCeiling;
+
+  /// No description provided for @contributionCeilingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au-delà de ce montant de rémunération, rien de plus n\'est dû.'**
+  String get contributionCeilingHint;
+
+  /// No description provided for @contributionAppliesTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunérations concernées'**
+  String get contributionAppliesTo;
+
+  /// No description provided for @contributionIncludeBonuses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compter aussi les primes'**
+  String get contributionIncludeBonuses;
+
+  /// No description provided for @contributionIncludeBonusesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement pour une personne qui a déjà une rémunération concernée.'**
+  String get contributionIncludeBonusesHint;
+
+  /// No description provided for @contributionBaseHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le calcul tient compte des heures supplémentaires et des absences non payées, jamais des remboursements, avances ou retenues.'**
+  String get contributionBaseHint;
+
+  /// No description provided for @contributionTypesRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins un type de rémunération.'**
+  String get contributionTypesRequired;
+
+  /// No description provided for @contributionExcluded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes non concernées'**
+  String get contributionExcluded;
+
+  /// No description provided for @contributionExcludedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez les personnes à qui cette cotisation ne s\'applique pas.'**
+  String get contributionExcludedHint;
+
+  /// No description provided for @contributionExcludedNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune : elle s\'applique à tous ceux qui ont une rémunération concernée.'**
+  String get contributionExcludedNone;
+
+  /// No description provided for @contributionOwnExclusion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seul le propriétaire peut vous retirer d\'une cotisation.'**
+  String get contributionOwnExclusion;
+
+  /// No description provided for @contributionFirstMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir de la paie de'**
+  String get contributionFirstMonth;
+
+  /// No description provided for @contributionFirstMonthHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les paies déjà validées gardent leurs cotisations. Pour en corriger une, modifiez la ligne de cotisation d\'un mois suivant.'**
+  String get contributionFirstMonthHint;
+
+  /// No description provided for @failureContributionEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette cotisation est arrêtée.'**
+  String get failureContributionEnded;
+
+  /// No description provided for @failureContributionNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une cotisation en cours porte déjà ce nom.'**
+  String get failureContributionNameTaken;
+
+  /// No description provided for @validationPercentInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 0 et 100, 3 décimales au plus.'**
+  String get validationPercentInvalid;
+
+  /// No description provided for @validationNameInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lettres, chiffres et ponctuation simple.'**
+  String get validationNameInvalid;
+
+  /// No description provided for @payLineContribution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cotisation'**
+  String get payLineContribution;
+
+  /// No description provided for @payPercentOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} % de {amount}'**
+  String payPercentOf(String percent, String amount);
+
+  /// No description provided for @payAdjustmentEmployee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dont cotisations retenues : {amount}'**
+  String payAdjustmentEmployee(String amount);
+
+  /// No description provided for @payAdjustmentEmployer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Part de l\'entreprise, en plus : {amount}'**
+  String payAdjustmentEmployer(String amount);
+
+  /// No description provided for @payLineEmployerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant à la charge de l\'entreprise, 0 pour rien.'**
+  String get payLineEmployerHint;
+
+  /// No description provided for @payEmployerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la charge de l\'entreprise'**
+  String get payEmployerTitle;
+
+  /// No description provided for @payEmployerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} en plus du total à payer. La personne ne voit pas cette partie.'**
+  String payEmployerHint(String amount);
+
+  /// No description provided for @payContributionsDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cotisations à reverser'**
+  String get payContributionsDue;
+
+  /// No description provided for @payContributionsDueHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculées sur les paies affichées, validées ou non. Jobely ne déclare et ne verse rien aux caisses.'**
+  String get payContributionsDueHint;
+
+  /// No description provided for @payContributionsAdjusted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régularisations'**
+  String get payContributionsAdjusted;
+
+  /// No description provided for @payContributionsWithheld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateurs : {amount}'**
+  String payContributionsWithheld(String amount);
 }
 
 class _AppLocalizationsDelegate

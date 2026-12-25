@@ -2836,4 +2836,221 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payOwnTotal => 'Total';
+
+  @override
+  String get contributionsTitle => 'Contributions';
+
+  @override
+  String get contributionsNote =>
+      'Jobely provides no rates: enter those of your country, checked with your social fund or accountant.';
+
+  @override
+  String get contributionsEmpty => 'No contributions';
+
+  @override
+  String get contributionsEmptyHint =>
+      'Nothing is mandatory. Create the ones your company withholds or pays.';
+
+  @override
+  String get contributionsStopped => 'Stopped';
+
+  @override
+  String get contributionAdd => 'Add a contribution';
+
+  @override
+  String get contributionChange => 'Change';
+
+  @override
+  String contributionEmployee(String value) {
+    return 'Employee: $value';
+  }
+
+  @override
+  String contributionEmployer(String value) {
+    return 'Company: $value';
+  }
+
+  @override
+  String contributionPercent(String value) {
+    return '$value%';
+  }
+
+  @override
+  String contributionOn(String types) {
+    return 'On: $types';
+  }
+
+  @override
+  String get contributionBonuses => 'bonuses';
+
+  @override
+  String contributionCeilingOf(String amount) {
+    return 'Ceiling: $amount per month';
+  }
+
+  @override
+  String contributionExcept(String names) {
+    return 'Except: $names';
+  }
+
+  @override
+  String contributionSince(String month) {
+    return 'Applied since: $month';
+  }
+
+  @override
+  String contributionFrom(String month) {
+    return 'From: $month';
+  }
+
+  @override
+  String contributionStoppedFrom(String month) {
+    return 'No longer applies from: $month';
+  }
+
+  @override
+  String get contributionEndTitle => 'Stop this contribution';
+
+  @override
+  String get contributionEndMonth => 'First month it no longer applies';
+
+  @override
+  String get contributionMistakeHint => 'It will not count for any month.';
+
+  @override
+  String get contributionEndNote =>
+      'Stopping is final, but nothing is deleted. Approved pay does not change.';
+
+  @override
+  String get contributionName => 'Contribution name';
+
+  @override
+  String get contributionNameHint => 'E.g. pension fund';
+
+  @override
+  String get contributionModePercent => 'Percentage';
+
+  @override
+  String get contributionModeFixed => 'Fixed amount';
+
+  @override
+  String get contributionModePercentHint => 'Calculated on the month\'s pay.';
+
+  @override
+  String get contributionModeFixedHint =>
+      'The same amount every month, for each person concerned.';
+
+  @override
+  String get contributionShareEmployee => 'Share withheld from the employee';
+
+  @override
+  String get contributionShareEmployer => 'Share paid by the company';
+
+  @override
+  String get contributionShareHint => 'Fill in at least one of the two shares.';
+
+  @override
+  String get contributionCeiling => 'Monthly ceiling, optional';
+
+  @override
+  String get contributionCeilingHint =>
+      'Beyond this amount of pay, nothing more is due.';
+
+  @override
+  String get contributionAppliesTo => 'Types of pay concerned';
+
+  @override
+  String get contributionIncludeBonuses => 'Also count bonuses';
+
+  @override
+  String get contributionIncludeBonusesHint =>
+      'Only for a person who already has a type of pay concerned.';
+
+  @override
+  String get contributionBaseHint =>
+      'The calculation includes overtime and unpaid absences, never reimbursements, advances or deductions.';
+
+  @override
+  String get contributionTypesRequired => 'Choose at least one type of pay.';
+
+  @override
+  String get contributionExcluded => 'People not concerned';
+
+  @override
+  String get contributionExcludedHint =>
+      'Tick the people this contribution does not apply to.';
+
+  @override
+  String get contributionExcludedNone =>
+      'None: it applies to everyone with a type of pay concerned.';
+
+  @override
+  String get contributionOwnExclusion =>
+      'Only the owner can remove you from a contribution.';
+
+  @override
+  String get contributionFirstMonth => 'From the pay of';
+
+  @override
+  String get contributionFirstMonthHint =>
+      'Approved pay keeps its contributions. To correct one, edit the contribution line of a following month.';
+
+  @override
+  String get failureContributionEnded => 'This contribution is stopped.';
+
+  @override
+  String get failureContributionNameTaken =>
+      'A current contribution already has this name.';
+
+  @override
+  String get validationPercentInvalid =>
+      'Between 0 and 100, at most 3 decimals.';
+
+  @override
+  String get validationNameInvalid => 'Letters, digits, simple punctuation.';
+
+  @override
+  String get payLineContribution => 'Contribution';
+
+  @override
+  String payPercentOf(String percent, String amount) {
+    return '$percent% of $amount';
+  }
+
+  @override
+  String payAdjustmentEmployee(String amount) {
+    return 'Including withheld contributions: $amount';
+  }
+
+  @override
+  String payAdjustmentEmployer(String amount) {
+    return 'Company share, in addition: $amount';
+  }
+
+  @override
+  String get payLineEmployerHint =>
+      'Amount paid by the company, 0 for nothing.';
+
+  @override
+  String get payEmployerTitle => 'Paid by the company';
+
+  @override
+  String payEmployerHint(String amount) {
+    return '$amount in addition to the total to pay. The person does not see this part.';
+  }
+
+  @override
+  String get payContributionsDue => 'Contributions due';
+
+  @override
+  String get payContributionsDueHint =>
+      'Calculated on the pay shown, approved or not. Jobely declares and pays nothing to the funds.';
+
+  @override
+  String get payContributionsAdjusted => 'Adjustments';
+
+  @override
+  String payContributionsWithheld(String amount) {
+    return 'Employees: $amount';
+  }
 }

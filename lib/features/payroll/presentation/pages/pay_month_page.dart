@@ -118,6 +118,34 @@ class PayMonthPage extends ConsumerWidget {
               ],
             ),
           ],
+          if (data.contributions.isNotEmpty) ...<Widget>[
+            AppSpacing.gapXl,
+            AppSectionHeader(title: l10n.payContributionsDue),
+            AppFootnote.hint(l10n.payContributionsDueHint),
+            AppSpacing.gapMd,
+            AppListCard(
+              children: <Widget>[
+                for (final ContributionTotal c in data.contributions)
+                  AppListRow(
+                    title: c.name ?? l10n.payContributionsAdjusted,
+                    subtitle: <String>[
+                      if (c.employee.minorUnits != 0)
+                        l10n.payContributionsWithheld(
+                          context.formatMoney(c.employee),
+                        ),
+                      if (c.employer.minorUnits != 0)
+                        l10n.contributionEmployer(
+                          context.formatMoney(c.employer),
+                        ),
+                    ].join('\n'),
+                    trailing: Text(
+                      context.formatMoney(c.total),
+                      style: context.textStyles.titleSmall,
+                    ),
+                  ),
+              ],
+            ),
+          ],
           if (data.others.isNotEmpty) ...<Widget>[
             AppSpacing.gapXl,
             AppSectionHeader(title: l10n.payMonthOthers),
@@ -144,6 +172,12 @@ class PayMonthPage extends ConsumerWidget {
                 leading: const AppIconBadge(icon: Icons.payments_outlined),
                 showChevron: true,
                 onTap: () => context.go(AppRoutes.compensationsPath),
+              ),
+              AppListRow(
+                title: l10n.contributionsTitle,
+                leading: const AppIconBadge(icon: Icons.percent_rounded),
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.contributionsPath),
               ),
             ],
           ),

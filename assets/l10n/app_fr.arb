@@ -1558,5 +1558,164 @@
       }
     }
   },
-  "payOwnTotal": "Total"
+  "payOwnTotal": "Total",
+  "contributionsTitle": "Cotisations",
+  "contributionsNote": "Jobely ne fournit aucun taux : saisissez ceux de votre pays, vérifiés auprès de votre caisse ou de votre comptable.",
+  "contributionsEmpty": "Aucune cotisation",
+  "contributionsEmptyHint": "Rien n'est obligatoire. Créez celles que votre entreprise retient ou paie.",
+  "contributionsStopped": "Arrêtées",
+  "contributionAdd": "Ajouter une cotisation",
+  "contributionChange": "Modifier",
+  "contributionEmployee": "Collaborateur : {value}",
+  "@contributionEmployee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionEmployer": "Entreprise : {value}",
+  "@contributionEmployer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionPercent": "{value} %",
+  "@contributionPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionOn": "Sur : {types}",
+  "@contributionOn": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionBonuses": "primes",
+  "contributionCeilingOf": "Plafond : {amount} par mois",
+  "@contributionCeilingOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionExcept": "Sauf : {names}",
+  "@contributionExcept": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionSince": "Appliquée depuis : {month}",
+  "@contributionSince": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionFrom": "À partir de : {month}",
+  "@contributionFrom": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionStoppedFrom": "Ne s'applique plus à partir de : {month}",
+  "@contributionStoppedFrom": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionEndTitle": "Arrêter cette cotisation",
+  "contributionEndMonth": "Premier mois où elle ne s'applique plus",
+  "contributionMistakeHint": "Elle ne comptera pour aucun mois.",
+  "contributionEndNote": "L'arrêt est définitif, mais rien n'est supprimé. Les paies déjà validées ne changent pas.",
+  "contributionName": "Nom de la cotisation",
+  "contributionNameHint": "Ex. : caisse de retraite",
+  "contributionModePercent": "Pourcentage",
+  "contributionModeFixed": "Montant fixe",
+  "contributionModePercentHint": "Calculée sur la rémunération du mois.",
+  "contributionModeFixedHint": "Le même montant chaque mois, pour chaque personne concernée.",
+  "contributionShareEmployee": "Part retenue au collaborateur",
+  "contributionShareEmployer": "Part payée par l'entreprise",
+  "contributionShareHint": "Remplissez au moins une des deux parts.",
+  "contributionCeiling": "Plafond mensuel, facultatif",
+  "contributionCeilingHint": "Au-delà de ce montant de rémunération, rien de plus n'est dû.",
+  "contributionAppliesTo": "Rémunérations concernées",
+  "contributionIncludeBonuses": "Compter aussi les primes",
+  "contributionIncludeBonusesHint": "Seulement pour une personne qui a déjà une rémunération concernée.",
+  "contributionBaseHint": "Le calcul tient compte des heures supplémentaires et des absences non payées, jamais des remboursements, avances ou retenues.",
+  "contributionTypesRequired": "Choisissez au moins un type de rémunération.",
+  "contributionExcluded": "Personnes non concernées",
+  "contributionExcludedHint": "Cochez les personnes à qui cette cotisation ne s'applique pas.",
+  "contributionExcludedNone": "Aucune : elle s'applique à tous ceux qui ont une rémunération concernée.",
+  "contributionOwnExclusion": "Seul le propriétaire peut vous retirer d'une cotisation.",
+  "contributionFirstMonth": "À partir de la paie de",
+  "contributionFirstMonthHint": "Les paies déjà validées gardent leurs cotisations. Pour en corriger une, modifiez la ligne de cotisation d'un mois suivant.",
+  "failureContributionEnded": "Cette cotisation est arrêtée.",
+  "failureContributionNameTaken": "Une cotisation en cours porte déjà ce nom.",
+  "validationPercentInvalid": "Entre 0 et 100, 3 décimales au plus.",
+  "validationNameInvalid": "Lettres, chiffres et ponctuation simple.",
+  "payLineContribution": "Cotisation",
+  "payPercentOf": "{percent} % de {amount}",
+  "@payPercentOf": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAdjustmentEmployee": "Dont cotisations retenues : {amount}",
+  "@payAdjustmentEmployee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAdjustmentEmployer": "Part de l'entreprise, en plus : {amount}",
+  "@payAdjustmentEmployer": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineEmployerHint": "Montant à la charge de l'entreprise, 0 pour rien.",
+  "payEmployerTitle": "À la charge de l'entreprise",
+  "payEmployerHint": "{amount} en plus du total à payer. La personne ne voit pas cette partie.",
+  "@payEmployerHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payContributionsDue": "Cotisations à reverser",
+  "payContributionsDueHint": "Calculées sur les paies affichées, validées ou non. Jobely ne déclare et ne verse rien aux caisses.",
+  "payContributionsAdjusted": "Régularisations",
+  "payContributionsWithheld": "Collaborateurs : {amount}",
+  "@payContributionsWithheld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

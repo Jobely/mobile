@@ -12,6 +12,8 @@ enum ValidationError {
   invalidCode,
   invalidAmount,
   invalidDays,
+  invalidPercent,
+  invalidName,
   invalidCardNumber,
   invalidCardExpiry,
   invalidSecurityCode,
@@ -54,6 +56,15 @@ String? parseAmount(
       ? RegExp(r'^\d{1,10}$')
       : RegExp('^\\d{1,10}(\\.\\d{1,$decimals})?\$');
   return shape.hasMatch(v) && (allowZero || double.parse(v) > 0) ? v : null;
+}
+
+/// Pourcentage de 0 (exclu) à 100, au millième au plus, rendu sous la forme
+/// attendue par l'API ; `null` s'il est vide ou refusé.
+String? parsePercent(String? value) {
+  final String v = (value ?? '').trim().replaceAll(',', '.');
+  if (!RegExp(r'^\d{1,3}(\.\d{1,3})?$').hasMatch(v)) return null;
+  final double n = double.parse(v);
+  return n > 0 && n <= 100 ? v : null;
 }
 
 /// Validateurs réutilisables (aucune dépendance UI). Le backend revalide toujours.
@@ -175,6 +186,25 @@ abstract final class Validators {
           ? null
           : ValidationError.invalidAmount;
 
+  /// Pourcentage (vide accepté), séparateur « . » ou « , ».
+  static ValidationError? percent(String? value) =>
+      (value ?? '').trim().isEmpty || parsePercent(value) != null
+      ? null
+      : ValidationError.invalidPercent;
+
+  static final RegExp _plainName = RegExp(
+    r"^[\p{L}\p{N}][\p{L}\p{M}\p{N} .,:'’()/&%+°-]*$",
+    unicode: true,
+  );
+
+  /// Lettres, chiffres et ponctuation courante (vide accepté).
+  static ValidationError? plainName(String? value) {
+    final String v = (value ?? '').trim();
+    return v.isEmpty || _plainName.hasMatch(v)
+        ? null
+        : ValidationError.invalidName;
+  }
+
   /// Nombre de jours positif (vide accepté), séparateur « . » ou « , ».
   static Validator days({required double max}) =>
       (String? value) =>
@@ -207,6 +237,8 @@ extension ValidationErrorMessage on ValidationError {
     ValidationError.invalidCode => l10n.validationCodeInvalid,
     ValidationError.invalidAmount => l10n.validationAmountInvalid,
     ValidationError.invalidDays => l10n.validationDaysInvalid,
+    ValidationError.invalidPercent => l10n.validationPercentInvalid,
+    ValidationError.invalidName => l10n.validationNameInvalid,
     ValidationError.invalidCardNumber => l10n.validationCardNumberInvalid,
     ValidationError.invalidCardExpiry => l10n.validationCardExpiryInvalid,
     ValidationError.invalidSecurityCode => l10n.validationSecurityCodeInvalid,

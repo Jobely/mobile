@@ -159,8 +159,11 @@ class _LineFormState extends State<_LineForm> {
                 ? context.formatMoney(
                     Money.typed(input.amount!, _currency, _decimals),
                   )
-                : _line.kind == PayLineKind.unpaidAbsence
+                : _line.kind == PayLineKind.unpaidAbsence ||
+                      _line.kind == PayLineKind.contribution
                 ? l10n.payLineAbsenceHint
+                : _line.kind == PayLineKind.employerContribution
+                ? l10n.payLineEmployerHint
                 : _line.agreed != null
                 ? l10n.payLineFixedHint
                 : l10n.payLineZeroHint,

@@ -2863,4 +2863,223 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payOwnTotal => 'Total';
+
+  @override
+  String get contributionsTitle => 'Cotisations';
+
+  @override
+  String get contributionsNote =>
+      'Jobely ne fournit aucun taux : saisissez ceux de votre pays, vérifiés auprès de votre caisse ou de votre comptable.';
+
+  @override
+  String get contributionsEmpty => 'Aucune cotisation';
+
+  @override
+  String get contributionsEmptyHint =>
+      'Rien n\'est obligatoire. Créez celles que votre entreprise retient ou paie.';
+
+  @override
+  String get contributionsStopped => 'Arrêtées';
+
+  @override
+  String get contributionAdd => 'Ajouter une cotisation';
+
+  @override
+  String get contributionChange => 'Modifier';
+
+  @override
+  String contributionEmployee(String value) {
+    return 'Collaborateur : $value';
+  }
+
+  @override
+  String contributionEmployer(String value) {
+    return 'Entreprise : $value';
+  }
+
+  @override
+  String contributionPercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String contributionOn(String types) {
+    return 'Sur : $types';
+  }
+
+  @override
+  String get contributionBonuses => 'primes';
+
+  @override
+  String contributionCeilingOf(String amount) {
+    return 'Plafond : $amount par mois';
+  }
+
+  @override
+  String contributionExcept(String names) {
+    return 'Sauf : $names';
+  }
+
+  @override
+  String contributionSince(String month) {
+    return 'Appliquée depuis : $month';
+  }
+
+  @override
+  String contributionFrom(String month) {
+    return 'À partir de : $month';
+  }
+
+  @override
+  String contributionStoppedFrom(String month) {
+    return 'Ne s\'applique plus à partir de : $month';
+  }
+
+  @override
+  String get contributionEndTitle => 'Arrêter cette cotisation';
+
+  @override
+  String get contributionEndMonth => 'Premier mois où elle ne s\'applique plus';
+
+  @override
+  String get contributionMistakeHint => 'Elle ne comptera pour aucun mois.';
+
+  @override
+  String get contributionEndNote =>
+      'L\'arrêt est définitif, mais rien n\'est supprimé. Les paies déjà validées ne changent pas.';
+
+  @override
+  String get contributionName => 'Nom de la cotisation';
+
+  @override
+  String get contributionNameHint => 'Ex. : caisse de retraite';
+
+  @override
+  String get contributionModePercent => 'Pourcentage';
+
+  @override
+  String get contributionModeFixed => 'Montant fixe';
+
+  @override
+  String get contributionModePercentHint =>
+      'Calculée sur la rémunération du mois.';
+
+  @override
+  String get contributionModeFixedHint =>
+      'Le même montant chaque mois, pour chaque personne concernée.';
+
+  @override
+  String get contributionShareEmployee => 'Part retenue au collaborateur';
+
+  @override
+  String get contributionShareEmployer => 'Part payée par l\'entreprise';
+
+  @override
+  String get contributionShareHint => 'Remplissez au moins une des deux parts.';
+
+  @override
+  String get contributionCeiling => 'Plafond mensuel, facultatif';
+
+  @override
+  String get contributionCeilingHint =>
+      'Au-delà de ce montant de rémunération, rien de plus n\'est dû.';
+
+  @override
+  String get contributionAppliesTo => 'Rémunérations concernées';
+
+  @override
+  String get contributionIncludeBonuses => 'Compter aussi les primes';
+
+  @override
+  String get contributionIncludeBonusesHint =>
+      'Seulement pour une personne qui a déjà une rémunération concernée.';
+
+  @override
+  String get contributionBaseHint =>
+      'Le calcul tient compte des heures supplémentaires et des absences non payées, jamais des remboursements, avances ou retenues.';
+
+  @override
+  String get contributionTypesRequired =>
+      'Choisissez au moins un type de rémunération.';
+
+  @override
+  String get contributionExcluded => 'Personnes non concernées';
+
+  @override
+  String get contributionExcludedHint =>
+      'Cochez les personnes à qui cette cotisation ne s\'applique pas.';
+
+  @override
+  String get contributionExcludedNone =>
+      'Aucune : elle s\'applique à tous ceux qui ont une rémunération concernée.';
+
+  @override
+  String get contributionOwnExclusion =>
+      'Seul le propriétaire peut vous retirer d\'une cotisation.';
+
+  @override
+  String get contributionFirstMonth => 'À partir de la paie de';
+
+  @override
+  String get contributionFirstMonthHint =>
+      'Les paies déjà validées gardent leurs cotisations. Pour en corriger une, modifiez la ligne de cotisation d\'un mois suivant.';
+
+  @override
+  String get failureContributionEnded => 'Cette cotisation est arrêtée.';
+
+  @override
+  String get failureContributionNameTaken =>
+      'Une cotisation en cours porte déjà ce nom.';
+
+  @override
+  String get validationPercentInvalid => 'Entre 0 et 100, 3 décimales au plus.';
+
+  @override
+  String get validationNameInvalid =>
+      'Lettres, chiffres et ponctuation simple.';
+
+  @override
+  String get payLineContribution => 'Cotisation';
+
+  @override
+  String payPercentOf(String percent, String amount) {
+    return '$percent % de $amount';
+  }
+
+  @override
+  String payAdjustmentEmployee(String amount) {
+    return 'Dont cotisations retenues : $amount';
+  }
+
+  @override
+  String payAdjustmentEmployer(String amount) {
+    return 'Part de l\'entreprise, en plus : $amount';
+  }
+
+  @override
+  String get payLineEmployerHint =>
+      'Montant à la charge de l\'entreprise, 0 pour rien.';
+
+  @override
+  String get payEmployerTitle => 'À la charge de l\'entreprise';
+
+  @override
+  String payEmployerHint(String amount) {
+    return '$amount en plus du total à payer. La personne ne voit pas cette partie.';
+  }
+
+  @override
+  String get payContributionsDue => 'Cotisations à reverser';
+
+  @override
+  String get payContributionsDueHint =>
+      'Calculées sur les paies affichées, validées ou non. Jobely ne déclare et ne verse rien aux caisses.';
+
+  @override
+  String get payContributionsAdjusted => 'Régularisations';
+
+  @override
+  String payContributionsWithheld(String amount) {
+    return 'Collaborateurs : $amount';
+  }
 }

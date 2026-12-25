@@ -13,6 +13,7 @@ import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
+import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/presentation/pay_labels.dart';
@@ -69,6 +70,9 @@ class PaySheetPage extends ConsumerWidget {
         final PayItem item = data.item;
         final bool validated = item.status == PayStatus.validated;
         final bool editable = data.canEdit && !action.isLoading;
+        final ValueChanged<PayLine>? onTap = editable
+            ? (PayLine line) => _edit(context, ref, line)
+            : null;
         return AppFormPage(
           onBack: () => context.popOrGo(AppRoutes.payMonthPath),
           title: item.name,
@@ -120,15 +124,33 @@ class PaySheetPage extends ConsumerWidget {
               )
             else ...<Widget>[
               PayLineList(
-                lines: data.lines,
-                onTap: editable
-                    ? (PayLine line) => _edit(context, ref, line)
-                    : null,
+                lines: <PayLine>[
+                  for (final PayLine l in data.lines)
+                    if (l.kind != PayLineKind.employerContribution) l,
+                ],
+                onTap: onTap,
               ),
               PayTotal(
                 label: l10n.payTotal,
                 value: context.formatMoney(item.total),
               ),
+              if (data.employerTotal != null) ...<Widget>[
+                AppSectionHeader(title: l10n.payEmployerTitle),
+                AppFootnote.hint(
+                  l10n.payEmployerHint(
+                    context.formatMoney(data.employerTotal!),
+                  ),
+                ),
+                AppSpacing.gapMd,
+                PayLineList(
+                  lines: <PayLine>[
+                    for (final PayLine l in data.lines)
+                      if (l.kind == PayLineKind.employerContribution) l,
+                  ],
+                  onTap: onTap,
+                ),
+                AppSpacing.gapXl,
+              ],
             ],
             if (data.canEdit) ...<Widget>[
               AppButton(

@@ -9,6 +9,10 @@ enum PayLineKind {
   unpaidAbsence('unpaid_absence'),
   overtime('overtime'),
   adjustment('adjustment'),
+  contribution('contribution'),
+
+  /// Part de l'entreprise : jamais dans le total à payer.
+  employerContribution('employer_contribution'),
   bonus('bonus'),
   reimbursement('reimbursement'),
   advance('advance'),
@@ -78,6 +82,9 @@ class PayLine {
     this.days,
     this.ofDays,
     this.percent,
+    this.base,
+    this.employee,
+    this.employer,
     this.month,
     this.agreed,
     this.alreadyPaid,
@@ -102,6 +109,13 @@ class PayLine {
   final double? days;
   final double? ofDays;
   final double? percent;
+
+  /// Cotisation en pourcentage : montant sur lequel elle est calculée.
+  final Money? base;
+
+  /// Régularisation : cotisations comprises, et part de l'entreprise, à part.
+  final Money? employee;
+  final Money? employer;
 
   /// Mois corrigé par une régularisation.
   final DateTime? month;
@@ -144,12 +158,32 @@ class PayItem {
       (status == PayStatus.open || (status == PayStatus.prepared && outdated));
 }
 
+/// Ce que l'entreprise doit reverser pour une cotisation, sur tout le mois.
+class ContributionTotal {
+  const ContributionTotal({
+    required this.employee,
+    required this.employer,
+    this.name,
+  });
+
+  /// `null` : régularisations de mois précédents.
+  final String? name;
+  final Money employee;
+  final Money employer;
+
+  Money get total => Money(
+    minorUnits: employee.minorUnits + employer.minorUnits,
+    currency: employee.currency,
+  );
+}
+
 class PayMonth {
   const PayMonth({
     required this.month,
     required this.total,
     required this.items,
     required this.others,
+    this.contributions = const <ContributionTotal>[],
     this.monthNotEnded = false,
     this.hoursNotClosed = false,
     this.fourEyes = false,
@@ -161,6 +195,7 @@ class PayMonth {
 
   /// Sans rien à payer ce mois-ci.
   final List<({String id, String name})> others;
+  final List<ContributionTotal> contributions;
   final bool monthNotEnded;
   final bool hoursNotClosed;
   final bool fourEyes;
@@ -172,6 +207,7 @@ class PaySheet {
     required this.month,
     required this.canEdit,
     required this.lines,
+    this.employerTotal,
     this.gap,
     this.preparedBy,
     this.preparedAt,
@@ -183,6 +219,9 @@ class PaySheet {
   final DateTime month;
   final bool canEdit;
   final List<PayLine> lines;
+
+  /// À la charge de l'entreprise, en plus du total ; `null` : rien.
+  final Money? employerTotal;
 
   /// Écart apparu après la validation, proposé sur un mois suivant.
   final Money? gap;

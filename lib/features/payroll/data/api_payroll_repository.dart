@@ -33,6 +33,14 @@ class ApiPayrollRepository implements PayrollRepository {
         for (final JsonMap p in (json['others'] as List<dynamic>).cast())
           (id: p['id'] as String, name: _name(p)),
       ],
+      contributions: <ContributionTotal>[
+        for (final JsonMap c in (json['contributions'] as List<dynamic>).cast())
+          ContributionTotal(
+            name: c['name'] as String?,
+            employee: Money.parse(c['employee'] as String, currency),
+            employer: Money.parse(c['employer'] as String, currency),
+          ),
+      ],
     );
   }
 
@@ -45,6 +53,7 @@ class ApiPayrollRepository implements PayrollRepository {
       month: _date(json['month'])!,
       canEdit: json['canEdit'] as bool,
       lines: _lines(json['lines'], currency),
+      employerTotal: _money(json['employerTotal'], currency),
       gap: _money(json['gap'], currency),
       preparedBy: json['preparedBy'] as String?,
       preparedAt: _instant(json['preparedAt']),
@@ -195,6 +204,9 @@ class ApiPayrollRepository implements PayrollRepository {
         days: _double(l['days']),
         ofDays: _double(l['ofDays']),
         percent: _double(l['percent']),
+        base: _money(l['base'], currency),
+        employee: _money(l['employee'], currency),
+        employer: _money(l['employer'], currency),
         month: _date(l['month']),
         agreed: _money(l['agreed'], currency),
         alreadyPaid: _money(l['alreadyPaid'], currency),

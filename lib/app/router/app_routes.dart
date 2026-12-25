@@ -128,6 +128,17 @@ abstract final class AppRoutes {
   static String changeCompensationLocation(String id, String item) =>
       '/team/compensations/$id/change/$item';
 
+  static const String contributionsPath = '/team/contributions';
+  static const String contributionsName = 'contributions';
+
+  static const String newContributionPath = '/team/contributions/new';
+  static const String newContributionName = 'newContribution';
+
+  static const String changeContributionPath = '/team/contributions/:id/change';
+  static const String changeContributionName = 'changeContribution';
+  static String changeContributionLocation(String id) =>
+      '/team/contributions/$id/change';
+
   static const String ownPayPath = '/payroll/mine/:month';
   static const String ownPayName = 'ownPay';
   static String ownPayLocation(DateTime month) =>

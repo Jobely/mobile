@@ -1520,5 +1520,164 @@
       }
     }
   },
-  "payOwnTotal": "Total"
+  "payOwnTotal": "Total",
+  "contributionsTitle": "Contributions",
+  "contributionsNote": "Jobely provides no rates: enter those of your country, checked with your social fund or accountant.",
+  "contributionsEmpty": "No contributions",
+  "contributionsEmptyHint": "Nothing is mandatory. Create the ones your company withholds or pays.",
+  "contributionsStopped": "Stopped",
+  "contributionAdd": "Add a contribution",
+  "contributionChange": "Change",
+  "contributionEmployee": "Employee: {value}",
+  "@contributionEmployee": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionEmployer": "Company: {value}",
+  "@contributionEmployer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionPercent": "{value}%",
+  "@contributionPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionOn": "On: {types}",
+  "@contributionOn": {
+    "placeholders": {
+      "types": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionBonuses": "bonuses",
+  "contributionCeilingOf": "Ceiling: {amount} per month",
+  "@contributionCeilingOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionExcept": "Except: {names}",
+  "@contributionExcept": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionSince": "Applied since: {month}",
+  "@contributionSince": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionFrom": "From: {month}",
+  "@contributionFrom": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionStoppedFrom": "No longer applies from: {month}",
+  "@contributionStoppedFrom": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionEndTitle": "Stop this contribution",
+  "contributionEndMonth": "First month it no longer applies",
+  "contributionMistakeHint": "It will not count for any month.",
+  "contributionEndNote": "Stopping is final, but nothing is deleted. Approved pay does not change.",
+  "contributionName": "Contribution name",
+  "contributionNameHint": "E.g. pension fund",
+  "contributionModePercent": "Percentage",
+  "contributionModeFixed": "Fixed amount",
+  "contributionModePercentHint": "Calculated on the month's pay.",
+  "contributionModeFixedHint": "The same amount every month, for each person concerned.",
+  "contributionShareEmployee": "Share withheld from the employee",
+  "contributionShareEmployer": "Share paid by the company",
+  "contributionShareHint": "Fill in at least one of the two shares.",
+  "contributionCeiling": "Monthly ceiling, optional",
+  "contributionCeilingHint": "Beyond this amount of pay, nothing more is due.",
+  "contributionAppliesTo": "Types of pay concerned",
+  "contributionIncludeBonuses": "Also count bonuses",
+  "contributionIncludeBonusesHint": "Only for a person who already has a type of pay concerned.",
+  "contributionBaseHint": "The calculation includes overtime and unpaid absences, never reimbursements, advances or deductions.",
+  "contributionTypesRequired": "Choose at least one type of pay.",
+  "contributionExcluded": "People not concerned",
+  "contributionExcludedHint": "Tick the people this contribution does not apply to.",
+  "contributionExcludedNone": "None: it applies to everyone with a type of pay concerned.",
+  "contributionOwnExclusion": "Only the owner can remove you from a contribution.",
+  "contributionFirstMonth": "From the pay of",
+  "contributionFirstMonthHint": "Approved pay keeps its contributions. To correct one, edit the contribution line of a following month.",
+  "failureContributionEnded": "This contribution is stopped.",
+  "failureContributionNameTaken": "A current contribution already has this name.",
+  "validationPercentInvalid": "Between 0 and 100, at most 3 decimals.",
+  "validationNameInvalid": "Letters, digits, simple punctuation.",
+  "payLineContribution": "Contribution",
+  "payPercentOf": "{percent}% of {amount}",
+  "@payPercentOf": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAdjustmentEmployee": "Including withheld contributions: {amount}",
+  "@payAdjustmentEmployee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAdjustmentEmployer": "Company share, in addition: {amount}",
+  "@payAdjustmentEmployer": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payLineEmployerHint": "Amount paid by the company, 0 for nothing.",
+  "payEmployerTitle": "Paid by the company",
+  "payEmployerHint": "{amount} in addition to the total to pay. The person does not see this part.",
+  "@payEmployerHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payContributionsDue": "Contributions due",
+  "payContributionsDueHint": "Calculated on the pay shown, approved or not. Jobely declares and pays nothing to the funds.",
+  "payContributionsAdjusted": "Adjustments",
+  "payContributionsWithheld": "Employees: {amount}",
+  "@payContributionsWithheld": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

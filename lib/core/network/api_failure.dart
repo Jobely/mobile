@@ -55,6 +55,8 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'password_confirmation_required': AppFailureType.stepUpRequired,
   'own_compensation_forbidden': AppFailureType.ownCompensation,
   'compensation_ended': AppFailureType.compensationEnded,
+  'contribution_ended': AppFailureType.contributionEnded,
+  'contribution_name_taken': AppFailureType.contributionNameTaken,
   'payroll_not_configured': AppFailureType.notConfigured,
   'payroll_key_mismatch': AppFailureType.notConfigured,
   'member_without_account': AppFailureType.managerNoAccount,

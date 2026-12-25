@@ -17,8 +17,10 @@ import 'package:jobely/features/leave/presentation/providers/leave_providers.dar
 import 'package:jobely/features/legal/data/api_legal_repository.dart';
 import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
 import 'package:jobely/features/payroll/data/api_compensation_repository.dart';
+import 'package:jobely/features/payroll/data/api_contribution_repository.dart';
 import 'package:jobely/features/payroll/data/api_payroll_repository.dart';
 import 'package:jobely/features/payroll/presentation/providers/compensation_providers.dart';
+import 'package:jobely/features/payroll/presentation/providers/contribution_providers.dart';
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
 import 'package:jobely/features/profile/data/api_profile_repository.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
@@ -78,6 +80,9 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
   ),
   compensationRepositoryProvider.overrideWith(
     (Ref ref) => ApiCompensationRepository(ref.watch(apiClientProvider)),
+  ),
+  contributionRepositoryProvider.overrideWith(
+    (Ref ref) => ApiContributionRepository(ref.watch(apiClientProvider)),
   ),
   payrollRepositoryProvider.overrideWith(
     (Ref ref) => ApiPayrollRepository(ref.watch(apiClientProvider)),

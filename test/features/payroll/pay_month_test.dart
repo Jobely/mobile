@@ -42,6 +42,8 @@ class _Server {
   bool outdated = false;
   String total = '150000';
   String? gap;
+  String? employerTotal;
+  List<JsonMap> contributions = <JsonMap>[];
   List<String> warnings = <String>[];
   List<JsonMap> alerts = <JsonMap>[];
   JsonMap? estimate;
@@ -151,6 +153,7 @@ class _Server {
           'canEdit': canEdit,
           'lines': lines,
           'gap': gap,
+          'employerTotal': employerTotal,
           'preparedBy': null,
           'preparedAt': null,
           'validatedBy': status == 'validated' ? 'Awa Koffi' : null,
@@ -169,6 +172,7 @@ class _Server {
           'warnings': warnings,
           'fourEyes': fourEyes,
           'total': '240000',
+          'contributions': contributions,
           'items': <JsonMap>[_kossi, _sara],
           'others': <JsonMap>[
             <String, dynamic>{
@@ -463,6 +467,90 @@ void main() {
     expect(s.sent('PUT $_sheet/lines/adjust-2026-10'), <String, dynamic>{
       'amount': '0',
     });
+  });
+
+  testWidgets(
+    "cotisations : retenues, part de l'entreprise à part, modifiables",
+    (WidgetTester tester) async {
+      final _Server s = _Server()
+        ..total = '144000'
+        ..employerTotal = '26250';
+      s.lines.addAll(<JsonMap>[
+        _Server.line('contrib-k1', 'contribution', '-6000', <String, dynamic>{
+          'label': 'Caisse de retraite',
+          'percent': 4,
+          'base': '150000',
+          'proposed': '-6000',
+          'editable': 'amount',
+        }),
+        _Server.line(
+          'employer-k1',
+          'employer_contribution',
+          '26250',
+          <String, dynamic>{
+            'label': 'Caisse de retraite',
+            'percent': 17.5,
+            'base': '150000',
+            'proposed': '26250',
+            'editable': 'amount',
+          },
+        ),
+        _Server.line('adjust-2026-10', 'adjustment', '-900', <String, dynamic>{
+          'month': '2026-10',
+          'proposed': '-900',
+          'employee': '900',
+          'employer': '0',
+          'editable': 'dismiss',
+        }),
+      ]);
+      await _open(tester, s, _page);
+      expect(_shows('4 % de 150 000 F CFA'), findsOneWidget);
+      expect(_shows('17,5 % de 150 000 F CFA'), findsOneWidget);
+      expect(_shows('Dont cotisations retenues : 900 F CFA'), findsOneWidget);
+      expect(_shows("Part de l'entreprise, en plus"), findsNothing); // nulle
+      expect(_shows('26 250 F CFA en plus du total à payer'), findsOneWidget);
+      expect(_shows('144 000 F CFA'), findsOneWidget);
+
+      await tester.tap(find.text('Caisse de retraite').first);
+      await tester.pumpAndSettle();
+      expect(_shows('Montant à retirer, sans signe'), findsOneWidget);
+      await tester.enterText(_field('Montant (F CFA)'), '5000');
+      await tester.pump();
+      await _tap(tester, 'Enregistrer');
+      expect(s.sent('PUT $_sheet/lines/contrib-k1'), <String, dynamic>{
+        'amount': '5000',
+      });
+      await tester.tap(find.text('Caisse de retraite').last);
+      await tester.pumpAndSettle();
+      expect(_shows("Montant à la charge de l'entreprise"), findsOneWidget);
+    },
+  );
+
+  testWidgets('mois : total à reverser par cotisation', (
+    WidgetTester tester,
+  ) async {
+    final _Server s = _Server()
+      ..contributions = <JsonMap>[
+        <String, dynamic>{
+          'id': 'k1',
+          'name': 'Caisse de retraite',
+          'employee': '9600',
+          'employer': '42000',
+        },
+        <String, dynamic>{
+          'id': null,
+          'name': null,
+          'employee': '-900',
+          'employer': '0',
+        },
+      ];
+    await _open(tester, s, AppRoutes.payMonthPath);
+    expect(find.text('Cotisations à reverser'), findsOneWidget);
+    expect(_shows('51 600 F CFA'), findsOneWidget);
+    expect(_shows('Collaborateurs : 9 600 F CFA'), findsOneWidget);
+    expect(_shows('Entreprise : 42 000 F CFA'), findsOneWidget);
+    expect(find.text('Régularisations'), findsOneWidget);
+    expect(_shows('Jobely ne déclare et ne verse rien'), findsOneWidget);
   });
 
   testWidgets('paie validée : figée, écart annoncé', (

@@ -15,6 +15,8 @@ extension PayLineKindLabels on PayLineKind {
     PayLineKind.unpaidAbsence => l10n.payLineAbsence,
     PayLineKind.overtime => l10n.payLineOvertime,
     PayLineKind.adjustment => l10n.payLineAdjustment,
+    PayLineKind.contribution => l10n.payLineContribution,
+    PayLineKind.employerContribution => l10n.payLineContribution,
     PayLineKind.bonus => l10n.payExtraBonus,
     PayLineKind.reimbursement => l10n.payExtraReimbursement,
     PayLineKind.advance => l10n.payExtraAdvance,
@@ -81,6 +83,12 @@ extension PayLineLabels on PayLine {
               )
       else if (type != null && type != CompensationType.monthly)
         ?unit,
+      if (base != null && percent != null)
+        l10n.payPercentOf(context.formatDecimal(percent!), money(base!)),
+      if (employee != null && employee!.minorUnits != 0)
+        l10n.payAdjustmentEmployee(money(employee!)),
+      if (employer != null && employer!.minorUnits != 0)
+        l10n.payAdjustmentEmployer(money(employer!)),
       if (agreed != null)
         l10n.payFixedProgress(money(agreed!), money(alreadyPaid!)),
     ];

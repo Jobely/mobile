@@ -39,6 +39,8 @@ import 'package:jobely/features/legal/presentation/pages/privacy_policy_page.dar
 import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/compensation_form_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/compensations_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/contribution_form_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/contributions_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/member_compensation_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/pay_month_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/pay_sheet_page.dart';
@@ -627,6 +629,33 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.rolesAssign],
           EmployeeRolesPage(employeeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.contributionsPath,
+        name: AppRoutes.contributionsName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollEstimateView],
+          const ContributionsPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.newContributionPath,
+        name: AppRoutes.newContributionName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollValidate],
+          const ContributionFormPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.changeContributionPath,
+        name: AppRoutes.changeContributionName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollValidate],
+          ContributionFormPage(contributionId: s.pathParameters['id']),
           scaffold: true,
         ),
       ),
