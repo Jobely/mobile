@@ -109,6 +109,25 @@ abstract final class AppRoutes {
   static const String payrollPath = '/payroll';
   static const String payrollName = 'payroll';
 
+  static const String compensationsPath = '/team/compensations';
+  static const String compensationsName = 'compensations';
+
+  static const String memberCompensationPath = '/team/compensations/:id';
+  static const String memberCompensationName = 'memberCompensation';
+  static String memberCompensationLocation(String id) =>
+      '/team/compensations/$id';
+
+  static const String newCompensationPath = '/team/compensations/:id/new';
+  static const String newCompensationName = 'newCompensation';
+  static String newCompensationLocation(String id) =>
+      '/team/compensations/$id/new';
+
+  static const String changeCompensationPath =
+      '/team/compensations/:id/change/:item';
+  static const String changeCompensationName = 'changeCompensation';
+  static String changeCompensationLocation(String id, String item) =>
+      '/team/compensations/$id/change/$item';
+
   static const String payslipsPath = '/payroll/payslips';
   static const String payslipsName = 'payslips';
 
@@ -164,6 +183,10 @@ abstract final class AppRoutes {
   static const String managerPath = '/team/member/:id/manager';
   static const String managerName = 'manager';
   static String managerLocation(String id) => '/team/member/$id/manager';
+
+  static const String employeeRolesPath = '/team/member/:id/roles';
+  static const String employeeRolesName = 'employeeRoles';
+  static String employeeRolesLocation(String id) => '/team/member/$id/roles';
 
   static const String monthClosingPath = '/team/closing';
   static const String monthClosingName = 'monthClosing';

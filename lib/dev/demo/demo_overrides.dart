@@ -13,6 +13,7 @@ import 'package:jobely/features/home/presentation/providers/home_providers.dart'
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
 import 'package:jobely/features/notifications/presentation/providers/notification_providers.dart';
+import 'package:jobely/features/payroll/presentation/providers/compensation_providers.dart';
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/roles/presentation/providers/role_providers.dart';
@@ -40,6 +41,9 @@ List<Override> demoOverrides() => <Override>[
     (Ref r) => DemoAttendanceRepository(r),
   ),
   leaveRepositoryProvider.overrideWith((Ref r) => DemoLeaveRepository(r)),
+  compensationRepositoryProvider.overrideWith(
+    (Ref r) => DemoCompensationRepository(r),
+  ),
   payrollRepositoryProvider.overrideWith((Ref r) => DemoPayrollRepository(r)),
   homeRepositoryProvider.overrideWith((Ref r) => DemoHomeRepository(r)),
   notificationRepositoryProvider.overrideWith(

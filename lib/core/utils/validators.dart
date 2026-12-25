@@ -40,6 +40,18 @@ double? parseDays(
   return (days > 0 || allowZero) && days <= max ? days : null;
 }
 
+/// Montant positif saisi librement (« 150 000 », « 12,50 »), rendu sous la forme
+/// attendue par l'API ; `null` s'il est vide, nul ou ambigu.
+String? parseAmount(String? value, {required int decimals}) {
+  final String v = (value ?? '')
+      .replaceAll(RegExp(r'\s'), '') // espaces insécables compris
+      .replaceAll(',', '.');
+  final RegExp shape = decimals == 0
+      ? RegExp(r'^\d{1,10}$')
+      : RegExp('^\\d{1,10}(\\.\\d{1,$decimals})?\$');
+  return shape.hasMatch(v) && double.parse(v) > 0 ? v : null;
+}
+
 /// Validateurs réutilisables (aucune dépendance UI). Le backend revalide toujours.
 abstract final class Validators {
   static final RegExp _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
@@ -150,6 +162,14 @@ abstract final class Validators {
         ? ValidationError.invalidAmount
         : null;
   }
+
+  /// Montant strictement positif (vide accepté), dans la devise.
+  static Validator positiveAmount({required int decimals}) =>
+      (String? value) =>
+          (value ?? '').trim().isEmpty ||
+              parseAmount(value, decimals: decimals) != null
+          ? null
+          : ValidationError.invalidAmount;
 
   /// Nombre de jours positif (vide accepté), séparateur « . » ou « , ».
   static Validator days({required double max}) =>

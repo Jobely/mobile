@@ -18,6 +18,8 @@ import 'package:jobely/features/leave/domain/leave_repository.dart';
 import 'package:jobely/features/leave/domain/leave_setup.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
+import 'package:jobely/features/payroll/domain/compensation.dart';
+import 'package:jobely/features/payroll/domain/compensation_repository.dart';
 import 'package:jobely/features/payroll/domain/payroll_models.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
@@ -987,72 +989,103 @@ class DemoAssistantRepository extends DemoBase implements AssistantRepository {
 class DemoRoleRepository extends DemoBase implements RoleRepository {
   DemoRoleRepository(super.ref);
 
-  final Map<String, Set<String>> _granted = <String, Set<String>>{
-    'hr': <String>{
-      'employees.view',
-      'employees.update',
-      'leave.review',
-      'reports.view',
-    },
-    'payroll': <String>{
-      'payroll.view',
-      'payroll.calculate',
-      'payroll.validate',
-    },
-    'manager': <String>{
-      'attendance.review',
-      'leave.review',
-      'schedules.manage',
-    },
+  final RoleHolders _holders = <AssignableRole, List<RoleHolder>>{
+    AssignableRole.hr: const <RoleHolder>[
+      RoleHolder(employeeId: 'm2', name: 'Sara Mensah'),
+    ],
+    AssignableRole.payroll: const <RoleHolder>[],
+    AssignableRole.finance: const <RoleHolder>[],
   };
 
-  static const List<RoleSummary> _roles = <RoleSummary>[
-    RoleSummary(id: 'hr', label: 'Responsable RH', memberCount: 2),
-    RoleSummary(id: 'payroll', label: 'Responsable paie', memberCount: 1),
-    RoleSummary(id: 'manager', label: "Chef d'équipe", memberCount: 4),
-  ];
-
-  static const List<String> _keys = <String>[
-    'employees.view',
-    'employees.update',
-    'attendance.review',
-    'schedules.manage',
-    'leave.review',
-    'payroll.view',
-    'payroll.calculate',
-    'payroll.validate',
-    'reports.view',
-  ];
+  @override
+  Future<RoleHolders> loadRoles() =>
+      simulate(() => _holders, permission: 'roles.assign');
 
   @override
-  Future<List<RoleSummary>> loadRoles() =>
-      simulate(() => _roles, permission: 'roles.manage');
+  Future<RoleHolders> setRoles(String employeeId, Set<AssignableRole> roles) =>
+      simulate(() {
+        for (final AssignableRole r in AssignableRole.values) {
+          _holders[r] = <RoleHolder>[
+            for (final RoleHolder h in _holders[r]!)
+              if (h.employeeId != employeeId) h,
+            if (roles.contains(r))
+              RoleHolder(employeeId: employeeId, name: 'Amina Koffi'),
+          ];
+        }
+        return _holders;
+      }, permission: 'roles.assign');
+}
+
+class DemoCompensationRepository extends DemoBase
+    implements CompensationRepository {
+  DemoCompensationRepository(super.ref);
+
+  static final DateTime _start = DateTime(DemoBase.today.year - 1);
 
   @override
-  Future<RoleDetails> loadRole(String roleId) => simulate(
-    () => RoleDetails(
-      role: _roles.firstWhere((RoleSummary r) => r.id == roleId),
-      scopeLabel: 'Entreprise',
-      permissions: <RolePermission>[
-        for (final String k in _keys)
-          RolePermission(
-            key: k,
-            granted: _granted[roleId]?.contains(k) ?? false,
-          ),
-      ],
-    ),
-    permission: 'roles.manage',
+  Future<List<MemberPay>> loadMembers() => simulate(
+    () => const <MemberPay>[
+      MemberPay(
+        employeeId: 'm1',
+        name: 'Amina Koffi',
+        types: <CompensationType>[CompensationType.monthly],
+      ),
+      MemberPay(
+        employeeId: 'm2',
+        name: 'Sara Mensah',
+        types: <CompensationType>[CompensationType.volunteer],
+      ),
+      MemberPay(
+        employeeId: 'm3',
+        name: 'Paul Adjei',
+        types: <CompensationType>[],
+      ),
+    ],
+    permission: 'payroll.estimate.view',
   );
 
   @override
-  Future<void> setPermission({
-    required String roleId,
-    required String permissionKey,
-    required bool granted,
-  }) => simulate(() {
-    final Set<String> set = _granted.putIfAbsent(roleId, () => <String>{});
-    granted ? set.add(permissionKey) : set.remove(permissionKey);
-  });
+  Future<MemberCompensation> load(String employeeId) => simulate(() {
+    final CompensationVersion version = CompensationVersion(
+      effectiveFrom: _start,
+      amount: const Money(minorUnits: 150000, currency: 'XOF'),
+    );
+    return MemberCompensation(
+      employeeId: employeeId,
+      name: 'Amina Koffi',
+      currency: 'XOF',
+      canEdit: true,
+      items: <Compensation>[
+        Compensation(
+          id: 'c1',
+          type: CompensationType.monthly,
+          startsOn: _start,
+          current: version,
+          history: <CompensationVersion>[version],
+        ),
+      ],
+    );
+  }, permission: 'payroll.estimate.view');
+
+  @override
+  Future<void> add(String employeeId, CompensationDraft draft) =>
+      simulate(() {});
+
+  @override
+  Future<void> change(
+    String employeeId,
+    String compensationId, {
+    required String amount,
+    required DateTime effectiveFrom,
+    String? reason,
+  }) => simulate(() {});
+
+  @override
+  Future<void> end(
+    String employeeId,
+    String compensationId,
+    DateTime? endedOn,
+  ) => simulate(() {});
 }
 
 class DemoBillingAdminRepository extends DemoBase

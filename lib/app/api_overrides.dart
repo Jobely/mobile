@@ -16,8 +16,12 @@ import 'package:jobely/features/leave/data/api_leave_repository.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/legal/data/api_legal_repository.dart';
 import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
+import 'package:jobely/features/payroll/data/api_compensation_repository.dart';
+import 'package:jobely/features/payroll/presentation/providers/compensation_providers.dart';
 import 'package:jobely/features/profile/data/api_profile_repository.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
+import 'package:jobely/features/roles/data/api_role_repository.dart';
+import 'package:jobely/features/roles/presentation/providers/role_providers.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/subscriptions/data/api_subscription_repository.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
@@ -67,6 +71,12 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
     final ApiClient api = ref.watch(apiClientProvider);
     return ApiTeamRepository(api, ApiAttendanceRepository(api));
   }),
+  roleRepositoryProvider.overrideWith(
+    (Ref ref) => ApiRoleRepository(ref.watch(apiClientProvider)),
+  ),
+  compensationRepositoryProvider.overrideWith(
+    (Ref ref) => ApiCompensationRepository(ref.watch(apiClientProvider)),
+  ),
   billingAdminRepositoryProvider.overrideWith(
     (Ref ref) => ApiBillingAdminRepository(ref.watch(apiClientProvider)),
   ),

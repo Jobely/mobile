@@ -53,6 +53,10 @@ enum AppFailureType {
   employeeArchived,
   departureSelf,
   departureOwner,
+  ownCompensation,
+  compensationEnded,
+  beforeStart,
+  ownerHasAllRights,
   unknown,
 }
 
@@ -118,6 +122,10 @@ class AppFailure implements Exception {
     AppFailureType.employeeArchived => l10n.failureEmployeeArchived,
     AppFailureType.departureSelf => l10n.failureDepartureSelf,
     AppFailureType.departureOwner => l10n.failureDepartureOwner,
+    AppFailureType.ownCompensation => l10n.compensationOwn,
+    AppFailureType.compensationEnded => l10n.failureCompensationEnded,
+    AppFailureType.beforeStart => l10n.failureBeforeStart,
+    AppFailureType.ownerHasAllRights => l10n.failureOwnerHasAllRights,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

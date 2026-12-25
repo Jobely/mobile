@@ -1046,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureStepUpRequired.
   ///
   /// In fr, this message translates to:
-  /// **'Une authentification renforcée est requise pour cette opération.'**
+  /// **'Confirmez votre mot de passe pour continuer.'**
   String get failureStepUpRequired;
 
   /// No description provided for @failureNetworkTitle.
@@ -1883,12 +1883,6 @@ abstract class AppLocalizations {
   /// **'Accès restreint'**
   String get employeeRestricted;
 
-  /// No description provided for @employeeCompensationInPayroll.
-  ///
-  /// In fr, this message translates to:
-  /// **'La rémunération se consulte dans le module Paie.'**
-  String get employeeCompensationInPayroll;
-
   /// No description provided for @employeePrivacyNote.
   ///
   /// In fr, this message translates to:
@@ -1958,170 +1952,14 @@ abstract class AppLocalizations {
   /// No description provided for @rolesTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Rôles et permissions'**
+  /// **'Responsabilités'**
   String get rolesTitle;
-
-  /// No description provided for @rolesRole.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rôle'**
-  String get rolesRole;
-
-  /// No description provided for @rolesMembers.
-  ///
-  /// In fr, this message translates to:
-  /// **'{count, plural, one{1 membre} other{{count} membres}}'**
-  String rolesMembers(int count);
-
-  /// No description provided for @rolesScope.
-  ///
-  /// In fr, this message translates to:
-  /// **'Périmètre'**
-  String get rolesScope;
-
-  /// No description provided for @rolesPermissions.
-  ///
-  /// In fr, this message translates to:
-  /// **'Permissions'**
-  String get rolesPermissions;
-
-  /// No description provided for @rolesSensitiveNotice.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les permissions de paie sont sensibles : chaque modification est journalisée.'**
-  String get rolesSensitiveNotice;
 
   /// No description provided for @rolesNote.
   ///
   /// In fr, this message translates to:
-  /// **'Un rôle n\'est pas une permission automatique : accordez uniquement le nécessaire.'**
+  /// **'Le propriétaire a tous les droits. Le responsable d\'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.'**
   String get rolesNote;
-
-  /// No description provided for @permEmployeesView.
-  ///
-  /// In fr, this message translates to:
-  /// **'Consulter les collaborateurs'**
-  String get permEmployeesView;
-
-  /// No description provided for @permEmployeesCreate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Créer des collaborateurs'**
-  String get permEmployeesCreate;
-
-  /// No description provided for @permEmployeesUpdate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Modifier les collaborateurs'**
-  String get permEmployeesUpdate;
-
-  /// No description provided for @permEmployeesArchive.
-  ///
-  /// In fr, this message translates to:
-  /// **'Archiver des collaborateurs'**
-  String get permEmployeesArchive;
-
-  /// No description provided for @permAttendanceView.
-  ///
-  /// In fr, this message translates to:
-  /// **'Consulter les heures'**
-  String get permAttendanceView;
-
-  /// No description provided for @permAttendanceSubmit.
-  ///
-  /// In fr, this message translates to:
-  /// **'Déclarer ses heures'**
-  String get permAttendanceSubmit;
-
-  /// No description provided for @permAttendanceReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'Contrôler les heures'**
-  String get permAttendanceReview;
-
-  /// No description provided for @permAttendanceApprove.
-  ///
-  /// In fr, this message translates to:
-  /// **'Approuver les heures'**
-  String get permAttendanceApprove;
-
-  /// No description provided for @permSchedulesManage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gérer les plannings'**
-  String get permSchedulesManage;
-
-  /// No description provided for @permLeaveView.
-  ///
-  /// In fr, this message translates to:
-  /// **'Consulter les congés'**
-  String get permLeaveView;
-
-  /// No description provided for @permLeaveRequest.
-  ///
-  /// In fr, this message translates to:
-  /// **'Demander des congés'**
-  String get permLeaveRequest;
-
-  /// No description provided for @permLeaveReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'Valider les congés'**
-  String get permLeaveReview;
-
-  /// No description provided for @permPayrollView.
-  ///
-  /// In fr, this message translates to:
-  /// **'Consulter la paie'**
-  String get permPayrollView;
-
-  /// No description provided for @permPayrollCalculate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Calculer la paie'**
-  String get permPayrollCalculate;
-
-  /// No description provided for @permPayrollValidate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Valider la paie'**
-  String get permPayrollValidate;
-
-  /// No description provided for @permPayrollManage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gérer la paie'**
-  String get permPayrollManage;
-
-  /// No description provided for @permPayrollExport.
-  ///
-  /// In fr, this message translates to:
-  /// **'Exporter la paie'**
-  String get permPayrollExport;
-
-  /// No description provided for @permReportsView.
-  ///
-  /// In fr, this message translates to:
-  /// **'Consulter les rapports'**
-  String get permReportsView;
-
-  /// No description provided for @permOrganizationManage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gérer l\'organisation'**
-  String get permOrganizationManage;
-
-  /// No description provided for @permRolesManage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gérer les rôles'**
-  String get permRolesManage;
-
-  /// No description provided for @permSubscriptionsManage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Gérer l\'abonnement'**
-  String get permSubscriptionsManage;
 
   /// No description provided for @runTitle.
   ///
@@ -4162,6 +4000,396 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le départ d\'un propriétaire ne peut pas être enregistré ainsi.'**
   String get failureDepartureOwner;
+
+  /// No description provided for @rolesNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne pour le moment'**
+  String get rolesNobody;
+
+  /// No description provided for @rolesChoosePerson.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confier une responsabilité'**
+  String get rolesChoosePerson;
+
+  /// No description provided for @roleHr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable RH'**
+  String get roleHr;
+
+  /// No description provided for @roleHrHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateurs, heures, congés et clôture du mois. Ne voit pas les salaires.'**
+  String get roleHrHint;
+
+  /// No description provided for @rolePayroll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable paie'**
+  String get rolePayroll;
+
+  /// No description provided for @rolePayrollHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voit et fixe les rémunérations, prépare la paie. Ne valide pas les montants définitifs.'**
+  String get rolePayrollHint;
+
+  /// No description provided for @roleFinance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable finance'**
+  String get roleFinance;
+
+  /// No description provided for @roleFinanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voit et fixe les rémunérations, valide les montants définitifs, gère l\'abonnement Jobely.'**
+  String get roleFinanceHint;
+
+  /// No description provided for @employeeRolesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsabilités'**
+  String get employeeRolesTitle;
+
+  /// No description provided for @employeeRolesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'effet est immédiat. Cette personne garde ses droits de collaborateur.'**
+  String get employeeRolesNote;
+
+  /// No description provided for @failureOwnerHasAllRights.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le propriétaire a déjà tous les droits.'**
+  String get failureOwnerHasAllRights;
+
+  /// No description provided for @confirmPasswordTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez votre mot de passe'**
+  String get confirmPasswordTitle;
+
+  /// No description provided for @confirmPasswordMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rémunérations sont protégées. Il ne vous sera plus demandé pendant 10 minutes.'**
+  String get confirmPasswordMessage;
+
+  /// No description provided for @compensationsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunérations'**
+  String get compensationsTitle;
+
+  /// No description provided for @compensationsUndefined.
+  ///
+  /// In fr, this message translates to:
+  /// **'À définir, si besoin'**
+  String get compensationsUndefined;
+
+  /// No description provided for @compensationsUndefinedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien n\'est obligatoire : sans rémunération, une personne n\'apparaît pas dans la paie.'**
+  String get compensationsUndefinedHint;
+
+  /// No description provided for @compensationsNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les montants ne s\'affichent qu\'en ouvrant une fiche, et chaque consultation est journalisée.'**
+  String get compensationsNote;
+
+  /// No description provided for @compensationNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque consultation est journalisée. Jobely ne verse aucun argent : votre entreprise paie elle-même.'**
+  String get compensationNote;
+
+  /// No description provided for @compensationOwn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre propre rémunération doit être fixée par quelqu\'un d\'autre.'**
+  String get compensationOwn;
+
+  /// No description provided for @compensationEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune rémunération'**
+  String get compensationEmpty;
+
+  /// No description provided for @compensationEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salaire, heures, journées, missions ou bénévolat : choisissez ce qui correspond à cette personne.'**
+  String get compensationEmptyHint;
+
+  /// No description provided for @compensationAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une rémunération'**
+  String get compensationAdd;
+
+  /// No description provided for @compensationChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le montant'**
+  String get compensationChange;
+
+  /// No description provided for @compensationEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get compensationEnd;
+
+  /// No description provided for @compensationEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminées'**
+  String get compensationEnded;
+
+  /// No description provided for @compensationCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisie par erreur, jamais appliquée'**
+  String get compensationCancelled;
+
+  /// No description provided for @compensationEndTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter cette rémunération'**
+  String get compensationEndTitle;
+
+  /// No description provided for @compensationLastDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier jour compris'**
+  String get compensationLastDay;
+
+  /// No description provided for @compensationMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisie par erreur'**
+  String get compensationMistake;
+
+  /// No description provided for @compensationMistakeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle ne comptera pour aucun jour.'**
+  String get compensationMistakeHint;
+
+  /// No description provided for @compensationCancelAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler cette saisie'**
+  String get compensationCancelAction;
+
+  /// No description provided for @compensationEndNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien n\'est supprimé : elle reste visible dans l\'historique.'**
+  String get compensationEndNote;
+
+  /// No description provided for @compensationHideHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer l\'historique'**
+  String get compensationHideHistory;
+
+  /// No description provided for @compensationType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Façon d\'être payé'**
+  String get compensationType;
+
+  /// No description provided for @compensationEffective.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir du'**
+  String get compensationEffective;
+
+  /// No description provided for @compensationLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précision (facultatif)'**
+  String get compensationLabel;
+
+  /// No description provided for @compensationLabelHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : chantier de Kara'**
+  String get compensationLabelHint;
+
+  /// No description provided for @compensationReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (facultatif)'**
+  String get compensationReason;
+
+  /// No description provided for @failureCompensationEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette rémunération est arrêtée : ajoutez-en une nouvelle.'**
+  String get failureCompensationEnded;
+
+  /// No description provided for @failureBeforeStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette date précède le début de la rémunération.'**
+  String get failureBeforeStart;
+
+  /// No description provided for @payTypeMonthly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salaire mensuel'**
+  String get payTypeMonthly;
+
+  /// No description provided for @payTypeMonthlyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le même montant chaque mois, sans compter les heures.'**
+  String get payTypeMonthlyHint;
+
+  /// No description provided for @payTypeHourly.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'heure'**
+  String get payTypeHourly;
+
+  /// No description provided for @payTypeHourlyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculé à partir des heures validées du mois.'**
+  String get payTypeHourlyHint;
+
+  /// No description provided for @payTypeDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la journée'**
+  String get payTypeDaily;
+
+  /// No description provided for @payTypeDailyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous indiquerez le nombre de jours chaque mois.'**
+  String get payTypeDailyHint;
+
+  /// No description provided for @payTypeMission.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la mission'**
+  String get payTypeMission;
+
+  /// No description provided for @payTypeMissionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous indiquerez le nombre de missions chaque mois.'**
+  String get payTypeMissionHint;
+
+  /// No description provided for @payTypeFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Forfait'**
+  String get payTypeFixed;
+
+  /// No description provided for @payTypeFixedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un montant total convenu, versé quand vous le décidez.'**
+  String get payTypeFixedHint;
+
+  /// No description provided for @payTypeStipend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indemnité'**
+  String get payTypeStipend;
+
+  /// No description provided for @payTypeStipendHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un montant mensuel, par exemple pour un stagiaire ou un bénévole.'**
+  String get payTypeStipendHint;
+
+  /// No description provided for @payTypeVolunteer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bénévole'**
+  String get payTypeVolunteer;
+
+  /// No description provided for @payTypeVolunteerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun montant. Ses heures et absences peuvent quand même être suivies.'**
+  String get payTypeVolunteerHint;
+
+  /// No description provided for @payPerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par mois'**
+  String payPerMonth(String amount);
+
+  /// No description provided for @payPerHour.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par heure'**
+  String payPerHour(String amount);
+
+  /// No description provided for @payPerDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par jour'**
+  String payPerDay(String amount);
+
+  /// No description provided for @payPerMission.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par mission'**
+  String payPerMission(String amount);
+
+  /// No description provided for @payInTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} au total'**
+  String payInTotal(String amount);
+
+  /// No description provided for @compensationSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis le {date}'**
+  String compensationSince(String date);
+
+  /// No description provided for @compensationFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'À partir du {date}'**
+  String compensationFrom(String date);
+
+  /// No description provided for @compensationEndedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée le {date}'**
+  String compensationEndedOn(String date);
+
+  /// No description provided for @compensationNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} à partir du {date}'**
+  String compensationNext(String amount, String date);
+
+  /// No description provided for @compensationAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant ({currency})'**
+  String compensationAmount(String currency);
+
+  /// No description provided for @compensationHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique ({count})'**
+  String compensationHistory(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -94,7 +94,7 @@ List<AppNavDestination> navDestinationsFor(NavProfile profile) {
         _home(),
         _team(),
         AppNavDestination(
-          path: AppRoutes.payrollRunPath,
+          path: AppRoutes.compensationsPath,
           icon: Icons.payments_outlined,
           selectedIcon: Icons.payments_rounded,
           label: (AppLocalizations l) => l.navPay,

@@ -6,15 +6,9 @@ class UnconfiguredRoleRepository implements RoleRepository {
   const UnconfiguredRoleRepository();
 
   @override
-  Future<List<RoleSummary>> loadRoles() => notConfigured();
+  Future<RoleHolders> loadRoles() => notConfigured();
 
   @override
-  Future<RoleDetails> loadRole(String roleId) => notConfigured();
-
-  @override
-  Future<void> setPermission({
-    required String roleId,
-    required String permissionKey,
-    required bool granted,
-  }) => notConfigured();
+  Future<RoleHolders> setRoles(String employeeId, Set<AssignableRole> roles) =>
+      notConfigured();
 }

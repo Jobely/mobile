@@ -77,7 +77,9 @@ class AppDateField extends StatelessWidget {
         label: label,
         valueText: value == null
             ? null
-            : context.formatWeekdayDayMonthShort(value!),
+            : value!.year == DateTime.now().year
+            ? context.formatWeekdayDayMonthShort(value!)
+            : context.formatDate(value!),
         icon: Icons.calendar_today_outlined,
         errorText: state.errorText,
         onTap: !enabled

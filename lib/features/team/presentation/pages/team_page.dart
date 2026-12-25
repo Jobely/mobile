@@ -55,6 +55,13 @@ class TeamPage extends ConsumerWidget {
             showChevron: true,
             onTap: () => context.go(AppRoutes.teamLeavePath),
           ),
+        if (ref.can(AppPermissions.payrollEstimateView))
+          AppListRow(
+            title: l10n.compensationsTitle,
+            leading: const AppIconBadge(icon: Icons.payments_outlined),
+            showChevron: true,
+            onTap: () => context.go(AppRoutes.compensationsPath),
+          ),
         if (ref.can(AppPermissions.leaveManageTypes))
           AppListRow(
             title: l10n.leaveSettingsTitle,

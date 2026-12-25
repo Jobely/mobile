@@ -16,16 +16,22 @@ abstract final class AppFormatters {
     final NumberFormat format = NumberFormat.currency(
       locale: locale,
       name: value.currency,
-      symbol:
-          _symbols[value.currency] ??
-          NumberFormat.simpleCurrency(
-            locale: locale,
-            name: value.currency,
-          ).currencySymbol,
+      symbol: currencySymbol(value.currency, locale),
     );
     final int digits = format.decimalDigits ?? 2;
     return format.format(value.minorUnits / math.pow(10, digits));
   }
+
+  static String currencySymbol(String currency, String locale) =>
+      _symbols[currency] ??
+      NumberFormat.simpleCurrency(
+        locale: locale,
+        name: currency,
+      ).currencySymbol;
+
+  /// Décimales de la devise : 0 pour le franc CFA, 2 pour l'euro.
+  static int decimalDigits(String currency) =>
+      NumberFormat.simpleCurrency(name: currency).decimalDigits ?? 2;
 
   static String date(DateTime value, String locale) =>
       DateFormat.yMMMMd(locale).format(value);

@@ -93,6 +93,12 @@ class ApiAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> confirmPassword(String password) => _api.post(
+    '/auth/confirm-password',
+    <String, dynamic>{'password': password},
+  );
+
+  @override
   Future<void> signOut() async {
     try {
       await _api.post('/auth/logout');

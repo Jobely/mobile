@@ -36,6 +36,9 @@ abstract interface class AuthRepository {
     String? current,
   });
 
+  /// Redonne le mot de passe avant une action sensible (salaire, paie).
+  Future<void> confirmPassword(String password);
+
   Future<void> signOut();
 
   /// Session conservée sur l'appareil, relue auprès du serveur (droits et

@@ -42,7 +42,7 @@ class AppSession {
         can(AppPermissions.subscriptionsManage)) {
       return NavProfile.admin;
     }
-    if (can(AppPermissions.payrollValidate)) return NavProfile.finance;
+    if (can(AppPermissions.payrollEstimateView)) return NavProfile.finance;
     if (can(AppPermissions.attendanceReview) ||
         can(AppPermissions.leaveReview)) {
       return NavProfile.manager;

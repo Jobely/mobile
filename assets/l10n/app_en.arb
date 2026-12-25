@@ -342,7 +342,7 @@
     }
   },
   "failureForbidden": "You are not allowed to perform this action.",
-  "failureStepUpRequired": "Stronger authentication is required for this operation.",
+  "failureStepUpRequired": "Confirm your password to continue.",
   "failureNetworkTitle": "Unable to connect",
   "failureNetworkMessage": "Check your connection and try again. No action was recorded.",
   "forbiddenTitle": "Access not allowed",
@@ -545,7 +545,6 @@
   "employeeDisputed": "Disputed declarations",
   "employeeCompensation": "Compensation",
   "employeeRestricted": "Restricted access",
-  "employeeCompensationInPayroll": "Compensation is available in the Payroll module.",
   "employeePrivacyNote": "Personal data is shown according to your permissions.",
   "scheduleTitle": "Schedule",
   "scheduleLeave": "Leave",
@@ -564,41 +563,8 @@
   "reportsAnomalies": "Detected anomalies",
   "reportsToReview": "To review",
   "reportsChecked": "Checked",
-  "rolesTitle": "Roles and permissions",
-  "rolesRole": "Role",
-  "rolesMembers": "{count, plural, one{1 member} other{{count} members}}",
-  "@rolesMembers": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "rolesScope": "Scope",
-  "rolesPermissions": "Permissions",
-  "rolesSensitiveNotice": "Payroll permissions are sensitive: every change is logged.",
-  "rolesNote": "A role is not an automatic permission: grant only what is needed.",
-  "permEmployeesView": "View employees",
-  "permEmployeesCreate": "Create employees",
-  "permEmployeesUpdate": "Edit employees",
-  "permEmployeesArchive": "Archive employees",
-  "permAttendanceView": "View hours",
-  "permAttendanceSubmit": "Declare own hours",
-  "permAttendanceReview": "Review hours",
-  "permAttendanceApprove": "Approve hours",
-  "permSchedulesManage": "Manage schedules",
-  "permLeaveView": "View leave",
-  "permLeaveRequest": "Request leave",
-  "permLeaveReview": "Review leave",
-  "permPayrollView": "View payroll",
-  "permPayrollCalculate": "Calculate payroll",
-  "permPayrollValidate": "Validate payroll",
-  "permPayrollManage": "Manage payroll",
-  "permPayrollExport": "Export payroll",
-  "permReportsView": "View reports",
-  "permOrganizationManage": "Manage organisation",
-  "permRolesManage": "Manage roles",
-  "permSubscriptionsManage": "Manage subscription",
+  "rolesTitle": "Responsibilities",
+  "rolesNote": "The owner has every right. A team's manager is chosen from each employee's file. Every change is logged.",
   "runTitle": "Payroll validation",
   "runStepPreparation": "Preparing inputs",
   "runStepCalculation": "Automatic calculation",
@@ -870,16 +836,34 @@
   "closingPending": "Declarations to confirm",
   "closingPendingTitle": "To confirm before closing",
   "closingMore": "{count, plural, =1{And one more declaration.} other{And {count} more declarations.}}",
-  "@closingMore": {"placeholders": {"count": {"type": "int"}}},
+  "@closingMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "closingNoHours": "No hours declared",
   "closingNotEnded": "This month is not over yet: it can be closed from next month.",
   "closingAction": "Close the month",
   "closingConfirmTitle": "{month}: close this month?",
-  "@closingConfirmTitle": {"placeholders": {"month": {"type": "String"}}},
+  "@closingConfirmTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "closingConfirmMessage": "No hours of this month can be added or changed afterwards. Only the owner can reopen the month.",
   "closingConfirmAction": "Close",
   "closingWithoutHours": "{count, plural, =1{One employee has declared no hours.} other{{count} employees have declared no hours.}}",
-  "@closingWithoutHours": {"placeholders": {"count": {"type": "int"}}},
+  "@closingWithoutHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "closingReopen": "Reopen the month",
   "closingReopenReason": "Reason (kept in the history)",
   "closingOwnerOnly": "Only the owner can reopen this month.",
@@ -1138,5 +1122,150 @@
   },
   "closingAbsencesChanged": "Absences for this month have changed since it was closed: check them before payroll.",
   "failureDepartureSelf": "You cannot record your own departure.",
-  "failureDepartureOwner": "An owner's departure cannot be recorded this way."
+  "failureDepartureOwner": "An owner's departure cannot be recorded this way.",
+  "rolesNobody": "Nobody yet",
+  "rolesChoosePerson": "Assign a responsibility",
+  "roleHr": "HR manager",
+  "roleHrHint": "Employees, hours, leave and month closing. Does not see salaries.",
+  "rolePayroll": "Payroll manager",
+  "rolePayrollHint": "Sees and sets pay, prepares payroll. Does not approve final amounts.",
+  "roleFinance": "Finance manager",
+  "roleFinanceHint": "Sees and sets pay, approves final amounts, manages the Jobely subscription.",
+  "employeeRolesTitle": "Responsibilities",
+  "employeeRolesNote": "Takes effect immediately. This person keeps their employee rights.",
+  "failureOwnerHasAllRights": "The owner already has every right.",
+  "confirmPasswordTitle": "Confirm your password",
+  "confirmPasswordMessage": "Pay data is protected. You won't be asked again for 10 minutes.",
+  "compensationsTitle": "Pay",
+  "compensationsUndefined": "Not set yet",
+  "compensationsUndefinedHint": "Nothing is mandatory: without pay details, a person does not appear in payroll.",
+  "compensationsNote": "Amounts only appear when you open a file, and every view is logged.",
+  "compensationNote": "Every view is logged. Jobely does not move any money: your company makes the payments.",
+  "compensationOwn": "Your own pay must be set by someone else.",
+  "compensationEmpty": "No pay set",
+  "compensationEmptyHint": "Salary, hours, days, assignments or volunteering: choose what fits this person.",
+  "compensationAdd": "Add pay",
+  "compensationChange": "Change amount",
+  "compensationEnd": "Stop",
+  "compensationEnded": "Ended",
+  "compensationCancelled": "Entered by mistake, never applied",
+  "compensationEndTitle": "Stop this pay",
+  "compensationLastDay": "Last day included",
+  "compensationMistake": "Entered by mistake",
+  "compensationMistakeHint": "It will not count for any day.",
+  "compensationCancelAction": "Cancel this entry",
+  "compensationEndNote": "Nothing is deleted: it stays visible in the history.",
+  "compensationHideHistory": "Hide history",
+  "compensationType": "How they are paid",
+  "compensationEffective": "Starting from",
+  "compensationLabel": "Details (optional)",
+  "compensationLabelHint": "E.g. Kara site",
+  "compensationReason": "Reason (optional)",
+  "failureCompensationEnded": "This pay has ended: add a new one.",
+  "failureBeforeStart": "This date is before the pay started.",
+  "payTypeMonthly": "Monthly salary",
+  "payTypeMonthlyHint": "The same amount each month, without counting hours.",
+  "payTypeHourly": "Hourly",
+  "payTypeHourlyHint": "Calculated from the month's approved hours.",
+  "payTypeDaily": "Daily",
+  "payTypeDailyHint": "You will enter the number of days each month.",
+  "payTypeMission": "Per assignment",
+  "payTypeMissionHint": "You will enter the number of assignments each month.",
+  "payTypeFixed": "Fixed price",
+  "payTypeFixedHint": "An agreed total, paid when you decide.",
+  "payTypeStipend": "Allowance",
+  "payTypeStipendHint": "A monthly amount, for example for an intern or a volunteer.",
+  "payTypeVolunteer": "Volunteer",
+  "payTypeVolunteerHint": "No amount. Their hours and absences can still be tracked.",
+  "payPerMonth": "{amount} per month",
+  "@payPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPerHour": "{amount} per hour",
+  "@payPerHour": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPerDay": "{amount} per day",
+  "@payPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPerMission": "{amount} per assignment",
+  "@payPerMission": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payInTotal": "{amount} in total",
+  "@payInTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationSince": "Since {date}",
+  "@compensationSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationFrom": "From {date}",
+  "@compensationFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationEndedOn": "Ended on {date}",
+  "@compensationEndedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationNext": "{amount} from {date}",
+  "@compensationNext": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationAmount": "Amount ({currency})",
+  "@compensationAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationHistory": "History ({count})",
+  "@compensationHistory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

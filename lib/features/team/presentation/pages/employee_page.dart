@@ -25,7 +25,7 @@ import 'package:jobely/features/team/domain/team_models.dart';
 import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 
 /// Écran 32 · Fiche collaborateur. La rémunération n'est jamais affichée ici :
-/// elle exige la permission `payroll.view` et le module Paie.
+/// elle s'ouvre à part, et chaque consultation est journalisée.
 class EmployeePage extends ConsumerWidget {
   const EmployeePage({required this.employeeId, super.key});
 
@@ -114,9 +114,8 @@ class EmployeePage extends ConsumerWidget {
             AppSpacing.gapMd,
           ],
           ..._actions(context, ref, e),
-          PermissionGate(
-            permission: AppPermissions.payrollView,
-            fallback: AppCard(
+          if (!ref.can(AppPermissions.payrollEstimateView))
+            AppCard(
               child: Row(
                 children: <Widget>[
                   Icon(
@@ -139,13 +138,6 @@ class EmployeePage extends ConsumerWidget {
                 ],
               ),
             ),
-            child: AppCard(
-              child: Text(
-                l10n.employeeCompensationInPayroll,
-                style: context.textStyles.bodyMedium,
-              ),
-            ),
-          ),
           AppSpacing.gapLg,
           AppFootnote(l10n.employeePrivacyNote),
         ],
@@ -171,12 +163,26 @@ class EmployeePage extends ConsumerWidget {
           showChevron: true,
           onTap: () => context.push(AppRoutes.memberLeaveLocation(e.id)),
         ),
+      if (ref.can(AppPermissions.payrollEstimateView))
+        AppListRow(
+          title: l10n.employeeCompensation,
+          leading: const AppIconBadge(icon: Icons.payments_outlined),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.memberCompensationLocation(e.id)),
+        ),
       if (ref.can(AppPermissions.organizationManage) && !e.departed)
         AppListRow(
           title: l10n.managerAction,
           leading: const AppIconBadge(icon: Icons.supervisor_account_outlined),
           showChevron: true,
           onTap: () => context.push(AppRoutes.managerLocation(e.id)),
+        ),
+      if (ref.can(AppPermissions.rolesAssign) && !e.departed)
+        AppListRow(
+          title: l10n.employeeRolesTitle,
+          leading: const AppIconBadge(icon: Icons.verified_user_outlined),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.employeeRolesLocation(e.id)),
         ),
       if (ref.can(AppPermissions.employeesArchive) && !e.departed)
         AppListRow(

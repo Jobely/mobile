@@ -17,6 +17,8 @@ abstract final class AppPermissions {
   static const String leaveReview = 'leave.review';
   static const String leaveManageTypes = 'leave.manage_types';
   static const String leaveAdjustBalance = 'leave.adjust_balance';
+  static const String compensationConfigure = 'compensation.configure';
+  static const String payrollEstimateView = 'payroll.estimate.view';
   static const String payrollView = 'payroll.view';
   static const String payrollCalculate = 'payroll.calculate';
   static const String payrollValidate = 'payroll.validate';
@@ -24,6 +26,7 @@ abstract final class AppPermissions {
   static const String payrollExport = 'payroll.export';
   static const String reportsView = 'reports.view';
   static const String organizationManage = 'organization.manage';
+  static const String rolesAssign = 'roles.assign';
   static const String rolesManage = 'roles.manage';
   static const String subscriptionsManage = 'subscriptions.manage';
 }

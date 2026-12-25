@@ -1,31 +1,21 @@
-class RoleSummary {
-  const RoleSummary({
-    required this.id,
-    required this.label,
-    required this.memberCount,
-  });
+/// Responsabilités que le propriétaire peut confier. Le responsable d'équipe
+/// se choisit depuis la fiche de ses collaborateurs.
+enum AssignableRole {
+  hr('hr_manager'),
+  payroll('payroll_manager'),
+  finance('finance_manager');
 
-  final String id;
-  final String label;
-  final int memberCount;
+  const AssignableRole(this.code);
+
+  /// Identifiant du rôle côté serveur.
+  final String code;
 }
 
-class RolePermission {
-  const RolePermission({required this.key, required this.granted});
+class RoleHolder {
+  const RoleHolder({required this.employeeId, required this.name});
 
-  /// Clé technique (ex. `payroll.view`), voir `AppPermissions`.
-  final String key;
-  final bool granted;
+  final String employeeId;
+  final String name;
 }
 
-class RoleDetails {
-  const RoleDetails({
-    required this.role,
-    required this.scopeLabel,
-    required this.permissions,
-  });
-
-  final RoleSummary role;
-  final String scopeLabel;
-  final List<RolePermission> permissions;
-}
+typedef RoleHolders = Map<AssignableRole, List<RoleHolder>>;

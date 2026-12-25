@@ -45,6 +45,8 @@ abstract final class DemoSessions {
     roleLabel: 'Responsable paie',
     permissions: <String>{
       AppPermissions.employeesView,
+      AppPermissions.payrollEstimateView,
+      AppPermissions.compensationConfigure,
       AppPermissions.payrollView,
       AppPermissions.payrollCalculate,
       AppPermissions.payrollValidate,
@@ -63,6 +65,7 @@ abstract final class DemoSessions {
       AppPermissions.employeesCreate,
       AppPermissions.employeesUpdate,
       AppPermissions.organizationManage,
+      AppPermissions.rolesAssign,
       AppPermissions.rolesManage,
       AppPermissions.subscriptionsManage,
       AppPermissions.reportsView,

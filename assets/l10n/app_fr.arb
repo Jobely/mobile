@@ -342,7 +342,7 @@
     }
   },
   "failureForbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",
-  "failureStepUpRequired": "Une authentification renforcée est requise pour cette opération.",
+  "failureStepUpRequired": "Confirmez votre mot de passe pour continuer.",
   "failureNetworkTitle": "Connexion impossible",
   "failureNetworkMessage": "Vérifiez votre connexion puis réessayez. Aucune action n'a été enregistrée.",
   "forbiddenTitle": "Accès non autorisé",
@@ -545,7 +545,6 @@
   "employeeDisputed": "Déclarations contestées",
   "employeeCompensation": "Rémunération",
   "employeeRestricted": "Accès restreint",
-  "employeeCompensationInPayroll": "La rémunération se consulte dans le module Paie.",
   "employeePrivacyNote": "Les données personnelles sont affichées selon vos permissions.",
   "scheduleTitle": "Planning",
   "scheduleLeave": "Congé",
@@ -564,41 +563,8 @@
   "reportsAnomalies": "Anomalies détectées",
   "reportsToReview": "À vérifier",
   "reportsChecked": "Vérifié",
-  "rolesTitle": "Rôles et permissions",
-  "rolesRole": "Rôle",
-  "rolesMembers": "{count, plural, one{1 membre} other{{count} membres}}",
-  "@rolesMembers": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "rolesScope": "Périmètre",
-  "rolesPermissions": "Permissions",
-  "rolesSensitiveNotice": "Les permissions de paie sont sensibles : chaque modification est journalisée.",
-  "rolesNote": "Un rôle n'est pas une permission automatique : accordez uniquement le nécessaire.",
-  "permEmployeesView": "Consulter les collaborateurs",
-  "permEmployeesCreate": "Créer des collaborateurs",
-  "permEmployeesUpdate": "Modifier les collaborateurs",
-  "permEmployeesArchive": "Archiver des collaborateurs",
-  "permAttendanceView": "Consulter les heures",
-  "permAttendanceSubmit": "Déclarer ses heures",
-  "permAttendanceReview": "Contrôler les heures",
-  "permAttendanceApprove": "Approuver les heures",
-  "permSchedulesManage": "Gérer les plannings",
-  "permLeaveView": "Consulter les congés",
-  "permLeaveRequest": "Demander des congés",
-  "permLeaveReview": "Valider les congés",
-  "permPayrollView": "Consulter la paie",
-  "permPayrollCalculate": "Calculer la paie",
-  "permPayrollValidate": "Valider la paie",
-  "permPayrollManage": "Gérer la paie",
-  "permPayrollExport": "Exporter la paie",
-  "permReportsView": "Consulter les rapports",
-  "permOrganizationManage": "Gérer l'organisation",
-  "permRolesManage": "Gérer les rôles",
-  "permSubscriptionsManage": "Gérer l'abonnement",
+  "rolesTitle": "Responsabilités",
+  "rolesNote": "Le propriétaire a tous les droits. Le responsable d'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.",
   "runTitle": "Validation de la paie",
   "runStepPreparation": "Préparation des éléments",
   "runStepCalculation": "Calcul automatique",
@@ -908,16 +874,34 @@
   "closingPending": "Déclarations à confirmer",
   "closingPendingTitle": "À confirmer avant de clôturer",
   "closingMore": "{count, plural, =1{Et une autre déclaration.} other{Et {count} autres déclarations.}}",
-  "@closingMore": {"placeholders": {"count": {"type": "int"}}},
+  "@closingMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "closingNoHours": "Aucune heure déclarée",
   "closingNotEnded": "Ce mois n'est pas terminé : il se clôture à partir du mois suivant.",
   "closingAction": "Clôturer le mois",
   "closingConfirmTitle": "{month} : clôturer ce mois ?",
-  "@closingConfirmTitle": {"placeholders": {"month": {"type": "String"}}},
+  "@closingConfirmTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "closingConfirmMessage": "Plus aucune heure de ce mois ne pourra être ajoutée ni modifiée. Seul le propriétaire pourra rouvrir le mois.",
   "closingConfirmAction": "Clôturer",
   "closingWithoutHours": "{count, plural, =1{Un collaborateur n'a déclaré aucune heure.} other{{count} collaborateurs n'ont déclaré aucune heure.}}",
-  "@closingWithoutHours": {"placeholders": {"count": {"type": "int"}}},
+  "@closingWithoutHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "closingReopen": "Rouvrir le mois",
   "closingReopenReason": "Motif (conservé dans l'historique)",
   "closingOwnerOnly": "Seul le propriétaire peut rouvrir ce mois.",
@@ -1176,5 +1160,150 @@
   },
   "closingAbsencesChanged": "Des absences de ce mois ont changé depuis la clôture : vérifiez-les avant la paie.",
   "failureDepartureSelf": "Vous ne pouvez pas enregistrer votre propre départ.",
-  "failureDepartureOwner": "Le départ d'un propriétaire ne peut pas être enregistré ainsi."
+  "failureDepartureOwner": "Le départ d'un propriétaire ne peut pas être enregistré ainsi.",
+  "rolesNobody": "Personne pour le moment",
+  "rolesChoosePerson": "Confier une responsabilité",
+  "roleHr": "Responsable RH",
+  "roleHrHint": "Collaborateurs, heures, congés et clôture du mois. Ne voit pas les salaires.",
+  "rolePayroll": "Responsable paie",
+  "rolePayrollHint": "Voit et fixe les rémunérations, prépare la paie. Ne valide pas les montants définitifs.",
+  "roleFinance": "Responsable finance",
+  "roleFinanceHint": "Voit et fixe les rémunérations, valide les montants définitifs, gère l'abonnement Jobely.",
+  "employeeRolesTitle": "Responsabilités",
+  "employeeRolesNote": "L'effet est immédiat. Cette personne garde ses droits de collaborateur.",
+  "failureOwnerHasAllRights": "Le propriétaire a déjà tous les droits.",
+  "confirmPasswordTitle": "Confirmez votre mot de passe",
+  "confirmPasswordMessage": "Les rémunérations sont protégées. Il ne vous sera plus demandé pendant 10 minutes.",
+  "compensationsTitle": "Rémunérations",
+  "compensationsUndefined": "À définir, si besoin",
+  "compensationsUndefinedHint": "Rien n'est obligatoire : sans rémunération, une personne n'apparaît pas dans la paie.",
+  "compensationsNote": "Les montants ne s'affichent qu'en ouvrant une fiche, et chaque consultation est journalisée.",
+  "compensationNote": "Chaque consultation est journalisée. Jobely ne verse aucun argent : votre entreprise paie elle-même.",
+  "compensationOwn": "Votre propre rémunération doit être fixée par quelqu'un d'autre.",
+  "compensationEmpty": "Aucune rémunération",
+  "compensationEmptyHint": "Salaire, heures, journées, missions ou bénévolat : choisissez ce qui correspond à cette personne.",
+  "compensationAdd": "Ajouter une rémunération",
+  "compensationChange": "Changer le montant",
+  "compensationEnd": "Arrêter",
+  "compensationEnded": "Terminées",
+  "compensationCancelled": "Saisie par erreur, jamais appliquée",
+  "compensationEndTitle": "Arrêter cette rémunération",
+  "compensationLastDay": "Dernier jour compris",
+  "compensationMistake": "Saisie par erreur",
+  "compensationMistakeHint": "Elle ne comptera pour aucun jour.",
+  "compensationCancelAction": "Annuler cette saisie",
+  "compensationEndNote": "Rien n'est supprimé : elle reste visible dans l'historique.",
+  "compensationHideHistory": "Masquer l'historique",
+  "compensationType": "Façon d'être payé",
+  "compensationEffective": "À partir du",
+  "compensationLabel": "Précision (facultatif)",
+  "compensationLabelHint": "Ex. : chantier de Kara",
+  "compensationReason": "Motif (facultatif)",
+  "failureCompensationEnded": "Cette rémunération est arrêtée : ajoutez-en une nouvelle.",
+  "failureBeforeStart": "Cette date précède le début de la rémunération.",
+  "payTypeMonthly": "Salaire mensuel",
+  "payTypeMonthlyHint": "Le même montant chaque mois, sans compter les heures.",
+  "payTypeHourly": "À l'heure",
+  "payTypeHourlyHint": "Calculé à partir des heures validées du mois.",
+  "payTypeDaily": "À la journée",
+  "payTypeDailyHint": "Vous indiquerez le nombre de jours chaque mois.",
+  "payTypeMission": "À la mission",
+  "payTypeMissionHint": "Vous indiquerez le nombre de missions chaque mois.",
+  "payTypeFixed": "Forfait",
+  "payTypeFixedHint": "Un montant total convenu, versé quand vous le décidez.",
+  "payTypeStipend": "Indemnité",
+  "payTypeStipendHint": "Un montant mensuel, par exemple pour un stagiaire ou un bénévole.",
+  "payTypeVolunteer": "Bénévole",
+  "payTypeVolunteerHint": "Aucun montant. Ses heures et absences peuvent quand même être suivies.",
+  "payPerMonth": "{amount} par mois",
+  "@payPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPerHour": "{amount} par heure",
+  "@payPerHour": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPerDay": "{amount} par jour",
+  "@payPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payPerMission": "{amount} par mission",
+  "@payPerMission": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payInTotal": "{amount} au total",
+  "@payInTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationSince": "Depuis le {date}",
+  "@compensationSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationFrom": "À partir du {date}",
+  "@compensationFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationEndedOn": "Terminée le {date}",
+  "@compensationEndedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationNext": "{amount} à partir du {date}",
+  "@compensationNext": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationAmount": "Montant ({currency})",
+  "@compensationAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "compensationHistory": "Historique ({count})",
+  "@compensationHistory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

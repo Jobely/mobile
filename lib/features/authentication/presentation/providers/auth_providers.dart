@@ -61,6 +61,16 @@ class ChangePasswordController extends AuthActionNotifier {
   }
 }
 
+class ConfirmPasswordController extends AuthActionNotifier {
+  Future<bool> submit(String password) async {
+    final bool? ok = await run<bool>(() async {
+      await ref.read(authRepositoryProvider).confirmPassword(password);
+      return true;
+    });
+    return ok ?? false;
+  }
+}
+
 class SignOutController extends AuthActionNotifier {
   /// La session locale est toujours effacée ; le serveur révoque les jetons.
   Future<void> submit() async {
@@ -179,6 +189,12 @@ final AsyncNotifierProvider<ChangePasswordController, void>
 changePasswordControllerProvider =
     AsyncNotifierProvider.autoDispose<ChangePasswordController, void>(
       ChangePasswordController.new,
+    );
+
+final AsyncNotifierProvider<ConfirmPasswordController, void>
+confirmPasswordControllerProvider =
+    AsyncNotifierProvider.autoDispose<ConfirmPasswordController, void>(
+      ConfirmPasswordController.new,
     );
 
 final AsyncNotifierProvider<SignOutController, void> signOutControllerProvider =

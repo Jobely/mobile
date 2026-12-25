@@ -37,10 +37,14 @@ import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/year_end_page.dart';
 import 'package:jobely/features/legal/presentation/pages/privacy_policy_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/compensation_form_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/compensations_page.dart';
+import 'package:jobely/features/payroll/presentation/pages/member_compensation_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_run_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payslips_page.dart';
 import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
+import 'package:jobely/features/roles/presentation/pages/employee_roles_page.dart';
 import 'package:jobely/features/roles/presentation/pages/roles_page.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/pages/startup_page.dart';
@@ -341,6 +345,14 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             ),
           ),
           GoRoute(
+            path: AppRoutes.compensationsPath,
+            name: AppRoutes.compensationsName,
+            builder: (BuildContext c, GoRouterState s) => guarded(
+              const <String>[AppPermissions.payrollEstimateView],
+              const CompensationsPage(),
+            ),
+          ),
+          GoRoute(
             path: AppRoutes.payrollRunPath,
             name: AppRoutes.payrollRunName,
             builder: (BuildContext c, GoRouterState s) => guarded(
@@ -382,7 +394,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             path: AppRoutes.rolesPath,
             name: AppRoutes.rolesName,
             builder: (BuildContext c, GoRouterState s) => guarded(
-              const <String>[AppPermissions.rolesManage],
+              const <String>[AppPermissions.rolesAssign],
               const RolesPage(),
             ),
           ),
@@ -571,6 +583,45 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.attendanceReview],
           DeclareForPage(employeeId: s.pathParameters['id'] ?? ''),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.employeeRolesPath,
+        name: AppRoutes.employeeRolesName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.rolesAssign],
+          EmployeeRolesPage(employeeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.memberCompensationPath,
+        name: AppRoutes.memberCompensationName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.payrollEstimateView],
+          MemberCompensationPage(employeeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.newCompensationPath,
+        name: AppRoutes.newCompensationName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.compensationConfigure],
+          CompensationFormPage(employeeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.changeCompensationPath,
+        name: AppRoutes.changeCompensationName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.compensationConfigure],
+          CompensationFormPage(
+            employeeId: s.pathParameters['id']!,
+            compensationId: s.pathParameters['item'],
+          ),
           scaffold: true,
         ),
       ),

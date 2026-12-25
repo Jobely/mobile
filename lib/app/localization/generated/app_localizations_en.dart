@@ -557,8 +557,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failureForbidden => 'You are not allowed to perform this action.';
 
   @override
-  String get failureStepUpRequired =>
-      'Stronger authentication is required for this operation.';
+  String get failureStepUpRequired => 'Confirm your password to continue.';
 
   @override
   String get failureNetworkTitle => 'Unable to connect';
@@ -1024,10 +1023,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get employeeRestricted => 'Restricted access';
 
   @override
-  String get employeeCompensationInPayroll =>
-      'Compensation is available in the Payroll module.';
-
-  @override
   String get employeePrivacyNote =>
       'Personal data is shown according to your permissions.';
 
@@ -1064,98 +1059,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsChecked => 'Checked';
 
   @override
-  String get rolesTitle => 'Roles and permissions';
-
-  @override
-  String get rolesRole => 'Role';
-
-  @override
-  String rolesMembers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count members',
-      one: '1 member',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rolesScope => 'Scope';
-
-  @override
-  String get rolesPermissions => 'Permissions';
-
-  @override
-  String get rolesSensitiveNotice =>
-      'Payroll permissions are sensitive: every change is logged.';
+  String get rolesTitle => 'Responsibilities';
 
   @override
   String get rolesNote =>
-      'A role is not an automatic permission: grant only what is needed.';
-
-  @override
-  String get permEmployeesView => 'View employees';
-
-  @override
-  String get permEmployeesCreate => 'Create employees';
-
-  @override
-  String get permEmployeesUpdate => 'Edit employees';
-
-  @override
-  String get permEmployeesArchive => 'Archive employees';
-
-  @override
-  String get permAttendanceView => 'View hours';
-
-  @override
-  String get permAttendanceSubmit => 'Declare own hours';
-
-  @override
-  String get permAttendanceReview => 'Review hours';
-
-  @override
-  String get permAttendanceApprove => 'Approve hours';
-
-  @override
-  String get permSchedulesManage => 'Manage schedules';
-
-  @override
-  String get permLeaveView => 'View leave';
-
-  @override
-  String get permLeaveRequest => 'Request leave';
-
-  @override
-  String get permLeaveReview => 'Review leave';
-
-  @override
-  String get permPayrollView => 'View payroll';
-
-  @override
-  String get permPayrollCalculate => 'Calculate payroll';
-
-  @override
-  String get permPayrollValidate => 'Validate payroll';
-
-  @override
-  String get permPayrollManage => 'Manage payroll';
-
-  @override
-  String get permPayrollExport => 'Export payroll';
-
-  @override
-  String get permReportsView => 'View reports';
-
-  @override
-  String get permOrganizationManage => 'Manage organisation';
-
-  @override
-  String get permRolesManage => 'Manage roles';
-
-  @override
-  String get permSubscriptionsManage => 'Manage subscription';
+      'The owner has every right. A team\'s manager is chosen from each employee\'s file. Every change is logged.';
 
   @override
   String get runTitle => 'Payroll validation';
@@ -2385,4 +2293,237 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureDepartureOwner =>
       'An owner\'s departure cannot be recorded this way.';
+
+  @override
+  String get rolesNobody => 'Nobody yet';
+
+  @override
+  String get rolesChoosePerson => 'Assign a responsibility';
+
+  @override
+  String get roleHr => 'HR manager';
+
+  @override
+  String get roleHrHint =>
+      'Employees, hours, leave and month closing. Does not see salaries.';
+
+  @override
+  String get rolePayroll => 'Payroll manager';
+
+  @override
+  String get rolePayrollHint =>
+      'Sees and sets pay, prepares payroll. Does not approve final amounts.';
+
+  @override
+  String get roleFinance => 'Finance manager';
+
+  @override
+  String get roleFinanceHint =>
+      'Sees and sets pay, approves final amounts, manages the Jobely subscription.';
+
+  @override
+  String get employeeRolesTitle => 'Responsibilities';
+
+  @override
+  String get employeeRolesNote =>
+      'Takes effect immediately. This person keeps their employee rights.';
+
+  @override
+  String get failureOwnerHasAllRights => 'The owner already has every right.';
+
+  @override
+  String get confirmPasswordTitle => 'Confirm your password';
+
+  @override
+  String get confirmPasswordMessage =>
+      'Pay data is protected. You won\'t be asked again for 10 minutes.';
+
+  @override
+  String get compensationsTitle => 'Pay';
+
+  @override
+  String get compensationsUndefined => 'Not set yet';
+
+  @override
+  String get compensationsUndefinedHint =>
+      'Nothing is mandatory: without pay details, a person does not appear in payroll.';
+
+  @override
+  String get compensationsNote =>
+      'Amounts only appear when you open a file, and every view is logged.';
+
+  @override
+  String get compensationNote =>
+      'Every view is logged. Jobely does not move any money: your company makes the payments.';
+
+  @override
+  String get compensationOwn => 'Your own pay must be set by someone else.';
+
+  @override
+  String get compensationEmpty => 'No pay set';
+
+  @override
+  String get compensationEmptyHint =>
+      'Salary, hours, days, assignments or volunteering: choose what fits this person.';
+
+  @override
+  String get compensationAdd => 'Add pay';
+
+  @override
+  String get compensationChange => 'Change amount';
+
+  @override
+  String get compensationEnd => 'Stop';
+
+  @override
+  String get compensationEnded => 'Ended';
+
+  @override
+  String get compensationCancelled => 'Entered by mistake, never applied';
+
+  @override
+  String get compensationEndTitle => 'Stop this pay';
+
+  @override
+  String get compensationLastDay => 'Last day included';
+
+  @override
+  String get compensationMistake => 'Entered by mistake';
+
+  @override
+  String get compensationMistakeHint => 'It will not count for any day.';
+
+  @override
+  String get compensationCancelAction => 'Cancel this entry';
+
+  @override
+  String get compensationEndNote =>
+      'Nothing is deleted: it stays visible in the history.';
+
+  @override
+  String get compensationHideHistory => 'Hide history';
+
+  @override
+  String get compensationType => 'How they are paid';
+
+  @override
+  String get compensationEffective => 'Starting from';
+
+  @override
+  String get compensationLabel => 'Details (optional)';
+
+  @override
+  String get compensationLabelHint => 'E.g. Kara site';
+
+  @override
+  String get compensationReason => 'Reason (optional)';
+
+  @override
+  String get failureCompensationEnded => 'This pay has ended: add a new one.';
+
+  @override
+  String get failureBeforeStart => 'This date is before the pay started.';
+
+  @override
+  String get payTypeMonthly => 'Monthly salary';
+
+  @override
+  String get payTypeMonthlyHint =>
+      'The same amount each month, without counting hours.';
+
+  @override
+  String get payTypeHourly => 'Hourly';
+
+  @override
+  String get payTypeHourlyHint =>
+      'Calculated from the month\'s approved hours.';
+
+  @override
+  String get payTypeDaily => 'Daily';
+
+  @override
+  String get payTypeDailyHint =>
+      'You will enter the number of days each month.';
+
+  @override
+  String get payTypeMission => 'Per assignment';
+
+  @override
+  String get payTypeMissionHint =>
+      'You will enter the number of assignments each month.';
+
+  @override
+  String get payTypeFixed => 'Fixed price';
+
+  @override
+  String get payTypeFixedHint => 'An agreed total, paid when you decide.';
+
+  @override
+  String get payTypeStipend => 'Allowance';
+
+  @override
+  String get payTypeStipendHint =>
+      'A monthly amount, for example for an intern or a volunteer.';
+
+  @override
+  String get payTypeVolunteer => 'Volunteer';
+
+  @override
+  String get payTypeVolunteerHint =>
+      'No amount. Their hours and absences can still be tracked.';
+
+  @override
+  String payPerMonth(String amount) {
+    return '$amount per month';
+  }
+
+  @override
+  String payPerHour(String amount) {
+    return '$amount per hour';
+  }
+
+  @override
+  String payPerDay(String amount) {
+    return '$amount per day';
+  }
+
+  @override
+  String payPerMission(String amount) {
+    return '$amount per assignment';
+  }
+
+  @override
+  String payInTotal(String amount) {
+    return '$amount in total';
+  }
+
+  @override
+  String compensationSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String compensationFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String compensationEndedOn(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String compensationNext(String amount, String date) {
+    return '$amount from $date';
+  }
+
+  @override
+  String compensationAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String compensationHistory(int count) {
+    return 'History ($count)';
+  }
 }

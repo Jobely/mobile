@@ -52,6 +52,13 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'leave_type_name_taken': AppFailureType.leaveTypeNameTaken,
   'holiday_exists': AppFailureType.holidayExists,
   'year_not_ended': AppFailureType.yearNotEnded,
+  'password_confirmation_required': AppFailureType.stepUpRequired,
+  'own_compensation_forbidden': AppFailureType.ownCompensation,
+  'compensation_ended': AppFailureType.compensationEnded,
+  'payroll_not_configured': AppFailureType.notConfigured,
+  'payroll_key_mismatch': AppFailureType.notConfigured,
+  'member_without_account': AppFailureType.managerNoAccount,
+  'owner_has_all_rights': AppFailureType.ownerHasAllRights,
 };
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).
@@ -60,6 +67,7 @@ const Map<String, AppFailureType> _rules = <String, AppFailureType>{
   'tooOld': AppFailureType.hoursTooOld,
   'leaveTooOld': AppFailureType.leaveTooOld,
   'noCountedDay': AppFailureType.leaveNoCountedDay,
+  'notBeforeStart': AppFailureType.beforeStart,
 };
 
 AppFailure apiFailure(int status, Object? code, [Object? fields]) {

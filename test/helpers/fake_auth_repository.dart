@@ -80,6 +80,11 @@ class FakeAuthRepository implements AuthRepository {
     );
   }
 
+  @override
+  Future<void> confirmPassword(String password) async {
+    if (failure != null) throw failure!;
+  }
+
   AppSession? restored;
 
   @override
