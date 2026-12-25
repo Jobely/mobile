@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:jobely/core/theme/app_color_schemes.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_radius.dart';
@@ -18,6 +19,21 @@ abstract final class AppTheme {
     AppSemanticColors.dark,
     AppColorSchemes.darkBackground,
   );
+
+  /// Barres du système lisibles sur le fond du thème. Une page au fond différent
+  /// (accueil) impose la sienne ; une barre de titre aussi.
+  static SystemUiOverlayStyle systemBars(ThemeData theme) {
+    final Brightness icons = theme.brightness == Brightness.dark
+        ? Brightness.light
+        : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: icons,
+      statusBarBrightness: theme.brightness, // iOS : luminosité du fond.
+      systemNavigationBarColor: theme.colorScheme.surface,
+      systemNavigationBarIconBrightness: icons,
+    );
+  }
 
   static ThemeData _build(
     ColorScheme scheme,

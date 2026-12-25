@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/app/localization/generated/app_localizations.dart';
@@ -49,9 +50,12 @@ class JobelyApp extends ConsumerWidget {
         }
         return fallbackLocale;
       },
-      // Accès rapide à la galerie d'écrans, uniquement en mode démo (debug).
       builder: (BuildContext context, Widget? child) =>
-          DevOverlay(child: child ?? const SizedBox.shrink()),
+          AnnotatedRegion<SystemUiOverlayStyle>(
+            value: AppTheme.systemBars(Theme.of(context)),
+            // Accès rapide à la galerie d'écrans, en mode démo (debug) seulement.
+            child: DevOverlay(child: child ?? const SizedBox.shrink()),
+          ),
     );
   }
 }
