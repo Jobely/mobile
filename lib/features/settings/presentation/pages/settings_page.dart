@@ -43,6 +43,13 @@ class SettingsPage extends ConsumerWidget {
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.auditPath),
               ),
+            if (session?.can(AppPermissions.leaveManageTypes) ?? false)
+              AppListRow(
+                title: l10n.leaveSettingsTitle,
+                leading: const AppIconBadge(icon: Icons.beach_access_outlined),
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.leaveSettingsPath),
+              ),
             AppListRow(
               title: l10n.privacyTitle,
               leading: const AppIconBadge(icon: Icons.shield_outlined),

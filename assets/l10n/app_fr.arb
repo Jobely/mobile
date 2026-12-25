@@ -291,7 +291,8 @@
   "@daysCount": {
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "num",
+        "format": "decimalPattern"
       }
     }
   },
@@ -924,5 +925,75 @@
   "closingReopenReason": "Motif (conservé dans l'historique)",
   "closingOwnerOnly": "Seul le propriétaire peut rouvrir ce mois.",
   "failureMonthPending": "Il reste des heures à confirmer avant de clôturer ce mois.",
-  "failureMonthNotClosed": "Ce mois n'est plus clôturé."
+  "failureMonthNotClosed": "Ce mois n'est plus clôturé.",
+  "leaveNoBalance": "Aucun type d'absence n'a de solde dans votre entreprise.",
+  "leavePerMonth": "{days} par mois",
+  "@leavePerMonth": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveMovements": "Mouvements du solde",
+  "leaveMoveCredit": "Jours acquis",
+  "leaveMoveTaken": "Congé pris",
+  "leaveMoveAdjustment": "Correction",
+  "leaveMoveCarryOver": "Report",
+  "leaveMoveExpiry": "Jours perdus",
+  "leaveMoveReversal": "Jours rendus",
+  "leaveAdjust": "Corriger le solde",
+  "leaveAdjustAdd": "Ajouter",
+  "leaveAdjustRemove": "Retirer",
+  "leaveAdjustDays": "Nombre de jours",
+  "leaveAdjustReason": "Motif (visible par le collaborateur)",
+  "leaveAdjustReasonHint": "Ex. : solde de départ",
+  "leaveSettingsTitle": "Organisation des congés",
+  "leaveSettingsIntro": "Un point de départ vous est proposé : adaptez-le à vos règles et vérifiez-le avec votre comptable.",
+  "leaveTypesTitle": "Types d'absence",
+  "leaveTypeAdd": "Ajouter un type d'absence",
+  "leaveTypeInactive": "Désactivé",
+  "leaveRuleApproval": "Avec accord",
+  "leaveRuleDeclaration": "Simple déclaration",
+  "leaveRuleUnpaid": "Non payé",
+  "leaveWorkingDays": "Jours décomptés",
+  "leaveWorkingDaysHint": "Seuls ces jours comptent dans un congé. Les jours fériés ne sont jamais décomptés.",
+  "leaveTypeName": "Nom",
+  "leaveTypeApproval": "Demander un accord",
+  "leaveTypeApprovalHint": "Sinon, l'absence est enregistrée dès sa déclaration.",
+  "leaveTypePaid": "Absence payée",
+  "leaveTypeConfidential": "Masquer le type au responsable",
+  "leaveTypeConfidentialHint": "Le responsable voit « absent » et les dates. Les RH et le propriétaire voient tout.",
+  "leaveTypeBalance": "Déduire d'un solde de jours",
+  "leaveTypeBlock": "Refuser si le solde est insuffisant",
+  "leaveTypeBlockHint": "Sinon, Jobely avertit et vous décidez.",
+  "leaveTypeActive": "Proposer ce type",
+  "leaveTypeActiveHint": "Désactivé, il reste dans l'historique mais n'est plus proposé.",
+  "leaveTypePerMonth": "Jours acquis par mois",
+  "leaveTypePerMonthHint": "Ajoutés au solde à la fin de chaque mois. Laissez vide pour ne rien ajouter automatiquement.",
+  "leaveTypeBack": "Déclarer une absence passée",
+  "leaveTypeBackNone": "Non, à partir du jour même",
+  "leaveTypeBackDays": "Jusqu'à {count} jours en arrière",
+  "@leaveTypeBackDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveTypeBackUnlimited": "Sans limite",
+  "holidaysTitle": "Jours fériés",
+  "holidaysIntro": "Ces jours ne sont pas décomptés des congés.",
+  "holidaysEmpty": "Aucun jour férié enregistré pour cette année.",
+  "holidaysPreviousYear": "Année précédente",
+  "holidaysNextYear": "Année suivante",
+  "holidayAdd": "Ajouter un jour férié",
+  "holidayName": "Nom",
+  "holidayDate": "Date",
+  "holidayHalfDay": "Demi-journée",
+  "holidayRemoveTitle": "Supprimer ce jour férié ?",
+  "validationDaysInvalid": "Indiquez un nombre de jours valide, par exemple 2,5.",
+  "failureLeaveOwnBalance": "Votre solde doit être corrigé par quelqu'un d'autre.",
+  "failureLeaveTypeNameTaken": "Un type d'absence porte déjà ce nom.",
+  "failureHolidayExists": "Un jour férié est déjà enregistré à cette date."
 }

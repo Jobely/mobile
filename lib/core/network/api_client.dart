@@ -49,6 +49,11 @@ class ApiClient {
   Future<JsonMap> put(String path, JsonMap body) =>
       _authorized('PUT', path, body: body);
 
+  Future<JsonMap> patch(String path, JsonMap body) =>
+      _authorized('PATCH', path, body: body);
+
+  Future<void> delete(String path) => _authorized('DELETE', path);
+
   /// Routes ouvertes sans session (inscription, connexion, invitation).
   Future<JsonMap> public(
     String method,

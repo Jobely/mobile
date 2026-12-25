@@ -86,6 +86,19 @@ abstract final class AppRoutes {
   static const String requestLeavePath = '/leave/request';
   static const String requestLeaveName = 'requestLeave';
 
+  static const String leaveSettingsPath = '/leave/settings';
+  static const String leaveSettingsName = 'leaveSettings';
+
+  static const String leaveTypePath = '/leave/settings/types/:id';
+  static const String leaveTypeName = 'leaveType';
+  static String leaveTypeLocation(String id) => '/leave/settings/types/$id';
+
+  /// Identifiant réservé à la création d'un type d'absence.
+  static const String newLeaveType = 'new';
+
+  static const String holidaysPath = '/leave/settings/holidays';
+  static const String holidaysName = 'holidays';
+
   static const String payrollPath = '/payroll';
   static const String payrollName = 'payroll';
 
@@ -120,6 +133,10 @@ abstract final class AppRoutes {
   static const String memberHoursPath = '/team/member/:id/hours';
   static const String memberHoursName = 'memberHours';
   static String memberHoursLocation(String id) => '/team/member/$id/hours';
+
+  static const String memberLeavePath = '/team/member/:id/leave';
+  static const String memberLeaveName = 'memberLeave';
+  static String memberLeaveLocation(String id) => '/team/member/$id/leave';
 
   static const String declareForPath = '/team/member/:id/declare';
   static const String declareForName = 'declareFor';

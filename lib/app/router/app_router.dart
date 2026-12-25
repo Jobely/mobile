@@ -26,6 +26,10 @@ import 'package:jobely/features/billing_admin/presentation/pages/billing_restric
 import 'package:jobely/features/billing_admin/presentation/pages/subscription_admin_page.dart';
 import 'package:jobely/features/companies/presentation/pages/create_company_page.dart';
 import 'package:jobely/features/home/presentation/pages/home_page.dart';
+import 'package:jobely/features/leave/presentation/pages/holidays_page.dart';
+import 'package:jobely/features/leave/presentation/pages/leave_settings_page.dart';
+import 'package:jobely/features/leave/presentation/pages/leave_type_page.dart';
+import 'package:jobely/features/leave/presentation/pages/member_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/my_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/request_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
@@ -414,6 +418,42 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.leaveRequest],
           const RequestLeavePage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.leaveSettingsPath,
+        name: AppRoutes.leaveSettingsName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveManageTypes],
+          const LeaveSettingsPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.leaveTypePath,
+        name: AppRoutes.leaveTypeName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveManageTypes],
+          LeaveTypePage(typeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.holidaysPath,
+        name: AppRoutes.holidaysName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveManageTypes],
+          const HolidaysPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.memberLeavePath,
+        name: AppRoutes.memberLeaveName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveAdjustBalance],
+          MemberLeavePage(employeeId: s.pathParameters['id']!),
           scaffold: true,
         ),
       ),

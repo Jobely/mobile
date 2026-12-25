@@ -91,6 +91,26 @@ extension FormattersContext on BuildContext {
   String formatTime(TimeOfDay value) =>
       AppFormatters.time(value.hour, value.minute, _locale);
 
+  /// « lundi » (1) … « dimanche » (7).
+  String formatWeekdayName(int day) =>
+      DateFormat.EEEE(_locale)
+          .format(DateTime(2024, 1, day)); // le 1er janvier 2024 est un lundi
+
+  String formatDecimal(double value) =>
+      NumberFormat.decimalPattern(_locale).format(value);
+
+  /// « 2,5 jours », « −1 jour » ; [signed] : « +2,5 jours ».
+  String formatDays(double days, {bool signed = false}) {
+    final double value = days.abs();
+    final l10n = AppLocalizations.of(this);
+    // En français, le pluriel commence à 2 ; la bibliothèque arrondit 1,5 à 2.
+    final String text = l10n.localeName == 'fr' && value > 1 && value < 2
+        ? l10n.daysCount(1).replaceFirst('1', formatDecimal(value))
+        : l10n.daysCount(value);
+    if (days < 0) return '−$text';
+    return signed && days > 0 ? '+$text' : text;
+  }
+
   /// « 7 h 30 » / « 8 h » / « 45 min ».
   String formatDuration(int minutes) {
     final l10n = AppLocalizations.of(this);

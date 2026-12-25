@@ -15,6 +15,8 @@ abstract final class AppPermissions {
   static const String leaveView = 'leave.view';
   static const String leaveRequest = 'leave.request';
   static const String leaveReview = 'leave.review';
+  static const String leaveManageTypes = 'leave.manage_types';
+  static const String leaveAdjustBalance = 'leave.adjust_balance';
   static const String payrollView = 'payroll.view';
   static const String payrollCalculate = 'payroll.calculate';
   static const String payrollValidate = 'payroll.validate';

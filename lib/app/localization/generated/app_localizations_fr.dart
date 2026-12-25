@@ -512,12 +512,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonSeeAll => 'Tout voir';
 
   @override
-  String daysCount(int count) {
+  String daysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count jours',
-      one: '$count jour',
+      other: '$countString jours',
+      one: '$countString jour',
     );
     return '$_temp0';
   }
@@ -1880,4 +1884,187 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureMonthNotClosed => 'Ce mois n\'est plus clôturé.';
+
+  @override
+  String get leaveNoBalance =>
+      'Aucun type d\'absence n\'a de solde dans votre entreprise.';
+
+  @override
+  String leavePerMonth(String days) {
+    return '$days par mois';
+  }
+
+  @override
+  String get leaveMovements => 'Mouvements du solde';
+
+  @override
+  String get leaveMoveCredit => 'Jours acquis';
+
+  @override
+  String get leaveMoveTaken => 'Congé pris';
+
+  @override
+  String get leaveMoveAdjustment => 'Correction';
+
+  @override
+  String get leaveMoveCarryOver => 'Report';
+
+  @override
+  String get leaveMoveExpiry => 'Jours perdus';
+
+  @override
+  String get leaveMoveReversal => 'Jours rendus';
+
+  @override
+  String get leaveAdjust => 'Corriger le solde';
+
+  @override
+  String get leaveAdjustAdd => 'Ajouter';
+
+  @override
+  String get leaveAdjustRemove => 'Retirer';
+
+  @override
+  String get leaveAdjustDays => 'Nombre de jours';
+
+  @override
+  String get leaveAdjustReason => 'Motif (visible par le collaborateur)';
+
+  @override
+  String get leaveAdjustReasonHint => 'Ex. : solde de départ';
+
+  @override
+  String get leaveSettingsTitle => 'Organisation des congés';
+
+  @override
+  String get leaveSettingsIntro =>
+      'Un point de départ vous est proposé : adaptez-le à vos règles et vérifiez-le avec votre comptable.';
+
+  @override
+  String get leaveTypesTitle => 'Types d\'absence';
+
+  @override
+  String get leaveTypeAdd => 'Ajouter un type d\'absence';
+
+  @override
+  String get leaveTypeInactive => 'Désactivé';
+
+  @override
+  String get leaveRuleApproval => 'Avec accord';
+
+  @override
+  String get leaveRuleDeclaration => 'Simple déclaration';
+
+  @override
+  String get leaveRuleUnpaid => 'Non payé';
+
+  @override
+  String get leaveWorkingDays => 'Jours décomptés';
+
+  @override
+  String get leaveWorkingDaysHint =>
+      'Seuls ces jours comptent dans un congé. Les jours fériés ne sont jamais décomptés.';
+
+  @override
+  String get leaveTypeName => 'Nom';
+
+  @override
+  String get leaveTypeApproval => 'Demander un accord';
+
+  @override
+  String get leaveTypeApprovalHint =>
+      'Sinon, l\'absence est enregistrée dès sa déclaration.';
+
+  @override
+  String get leaveTypePaid => 'Absence payée';
+
+  @override
+  String get leaveTypeConfidential => 'Masquer le type au responsable';
+
+  @override
+  String get leaveTypeConfidentialHint =>
+      'Le responsable voit « absent » et les dates. Les RH et le propriétaire voient tout.';
+
+  @override
+  String get leaveTypeBalance => 'Déduire d\'un solde de jours';
+
+  @override
+  String get leaveTypeBlock => 'Refuser si le solde est insuffisant';
+
+  @override
+  String get leaveTypeBlockHint => 'Sinon, Jobely avertit et vous décidez.';
+
+  @override
+  String get leaveTypeActive => 'Proposer ce type';
+
+  @override
+  String get leaveTypeActiveHint =>
+      'Désactivé, il reste dans l\'historique mais n\'est plus proposé.';
+
+  @override
+  String get leaveTypePerMonth => 'Jours acquis par mois';
+
+  @override
+  String get leaveTypePerMonthHint =>
+      'Ajoutés au solde à la fin de chaque mois. Laissez vide pour ne rien ajouter automatiquement.';
+
+  @override
+  String get leaveTypeBack => 'Déclarer une absence passée';
+
+  @override
+  String get leaveTypeBackNone => 'Non, à partir du jour même';
+
+  @override
+  String leaveTypeBackDays(int count) {
+    return 'Jusqu\'à $count jours en arrière';
+  }
+
+  @override
+  String get leaveTypeBackUnlimited => 'Sans limite';
+
+  @override
+  String get holidaysTitle => 'Jours fériés';
+
+  @override
+  String get holidaysIntro => 'Ces jours ne sont pas décomptés des congés.';
+
+  @override
+  String get holidaysEmpty => 'Aucun jour férié enregistré pour cette année.';
+
+  @override
+  String get holidaysPreviousYear => 'Année précédente';
+
+  @override
+  String get holidaysNextYear => 'Année suivante';
+
+  @override
+  String get holidayAdd => 'Ajouter un jour férié';
+
+  @override
+  String get holidayName => 'Nom';
+
+  @override
+  String get holidayDate => 'Date';
+
+  @override
+  String get holidayHalfDay => 'Demi-journée';
+
+  @override
+  String get holidayRemoveTitle => 'Supprimer ce jour férié ?';
+
+  @override
+  String get validationDaysInvalid =>
+      'Indiquez un nombre de jours valide, par exemple 2,5.';
+
+  @override
+  String get failureLeaveOwnBalance =>
+      'Votre solde doit être corrigé par quelqu\'un d\'autre.';
+
+  @override
+  String get failureLeaveTypeNameTaken =>
+      'Un type d\'absence porte déjà ce nom.';
+
+  @override
+  String get failureHolidayExists =>
+      'Un jour férié est déjà enregistré à cette date.';
 }

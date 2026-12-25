@@ -41,6 +41,9 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'period_has_pending': AppFailureType.monthPending,
   'period_not_ended': AppFailureType.monthNotEnded,
   'period_not_closed': AppFailureType.monthNotClosed,
+  'own_balance_forbidden': AppFailureType.leaveOwnBalance,
+  'leave_type_name_taken': AppFailureType.leaveTypeNameTaken,
+  'holiday_exists': AppFailureType.holidayExists,
 };
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).

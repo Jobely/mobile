@@ -83,9 +83,12 @@ class AppDateField extends StatelessWidget {
         onTap: !enabled
             ? null
             : () async {
+                final DateTime wanted = value ?? DateTime.now();
                 final DateTime? picked = await showDatePicker(
                   context: context,
-                  initialDate: value ?? DateTime.now(),
+                  initialDate: wanted.isBefore(firstDate)
+                      ? firstDate
+                      : (wanted.isAfter(lastDate) ? lastDate : wanted),
                   firstDate: firstDate,
                   lastDate: lastDate,
                 );

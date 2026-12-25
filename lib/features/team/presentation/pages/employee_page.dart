@@ -157,6 +157,13 @@ class EmployeePage extends ConsumerWidget {
           showChevron: true,
           onTap: () => context.push(AppRoutes.memberHoursLocation(e.id)),
         ),
+      if (ref.can(AppPermissions.leaveAdjustBalance))
+        AppListRow(
+          title: l10n.homeLeaveBalance,
+          leading: const AppIconBadge(icon: Icons.beach_access_outlined),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.memberLeaveLocation(e.id)),
+        ),
       if (ref.can(AppPermissions.organizationManage))
         AppListRow(
           title: l10n.managerAction,

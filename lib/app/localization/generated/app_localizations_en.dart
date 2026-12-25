@@ -508,12 +508,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSeeAll => 'See all';
 
   @override
-  String daysCount(int count) {
+  String daysCount(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days',
-      one: '$count day',
+      other: '$countString days',
+      one: '$countString day',
     );
     return '$_temp0';
   }
@@ -1867,4 +1871,187 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureMonthNotClosed => 'This month is no longer closed.';
+
+  @override
+  String get leaveNoBalance => 'No absence type has a balance in your company.';
+
+  @override
+  String leavePerMonth(String days) {
+    return '$days per month';
+  }
+
+  @override
+  String get leaveMovements => 'Balance history';
+
+  @override
+  String get leaveMoveCredit => 'Days earned';
+
+  @override
+  String get leaveMoveTaken => 'Leave taken';
+
+  @override
+  String get leaveMoveAdjustment => 'Adjustment';
+
+  @override
+  String get leaveMoveCarryOver => 'Carried over';
+
+  @override
+  String get leaveMoveExpiry => 'Days expired';
+
+  @override
+  String get leaveMoveReversal => 'Days returned';
+
+  @override
+  String get leaveAdjust => 'Adjust balance';
+
+  @override
+  String get leaveAdjustAdd => 'Add';
+
+  @override
+  String get leaveAdjustRemove => 'Remove';
+
+  @override
+  String get leaveAdjustDays => 'Number of days';
+
+  @override
+  String get leaveAdjustReason => 'Reason (visible to the employee)';
+
+  @override
+  String get leaveAdjustReasonHint => 'E.g. opening balance';
+
+  @override
+  String get leaveSettingsTitle => 'Leave settings';
+
+  @override
+  String get leaveSettingsIntro =>
+      'This is a suggested starting point: adapt it to your rules and check it with your accountant.';
+
+  @override
+  String get leaveTypesTitle => 'Absence types';
+
+  @override
+  String get leaveTypeAdd => 'Add an absence type';
+
+  @override
+  String get leaveTypeInactive => 'Inactive';
+
+  @override
+  String get leaveRuleApproval => 'Needs approval';
+
+  @override
+  String get leaveRuleDeclaration => 'Declaration only';
+
+  @override
+  String get leaveRuleUnpaid => 'Unpaid';
+
+  @override
+  String get leaveWorkingDays => 'Days counted';
+
+  @override
+  String get leaveWorkingDaysHint =>
+      'Only these days count as leave. Public holidays are never counted.';
+
+  @override
+  String get leaveTypeName => 'Name';
+
+  @override
+  String get leaveTypeApproval => 'Require approval';
+
+  @override
+  String get leaveTypeApprovalHint =>
+      'Otherwise, the absence is recorded as soon as it is declared.';
+
+  @override
+  String get leaveTypePaid => 'Paid absence';
+
+  @override
+  String get leaveTypeConfidential => 'Hide the type from the manager';
+
+  @override
+  String get leaveTypeConfidentialHint =>
+      'The manager sees “absent” and the dates. HR and the owner see everything.';
+
+  @override
+  String get leaveTypeBalance => 'Deduct from a balance of days';
+
+  @override
+  String get leaveTypeBlock => 'Refuse if the balance is too low';
+
+  @override
+  String get leaveTypeBlockHint =>
+      'Otherwise, Jobely warns you and you decide.';
+
+  @override
+  String get leaveTypeActive => 'Offer this type';
+
+  @override
+  String get leaveTypeActiveHint =>
+      'When off, it stays in the history but is no longer offered.';
+
+  @override
+  String get leaveTypePerMonth => 'Days earned per month';
+
+  @override
+  String get leaveTypePerMonthHint =>
+      'Added to the balance at the end of each month. Leave empty to add nothing automatically.';
+
+  @override
+  String get leaveTypeBack => 'Declare a past absence';
+
+  @override
+  String get leaveTypeBackNone => 'No, from today onwards';
+
+  @override
+  String leaveTypeBackDays(int count) {
+    return 'Up to $count days back';
+  }
+
+  @override
+  String get leaveTypeBackUnlimited => 'No limit';
+
+  @override
+  String get holidaysTitle => 'Public holidays';
+
+  @override
+  String get holidaysIntro => 'These days are not deducted from leave.';
+
+  @override
+  String get holidaysEmpty => 'No public holiday recorded for this year.';
+
+  @override
+  String get holidaysPreviousYear => 'Previous year';
+
+  @override
+  String get holidaysNextYear => 'Next year';
+
+  @override
+  String get holidayAdd => 'Add a public holiday';
+
+  @override
+  String get holidayName => 'Name';
+
+  @override
+  String get holidayDate => 'Date';
+
+  @override
+  String get holidayHalfDay => 'Half day';
+
+  @override
+  String get holidayRemoveTitle => 'Delete this public holiday?';
+
+  @override
+  String get validationDaysInvalid =>
+      'Enter a valid number of days, for example 2.5.';
+
+  @override
+  String get failureLeaveOwnBalance =>
+      'Your balance must be adjusted by someone else.';
+
+  @override
+  String get failureLeaveTypeNameTaken =>
+      'An absence type already has this name.';
+
+  @override
+  String get failureHolidayExists =>
+      'A public holiday is already recorded on this date.';
 }

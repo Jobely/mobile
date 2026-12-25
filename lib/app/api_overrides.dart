@@ -12,6 +12,8 @@ import 'package:jobely/features/billing_admin/data/api_billing_repository.dart';
 import 'package:jobely/features/billing_admin/presentation/providers/billing_admin_providers.dart';
 import 'package:jobely/features/companies/data/api_company_repository.dart';
 import 'package:jobely/features/companies/presentation/providers/company_providers.dart';
+import 'package:jobely/features/leave/data/api_leave_repository.dart';
+import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/legal/data/api_legal_repository.dart';
 import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
 import 'package:jobely/features/profile/data/api_profile_repository.dart';
@@ -57,6 +59,9 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
   ),
   attendanceRepositoryProvider.overrideWith(
     (Ref ref) => ApiAttendanceRepository(ref.watch(apiClientProvider)),
+  ),
+  leaveRepositoryProvider.overrideWith(
+    (Ref ref) => ApiLeaveRepository(ref.watch(apiClientProvider)),
   ),
   teamRepositoryProvider.overrideWith((Ref ref) {
     final ApiClient api = ref.watch(apiClientProvider);

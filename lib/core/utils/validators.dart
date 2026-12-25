@@ -11,6 +11,7 @@ enum ValidationError {
   passwordMismatch,
   invalidCode,
   invalidAmount,
+  invalidDays,
   invalidCardNumber,
   invalidCardExpiry,
   invalidSecurityCode,
@@ -24,6 +25,14 @@ abstract final class PasswordRules {
 
   static bool hasUpperAndDigit(String v) =>
       RegExp(r'[A-Z]').hasMatch(v) && RegExp(r'[0-9]').hasMatch(v);
+}
+
+/// Jours saisis, au centième au plus ; `null` si vide, nul ou hors limites.
+double? parseDays(String? value, {required double max}) {
+  final String v = (value ?? '').trim().replaceAll(',', '.');
+  if (!RegExp(r'^\d{1,3}(\.\d{1,2})?$').hasMatch(v)) return null;
+  final double days = double.parse(v);
+  return days > 0 && days <= max ? days : null;
 }
 
 /// Validateurs réutilisables (aucune dépendance UI). Le backend revalide toujours.
@@ -137,6 +146,13 @@ abstract final class Validators {
         : null;
   }
 
+  /// Nombre de jours positif (vide accepté), séparateur « . » ou « , ».
+  static Validator days({required double max}) =>
+      (String? value) =>
+          (value ?? '').trim().isEmpty || parseDays(value, max: max) != null
+          ? null
+          : ValidationError.invalidDays;
+
   /// Exécute les validateurs dans l'ordre et retourne la première erreur.
   static Validator compose(List<Validator> validators) {
     return (String? value) {
@@ -161,6 +177,7 @@ extension ValidationErrorMessage on ValidationError {
     ValidationError.passwordMismatch => l10n.validationPasswordMismatch,
     ValidationError.invalidCode => l10n.validationCodeInvalid,
     ValidationError.invalidAmount => l10n.validationAmountInvalid,
+    ValidationError.invalidDays => l10n.validationDaysInvalid,
     ValidationError.invalidCardNumber => l10n.validationCardNumberInvalid,
     ValidationError.invalidCardExpiry => l10n.validationCardExpiryInvalid,
     ValidationError.invalidSecurityCode => l10n.validationSecurityCodeInvalid,

@@ -38,13 +38,8 @@ class TeamAbsence {
 }
 
 class LeaveOverview {
-  const LeaveOverview({
-    required this.balanceDays,
-    required this.requests,
-    required this.teamAbsences,
-  });
+  const LeaveOverview({required this.requests, required this.teamAbsences});
 
-  final int balanceDays;
   final List<LeaveRequest> requests;
   final List<TeamAbsence> teamAbsences;
 }

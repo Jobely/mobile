@@ -291,7 +291,8 @@
   "@daysCount": {
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "num",
+        "format": "decimalPattern"
       }
     }
   },
@@ -886,5 +887,75 @@
   "closingReopenReason": "Reason (kept in the history)",
   "closingOwnerOnly": "Only the owner can reopen this month.",
   "failureMonthPending": "Some hours must still be confirmed before closing this month.",
-  "failureMonthNotClosed": "This month is no longer closed."
+  "failureMonthNotClosed": "This month is no longer closed.",
+  "leaveNoBalance": "No absence type has a balance in your company.",
+  "leavePerMonth": "{days} per month",
+  "@leavePerMonth": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveMovements": "Balance history",
+  "leaveMoveCredit": "Days earned",
+  "leaveMoveTaken": "Leave taken",
+  "leaveMoveAdjustment": "Adjustment",
+  "leaveMoveCarryOver": "Carried over",
+  "leaveMoveExpiry": "Days expired",
+  "leaveMoveReversal": "Days returned",
+  "leaveAdjust": "Adjust balance",
+  "leaveAdjustAdd": "Add",
+  "leaveAdjustRemove": "Remove",
+  "leaveAdjustDays": "Number of days",
+  "leaveAdjustReason": "Reason (visible to the employee)",
+  "leaveAdjustReasonHint": "E.g. opening balance",
+  "leaveSettingsTitle": "Leave settings",
+  "leaveSettingsIntro": "This is a suggested starting point: adapt it to your rules and check it with your accountant.",
+  "leaveTypesTitle": "Absence types",
+  "leaveTypeAdd": "Add an absence type",
+  "leaveTypeInactive": "Inactive",
+  "leaveRuleApproval": "Needs approval",
+  "leaveRuleDeclaration": "Declaration only",
+  "leaveRuleUnpaid": "Unpaid",
+  "leaveWorkingDays": "Days counted",
+  "leaveWorkingDaysHint": "Only these days count as leave. Public holidays are never counted.",
+  "leaveTypeName": "Name",
+  "leaveTypeApproval": "Require approval",
+  "leaveTypeApprovalHint": "Otherwise, the absence is recorded as soon as it is declared.",
+  "leaveTypePaid": "Paid absence",
+  "leaveTypeConfidential": "Hide the type from the manager",
+  "leaveTypeConfidentialHint": "The manager sees “absent” and the dates. HR and the owner see everything.",
+  "leaveTypeBalance": "Deduct from a balance of days",
+  "leaveTypeBlock": "Refuse if the balance is too low",
+  "leaveTypeBlockHint": "Otherwise, Jobely warns you and you decide.",
+  "leaveTypeActive": "Offer this type",
+  "leaveTypeActiveHint": "When off, it stays in the history but is no longer offered.",
+  "leaveTypePerMonth": "Days earned per month",
+  "leaveTypePerMonthHint": "Added to the balance at the end of each month. Leave empty to add nothing automatically.",
+  "leaveTypeBack": "Declare a past absence",
+  "leaveTypeBackNone": "No, from today onwards",
+  "leaveTypeBackDays": "Up to {count} days back",
+  "@leaveTypeBackDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveTypeBackUnlimited": "No limit",
+  "holidaysTitle": "Public holidays",
+  "holidaysIntro": "These days are not deducted from leave.",
+  "holidaysEmpty": "No public holiday recorded for this year.",
+  "holidaysPreviousYear": "Previous year",
+  "holidaysNextYear": "Next year",
+  "holidayAdd": "Add a public holiday",
+  "holidayName": "Name",
+  "holidayDate": "Date",
+  "holidayHalfDay": "Half day",
+  "holidayRemoveTitle": "Delete this public holiday?",
+  "validationDaysInvalid": "Enter a valid number of days, for example 2.5.",
+  "failureLeaveOwnBalance": "Your balance must be adjusted by someone else.",
+  "failureLeaveTypeNameTaken": "An absence type already has this name.",
+  "failureHolidayExists": "A public holiday is already recorded on this date."
 }

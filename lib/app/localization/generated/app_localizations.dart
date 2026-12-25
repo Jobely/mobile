@@ -993,7 +993,7 @@ abstract class AppLocalizations {
   ///
   /// In fr, this message translates to:
   /// **'{count, plural, one{{count} jour} other{{count} jours}}'**
-  String daysCount(int count);
+  String daysCount(num count);
 
   /// No description provided for @durationHours.
   ///
@@ -3346,6 +3346,342 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ce mois n\'est plus clôturé.'**
   String get failureMonthNotClosed;
+
+  /// No description provided for @leaveNoBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun type d\'absence n\'a de solde dans votre entreprise.'**
+  String get leaveNoBalance;
+
+  /// No description provided for @leavePerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} par mois'**
+  String leavePerMonth(String days);
+
+  /// No description provided for @leaveMovements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouvements du solde'**
+  String get leaveMovements;
+
+  /// No description provided for @leaveMoveCredit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours acquis'**
+  String get leaveMoveCredit;
+
+  /// No description provided for @leaveMoveTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Congé pris'**
+  String get leaveMoveTaken;
+
+  /// No description provided for @leaveMoveAdjustment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correction'**
+  String get leaveMoveAdjustment;
+
+  /// No description provided for @leaveMoveCarryOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Report'**
+  String get leaveMoveCarryOver;
+
+  /// No description provided for @leaveMoveExpiry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours perdus'**
+  String get leaveMoveExpiry;
+
+  /// No description provided for @leaveMoveReversal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours rendus'**
+  String get leaveMoveReversal;
+
+  /// No description provided for @leaveAdjust.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger le solde'**
+  String get leaveAdjust;
+
+  /// No description provided for @leaveAdjustAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get leaveAdjustAdd;
+
+  /// No description provided for @leaveAdjustRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get leaveAdjustRemove;
+
+  /// No description provided for @leaveAdjustDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de jours'**
+  String get leaveAdjustDays;
+
+  /// No description provided for @leaveAdjustReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (visible par le collaborateur)'**
+  String get leaveAdjustReason;
+
+  /// No description provided for @leaveAdjustReasonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : solde de départ'**
+  String get leaveAdjustReasonHint;
+
+  /// No description provided for @leaveSettingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Organisation des congés'**
+  String get leaveSettingsTitle;
+
+  /// No description provided for @leaveSettingsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un point de départ vous est proposé : adaptez-le à vos règles et vérifiez-le avec votre comptable.'**
+  String get leaveSettingsIntro;
+
+  /// No description provided for @leaveTypesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Types d\'absence'**
+  String get leaveTypesTitle;
+
+  /// No description provided for @leaveTypeAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un type d\'absence'**
+  String get leaveTypeAdd;
+
+  /// No description provided for @leaveTypeInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get leaveTypeInactive;
+
+  /// No description provided for @leaveRuleApproval.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec accord'**
+  String get leaveRuleApproval;
+
+  /// No description provided for @leaveRuleDeclaration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Simple déclaration'**
+  String get leaveRuleDeclaration;
+
+  /// No description provided for @leaveRuleUnpaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non payé'**
+  String get leaveRuleUnpaid;
+
+  /// No description provided for @leaveWorkingDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours décomptés'**
+  String get leaveWorkingDays;
+
+  /// No description provided for @leaveWorkingDaysHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls ces jours comptent dans un congé. Les jours fériés ne sont jamais décomptés.'**
+  String get leaveWorkingDaysHint;
+
+  /// No description provided for @leaveTypeName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get leaveTypeName;
+
+  /// No description provided for @leaveTypeApproval.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander un accord'**
+  String get leaveTypeApproval;
+
+  /// No description provided for @leaveTypeApprovalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sinon, l\'absence est enregistrée dès sa déclaration.'**
+  String get leaveTypeApprovalHint;
+
+  /// No description provided for @leaveTypePaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence payée'**
+  String get leaveTypePaid;
+
+  /// No description provided for @leaveTypeConfidential.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le type au responsable'**
+  String get leaveTypeConfidential;
+
+  /// No description provided for @leaveTypeConfidentialHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le responsable voit « absent » et les dates. Les RH et le propriétaire voient tout.'**
+  String get leaveTypeConfidentialHint;
+
+  /// No description provided for @leaveTypeBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déduire d\'un solde de jours'**
+  String get leaveTypeBalance;
+
+  /// No description provided for @leaveTypeBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser si le solde est insuffisant'**
+  String get leaveTypeBlock;
+
+  /// No description provided for @leaveTypeBlockHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sinon, Jobely avertit et vous décidez.'**
+  String get leaveTypeBlockHint;
+
+  /// No description provided for @leaveTypeActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer ce type'**
+  String get leaveTypeActive;
+
+  /// No description provided for @leaveTypeActiveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé, il reste dans l\'historique mais n\'est plus proposé.'**
+  String get leaveTypeActiveHint;
+
+  /// No description provided for @leaveTypePerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours acquis par mois'**
+  String get leaveTypePerMonth;
+
+  /// No description provided for @leaveTypePerMonthHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutés au solde à la fin de chaque mois. Laissez vide pour ne rien ajouter automatiquement.'**
+  String get leaveTypePerMonthHint;
+
+  /// No description provided for @leaveTypeBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarer une absence passée'**
+  String get leaveTypeBack;
+
+  /// No description provided for @leaveTypeBackNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non, à partir du jour même'**
+  String get leaveTypeBackNone;
+
+  /// No description provided for @leaveTypeBackDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'à {count} jours en arrière'**
+  String leaveTypeBackDays(int count);
+
+  /// No description provided for @leaveTypeBackUnlimited.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans limite'**
+  String get leaveTypeBackUnlimited;
+
+  /// No description provided for @holidaysTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours fériés'**
+  String get holidaysTitle;
+
+  /// No description provided for @holidaysIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces jours ne sont pas décomptés des congés.'**
+  String get holidaysIntro;
+
+  /// No description provided for @holidaysEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun jour férié enregistré pour cette année.'**
+  String get holidaysEmpty;
+
+  /// No description provided for @holidaysPreviousYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année précédente'**
+  String get holidaysPreviousYear;
+
+  /// No description provided for @holidaysNextYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année suivante'**
+  String get holidaysNextYear;
+
+  /// No description provided for @holidayAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un jour férié'**
+  String get holidayAdd;
+
+  /// No description provided for @holidayName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get holidayName;
+
+  /// No description provided for @holidayDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get holidayDate;
+
+  /// No description provided for @holidayHalfDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demi-journée'**
+  String get holidayHalfDay;
+
+  /// No description provided for @holidayRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce jour férié ?'**
+  String get holidayRemoveTitle;
+
+  /// No description provided for @validationDaysInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez un nombre de jours valide, par exemple 2,5.'**
+  String get validationDaysInvalid;
+
+  /// No description provided for @failureLeaveOwnBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre solde doit être corrigé par quelqu\'un d\'autre.'**
+  String get failureLeaveOwnBalance;
+
+  /// No description provided for @failureLeaveTypeNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un type d\'absence porte déjà ce nom.'**
+  String get failureLeaveTypeNameTaken;
+
+  /// No description provided for @failureHolidayExists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un jour férié est déjà enregistré à cette date.'**
+  String get failureHolidayExists;
 }
 
 class _AppLocalizationsDelegate

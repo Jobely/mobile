@@ -15,6 +15,7 @@ import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/domain/home_repository.dart';
 import 'package:jobely/features/leave/domain/leave_models.dart';
 import 'package:jobely/features/leave/domain/leave_repository.dart';
+import 'package:jobely/features/leave/domain/leave_setup.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
 import 'package:jobely/features/payroll/domain/payroll_models.dart';
@@ -245,6 +246,140 @@ final Provider<Set<String>> demoReviewedProvider = Provider<Set<String>>(
 class DemoLeaveRepository extends DemoBase implements LeaveRepository {
   DemoLeaveRepository(super.ref);
 
+  final List<LeaveMovement> _movements = <LeaveMovement>[
+    LeaveMovement(
+      type: LeaveMovementType.adjustment,
+      typeName: 'Congé payé',
+      days: 12,
+      date: DemoBase.today.subtract(const Duration(days: 60)),
+      reason: 'Solde de départ',
+      by: 'Nadia Bello',
+    ),
+  ];
+  List<int> _workingDays = <int>[1, 2, 3, 4, 5, 6];
+  final List<LeaveTypeRules> _types = <LeaveTypeRules>[
+    const LeaveTypeRules(
+      id: 'paid',
+      name: 'Congé payé',
+      isPaid: true,
+      requiresBalance: true,
+      needsApproval: true,
+      blocksOverdraw: false,
+      isConfidential: true,
+      daysPerMonth: 2.5,
+      maxDaysBack: 0,
+    ),
+    const LeaveTypeRules(
+      id: 'sick',
+      name: 'Maladie',
+      isPaid: true,
+      requiresBalance: false,
+      needsApproval: false,
+      blocksOverdraw: false,
+      isConfidential: true,
+      maxDaysBack: 31,
+    ),
+  ];
+  final List<Holiday> _holidays = <Holiday>[];
+
+  @override
+  Future<LeaveAccount> loadAccount({String? employeeId}) => simulate(
+    () => LeaveAccount(
+      employeeId: employeeId ?? 'm1',
+      canAdjust: employeeId != null,
+      balances: <LeaveBalance>[
+        LeaveBalance(
+          typeId: 'paid',
+          name: 'Congé payé',
+          days: _movements.fold(
+            0,
+            (double sum, LeaveMovement m) => sum + m.days,
+          ),
+          daysPerMonth: 2.5,
+        ),
+      ],
+      movements: List<LeaveMovement>.of(_movements),
+    ),
+  );
+
+  @override
+  Future<void> adjustBalance(LeaveAdjustment adjustment) => simulate(
+    () => _movements.insert(
+      0,
+      LeaveMovement(
+        type: LeaveMovementType.adjustment,
+        typeName: 'Congé payé',
+        days: adjustment.days,
+        date: DemoBase.today,
+        reason: adjustment.reason,
+      ),
+    ),
+  );
+
+  @override
+  Future<LeaveSettings> loadSettings() => simulate(
+    () => LeaveSettings(
+      workingDays: _workingDays,
+      types: List<LeaveTypeRules>.of(_types),
+    ),
+  );
+
+  @override
+  Future<void> saveWorkingDays(List<int> days) =>
+      simulate(() => _workingDays = days);
+
+  @override
+  Future<void> createType(LeaveTypeRules rules) =>
+      simulate(() => _types.add(_withId(rules, 't${_types.length}')));
+
+  @override
+  Future<void> updateType(LeaveTypeRules before, LeaveTypeRules after) =>
+      simulate(
+        () =>
+            _types[_types.indexWhere((LeaveTypeRules t) => t.id == before.id)] =
+                after,
+      );
+
+  static LeaveTypeRules _withId(LeaveTypeRules t, String id) => LeaveTypeRules(
+    id: id,
+    name: t.name,
+    isPaid: t.isPaid,
+    requiresBalance: t.requiresBalance,
+    needsApproval: t.needsApproval,
+    blocksOverdraw: t.blocksOverdraw,
+    isConfidential: t.isConfidential,
+    daysPerMonth: t.daysPerMonth,
+    maxDaysBack: t.maxDaysBack,
+  );
+
+  @override
+  Future<List<Holiday>> loadHolidays(int year) => simulate(
+    () => <Holiday>[
+      for (final Holiday h in _holidays)
+        if (h.date.year == year) h,
+    ],
+  );
+
+  @override
+  Future<void> addHoliday({
+    required DateTime date,
+    required String name,
+    required bool halfDay,
+  }) => simulate(
+    () => _holidays.add(
+      Holiday(
+        id: '${date.toIso8601String()}$name',
+        date: date,
+        name: name,
+        halfDay: halfDay,
+      ),
+    ),
+  );
+
+  @override
+  Future<void> removeHoliday(String id) =>
+      simulate(() => _holidays.removeWhere((Holiday h) => h.id == id));
+
   late final List<LeaveRequest> _requests = <LeaveRequest>[
     LeaveRequest(
       id: 'l1',
@@ -294,7 +429,6 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
   @override
   Future<LeaveOverview> loadOverview() => simulate(
     () => LeaveOverview(
-      balanceDays: 12,
       requests: settings.emptyData
           ? const <LeaveRequest>[]
           : List<LeaveRequest>.of(_requests),
