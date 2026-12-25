@@ -144,8 +144,8 @@ class ApiClient {
     );
   }
 
-  /// Le serveur révoque la session si un jeton de renouvellement sert deux
-  /// fois : toutes les requêtes en attente partagent donc le même appel.
+  /// Un jeton de renouvellement ne sert qu'une fois, sauf si la réponse s'est
+  /// perdue : toutes les requêtes en attente partagent donc le même appel.
   Future<String> _token({String? rejected}) {
     final String? current = _accessToken;
     if (current != null && current != rejected) {

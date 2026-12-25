@@ -80,6 +80,28 @@ void main() {
     expect(api.expired, 1);
   });
 
+  test(
+    'réponse perdue : le même jeton est renvoyé au prochain essai',
+    () async {
+      final List<Object?> sent = <Object?>[];
+      final FakeApi api = FakeApi((http.Request r) async {
+        if (r.url.path != '/auth/refresh') {
+          return (200, <String, dynamic>{'ok': true});
+        }
+        sent.add((jsonDecode(r.body) as JsonMap)['refreshToken']);
+        // Le serveur a renouvelé la session, mais la réponse n'arrive pas.
+        if (sent.length == 1) throw http.ClientException('réseau coupé');
+        return (200, FakeApi.session(2));
+      });
+      await expectLater(api.client.get('/me'), _fails(AppFailureType.network));
+      expect(await api.client.get('/me'), <String, dynamic>{'ok': true});
+      expect(sent, hasLength(2));
+      expect(sent.toSet(), hasLength(1));
+      expect(api.tokens.value, 'r2');
+      expect(api.expired, 0);
+    },
+  );
+
   test('hors ligne ou serveur en panne : la session est conservée', () async {
     final FakeApi offline = FakeApi(
       (http.Request r) async => throw http.ClientException('hors ligne'),
