@@ -68,7 +68,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Incorrect email address or password.';
 
   @override
-  String get failureInvalidCode => 'Invalid or expired code.';
+  String get failureInvalidCode =>
+      'Incorrect code. Check the digits you received.';
+
+  @override
+  String get failureCodeExpired =>
+      'This code is no longer valid. Request a new one.';
+
+  @override
+  String get failurePasswordUnchanged =>
+      'Choose a password different from the current one.';
 
   @override
   String get failureRateLimited =>
@@ -178,7 +187,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String authVerifySubtitle(String email) {
-    return 'A 6-digit code was sent to $email.';
+    return 'If an account exists for $email, a 6-digit code has just been sent to it. It is valid for 15 minutes. Remember to check your spam folder.';
   }
 
   @override
@@ -222,7 +231,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authUpdatedMessage =>
-      'Your other sessions have been signed out for your security.';
+      'For your security, all your devices have been signed out.';
 
   @override
   String get commonContinue => 'Continue';
@@ -1339,7 +1348,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureTemporaryExpired =>
-      'Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation.';
+      'Your temporary password has expired. Use “Forgot password”, or open your invitation link again to get another one.';
 
   @override
   String renewalSoon(String plan, String date) {

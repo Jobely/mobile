@@ -26,21 +26,46 @@ class ApiAuthRepository implements AuthRepository {
     return loadApiSession(_api);
   }
 
-  // L'API ne propose pas encore la réinitialisation du mot de passe.
   @override
-  Future<void> requestPasswordReset({required String email}) => notConfigured();
+  Future<void> requestPasswordReset({required String email}) async {
+    try {
+      await _api.public(
+        'POST',
+        '/auth/password-reset',
+        body: <String, dynamic>{'email': email},
+      );
+    } on AppFailure catch (e) {
+      // Le message habituel propose de partager un lien : sans objet ici.
+      if (e.type != AppFailureType.emailNotSent) rethrow;
+      throw const AppFailure(AppFailureType.notConfigured);
+    }
+  }
 
   @override
   Future<String> verifyResetCode({
     required String email,
     required String code,
-  }) => notConfigured();
+  }) async {
+    final JsonMap json = await _api.public(
+      'POST',
+      '/auth/password-reset/verify',
+      body: <String, dynamic>{'email': email, 'code': code},
+    );
+    return json['resetToken'] as String;
+  }
 
   @override
   Future<void> resetPassword({
     required String resetToken,
     required String newPassword,
-  }) => notConfigured();
+  }) => _api.public(
+    'POST',
+    '/auth/password-reset/complete',
+    body: <String, dynamic>{
+      'resetToken': resetToken,
+      'newPassword': newPassword,
+    },
+  );
 
   @override
   Future<InvitationPreview> loadInvitation(String token) async {

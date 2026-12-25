@@ -206,8 +206,20 @@ abstract class AppLocalizations {
   /// No description provided for @failureInvalidCode.
   ///
   /// In fr, this message translates to:
-  /// **'Code invalide ou expiré.'**
+  /// **'Code incorrect. Vérifiez les chiffres reçus.'**
   String get failureInvalidCode;
+
+  /// No description provided for @failureCodeExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code n\'est plus valable. Demandez-en un nouveau.'**
+  String get failureCodeExpired;
+
+  /// No description provided for @failurePasswordUnchanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un mot de passe différent de l\'actuel.'**
+  String get failurePasswordUnchanged;
 
   /// No description provided for @failureRateLimited.
   ///
@@ -410,7 +422,7 @@ abstract class AppLocalizations {
   /// No description provided for @authVerifySubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Un code à 6 chiffres a été envoyé à {email}.'**
+  /// **'Si un compte existe pour {email}, un code à 6 chiffres vient d\'y être envoyé. Il est valable 15 minutes. Pensez à regarder les courriers indésirables.'**
   String authVerifySubtitle(String email);
 
   /// No description provided for @authOtpDigitLabel.
@@ -482,7 +494,7 @@ abstract class AppLocalizations {
   /// No description provided for @authUpdatedMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Vos autres sessions ont été déconnectées pour votre sécurité.'**
+  /// **'Pour votre sécurité, tous vos appareils ont été déconnectés.'**
   String get authUpdatedMessage;
 
   /// No description provided for @commonContinue.
@@ -2420,7 +2432,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureTemporaryExpired.
   ///
   /// In fr, this message translates to:
-  /// **'Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.'**
+  /// **'Votre mot de passe provisoire a expiré. Utilisez « Mot de passe oublié », ou rouvrez le lien de votre invitation pour en obtenir un autre.'**
   String get failureTemporaryExpired;
 
   /// No description provided for @renewalSoon.

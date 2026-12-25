@@ -18,7 +18,9 @@
   "pendingFeatureMessage": "This screen will be available in an upcoming version.",
   "failureNetwork": "Unable to connect. Check your network and try again.",
   "failureInvalidCredentials": "Incorrect email address or password.",
-  "failureInvalidCode": "Invalid or expired code.",
+  "failureInvalidCode": "Incorrect code. Check the digits you received.",
+  "failureCodeExpired": "This code is no longer valid. Request a new one.",
+  "failurePasswordUnchanged": "Choose a password different from the current one.",
   "failureRateLimited": "Too many attempts. Please try again in a few minutes.",
   "failureNotConfigured": "This service is not available yet.",
   "validationRequired": "This field is required.",
@@ -52,7 +54,7 @@
   "authForgotSubtitle": "Enter your work email. We will send you a code to reset your password.",
   "authSendCode": "Send code",
   "authVerifyTitle": "Check your email",
-  "authVerifySubtitle": "A 6-digit code was sent to {email}.",
+  "authVerifySubtitle": "If an account exists for {email}, a 6-digit code has just been sent to it. It is valid for 15 minutes. Remember to check your spam folder.",
   "authOtpDigitLabel": "Digit {position}",
   "authResendIn": "Resend code in {time}",
   "authResendCode": "Resend code",
@@ -64,7 +66,7 @@
   "authRuleUpperAndDigit": "One uppercase letter and one number",
   "authResetButton": "Update",
   "authUpdatedTitle": "Password updated",
-  "authUpdatedMessage": "Your other sessions have been signed out for your security.",
+  "authUpdatedMessage": "For your security, all your devices have been signed out.",
   "@validationPasswordTooShort": {
     "placeholders": {
       "min": {
@@ -655,7 +657,7 @@
   "changePasswordDone": "Password saved",
   "failureCurrentPassword": "The current password is incorrect.",
   "failurePasswordChange": "Choose your own password in the app first.",
-  "failureTemporaryExpired": "Your temporary password has expired. Open your invitation link again to get another one, or ask your company for a new invitation.",
+  "failureTemporaryExpired": "Your temporary password has expired. Use “Forgot password”, or open your invitation link again to get another one.",
   "renewalSoon": "Your {plan} plan ends on {date}. Renew now: the new period starts when this one ends, so you don't lose a single day.",
   "@renewalSoon": {
     "placeholders": {

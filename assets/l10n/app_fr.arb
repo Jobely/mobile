@@ -18,7 +18,9 @@
   "pendingFeatureMessage": "Cet écran sera disponible dans une prochaine version.",
   "failureNetwork": "Connexion impossible. Vérifiez votre réseau et réessayez.",
   "failureInvalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
-  "failureInvalidCode": "Code invalide ou expiré.",
+  "failureInvalidCode": "Code incorrect. Vérifiez les chiffres reçus.",
+  "failureCodeExpired": "Ce code n'est plus valable. Demandez-en un nouveau.",
+  "failurePasswordUnchanged": "Choisissez un mot de passe différent de l'actuel.",
   "failureRateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
   "failureNotConfigured": "Ce service n'est pas encore disponible.",
   "validationRequired": "Ce champ est obligatoire.",
@@ -59,7 +61,7 @@
   "authForgotSubtitle": "Saisissez votre e-mail professionnel. Nous vous enverrons un code pour réinitialiser votre mot de passe.",
   "authSendCode": "Envoyer le code",
   "authVerifyTitle": "Vérifiez vos e-mails",
-  "authVerifySubtitle": "Un code à 6 chiffres a été envoyé à {email}.",
+  "authVerifySubtitle": "Si un compte existe pour {email}, un code à 6 chiffres vient d'y être envoyé. Il est valable 15 minutes. Pensez à regarder les courriers indésirables.",
   "@authVerifySubtitle": {
     "placeholders": {
       "email": {
@@ -99,7 +101,7 @@
   "authRuleUpperAndDigit": "Une majuscule et un chiffre",
   "authResetButton": "Mettre à jour",
   "authUpdatedTitle": "Mot de passe mis à jour",
-  "authUpdatedMessage": "Vos autres sessions ont été déconnectées pour votre sécurité.",
+  "authUpdatedMessage": "Pour votre sécurité, tous vos appareils ont été déconnectés.",
   "commonContinue": "Continuer",
   "commonLater": "Plus tard",
   "stepProgress": "Étape {current} sur {total}",
@@ -693,7 +695,7 @@
   "changePasswordDone": "Mot de passe enregistré",
   "failureCurrentPassword": "Le mot de passe actuel est incorrect.",
   "failurePasswordChange": "Choisissez d'abord votre propre mot de passe dans l'application.",
-  "failureTemporaryExpired": "Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.",
+  "failureTemporaryExpired": "Votre mot de passe provisoire a expiré. Utilisez « Mot de passe oublié », ou rouvrez le lien de votre invitation pour en obtenir un autre.",
   "renewalSoon": "Votre formule {plan} se termine le {date}. Renouvelez-la maintenant : la nouvelle période commence à la fin de celle-ci, vous ne perdez aucun jour.",
   "@renewalSoon": {
     "placeholders": {

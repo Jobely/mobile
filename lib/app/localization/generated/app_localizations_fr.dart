@@ -68,7 +68,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Adresse e-mail ou mot de passe incorrect.';
 
   @override
-  String get failureInvalidCode => 'Code invalide ou expiré.';
+  String get failureInvalidCode =>
+      'Code incorrect. Vérifiez les chiffres reçus.';
+
+  @override
+  String get failureCodeExpired =>
+      'Ce code n\'est plus valable. Demandez-en un nouveau.';
+
+  @override
+  String get failurePasswordUnchanged =>
+      'Choisissez un mot de passe différent de l\'actuel.';
 
   @override
   String get failureRateLimited =>
@@ -181,7 +190,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String authVerifySubtitle(String email) {
-    return 'Un code à 6 chiffres a été envoyé à $email.';
+    return 'Si un compte existe pour $email, un code à 6 chiffres vient d\'y être envoyé. Il est valable 15 minutes. Pensez à regarder les courriers indésirables.';
   }
 
   @override
@@ -225,7 +234,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authUpdatedMessage =>
-      'Vos autres sessions ont été déconnectées pour votre sécurité.';
+      'Pour votre sécurité, tous vos appareils ont été déconnectés.';
 
   @override
   String get commonContinue => 'Continuer';
@@ -1351,7 +1360,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureTemporaryExpired =>
-      'Votre mot de passe provisoire a expiré. Rouvrez le lien de votre invitation pour en obtenir un autre, ou demandez une nouvelle invitation à votre entreprise.';
+      'Votre mot de passe provisoire a expiré. Utilisez « Mot de passe oublié », ou rouvrez le lien de votre invitation pour en obtenir un autre.';
 
   @override
   String renewalSoon(String plan, String date) {

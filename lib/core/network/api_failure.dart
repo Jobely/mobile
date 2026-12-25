@@ -4,6 +4,8 @@ import 'package:jobely/core/errors/app_failure.dart';
 const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'invalid_credentials': AppFailureType.invalidCredentials,
   'rate_limited': AppFailureType.rateLimited,
+  'code_invalid': AppFailureType.invalidCode,
+  'code_expired': AppFailureType.codeExpired,
   'email_unavailable': AppFailureType.emailUnavailable,
   'validation_error': AppFailureType.invalidData,
   'permission_denied': AppFailureType.forbidden,
@@ -75,6 +77,7 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).
 const Map<String, AppFailureType> _rules = <String, AppFailureType>{
+  'isDifferent': AppFailureType.passwordUnchanged,
   'notInFuture': AppFailureType.hoursInFuture,
   'tooOld': AppFailureType.hoursTooOld,
   'leaveTooOld': AppFailureType.leaveTooOld,
