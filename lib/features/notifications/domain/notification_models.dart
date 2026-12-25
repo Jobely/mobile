@@ -1,6 +1,17 @@
 import 'package:jobely/features/roles/domain/role_models.dart';
 
-enum NotificationCategory { hours, leave, payroll, team }
+/// Ce que chacun peut couper sur son téléphone ; [code] : clé côté serveur.
+enum NotificationCategory {
+  hours('hours'),
+  leave('leave'),
+  payroll('pay'),
+  team('team'),
+  reminder('reminder');
+
+  const NotificationCategory(this.code);
+
+  final String code;
+}
 
 /// Événements connus de cette version de l'application.
 enum NotificationKind {
@@ -25,7 +36,11 @@ enum NotificationKind {
   managerChanged('team.manager_changed', NotificationCategory.team),
   memberAssigned('team.member_assigned', NotificationCategory.team),
   roleGranted('team.role_granted', NotificationCategory.team),
-  invitationAccepted('team.invitation_accepted', NotificationCategory.team);
+  invitationAccepted('team.invitation_accepted', NotificationCategory.team),
+  remindHours('reminder.hours_missing', NotificationCategory.reminder),
+  remindHoursReview('reminder.hours_to_review', NotificationCategory.reminder),
+  remindLeaveReview('reminder.leave_to_review', NotificationCategory.reminder),
+  remindMonth('reminder.month_to_close', NotificationCategory.reminder);
 
   const NotificationKind(this.code, this.category);
 

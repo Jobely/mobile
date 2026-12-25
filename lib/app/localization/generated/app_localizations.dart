@@ -5608,6 +5608,228 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Autorisez les notifications de Jobely dans les réglages du téléphone.'**
   String get notifPhoneSettings;
+
+  /// No description provided for @notifCategoryReminder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels'**
+  String get notifCategoryReminder;
+
+  /// No description provided for @notifCategoryHoursHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures à valider, à corriger ou saisies pour vous'**
+  String get notifCategoryHoursHint;
+
+  /// No description provided for @notifCategoryLeaveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes à traiter et réponses'**
+  String get notifCategoryLeaveHint;
+
+  /// No description provided for @notifCategoryPayrollHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie disponible, versements, paies à valider'**
+  String get notifCategoryPayrollHint;
+
+  /// No description provided for @notifCategoryTeamHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable, équipe, responsabilités'**
+  String get notifCategoryTeamHint;
+
+  /// No description provided for @notifCategoryReminderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seulement si votre entreprise en envoie'**
+  String get notifCategoryReminderHint;
+
+  /// No description provided for @notifSettingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages des notifications'**
+  String get notifSettingsTitle;
+
+  /// No description provided for @notifSettingsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez ce qui fait sonner vos téléphones. Tout reste visible dans la liste des notifications.'**
+  String get notifSettingsIntro;
+
+  /// No description provided for @notifSettingsQuiet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien ne sonne entre 20 h et 7 h.'**
+  String get notifSettingsQuiet;
+
+  /// No description provided for @notifRemindHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pensez à déclarer vos heures'**
+  String get notifRemindHours;
+
+  /// No description provided for @notifRemindHoursReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des heures attendent votre validation'**
+  String get notifRemindHoursReview;
+
+  /// No description provided for @notifRemindLeaveReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des demandes d\'absence attendent votre réponse'**
+  String get notifRemindLeaveReview;
+
+  /// No description provided for @notifRemindMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois à clôturer'**
+  String get notifRemindMonth;
+
+  /// No description provided for @notifLeaveCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 demande} other{{count} demandes}}'**
+  String notifLeaveCount(int count);
+
+  /// No description provided for @notifDaysCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 jour} other{{count} jours}}'**
+  String notifDaysCount(int count);
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels de l\'entreprise'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersRowHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures, demandes en attente, clôture du mois'**
+  String get remindersRowHint;
+
+  /// No description provided for @remindersIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun rappel n\'est envoyé tant que vous ne l\'avez pas choisi. Un rappel ne bloque rien.'**
+  String get remindersIntro;
+
+  /// No description provided for @remindersNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get remindersNever;
+
+  /// No description provided for @remindersHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures non déclarées'**
+  String get remindersHours;
+
+  /// No description provided for @remindersHoursHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappeler aux collaborateurs de déclarer leurs heures.'**
+  String get remindersHoursHint;
+
+  /// No description provided for @remindersDaily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour'**
+  String get remindersDaily;
+
+  /// No description provided for @remindersWeekly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque semaine'**
+  String get remindersWeekly;
+
+  /// No description provided for @remindersDailyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aux personnes sans heures ni absence le jour ouvré précédent.'**
+  String get remindersDailyHint;
+
+  /// No description provided for @remindersWeeklyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'En début de semaine, aux personnes à qui il manque des jours la semaine passée.'**
+  String get remindersWeeklyHint;
+
+  /// No description provided for @remindersExcluded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes sans rappel d\'heures'**
+  String get remindersExcluded;
+
+  /// No description provided for @remindersExcludedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez les personnes qui ne comptent pas leurs heures : bénévoles, temps partiel, forfait…'**
+  String get remindersExcludedHint;
+
+  /// No description provided for @remindersExcludedNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune : tous ceux qui déclarent leurs heures sont concernés.'**
+  String get remindersExcludedNone;
+
+  /// No description provided for @remindersReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes en attente'**
+  String get remindersReview;
+
+  /// No description provided for @remindersAfterDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =1{Après 1 jour} other{Après {days} jours}}'**
+  String remindersAfterDays(int days);
+
+  /// No description provided for @remindersReviewHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'À ceux qui doivent valider des heures ou répondre à une absence, puis au même rythme tant que rien n\'est fait.'**
+  String get remindersReviewHint;
+
+  /// No description provided for @remindersClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois à clôturer'**
+  String get remindersClose;
+
+  /// No description provided for @remindersFromDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day, plural, =1{À partir du 1er} other{À partir du {day}}}'**
+  String remindersFromDay(int day);
+
+  /// No description provided for @remindersCloseHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fois par mois, aux RH et au propriétaire, si le mois précédent a des heures et n\'est pas clôturé.'**
+  String get remindersCloseHint;
+
+  /// No description provided for @remindersHour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure d\'envoi'**
+  String get remindersHour;
+
+  /// No description provided for @remindersHourHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'heure de l\'entreprise, les jours ouvrés seulement. Un changement fait après cette heure compte dès le lendemain.'**
+  String get remindersHourHint;
+
+  /// No description provided for @remindersNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les jours ouvrés et les jours fériés se règlent dans l\'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones.'**
+  String get remindersNote;
 }
 
 class _AppLocalizationsDelegate

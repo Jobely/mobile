@@ -1,3 +1,4 @@
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/core/domain/local_time.dart';
@@ -19,6 +20,7 @@ import 'package:jobely/features/leave/domain/leave_repository.dart';
 import 'package:jobely/features/leave/domain/leave_setup.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
+import 'package:jobely/features/notifications/domain/reminder_settings.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';
 import 'package:jobely/features/payroll/domain/compensation_repository.dart';
 import 'package:jobely/features/payroll/domain/contribution.dart';
@@ -891,6 +893,25 @@ class DemoNotificationRepository extends DemoBase
     _read.addAll(<String>['n1', 'n2', 'n3', 'n4']);
     return _unread;
   });
+
+  Set<NotificationCategory> _ringing = NotificationCategory.values.toSet();
+  ReminderSettings _reminders = const ReminderSettings();
+
+  @override
+  Future<Set<NotificationCategory>> loadPreferences() =>
+      simulate(() => _ringing);
+
+  @override
+  Future<Set<NotificationCategory>> savePreferences(
+    Set<NotificationCategory> ringing,
+  ) => simulate(() => _ringing = ringing);
+
+  @override
+  Future<ReminderSettings> loadReminders() => simulate(() => _reminders);
+
+  @override
+  Future<void> saveReminders(ReminderSettings settings) =>
+      simulate(() => _reminders = settings);
 }
 
 class DemoProfileRepository extends DemoBase implements ProfileRepository {

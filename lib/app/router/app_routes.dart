@@ -68,6 +68,12 @@ abstract final class AppRoutes {
       open == null ? notificationsPath : '$notificationsPath?open=$open';
   static const String notificationsName = 'notifications';
 
+  static const String notificationSettingsPath = '/notifications/settings';
+  static const String notificationSettingsName = 'notificationSettings';
+
+  static const String remindersPath = '/notifications/reminders';
+  static const String remindersName = 'reminders';
+
   static const String hoursPath = '/hours';
   static const String hoursName = 'hours';
 

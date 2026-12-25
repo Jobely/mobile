@@ -3292,4 +3292,154 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifPhoneSettings =>
       'Allow Jobely notifications in the phone settings.';
+
+  @override
+  String get notifCategoryReminder => 'Reminders';
+
+  @override
+  String get notifCategoryHoursHint =>
+      'Hours to approve, to correct or entered for you';
+
+  @override
+  String get notifCategoryLeaveHint => 'Requests to handle and answers';
+
+  @override
+  String get notifCategoryPayrollHint =>
+      'Pay available, payments, pay to approve';
+
+  @override
+  String get notifCategoryTeamHint => 'Manager, team, responsibilities';
+
+  @override
+  String get notifCategoryReminderHint => 'Only if your company sends them';
+
+  @override
+  String get notifSettingsTitle => 'Notification settings';
+
+  @override
+  String get notifSettingsIntro =>
+      'Choose what alerts your phones. Everything stays visible in the notification list.';
+
+  @override
+  String get notifSettingsQuiet => 'Nothing rings between 8 pm and 7 am.';
+
+  @override
+  String get notifRemindHours => 'Remember to log your hours';
+
+  @override
+  String get notifRemindHoursReview => 'Hours are waiting for your approval';
+
+  @override
+  String get notifRemindLeaveReview =>
+      'Absence requests are waiting for your answer';
+
+  @override
+  String get notifRemindMonth => 'Month to close';
+
+  @override
+  String notifLeaveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests',
+      one: '1 request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersTitle => 'Company reminders';
+
+  @override
+  String get remindersRowHint => 'Hours, pending requests, month closing';
+
+  @override
+  String get remindersIntro =>
+      'No reminder is sent until you choose it. A reminder never blocks anything.';
+
+  @override
+  String get remindersNever => 'Never';
+
+  @override
+  String get remindersHours => 'Hours not logged';
+
+  @override
+  String get remindersHoursHint => 'Remind people to log their hours.';
+
+  @override
+  String get remindersDaily => 'Every day';
+
+  @override
+  String get remindersWeekly => 'Every week';
+
+  @override
+  String get remindersDailyHint =>
+      'To people with no hours or absence on the previous working day.';
+
+  @override
+  String get remindersWeeklyHint =>
+      'At the start of the week, to people with missing days last week.';
+
+  @override
+  String get remindersExcluded => 'People without hours reminders';
+
+  @override
+  String get remindersExcludedHint =>
+      'Tick people who do not count their hours: volunteers, part-time, flat rate…';
+
+  @override
+  String get remindersExcludedNone =>
+      'None: everyone who logs hours is included.';
+
+  @override
+  String get remindersReview => 'Pending requests';
+
+  @override
+  String remindersAfterDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'After $days days',
+      one: 'After 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersReviewHint =>
+      'To those who must approve hours or answer an absence, then at the same pace until it is done.';
+
+  @override
+  String get remindersClose => 'Month to close';
+
+  @override
+  String remindersFromDay(int day) {
+    return 'From day $day';
+  }
+
+  @override
+  String get remindersCloseHint =>
+      'Once a month, to HR and the owner, if the previous month has hours and is not closed.';
+
+  @override
+  String get remindersHour => 'Sending time';
+
+  @override
+  String get remindersHourHint =>
+      'Company time, working days only. A change made after this time applies from the next day.';
+
+  @override
+  String get remindersNote =>
+      'Working days and public holidays are set in the leave settings. Everyone can silence reminders on their phones.';
 }

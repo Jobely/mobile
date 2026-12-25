@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:jobely/core/domain/money.dart';
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';

@@ -11,6 +11,7 @@ extension NotificationLabels on AppNotification {
     NotificationCategory.leave => Icons.beach_access_outlined,
     NotificationCategory.payroll => Icons.payments_outlined,
     NotificationCategory.team => Icons.groups_outlined,
+    NotificationCategory.reminder => Icons.alarm_rounded,
     null => Icons.notifications_none_rounded,
   };
 
@@ -36,6 +37,10 @@ extension NotificationLabels on AppNotification {
       NotificationKind.memberAssigned => l10n.notifMemberAssigned,
       NotificationKind.roleGranted => l10n.notifRoleGranted,
       NotificationKind.invitationAccepted => l10n.notifInvitationAccepted,
+      NotificationKind.remindHours => l10n.notifRemindHours,
+      NotificationKind.remindHoursReview => l10n.notifRemindHoursReview,
+      NotificationKind.remindLeaveReview => l10n.notifRemindLeaveReview,
+      NotificationKind.remindMonth => l10n.notifRemindMonth,
       null => l10n.notifUnknown,
     };
   }
@@ -48,7 +53,12 @@ extension NotificationLabels on AppNotification {
         count > 1 && kind!.category == NotificationCategory.hours;
     return <String>[
       ?personName,
-      if (grouped) l10n.notifHoursCount(count),
+      if (grouped || kind == NotificationKind.remindHoursReview)
+        l10n.notifHoursCount(count),
+      if (kind == NotificationKind.remindLeaveReview)
+        l10n.notifLeaveCount(count),
+      if (kind == NotificationKind.remindHours && count > 1)
+        l10n.notifDaysCount(count),
       // Regroupées : la date ne serait que celle de la dernière.
       if (date != null && !grouped) context.formatWeekdayDayMonth(date!),
       if (month != null) context.formatMonthYear(month!),

@@ -51,6 +51,14 @@ class SettingsPage extends ConsumerWidget {
                 onTap: () => context.push(AppRoutes.leaveSettingsPath),
               ),
             AppListRow(
+              title: l10n.notificationsTitle,
+              leading: const AppIconBadge(
+                icon: Icons.notifications_none_rounded,
+              ),
+              showChevron: true,
+              onTap: () => context.push(AppRoutes.notificationSettingsPath),
+            ),
+            AppListRow(
               title: l10n.privacyTitle,
               leading: const AppIconBadge(icon: Icons.shield_outlined),
               showChevron: true,

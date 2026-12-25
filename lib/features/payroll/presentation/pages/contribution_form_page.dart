@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/app/localization/generated/app_localizations.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/domain/money.dart';
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -17,6 +18,7 @@ import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_month_picker.dart';
+import 'package:jobely/core/widgets/app_people_sheet.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_segmented_control.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
@@ -27,9 +29,9 @@ import 'package:jobely/features/payroll/domain/compensation.dart';
 import 'package:jobely/features/payroll/domain/contribution.dart';
 import 'package:jobely/features/payroll/presentation/compensation_labels.dart';
 import 'package:jobely/features/payroll/presentation/contribution_labels.dart';
+import 'package:jobely/features/payroll/presentation/providers/compensation_providers.dart';
 import 'package:jobely/features/payroll/presentation/providers/contribution_providers.dart';
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
-import 'package:jobely/features/payroll/presentation/widgets/excluded_people_sheet.dart';
 
 /// Nouvelle cotisation, ou nouvelles règles de [contributionId] à partir d'un
 /// mois. Aucune valeur n'est proposée : l'entreprise saisit les siennes.
@@ -155,9 +157,12 @@ class _FormState extends ConsumerState<_Form> {
   }
 
   Future<void> _choosePeople() async {
-    final List<PersonRef>? people = await showExcludedPeopleSheet(
+    final List<PersonRef>? people = await showPeopleSheet(
       context,
-      _excluded,
+      title: context.l10n.contributionExcluded,
+      hint: context.l10n.contributionExcludedHint,
+      chosen: _excluded,
+      people: payPeopleProvider,
     );
     if (people != null && mounted) setState(() => _excluded = people);
   }

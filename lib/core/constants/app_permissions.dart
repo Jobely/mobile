@@ -24,6 +24,7 @@ abstract final class AppPermissions {
   static const String payrollExport = 'payroll.export';
   static const String paymentsTrack = 'payments.track.update';
   static const String reportsView = 'reports.view';
+  static const String companySettingsManage = 'company.settings.manage';
   static const String organizationManage = 'organization.manage';
   static const String rolesAssign = 'roles.assign';
   static const String rolesManage = 'roles.manage';

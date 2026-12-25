@@ -36,7 +36,9 @@ import 'package:jobely/features/leave/presentation/pages/request_leave_page.dart
 import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/year_end_page.dart';
 import 'package:jobely/features/legal/presentation/pages/privacy_policy_page.dart';
+import 'package:jobely/features/notifications/presentation/pages/notification_settings_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
+import 'package:jobely/features/notifications/presentation/pages/reminders_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/compensation_form_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/compensations_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/contribution_form_page.dart';
@@ -469,6 +471,24 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.leaveReview],
           RequestLeaveForPage(employeeId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.notificationSettingsPath,
+        name: AppRoutes.notificationSettingsName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const NotificationSettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.remindersPath,
+        name: AppRoutes.remindersName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[
+            AppPermissions.companySettingsManage,
+            AppPermissions.attendanceClosePeriod,
+          ],
+          const RemindersPage(),
           scaffold: true,
         ),
       ),

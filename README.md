@@ -29,6 +29,7 @@ Inscription, connexion, reprise de session, déconnexion, formules, devis, paiem
 ## Notifications sur le téléphone
 - **Android** : console Firebase, application Android `com.jobely.app`, télécharger `google-services.json` dans `android/app/`. Il n'est pas commité (dépôt public) ; sans lui, l'application se compile et fonctionne sans notification sur le téléphone. L'appareil doit avoir les services Google.
 - **iPhone, à compléter avec le compte Apple Developer** : application iOS `com.jobely.app` dans Firebase, `GoogleService-Info.plist` à ajouter à la cible Runner dans Xcode, capacité « Push Notifications » sur l'identifiant, clé APNs (`.p8`) à déposer dans Firebase. Le code, les droits (`Runner.entitlements`) et `Info.plist` sont prêts.
+- Chacun choisit ce qui sonne (Profil ou Réglages → Notifications) ; le propriétaire et les RH y règlent aussi les rappels de l'entreprise.
 - L'autorisation est demandée après la connexion, une seule fois, et seulement si le serveur envoie vraiment. Ensuite, un bouton dans la liste des notifications.
 - Rien n'est créé chez Firebase avant la connexion ; la déconnexion désinscrit le téléphone.
 

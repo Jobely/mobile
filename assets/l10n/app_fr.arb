@@ -1842,5 +1842,70 @@
   },
   "notifPhoneOff": "Les notifications ne s'affichent pas sur ce téléphone.",
   "notifPhoneEnable": "Les activer",
-  "notifPhoneSettings": "Autorisez les notifications de Jobely dans les réglages du téléphone."
+  "notifPhoneSettings": "Autorisez les notifications de Jobely dans les réglages du téléphone.",
+  "notifCategoryReminder": "Rappels",
+  "notifCategoryHoursHint": "Heures à valider, à corriger ou saisies pour vous",
+  "notifCategoryLeaveHint": "Demandes à traiter et réponses",
+  "notifCategoryPayrollHint": "Paie disponible, versements, paies à valider",
+  "notifCategoryTeamHint": "Responsable, équipe, responsabilités",
+  "notifCategoryReminderHint": "Seulement si votre entreprise en envoie",
+  "notifSettingsTitle": "Réglages des notifications",
+  "notifSettingsIntro": "Choisissez ce qui fait sonner vos téléphones. Tout reste visible dans la liste des notifications.",
+  "notifSettingsQuiet": "Rien ne sonne entre 20 h et 7 h.",
+  "notifRemindHours": "Pensez à déclarer vos heures",
+  "notifRemindHoursReview": "Des heures attendent votre validation",
+  "notifRemindLeaveReview": "Des demandes d'absence attendent votre réponse",
+  "notifRemindMonth": "Mois à clôturer",
+  "notifLeaveCount": "{count, plural, =1{1 demande} other{{count} demandes}}",
+  "@notifLeaveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDaysCount": "{count, plural, =1{1 jour} other{{count} jours}}",
+  "@notifDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersTitle": "Rappels de l'entreprise",
+  "remindersRowHint": "Heures, demandes en attente, clôture du mois",
+  "remindersIntro": "Aucun rappel n'est envoyé tant que vous ne l'avez pas choisi. Un rappel ne bloque rien.",
+  "remindersNever": "Jamais",
+  "remindersHours": "Heures non déclarées",
+  "remindersHoursHint": "Rappeler aux collaborateurs de déclarer leurs heures.",
+  "remindersDaily": "Chaque jour",
+  "remindersWeekly": "Chaque semaine",
+  "remindersDailyHint": "Aux personnes sans heures ni absence le jour ouvré précédent.",
+  "remindersWeeklyHint": "En début de semaine, aux personnes à qui il manque des jours la semaine passée.",
+  "remindersExcluded": "Personnes sans rappel d'heures",
+  "remindersExcludedHint": "Cochez les personnes qui ne comptent pas leurs heures : bénévoles, temps partiel, forfait…",
+  "remindersExcludedNone": "Aucune : tous ceux qui déclarent leurs heures sont concernés.",
+  "remindersReview": "Demandes en attente",
+  "remindersAfterDays": "{days, plural, =1{Après 1 jour} other{Après {days} jours}}",
+  "@remindersAfterDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersReviewHint": "À ceux qui doivent valider des heures ou répondre à une absence, puis au même rythme tant que rien n'est fait.",
+  "remindersClose": "Mois à clôturer",
+  "remindersFromDay": "{day, plural, =1{À partir du 1er} other{À partir du {day}}}",
+  "@remindersFromDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersCloseHint": "Une fois par mois, aux RH et au propriétaire, si le mois précédent a des heures et n'est pas clôturé.",
+  "remindersHour": "Heure d'envoi",
+  "remindersHourHint": "À l'heure de l'entreprise, les jours ouvrés seulement. Un changement fait après cette heure compte dès le lendemain.",
+  "remindersNote": "Les jours ouvrés et les jours fériés se règlent dans l'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones."
 }

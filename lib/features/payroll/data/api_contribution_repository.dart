@@ -1,4 +1,5 @@
 import 'package:jobely/core/domain/money.dart';
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';
 import 'package:jobely/features/payroll/domain/contribution.dart';

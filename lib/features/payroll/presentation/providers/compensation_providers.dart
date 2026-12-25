@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/payroll/data/unconfigured_compensation_repository.dart';
@@ -14,6 +15,16 @@ final Provider<CompensationRepository> compensationRepositoryProvider =
 final FutureProvider<List<MemberPay>> membersPayProvider =
     FutureProvider.autoDispose<List<MemberPay>>(
       (Ref ref) => ref.read(compensationRepositoryProvider).loadMembers(),
+      retry: noRetry,
+    );
+
+/// Choix des personnes non concernées par une cotisation.
+final FutureProvider<List<PersonRef>> payPeopleProvider =
+    FutureProvider.autoDispose<List<PersonRef>>(
+      (Ref ref) async => <PersonRef>[
+        for (final MemberPay m in await ref.watch(membersPayProvider.future))
+          (id: m.employeeId, name: m.name),
+      ],
       retry: noRetry,
     );
 

@@ -211,6 +211,10 @@ void main() {
       NotificationKind.memberAssigned: '/team/member/m1',
       NotificationKind.roleGranted: null,
       NotificationKind.invitationAccepted: '/team/member/m1',
+      NotificationKind.remindHours: '/hours',
+      NotificationKind.remindHoursReview: '/team',
+      NotificationKind.remindLeaveReview: '/team/leave',
+      NotificationKind.remindMonth: '/team/closing',
     };
     for (final NotificationKind k in NotificationKind.values) {
       expect(expected.containsKey(k), isTrue, reason: k.code);
@@ -393,4 +397,38 @@ void main() {
       expect(find.byTooltip('Notifications, 1 non lue'), findsOneWidget);
     },
   );
+
+  testWidgets('rappels : ce qui attend, combien et pour quels jours', (
+    WidgetTester tester,
+  ) async {
+    await _open(
+      tester,
+      _Server(<Map<String, Object?>>[
+        _item(
+          '1',
+          'reminder.hours_missing',
+          data: <String, Object?>{'date': '2026-12-21'},
+        ),
+        _item(
+          '2',
+          'reminder.hours_missing',
+          count: 3,
+          data: <String, Object?>{'start': '2026-12-14', 'end': '2026-12-19'},
+        ),
+        _item('3', 'reminder.hours_to_review', count: 4),
+        _item('4', 'reminder.leave_to_review'),
+        _item(
+          '5',
+          'reminder.month_to_close',
+          data: <String, Object?>{'month': '2026-11'},
+        ),
+      ]),
+    );
+    expect(find.text('Pensez à déclarer vos heures'), findsNWidgets(2));
+    expect(find.text('Lundi 21 décembre'), findsOneWidget);
+    expect(find.text('3 jours · 14 – 19 déc.'), findsOneWidget);
+    expect(find.text('4 déclarations'), findsOneWidget);
+    expect(find.text('1 demande'), findsOneWidget);
+    expect(find.text('Novembre 2026'), findsOneWidget);
+  });
 }

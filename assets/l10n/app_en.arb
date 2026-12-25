@@ -1804,5 +1804,70 @@
   },
   "notifPhoneOff": "Notifications are not shown on this phone.",
   "notifPhoneEnable": "Turn them on",
-  "notifPhoneSettings": "Allow Jobely notifications in the phone settings."
+  "notifPhoneSettings": "Allow Jobely notifications in the phone settings.",
+  "notifCategoryReminder": "Reminders",
+  "notifCategoryHoursHint": "Hours to approve, to correct or entered for you",
+  "notifCategoryLeaveHint": "Requests to handle and answers",
+  "notifCategoryPayrollHint": "Pay available, payments, pay to approve",
+  "notifCategoryTeamHint": "Manager, team, responsibilities",
+  "notifCategoryReminderHint": "Only if your company sends them",
+  "notifSettingsTitle": "Notification settings",
+  "notifSettingsIntro": "Choose what alerts your phones. Everything stays visible in the notification list.",
+  "notifSettingsQuiet": "Nothing rings between 8 pm and 7 am.",
+  "notifRemindHours": "Remember to log your hours",
+  "notifRemindHoursReview": "Hours are waiting for your approval",
+  "notifRemindLeaveReview": "Absence requests are waiting for your answer",
+  "notifRemindMonth": "Month to close",
+  "notifLeaveCount": "{count, plural, =1{1 request} other{{count} requests}}",
+  "@notifLeaveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDaysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@notifDaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersTitle": "Company reminders",
+  "remindersRowHint": "Hours, pending requests, month closing",
+  "remindersIntro": "No reminder is sent until you choose it. A reminder never blocks anything.",
+  "remindersNever": "Never",
+  "remindersHours": "Hours not logged",
+  "remindersHoursHint": "Remind people to log their hours.",
+  "remindersDaily": "Every day",
+  "remindersWeekly": "Every week",
+  "remindersDailyHint": "To people with no hours or absence on the previous working day.",
+  "remindersWeeklyHint": "At the start of the week, to people with missing days last week.",
+  "remindersExcluded": "People without hours reminders",
+  "remindersExcludedHint": "Tick people who do not count their hours: volunteers, part-time, flat rate…",
+  "remindersExcludedNone": "None: everyone who logs hours is included.",
+  "remindersReview": "Pending requests",
+  "remindersAfterDays": "{days, plural, =1{After 1 day} other{After {days} days}}",
+  "@remindersAfterDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersReviewHint": "To those who must approve hours or answer an absence, then at the same pace until it is done.",
+  "remindersClose": "Month to close",
+  "remindersFromDay": "From day {day}",
+  "@remindersFromDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersCloseHint": "Once a month, to HR and the owner, if the previous month has hours and is not closed.",
+  "remindersHour": "Sending time",
+  "remindersHourHint": "Company time, working days only. A change made after this time applies from the next day.",
+  "remindersNote": "Working days and public holidays are set in the leave settings. Everyone can silence reminders on their phones."
 }

@@ -3329,4 +3329,162 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get notifPhoneSettings =>
       'Autorisez les notifications de Jobely dans les réglages du téléphone.';
+
+  @override
+  String get notifCategoryReminder => 'Rappels';
+
+  @override
+  String get notifCategoryHoursHint =>
+      'Heures à valider, à corriger ou saisies pour vous';
+
+  @override
+  String get notifCategoryLeaveHint => 'Demandes à traiter et réponses';
+
+  @override
+  String get notifCategoryPayrollHint =>
+      'Paie disponible, versements, paies à valider';
+
+  @override
+  String get notifCategoryTeamHint => 'Responsable, équipe, responsabilités';
+
+  @override
+  String get notifCategoryReminderHint =>
+      'Seulement si votre entreprise en envoie';
+
+  @override
+  String get notifSettingsTitle => 'Réglages des notifications';
+
+  @override
+  String get notifSettingsIntro =>
+      'Choisissez ce qui fait sonner vos téléphones. Tout reste visible dans la liste des notifications.';
+
+  @override
+  String get notifSettingsQuiet => 'Rien ne sonne entre 20 h et 7 h.';
+
+  @override
+  String get notifRemindHours => 'Pensez à déclarer vos heures';
+
+  @override
+  String get notifRemindHoursReview => 'Des heures attendent votre validation';
+
+  @override
+  String get notifRemindLeaveReview =>
+      'Des demandes d\'absence attendent votre réponse';
+
+  @override
+  String get notifRemindMonth => 'Mois à clôturer';
+
+  @override
+  String notifLeaveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes',
+      one: '1 demande',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersTitle => 'Rappels de l\'entreprise';
+
+  @override
+  String get remindersRowHint => 'Heures, demandes en attente, clôture du mois';
+
+  @override
+  String get remindersIntro =>
+      'Aucun rappel n\'est envoyé tant que vous ne l\'avez pas choisi. Un rappel ne bloque rien.';
+
+  @override
+  String get remindersNever => 'Jamais';
+
+  @override
+  String get remindersHours => 'Heures non déclarées';
+
+  @override
+  String get remindersHoursHint =>
+      'Rappeler aux collaborateurs de déclarer leurs heures.';
+
+  @override
+  String get remindersDaily => 'Chaque jour';
+
+  @override
+  String get remindersWeekly => 'Chaque semaine';
+
+  @override
+  String get remindersDailyHint =>
+      'Aux personnes sans heures ni absence le jour ouvré précédent.';
+
+  @override
+  String get remindersWeeklyHint =>
+      'En début de semaine, aux personnes à qui il manque des jours la semaine passée.';
+
+  @override
+  String get remindersExcluded => 'Personnes sans rappel d\'heures';
+
+  @override
+  String get remindersExcludedHint =>
+      'Cochez les personnes qui ne comptent pas leurs heures : bénévoles, temps partiel, forfait…';
+
+  @override
+  String get remindersExcludedNone =>
+      'Aucune : tous ceux qui déclarent leurs heures sont concernés.';
+
+  @override
+  String get remindersReview => 'Demandes en attente';
+
+  @override
+  String remindersAfterDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Après $days jours',
+      one: 'Après 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersReviewHint =>
+      'À ceux qui doivent valider des heures ou répondre à une absence, puis au même rythme tant que rien n\'est fait.';
+
+  @override
+  String get remindersClose => 'Mois à clôturer';
+
+  @override
+  String remindersFromDay(int day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      day,
+      locale: localeName,
+      other: 'À partir du $day',
+      one: 'À partir du 1er',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersCloseHint =>
+      'Une fois par mois, aux RH et au propriétaire, si le mois précédent a des heures et n\'est pas clôturé.';
+
+  @override
+  String get remindersHour => 'Heure d\'envoi';
+
+  @override
+  String get remindersHourHint =>
+      'À l\'heure de l\'entreprise, les jours ouvrés seulement. Un changement fait après cette heure compte dès le lendemain.';
+
+  @override
+  String get remindersNote =>
+      'Les jours ouvrés et les jours fériés se règlent dans l\'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones.';
 }

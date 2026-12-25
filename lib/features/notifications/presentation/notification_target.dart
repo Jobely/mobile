@@ -64,6 +64,17 @@ extension NotificationTargets on AppNotification {
           _with(AppRoutes.employeeLocation, personId),
           permission: AppPermissions.employeesView,
         );
+      case NotificationKind.remindHours:
+        return tab(AppRoutes.hoursPath, AppPermissions.attendanceView);
+      case NotificationKind.remindHoursReview:
+        return tab(AppRoutes.teamPath, AppPermissions.attendanceReview);
+      case NotificationKind.remindLeaveReview:
+        return tab(AppRoutes.teamLeavePath, AppPermissions.leaveReview);
+      case NotificationKind.remindMonth:
+        return page(
+          AppRoutes.monthClosingPath,
+          permission: AppPermissions.attendanceClosePeriod,
+        );
       case NotificationKind.managerChanged:
       case NotificationKind.roleGranted:
       case null:

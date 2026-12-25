@@ -1,32 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
-import 'package:jobely/features/payroll/domain/compensation.dart';
-import 'package:jobely/features/payroll/domain/contribution.dart';
-import 'package:jobely/features/payroll/presentation/providers/compensation_providers.dart';
 
-/// Personnes à qui la cotisation ne s'applique pas ; `null` si l'on renonce.
-Future<List<PersonRef>?> showExcludedPeopleSheet(
-  BuildContext context,
-  List<PersonRef> excluded,
-) => showModalBottomSheet<List<PersonRef>>(
+/// Choix de plusieurs personnes ; `null` si l'on renonce.
+Future<List<PersonRef>?> showPeopleSheet(
+  BuildContext context, {
+  required String title,
+  required String hint,
+  required List<PersonRef> chosen,
+  required FutureProvider<List<PersonRef>> people,
+}) => showModalBottomSheet<List<PersonRef>>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
   builder: (BuildContext ctx) => SizedBox(
     height: MediaQuery.sizeOf(ctx).height * 0.75,
-    child: _People(excluded: excluded),
+    child: _People(title: title, hint: hint, chosen: chosen, people: people),
   ),
 );
 
 class _People extends ConsumerStatefulWidget {
-  const _People({required this.excluded});
+  const _People({
+    required this.title,
+    required this.hint,
+    required this.chosen,
+    required this.people,
+  });
 
-  final List<PersonRef> excluded;
+  final String title;
+  final String hint;
+  final List<PersonRef> chosen;
+  final FutureProvider<List<PersonRef>> people;
 
   @override
   ConsumerState<_People> createState() => _PeopleState();
@@ -34,7 +43,7 @@ class _People extends ConsumerStatefulWidget {
 
 class _PeopleState extends ConsumerState<_People> {
   late final Map<String, PersonRef> _chosen = <String, PersonRef>{
-    for (final PersonRef p in widget.excluded) p.id: p,
+    for (final PersonRef p in widget.chosen) p.id: p,
   };
 
   @override
@@ -50,23 +59,22 @@ class _PeopleState extends ConsumerState<_People> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(l10n.contributionExcluded, style: context.textStyles.titleLarge),
+          Text(widget.title, style: context.textStyles.titleLarge),
           AppSpacing.gapSm,
-          AppFootnote.hint(l10n.contributionExcludedHint),
+          AppFootnote.hint(widget.hint),
           AppSpacing.gapMd,
           Expanded(
-            child: AppAsyncView<List<MemberPay>>(
-              value: ref.watch(membersPayProvider),
-              onRetry: () => ref.invalidate(membersPayProvider),
-              builder: (BuildContext context, List<MemberPay> members) {
+            child: AppAsyncView<List<PersonRef>>(
+              value: ref.watch(widget.people),
+              onRetry: () => ref.invalidate(widget.people),
+              builder: (BuildContext context, List<PersonRef> present) {
                 final Set<String> ids = <String>{
-                  for (final MemberPay m in members) m.employeeId,
+                  for (final PersonRef p in present) p.id,
                 };
                 final List<PersonRef> people = <PersonRef>[
-                  for (final MemberPay m in members)
-                    (id: m.employeeId, name: m.name),
-                  // Parties depuis : leur exclusion est conservée.
-                  for (final PersonRef p in widget.excluded)
+                  ...present,
+                  // Parties depuis : leur choix est conservé.
+                  for (final PersonRef p in widget.chosen)
                     if (!ids.contains(p.id)) p,
                 ];
                 return ListView.builder(

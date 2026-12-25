@@ -1,9 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jobely/core/domain/person_ref.dart';
+import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/notifications/data/unconfigured_notification_repository.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
+import 'package:jobely/features/notifications/domain/reminder_settings.dart';
+import 'package:jobely/features/team/domain/team_models.dart';
+import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 
 final Provider<NotificationRepository> notificationRepositoryProvider =
     Provider<NotificationRepository>(
@@ -111,3 +116,75 @@ notificationsProvider =
       NotificationListController,
       NotificationList
     >(NotificationListController.new, retry: noRetry);
+
+/// Catégories qui font sonner ses téléphones.
+class RingingController extends AsyncNotifier<Set<NotificationCategory>> {
+  NotificationRepository get _repository =>
+      ref.read(notificationRepositoryProvider);
+
+  @override
+  Future<Set<NotificationCategory>> build() => _repository.loadPreferences();
+
+  /// L'interrupteur suit le doigt ; il revient en arrière en cas d'échec.
+  Future<void> setRinging(NotificationCategory category, bool value) async {
+    final Set<NotificationCategory> before = state.requireValue;
+    final Set<NotificationCategory> wanted = <NotificationCategory>{
+      ...before,
+      if (value) category,
+    }..removeWhere((NotificationCategory c) => c == category && !value);
+    state = AsyncData<Set<NotificationCategory>>(wanted);
+    try {
+      final Set<NotificationCategory> saved = await _repository.savePreferences(
+        wanted,
+      );
+      if (ref.mounted) state = AsyncData<Set<NotificationCategory>>(saved);
+    } on Object {
+      if (ref.mounted) state = AsyncData<Set<NotificationCategory>>(before);
+      rethrow;
+    }
+  }
+}
+
+final AsyncNotifierProvider<RingingController, Set<NotificationCategory>>
+ringingProvider =
+    AsyncNotifierProvider.autoDispose<
+      RingingController,
+      Set<NotificationCategory>
+    >(RingingController.new, retry: noRetry);
+
+final FutureProvider<ReminderSettings> reminderSettingsProvider =
+    FutureProvider.autoDispose<ReminderSettings>(
+      (Ref ref) => ref.read(notificationRepositoryProvider).loadReminders(),
+      retry: noRetry,
+    );
+
+/// Seules les personnes qui ont un compte reçoivent des rappels.
+final FutureProvider<List<PersonRef>> remindablePeopleProvider =
+    FutureProvider.autoDispose<List<PersonRef>>(
+      (Ref ref) async => <PersonRef>[
+        for (final TeamMember m in await ref.watch(membersProvider.future))
+          if (m.hasAccount) (id: m.id, name: m.name),
+      ],
+      retry: noRetry,
+    );
+
+class ReminderSettingsController extends AsyncActionNotifier {
+  Future<bool> save(ReminderSettings settings) async {
+    final bool ok =
+        await run<bool>(() async {
+          await ref
+              .read(notificationRepositoryProvider)
+              .saveReminders(settings);
+          return true;
+        }) ??
+        false;
+    if (ok) ref.invalidate(reminderSettingsProvider);
+    return ok;
+  }
+}
+
+final AsyncNotifierProvider<ReminderSettingsController, void>
+reminderSettingsControllerProvider =
+    AsyncNotifierProvider.autoDispose<ReminderSettingsController, void>(
+      ReminderSettingsController.new,
+    );

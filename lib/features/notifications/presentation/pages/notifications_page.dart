@@ -7,7 +7,6 @@ import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/feedback.dart';
 import 'package:jobely/core/utils/relative_time.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
-import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
@@ -21,7 +20,7 @@ import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/presentation/notification_labels.dart';
 import 'package:jobely/features/notifications/presentation/notification_target.dart';
 import 'package:jobely/features/notifications/presentation/providers/notification_providers.dart';
-import 'package:jobely/features/notifications/presentation/providers/push_providers.dart';
+import 'package:jobely/features/notifications/presentation/widgets/push_blocked_banner.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 
@@ -58,16 +57,6 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     }
   }
 
-  Future<void> _enablePush() async {
-    final bool enabled = await ref
-        .read(pushControllerProvider.notifier)
-        .enable();
-    if (enabled || !mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(context.l10n.notifPhoneSettings)));
-  }
-
   Future<void> _open(AppNotification n) async {
     if (n.isUnread) {
       // Sans attendre : un échec la laisse simplement non lue.
@@ -93,8 +82,9 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     if (n.kind == NotificationKind.roleGranted) {
       context.go(AppRoutes.homePath); // les nouveaux onglets y sont visibles
     } else if (target != null) {
-      if (target.location == AppRoutes.hoursPath && n.date != null) {
-        ref.read(weekCursorProvider.notifier).show(n.date!);
+      final DateTime? day = n.date ?? n.start;
+      if (target.location == AppRoutes.hoursPath && day != null) {
+        ref.read(weekCursorProvider.notifier).show(day);
       }
       if (target.tab) {
         context.go(target.location);
@@ -133,19 +123,16 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
       onRetry: () => ref.invalidate(notificationsProvider),
       builder: (BuildContext _, NotificationList data) => AppTabPage(
         title: l10n.notificationsTitle,
+        actions: <Widget>[
+          IconButton(
+            tooltip: l10n.notifSettingsTitle,
+            icon: const Icon(Icons.tune_rounded),
+            onPressed: () => context.push(AppRoutes.notificationSettingsPath),
+          ),
+        ],
         onRefresh: () => ref.refresh(notificationsProvider.future),
         children: <Widget>[
-          if (ref.watch(pushControllerProvider) ==
-              PushStatus.blocked) ...<Widget>[
-            AppBanner(message: l10n.notifPhoneOff),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: AppLink(
-                label: l10n.notifPhoneEnable,
-                onPressed: () => run(_enablePush),
-              ),
-            ),
-          ],
+          const PushBlockedBanner(),
           AppSegmentedControl<bool>(
             selected: ref.watch(unreadOnlyProvider),
             onChanged: ref.read(unreadOnlyProvider.notifier).set,

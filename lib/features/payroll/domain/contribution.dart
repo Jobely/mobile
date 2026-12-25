@@ -1,10 +1,9 @@
 import 'package:jobely/core/domain/money.dart';
+import 'package:jobely/core/domain/person_ref.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';
 
 /// Une cotisation compte en pourcentage ou en montant fixe, jamais les deux.
 enum ContributionMode { percent, fixed }
-
-typedef PersonRef = ({String id, String name});
 
 /// Règles décidées par l'entreprise à partir d'un mois. Jamais modifiées : un
 /// changement ajoute une version.

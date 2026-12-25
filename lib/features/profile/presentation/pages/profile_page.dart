@@ -114,6 +114,11 @@ class ProfilePage extends ConsumerWidget {
                   onTap: () => context.push(AppRoutes.profilePendingPath),
                 ),
               AppListRow(
+                title: l10n.notificationsTitle,
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.notificationSettingsPath),
+              ),
+              AppListRow(
                 title: l10n.profileChangePassword,
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.changePasswordPath),

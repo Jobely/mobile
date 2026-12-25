@@ -1,6 +1,7 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
+import 'package:jobely/features/notifications/domain/reminder_settings.dart';
 
 class UnconfiguredNotificationRepository implements NotificationRepository {
   const UnconfiguredNotificationRepository();
@@ -24,4 +25,18 @@ class UnconfiguredNotificationRepository implements NotificationRepository {
 
   @override
   Future<int> markAllAsRead(String lastId) => notConfigured();
+
+  @override
+  Future<Set<NotificationCategory>> loadPreferences() => notConfigured();
+
+  @override
+  Future<Set<NotificationCategory>> savePreferences(
+    Set<NotificationCategory> ringing,
+  ) => notConfigured();
+
+  @override
+  Future<ReminderSettings> loadReminders() => notConfigured();
+
+  @override
+  Future<void> saveReminders(ReminderSettings settings) => notConfigured();
 }
