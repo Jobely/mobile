@@ -12,15 +12,31 @@ abstract final class AppFormatters {
     'XAF': 'F CFA',
   };
 
+  /// Devises écrites après le montant dans toutes les langues (« 9,840 F CFA »).
+  /// Pour les autres, la langue décide : « 15,00 € » en français, « €15.00 » en anglais.
+  static const Set<String> _alwaysAfter = <String>{
+    'XOF',
+    'XAF',
+    'GNF',
+    'RWF',
+    'CDF',
+    'MAD',
+    'DZD',
+    'TND',
+  };
+
   static String money(Money value, String locale) {
     final String symbol = currencySymbol(value.currency, locale);
     final NumberFormat format = NumberFormat.currency(
       locale: locale,
       name: value.currency,
       symbol: symbol,
+      customPattern: _alwaysAfter.contains(value.currency)
+          ? '#,##0.00\u00A0\u00A4'
+          : null,
     );
     final int digits = format.decimalDigits ?? 2;
-    // En anglais, « F CFA158,889 » serait illisible ; « €19.90 » reste correct.
+    // En anglais, « CHF158.00 » serait illisible ; « €19.90 » reste correct.
     return format
         .format(value.minorUnits / math.pow(10, digits))
         .replaceFirstMapped(

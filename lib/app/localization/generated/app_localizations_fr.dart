@@ -321,6 +321,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get plansEnterprisePrompt => 'Grande entreprise ?';
 
   @override
+  String get plansLaterTitle => 'Choisir votre formule plus tard ?';
+
+  @override
+  String plansLaterMessage(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return 'Votre espace entreprise est créé et votre essai gratuit est ouvert ($_temp0). Vous pourrez choisir une formule à tout moment dans les réglages.';
+  }
+
+  @override
+  String get plansLaterConfirm => 'Continuer avec l\'essai';
+
+  @override
+  String get plansLaterStay => 'Rester ici';
+
+  @override
   String get plansContactTeam => 'contacter l\'équipe';
 
   @override

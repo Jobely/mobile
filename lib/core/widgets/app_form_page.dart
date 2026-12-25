@@ -20,6 +20,9 @@ class AppFormPage extends StatelessWidget {
 
   final String? title;
   final String? subtitle;
+
+  /// Aussi appelé par le retour du téléphone quand aucune page n'est ouverte
+  /// dessous (sinon il fermerait l'application).
   final VoidCallback? onBack;
   final Widget? header;
   final List<Widget> children;
@@ -58,7 +61,7 @@ class AppFormPage extends StatelessWidget {
       ],
     );
 
-    return Scaffold(
+    final Widget page = Scaffold(
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -116,6 +119,14 @@ class AppFormPage extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (onBack == null) return page;
+    return PopScope(
+      canPop: ModalRoute.canPopOf(context) ?? true,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) onBack!();
+      },
+      child: page,
     );
   }
 }

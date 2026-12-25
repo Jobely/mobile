@@ -5,9 +5,9 @@ import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
-import 'package:jobely/core/utils/navigation_extensions.dart';
 import 'package:jobely/core/widgets/app_badge.dart';
 import 'package:jobely/core/widgets/app_button.dart';
+import 'package:jobely/core/widgets/app_dialog.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
 import 'package:jobely/core/widgets/app_error_state.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
@@ -16,6 +16,7 @@ import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_segmented_control.dart';
 import 'package:jobely/core/widgets/app_selectable_card.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
@@ -27,6 +28,30 @@ import 'package:flutter/material.dart';
 class PlanSelectionPage extends ConsumerWidget {
   const PlanSelectionPage({super.key});
 
+  /// L'entreprise existe déjà : on ne revient pas à sa création. Pendant
+  /// l'inscription, on ne quitte pas cette étape sans savoir que l'essai commence.
+  Future<void> _leave(
+    BuildContext context,
+    WidgetRef ref,
+    int? trialDays,
+  ) async {
+    if (context.canPop()) return context.pop();
+    final AppSession? session = ref.read(sessionProvider);
+    if (session == null) return context.go(AppRoutes.createCompanyPath);
+    if (session.billingRestricted) return context.go(AppRoutes.restrictedPath);
+    if (trialDays == null) return context.go(AppRoutes.homePath);
+
+    final l10n = context.l10n;
+    final bool later = await AppDialog.confirm(
+      context,
+      title: l10n.plansLaterTitle,
+      message: l10n.plansLaterMessage(trialDays),
+      confirmLabel: l10n.plansLaterConfirm,
+      cancelLabel: l10n.plansLaterStay,
+    );
+    if (later && context.mounted) await startTrial(context, ref);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -35,7 +60,9 @@ class PlanSelectionPage extends ConsumerWidget {
     return catalog.when(
       loading: () => const Scaffold(body: AppLoader()),
       error: (Object error, StackTrace _) => Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(
+          leading: BackButton(onPressed: () => _leave(context, ref, null)),
+        ),
         body: AppErrorState(
           message: errorMessage(error, l10n),
           onRetry: () => ref.invalidate(planCatalogProvider),
@@ -62,12 +89,7 @@ class PlanSelectionPage extends ConsumerWidget {
             : (savings == null ? null : l10n.plansSubtitleAnnual(savings));
 
         return AppFormPage(
-          onBack: () => context.popOrGo(
-            // Une fois l'entreprise créée, on ne revient pas à sa création.
-            ref.read(sessionProvider) == null
-                ? AppRoutes.createCompanyPath
-                : AppRoutes.homePath,
-          ),
+          onBack: () => _leave(context, ref, trialDays),
           title: l10n.plansTitle,
           subtitle: subtitle,
           bottom: Column(

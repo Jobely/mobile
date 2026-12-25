@@ -28,47 +28,55 @@ class PaymentFailedPage extends ConsumerWidget {
         error == null ||
         error is AppFailure && error.type == AppFailureType.paymentDeclined;
 
-    return AppFormPage(
-      centerContent: true,
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          AppButton(
-            label: l10n.commonRetry,
-            onPressed: () {
-              ref.read(paymentControllerProvider.notifier).reset();
-              context.go(
-                method == PaymentMethodType.card && !hosted
-                    ? AppRoutes.cardPaymentPath
-                    : AppRoutes.paymentMethodPath,
-              );
-            },
-          ),
-          if (!hosted) ...<Widget>[
-            AppSpacing.gapSm,
+    void chooseOther() {
+      ref.read(paymentControllerProvider.notifier).reset();
+      context.go(AppRoutes.paymentMethodPath);
+    }
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) chooseOther();
+      },
+      child: AppFormPage(
+        centerContent: true,
+        bottom: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
             AppButton(
-              variant: AppButtonVariant.secondary,
-              label: l10n.paymentChooseOther,
+              label: l10n.commonRetry,
               onPressed: () {
                 ref.read(paymentControllerProvider.notifier).reset();
-                context.go(AppRoutes.paymentMethodPath);
+                context.go(
+                  method == PaymentMethodType.card && !hosted
+                      ? AppRoutes.cardPaymentPath
+                      : AppRoutes.paymentMethodPath,
+                );
               },
             ),
+            if (!hosted) ...<Widget>[
+              AppSpacing.gapSm,
+              AppButton(
+                variant: AppButtonVariant.secondary,
+                label: l10n.paymentChooseOther,
+                onPressed: chooseOther,
+              ),
+            ],
+            AppSpacing.gapSm,
+            const StartTrialButton(),
           ],
-          AppSpacing.gapSm,
-          const StartTrialButton(),
+        ),
+        children: <Widget>[
+          AppStatusView(
+            icon: Icons.close_rounded,
+            tone: AppTone.error,
+            title: l10n.paymentFailedTitle,
+            message: declined
+                ? l10n.paymentFailedMessage
+                : errorMessage(error, l10n),
+          ),
         ],
       ),
-      children: <Widget>[
-        AppStatusView(
-          icon: Icons.close_rounded,
-          tone: AppTone.error,
-          title: l10n.paymentFailedTitle,
-          message: declined
-              ? l10n.paymentFailedMessage
-              : errorMessage(error, l10n),
-        ),
-      ],
     );
   }
 }

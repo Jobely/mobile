@@ -12,8 +12,29 @@ void main() {
     );
     expect(
       AppFormatters.money(const Money(minorUnits: 9840, currency: 'XOF'), 'en'),
-      'F CFA\u00A09,840',
+      '9,840\u00A0F CFA',
     );
+  });
+
+  test('place la devise devant ou derrière selon la devise et la langue', () {
+    String format(int minor, String currency, String locale) =>
+        AppFormatters.money(
+          Money(minorUnits: minor, currency: currency),
+          locale,
+        ).replaceAll(RegExp(r'\s'), ' ');
+    // Francs, dirham et dinars : toujours derrière.
+    expect(format(150000, 'XOF', 'fr'), '150 000 F CFA');
+    expect(format(150000, 'XOF', 'en'), '150,000 F CFA');
+    expect(format(-150000, 'XAF', 'en'), '-150,000 F CFA');
+    expect(format(150000, 'GNF', 'en'), '150,000 FG');
+    expect(format(1250, 'MAD', 'en'), '12.50 dh');
+    // Euro, dollar, livre : la langue décide.
+    expect(format(1500, 'EUR', 'fr'), '15,00 €');
+    expect(format(1500, 'EUR', 'en'), '€15.00');
+    expect(format(-1500, 'EUR', 'en'), '-€15.00');
+    expect(format(1500, 'USD', 'fr'), '15,00 \$');
+    expect(format(1500, 'USD', 'en'), '\$15.00');
+    expect(format(1500, 'CHF', 'en'), 'CHF 15.00');
   });
 
   test('francs CFA sans décimales, euros avec leur symbole', () {

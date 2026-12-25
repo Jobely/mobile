@@ -7,6 +7,17 @@ import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 import 'package:flutter/material.dart';
 
+/// Confirme l'essai auprès du serveur, puis l'annonce.
+Future<void> startTrial(BuildContext context, WidgetRef ref) async {
+  final bool ok = await ref.read(trialControllerProvider.notifier).start();
+  if (!context.mounted) return;
+  if (ok) {
+    context.go(AppRoutes.trialActivatedPath);
+  } else {
+    AppFeedback.showError(context, ref.read(trialControllerProvider).error!);
+  }
+}
+
 /// « Essayer gratuitement N jours · payer plus tard » (écrans 8, 9 et 15).
 /// Invisible tant que le catalogue (donc la durée d'essai) n'est pas chargé
 /// ou qu'aucun essai n'est en cours.
@@ -23,20 +34,7 @@ class StartTrialButton extends ConsumerWidget {
       variant: AppButtonVariant.tertiary,
       label: context.l10n.plansTrialLink(days),
       isLoading: loading,
-      onPressed: () async {
-        final bool ok = await ref
-            .read(trialControllerProvider.notifier)
-            .start();
-        if (!context.mounted) return;
-        if (ok) {
-          context.go(AppRoutes.trialActivatedPath);
-        } else {
-          AppFeedback.showError(
-            context,
-            ref.read(trialControllerProvider).error!,
-          );
-        }
-      },
+      onPressed: () => startTrial(context, ref),
     );
   }
 }

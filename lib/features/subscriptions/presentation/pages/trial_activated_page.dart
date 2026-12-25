@@ -22,31 +22,39 @@ class TrialActivatedPage extends ConsumerWidget {
     final TrialInfo? trial = ref.watch(trialControllerProvider).value;
     if (trial == null) return const Scaffold();
 
-    return AppFormPage(
-      centerContent: true,
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? _) {
+        if (!didPop) context.go(AppRoutes.plansPath);
+      },
+      child: AppFormPage(
+        centerContent: true,
+        bottom: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            AppButton(
+              label: l10n.commonContinue,
+              onPressed: () => context.go(AppRoutes.inviteTeamPath),
+            ),
+            AppSpacing.gapSm,
+            AppButton(
+              variant: AppButtonVariant.tertiary,
+              label: l10n.trialChoosePlan,
+              onPressed: () => context.go(AppRoutes.plansPath),
+            ),
+          ],
+        ),
         children: <Widget>[
-          AppButton(
-            label: l10n.commonContinue,
-            onPressed: () => context.go(AppRoutes.inviteTeamPath),
-          ),
-          AppSpacing.gapSm,
-          AppButton(
-            variant: AppButtonVariant.tertiary,
-            label: l10n.trialChoosePlan,
-            onPressed: () => context.go(AppRoutes.plansPath),
+          AppStatusView(
+            icon: Icons.schedule_rounded,
+            tone: AppTone.info,
+            title: l10n.trialActivatedTitle(trial.days),
+            message: l10n.trialActivatedMessage(
+              context.formatDate(trial.endsAt),
+            ),
           ),
         ],
       ),
-      children: <Widget>[
-        AppStatusView(
-          icon: Icons.schedule_rounded,
-          tone: AppTone.info,
-          title: l10n.trialActivatedTitle(trial.days),
-          message: l10n.trialActivatedMessage(context.formatDate(trial.endsAt)),
-        ),
-      ],
     );
   }
 }

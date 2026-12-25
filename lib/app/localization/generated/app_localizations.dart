@@ -641,6 +641,30 @@ abstract class AppLocalizations {
   /// **'Grande entreprise ?'**
   String get plansEnterprisePrompt;
 
+  /// No description provided for @plansLaterTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir votre formule plus tard ?'**
+  String get plansLaterTitle;
+
+  /// No description provided for @plansLaterMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre espace entreprise est créé et votre essai gratuit est ouvert ({days, plural, =1{1 jour} other{{days} jours}}). Vous pourrez choisir une formule à tout moment dans les réglages.'**
+  String plansLaterMessage(int days);
+
+  /// No description provided for @plansLaterConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec l\'essai'**
+  String get plansLaterConfirm;
+
+  /// No description provided for @plansLaterStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rester ici'**
+  String get plansLaterStay;
+
   /// No description provided for @plansContactTeam.
   ///
   /// In fr, this message translates to:

@@ -27,9 +27,10 @@ class _Session extends SessionNotifier {
 }
 
 /// Vraie application (routes et dépôts réels) devant le serveur fictif.
+/// Sans [api], seuls les dépôts donnés dans [overrides] répondent.
 Future<void> openApp(
   WidgetTester tester,
-  FakeApi api,
+  FakeApi? api,
   String location, {
   required Set<String> permissions,
   List<Override> overrides = const <Override>[],
@@ -40,7 +41,7 @@ Future<void> openApp(
   addTearDown(tester.view.reset);
   final ProviderContainer container = ProviderContainer(
     overrides: <Override>[
-      ...apiOverrides(client: api.client),
+      if (api != null) ...apiOverrides(client: api.client),
       sessionProvider.overrideWith(() => _Session(permissions)),
       ...overrides,
     ],

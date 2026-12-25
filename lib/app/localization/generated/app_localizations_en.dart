@@ -317,6 +317,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plansEnterprisePrompt => 'Large enterprise?';
 
   @override
+  String get plansLaterTitle => 'Choose your plan later?';
+
+  @override
+  String plansLaterMessage(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Your company space is created and your free trial is open ($_temp0). You can choose a plan at any time in the settings.';
+  }
+
+  @override
+  String get plansLaterConfirm => 'Continue with the trial';
+
+  @override
+  String get plansLaterStay => 'Stay here';
+
+  @override
   String get plansContactTeam => 'contact the team';
 
   @override
