@@ -740,12 +740,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Declare your hours so your manager can review them.';
 
   @override
-  String get hoursErrorEndBeforeStart =>
-      'The end time must be after the start time.';
-
-  @override
   String get hoursErrorBreakTooLong =>
-      'The break cannot exceed the time worked.';
+      'The break must be shorter than the declared time range.';
 
   @override
   String get declareTitle => 'Declare hours';
@@ -1513,7 +1509,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeComingSoon =>
-      'Hours, leave and payroll are coming in a future version.';
+      'Leave and payroll are coming in a future version.';
 
   @override
   String get contactOpenMail => 'Open my mail app';
@@ -1589,4 +1585,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String renewalButtonAmount(String amount) {
     return 'Renew for $amount';
   }
+
+  @override
+  String get hoursErrorTooLong =>
+      'A declaration covers 16 hours at most. Check the start and end times.';
+
+  @override
+  String get tsStatusCancelled => 'Cancelled';
+
+  @override
+  String get hoursEndsNextDay => 'The end is on the next day (night work).';
+
+  @override
+  String hoursRangeNextDay(String range) {
+    return '$range (next day)';
+  }
+
+  @override
+  String get hoursEntryTitle => 'Hours details';
+
+  @override
+  String get hoursRange => 'Time range';
+
+  @override
+  String get hoursProject => 'Project or activity';
+
+  @override
+  String get hoursComment => 'Comment';
+
+  @override
+  String hoursOnBehalf(String name, String reason) {
+    return 'Entered by $name. Reason: $reason';
+  }
+
+  @override
+  String get hoursHistory => 'History';
+
+  @override
+  String hoursQuote(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String get hoursEventSubmitted => 'Declared';
+
+  @override
+  String get hoursEventCorrected => 'Corrected';
+
+  @override
+  String get hoursEventCancelled => 'Cancelled (0 h)';
+
+  @override
+  String get hoursEventConfirmed => 'Confirmed';
+
+  @override
+  String get hoursEventDisputed => 'Disputed';
+
+  @override
+  String get hoursEventRequested => 'Correction requested';
+
+  @override
+  String get hoursEventCommented => 'Comment';
+
+  @override
+  String get hoursEventClosed => 'Closed';
+
+  @override
+  String get hoursEventReopened => 'Reopened';
+
+  @override
+  String get hoursCorrectAction => 'Correct';
+
+  @override
+  String get hoursCorrectTitle => 'Correct my hours';
+
+  @override
+  String get hoursCorrectSubmit => 'Save the correction';
+
+  @override
+  String get hoursCorrectReason => 'Reason for the correction (optional)';
+
+  @override
+  String get hoursCancelTitle => 'Cancel these hours';
+
+  @override
+  String get hoursCancelReason => 'Why cancel these hours?';
+
+  @override
+  String get hoursCancelAction => 'Set to 0 h';
+
+  @override
+  String get failureHoursOverlap =>
+      'Hours are already declared for this time range. Correct the existing declaration instead.';
+
+  @override
+  String get failureHoursChanged =>
+      'This declaration has just been changed. Review it before trying again.';
+
+  @override
+  String get failureHoursNotEditable =>
+      'This declaration can no longer be changed. Contact your manager.';
+
+  @override
+  String get failureHoursPeriodClosed =>
+      'This month is closed: its hours can no longer be changed.';
+
+  @override
+  String get failureHoursInFuture =>
+      'You can only declare hours that are already over.';
+
+  @override
+  String get failureHoursTooOld =>
+      'Hours can be declared up to 31 days back. Contact your manager.';
 }

@@ -445,8 +445,7 @@
   },
   "hoursEmptyTitle": "No hours this week",
   "hoursEmptyMessage": "Declare your hours so your manager can review them.",
-  "hoursErrorEndBeforeStart": "The end time must be after the start time.",
-  "hoursErrorBreakTooLong": "The break cannot exceed the time worked.",
+  "hoursErrorBreakTooLong": "The break must be shorter than the declared time range.",
   "declareTitle": "Declare hours",
   "declareDate": "Date",
   "declareStart": "Start",
@@ -723,7 +722,7 @@
   "inviteLinkMessage": "This link is shown only once. Send it only to the invited person.",
   "inviteLinkCopy": "Copy link",
   "inviteLinkCopied": "Link copied",
-  "homeComingSoon": "Hours, leave and payroll are coming in a future version.",
+  "homeComingSoon": "Leave and payroll are coming in a future version.",
   "contactOpenMail": "Open my mail app",
   "contactTopicPlans": "Plans",
   "contactTopicSupport": "Support",
@@ -771,5 +770,62 @@
         "type": "String"
       }
     }
-  }
+  },
+  "hoursErrorTooLong": "A declaration covers 16 hours at most. Check the start and end times.",
+  "tsStatusCancelled": "Cancelled",
+  "hoursEndsNextDay": "The end is on the next day (night work).",
+  "hoursRangeNextDay": "{range} (next day)",
+  "@hoursRangeNextDay": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursEntryTitle": "Hours details",
+  "hoursRange": "Time range",
+  "hoursProject": "Project or activity",
+  "hoursComment": "Comment",
+  "hoursOnBehalf": "Entered by {name}. Reason: {reason}",
+  "@hoursOnBehalf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursHistory": "History",
+  "hoursQuote": "“{text}”",
+  "@hoursQuote": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursEventSubmitted": "Declared",
+  "hoursEventCorrected": "Corrected",
+  "hoursEventCancelled": "Cancelled (0 h)",
+  "hoursEventConfirmed": "Confirmed",
+  "hoursEventDisputed": "Disputed",
+  "hoursEventRequested": "Correction requested",
+  "hoursEventCommented": "Comment",
+  "hoursEventClosed": "Closed",
+  "hoursEventReopened": "Reopened",
+  "hoursCorrectAction": "Correct",
+  "hoursCorrectTitle": "Correct my hours",
+  "hoursCorrectSubmit": "Save the correction",
+  "hoursCorrectReason": "Reason for the correction (optional)",
+  "hoursCancelTitle": "Cancel these hours",
+  "hoursCancelReason": "Why cancel these hours?",
+  "hoursCancelAction": "Set to 0 h",
+  "failureHoursOverlap": "Hours are already declared for this time range. Correct the existing declaration instead.",
+  "failureHoursChanged": "This declaration has just been changed. Review it before trying again.",
+  "failureHoursNotEditable": "This declaration can no longer be changed. Contact your manager.",
+  "failureHoursPeriodClosed": "This month is closed: its hours can no longer be changed.",
+  "failureHoursInFuture": "You can only declare hours that are already over.",
+  "failureHoursTooOld": "Hours can be declared up to 31 days back. Contact your manager."
 }

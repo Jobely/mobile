@@ -747,12 +747,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Déclarez vos heures pour qu\'elles soient contrôlées par votre responsable.';
 
   @override
-  String get hoursErrorEndBeforeStart =>
-      'L\'heure de fin doit être postérieure à l\'heure de début.';
-
-  @override
   String get hoursErrorBreakTooLong =>
-      'La pause ne peut pas dépasser la durée travaillée.';
+      'La pause doit être plus courte que la plage déclarée.';
 
   @override
   String get declareTitle => 'Déclarer des heures';
@@ -1526,7 +1522,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeComingSoon =>
-      'Les heures, les congés et la paie arrivent dans une prochaine version.';
+      'Les congés et la paie arrivent dans une prochaine version.';
 
   @override
   String get contactOpenMail => 'Ouvrir ma messagerie';
@@ -1602,4 +1598,116 @@ class AppLocalizationsFr extends AppLocalizations {
   String renewalButtonAmount(String amount) {
     return 'Renouveler pour $amount';
   }
+
+  @override
+  String get hoursErrorTooLong =>
+      'Une déclaration couvre 16 heures au plus. Vérifiez le début et la fin.';
+
+  @override
+  String get tsStatusCancelled => 'Annulée';
+
+  @override
+  String get hoursEndsNextDay => 'La fin est le lendemain (travail de nuit).';
+
+  @override
+  String hoursRangeNextDay(String range) {
+    return '$range (lendemain)';
+  }
+
+  @override
+  String get hoursEntryTitle => 'Détail des heures';
+
+  @override
+  String get hoursRange => 'Horaires';
+
+  @override
+  String get hoursProject => 'Projet ou activité';
+
+  @override
+  String get hoursComment => 'Commentaire';
+
+  @override
+  String hoursOnBehalf(String name, String reason) {
+    return 'Saisie par $name. Motif : $reason';
+  }
+
+  @override
+  String get hoursHistory => 'Historique';
+
+  @override
+  String hoursQuote(String text) {
+    return '« $text »';
+  }
+
+  @override
+  String get hoursEventSubmitted => 'Déclarée';
+
+  @override
+  String get hoursEventCorrected => 'Corrigée';
+
+  @override
+  String get hoursEventCancelled => 'Annulée (0 h)';
+
+  @override
+  String get hoursEventConfirmed => 'Confirmée';
+
+  @override
+  String get hoursEventDisputed => 'Contestée';
+
+  @override
+  String get hoursEventRequested => 'Correction demandée';
+
+  @override
+  String get hoursEventCommented => 'Commentaire';
+
+  @override
+  String get hoursEventClosed => 'Clôturée';
+
+  @override
+  String get hoursEventReopened => 'Rouverte';
+
+  @override
+  String get hoursCorrectAction => 'Corriger';
+
+  @override
+  String get hoursCorrectTitle => 'Corriger mes heures';
+
+  @override
+  String get hoursCorrectSubmit => 'Enregistrer la correction';
+
+  @override
+  String get hoursCorrectReason => 'Motif de la correction (facultatif)';
+
+  @override
+  String get hoursCancelTitle => 'Annuler ces heures';
+
+  @override
+  String get hoursCancelReason => 'Pourquoi annuler ces heures ?';
+
+  @override
+  String get hoursCancelAction => 'Ramener à 0 h';
+
+  @override
+  String get failureHoursOverlap =>
+      'Des heures sont déjà déclarées sur cette plage. Corrigez plutôt la déclaration existante.';
+
+  @override
+  String get failureHoursChanged =>
+      'Cette déclaration vient d\'être modifiée. Relisez-la avant de recommencer.';
+
+  @override
+  String get failureHoursNotEditable =>
+      'Cette déclaration ne peut plus être modifiée. Adressez-vous à votre responsable.';
+
+  @override
+  String get failureHoursPeriodClosed =>
+      'Ce mois est clôturé : les heures ne peuvent plus y être modifiées.';
+
+  @override
+  String get failureHoursInFuture =>
+      'Vous ne pouvez déclarer que des heures déjà terminées.';
+
+  @override
+  String get failureHoursTooOld =>
+      'Les heures se déclarent jusqu\'à 31 jours en arrière. Adressez-vous à votre responsable.';
 }

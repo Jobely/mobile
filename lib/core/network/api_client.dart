@@ -46,6 +46,9 @@ class ApiClient {
   Future<JsonMap> post(String path, [JsonMap? body]) =>
       _authorized('POST', path, body: body);
 
+  Future<JsonMap> put(String path, JsonMap body) =>
+      _authorized('PUT', path, body: body);
+
   /// Routes ouvertes sans session (inscription, connexion, invitation).
   Future<JsonMap> public(
     String method,
@@ -167,7 +170,7 @@ class ApiClient {
 
     final JsonMap json = _decode(response);
     if (response.statusCode >= 400) {
-      throw apiFailure(response.statusCode, json['code'] as String?);
+      throw apiFailure(response.statusCode, json['code'], json['fields']);
     }
     return json;
   }

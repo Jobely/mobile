@@ -10,6 +10,7 @@ import 'package:jobely/dev/dev_gallery_page.dart';
 import 'package:jobely/features/assistant/presentation/pages/assistant_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/declare_hours_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/dispute_response_page.dart';
+import 'package:jobely/features/attendance/presentation/pages/hours_entry_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
 import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
@@ -393,6 +394,18 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           const DeclareHoursPage(),
           scaffold: true,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.hoursEntryPath,
+        name: AppRoutes.hoursEntryName,
+        builder: (BuildContext c, GoRouterState s) =>
+            HoursEntryPage(entryId: s.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.correctHoursPath,
+        name: AppRoutes.correctHoursName,
+        builder: (BuildContext c, GoRouterState s) =>
+            CorrectHoursPage(entryId: s.pathParameters['id'] ?? ''),
       ),
       GoRoute(
         path: AppRoutes.disputePath,

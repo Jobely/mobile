@@ -19,19 +19,43 @@ class TimesheetEntry {
     required this.breakMinutes,
     required this.durationMinutes,
     required this.status,
+    this.endsNextDay = false,
+    this.cancelled = false,
+    this.version = 1,
+    this.editable = false,
+    this.onBehalfOf = false,
+    this.submittedBy,
+    this.reason,
     this.project,
     this.comment,
   });
 
   final String id;
+
+  /// Jour de début.
   final DateTime date;
   final LocalTime start;
   final LocalTime end;
+  final bool endsNextDay;
   final int breakMinutes;
 
-  /// Durée calculée par le serveur.
+  /// Durée calculée par le serveur (0 si la déclaration est annulée).
   final int durationMinutes;
   final TimesheetStatus status;
+
+  /// Ramenée à 0 h avec un motif : la plage d'origine reste lisible.
+  final bool cancelled;
+
+  /// Version affichée, renvoyée au serveur pour ne rien écraser.
+  final int version;
+
+  /// Décidé par le serveur : état, mois clôturé et permissions.
+  final bool editable;
+
+  /// Saisie par une autre personne, qui en a donné le motif.
+  final bool onBehalfOf;
+  final String? submittedBy;
+  final String? reason;
   final String? project;
   final String? comment;
 }
@@ -50,7 +74,56 @@ class WeekHours {
   final List<TimesheetEntry> entries;
 }
 
-enum TimesheetIssue { endBeforeStart, breakTooLong }
+enum TimesheetEventType {
+  submitted,
+  confirmed,
+  disputed,
+  correctionRequested,
+  corrected,
+  commented,
+  closed,
+  reopened,
+}
+
+/// Une étape de l'historique, avec les heures telles qu'elles étaient alors.
+class TimesheetEvent {
+  const TimesheetEvent({
+    required this.type,
+    required this.at,
+    required this.date,
+    required this.start,
+    required this.end,
+    required this.endsNextDay,
+    required this.durationMinutes,
+    this.cancelled = false,
+    this.onBehalfOf = false,
+    this.by,
+    this.comment,
+  });
+
+  final TimesheetEventType type;
+  final DateTime at;
+  final DateTime date;
+  final LocalTime start;
+  final LocalTime end;
+  final bool endsNextDay;
+  final int durationMinutes;
+  final bool cancelled;
+  final bool onBehalfOf;
+  final String? by;
+  final String? comment;
+}
+
+class TimesheetDetails {
+  const TimesheetDetails({required this.entry, required this.history});
+
+  final TimesheetEntry entry;
+
+  /// Du plus ancien au plus récent.
+  final List<TimesheetEvent> history;
+}
+
+enum TimesheetIssue { tooLong, breakTooLong }
 
 /// Saisie utilisateur. La durée officielle est calculée côté serveur ;
 /// la validation locale ne sert qu'à éviter un aller-retour inutile.
@@ -64,6 +137,10 @@ class TimesheetDraft {
     this.comment,
   });
 
+  /// Règles du serveur, reprises ici pour guider la saisie.
+  static const int maxDaysBack = 31;
+  static const int maxSpanMinutes = 16 * 60;
+
   final DateTime date;
   final LocalTime start;
   final LocalTime end;
@@ -71,20 +148,21 @@ class TimesheetDraft {
   final String? project;
   final String? comment;
 
-  /// Estimation affichée avant l'envoi (jamais envoyée comme valeur officielle).
-  int get estimatedMinutes =>
-      (end.minutesOfDay - start.minutesOfDay - breakMinutes).clamp(0, 24 * 60);
+  /// Travail de nuit : une fin avant le début (ou égale) est celle du lendemain.
+  bool get endsNextDay => end.compareTo(start) <= 0;
 
-  List<TimesheetIssue> validate() {
-    final List<TimesheetIssue> issues = <TimesheetIssue>[];
-    final int span = end.minutesOfDay - start.minutesOfDay;
-    if (span <= 0) {
-      issues.add(TimesheetIssue.endBeforeStart);
-    } else if (breakMinutes > span) {
-      issues.add(TimesheetIssue.breakTooLong);
-    }
-    return issues;
-  }
+  int get _span =>
+      end.minutesOfDay - start.minutesOfDay + (endsNextDay ? 24 * 60 : 0);
+
+  /// Estimation affichée avant l'envoi (jamais envoyée comme valeur officielle).
+  int get estimatedMinutes => (_span - breakMinutes).clamp(0, 24 * 60);
+
+  List<TimesheetIssue> validate() => <TimesheetIssue>[
+    if (_span > maxSpanMinutes)
+      TimesheetIssue.tooLong
+    else if (breakMinutes >= _span)
+      TimesheetIssue.breakTooLong,
+  ];
 }
 
 /// Contestation d'une déclaration par le responsable.

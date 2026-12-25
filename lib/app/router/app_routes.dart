@@ -72,6 +72,14 @@ abstract final class AppRoutes {
   static const String declareHoursPath = '/hours/declare';
   static const String declareHoursName = 'declareHours';
 
+  static const String hoursEntryPath = '/hours/entry/:id';
+  static const String hoursEntryName = 'hoursEntry';
+  static String hoursEntryLocation(String id) => '/hours/entry/$id';
+
+  static const String correctHoursPath = '/hours/entry/:id/correct';
+  static const String correctHoursName = 'correctHours';
+  static String correctHoursLocation(String id) => '/hours/entry/$id/correct';
+
   static const String disputePath = '/hours/dispute/:id';
   static const String disputeName = 'dispute';
   static String disputeLocation(String id) => '/hours/dispute/$id';

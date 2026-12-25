@@ -61,9 +61,9 @@ class _DisputeResponsePageState extends ConsumerState<DisputeResponsePage> {
         breakMinutes: entry.breakMinutes,
       );
       if (correction.validate().isNotEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.hoursErrorEndBeforeStart)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.declareFixErrors)));
         return;
       }
     }

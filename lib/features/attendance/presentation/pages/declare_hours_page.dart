@@ -9,6 +9,7 @@ import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
+import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
@@ -17,11 +18,35 @@ import 'package:jobely/core/widgets/app_summary_card.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
+import 'package:jobely/features/attendance/presentation/hours_format.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
+
+/// Correction d'une déclaration existante : le même formulaire, prérempli.
+class CorrectHoursPage extends ConsumerWidget {
+  const CorrectHoursPage({required this.entryId, super.key});
+
+  final String entryId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      AppAsyncView<TimesheetDetails>(
+        value: ref.watch(timesheetEntryProvider(entryId)),
+        scaffoldStates: true,
+        onRetry: () => ref.invalidate(timesheetEntryProvider(entryId)),
+        // La clé recharge le formulaire si la déclaration a changé entre-temps.
+        builder: (BuildContext _, TimesheetDetails d) => DeclareHoursPage(
+          key: ValueKey<int>(d.entry.version),
+          entry: d.entry,
+        ),
+      );
+}
 
 /// Écrans 22 et 46 · Déclarer des heures (avec erreurs de validation).
 class DeclareHoursPage extends ConsumerStatefulWidget {
-  const DeclareHoursPage({super.key});
+  const DeclareHoursPage({this.entry, super.key});
+
+  /// Déclaration à corriger ; `null` pour une nouvelle.
+  final TimesheetEntry? entry;
 
   @override
   ConsumerState<DeclareHoursPage> createState() => _DeclareHoursPageState();
@@ -32,13 +57,28 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
   final TextEditingController _break = TextEditingController();
   final TextEditingController _project = TextEditingController();
   final TextEditingController _comment = TextEditingController();
-  DateTime _date = DateTime.now();
+  final TextEditingController _reason = TextEditingController();
+  late DateTime _date;
   TimeOfDay? _start;
   TimeOfDay? _end;
   List<TimesheetIssue> _issues = const <TimesheetIssue>[];
 
   @override
+  void initState() {
+    super.initState();
+    final TimesheetEntry? e = widget.entry;
+    _date = e?.date ?? DateUtils.dateOnly(DateTime.now());
+    if (e == null) return;
+    _start = e.start.timeOfDay;
+    _end = e.end.timeOfDay;
+    _break.text = e.breakMinutes == 0 ? '' : '${e.breakMinutes}';
+    _project.text = e.project ?? '';
+    _comment.text = e.comment ?? '';
+  }
+
+  @override
   void dispose() {
+    _reason.dispose();
     _break.dispose();
     _project.dispose();
     _comment.dispose();
@@ -67,9 +107,18 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
         draft?.validate() ?? const <TimesheetIssue>[];
     setState(() => _issues = issues);
     if (!formOk || draft == null || issues.isNotEmpty) return;
-    final bool ok = await ref
-        .read(submitTimesheetControllerProvider.notifier)
-        .submit(draft);
+    final SubmitTimesheetController controller = ref.read(
+      submitTimesheetControllerProvider.notifier,
+    );
+    final TimesheetEntry? entry = widget.entry;
+    final String reason = _reason.text.trim();
+    final bool ok = entry == null
+        ? await controller.submit(draft)
+        : await controller.correct(
+            entry,
+            draft,
+            reason: reason.isEmpty ? null : reason,
+          );
     if (ok && mounted) context.go(AppRoutes.hoursPath);
   }
 
@@ -79,10 +128,15 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
     final AsyncValue<void> state = ref.watch(submitTimesheetControllerProvider);
     final bool loading = state.isLoading;
     final TimesheetDraft? preview = _draft();
-    final DateTime now = DateTime.now();
+    final DateTime today = DateUtils.dateOnly(DateTime.now());
+    final DateTime oldest = DateTime(
+      today.year,
+      today.month,
+      today.day - TimesheetDraft.maxDaysBack,
+    );
 
-    final String? endError = _issues.contains(TimesheetIssue.endBeforeStart)
-        ? l10n.hoursErrorEndBeforeStart
+    final String? endError = _issues.contains(TimesheetIssue.tooLong)
+        ? l10n.hoursErrorTooLong
         : null;
     final String? breakError = _issues.contains(TimesheetIssue.breakTooLong)
         ? l10n.hoursErrorBreakTooLong
@@ -90,9 +144,11 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
 
     return AppFormPage(
       onBack: () => context.popOrGo(AppRoutes.hoursPath),
-      title: l10n.declareTitle,
+      title: widget.entry == null ? l10n.declareTitle : l10n.hoursCorrectTitle,
       bottom: AppButton(
-        label: l10n.declareSubmit,
+        label: widget.entry == null
+            ? l10n.declareSubmit
+            : l10n.hoursCorrectSubmit,
         isLoading: loading,
         onPressed: _submit,
       ),
@@ -106,8 +162,9 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
                 label: l10n.declareDate,
                 value: _date,
                 enabled: !loading,
-                firstDate: now.subtract(const Duration(days: 90)),
-                lastDate: now,
+                // Le jour déjà déclaré reste permis au-delà de 31 jours.
+                firstDate: _date.isBefore(oldest) ? _date : oldest,
+                lastDate: _date.isAfter(today) ? _date : today,
                 onChanged: (DateTime d) => setState(() => _date = d),
               ),
               AppSpacing.gapLg,
@@ -140,12 +197,22 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
                   ),
                 ],
               ),
+              if (preview != null && preview.endsNextDay)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.xs),
+                  child: Text(
+                    l10n.hoursEndsNextDay,
+                    style: context.textStyles.bodySmall?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               AppSpacing.gapLg,
               AppTextField(
                 label: l10n.declareBreak,
                 controller: _break,
                 enabled: !loading,
-                hint: '30',
+                hint: '0',
                 keyboardType: TextInputType.number,
                 inputFormatters: <TextInputFormatter>[
                   FilteringTextInputFormatter.digitsOnly,
@@ -173,6 +240,9 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
               AppTextField(
                 label: l10n.declareProject,
                 controller: _project,
+                inputFormatters: <TextInputFormatter>[
+                  LengthLimitingTextInputFormatter(120),
+                ],
                 enabled: !loading,
                 textInputAction: TextInputAction.next,
               ),
@@ -180,9 +250,24 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
               AppTextField(
                 label: l10n.declareComment,
                 controller: _comment,
+                inputFormatters: <TextInputFormatter>[
+                  LengthLimitingTextInputFormatter(1000),
+                ],
                 enabled: !loading,
                 maxLines: 3,
               ),
+              if (widget.entry != null) ...<Widget>[
+                AppSpacing.gapLg,
+                AppTextField(
+                  label: l10n.hoursCorrectReason,
+                  controller: _reason,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(500),
+                  ],
+                  enabled: !loading,
+                  maxLines: 2,
+                ),
+              ],
             ],
           ),
         ),

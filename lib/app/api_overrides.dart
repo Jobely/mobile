@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/core/network/api_config.dart';
 import 'package:jobely/core/network/token_store.dart';
+import 'package:jobely/features/attendance/data/api_attendance_repository.dart';
+import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/authentication/data/api_auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
 import 'package:jobely/features/billing_admin/data/api_billing_repository.dart';
@@ -47,6 +49,9 @@ List<Override> apiOverrides() => <Override>[
       openUrl: _openPaymentPage,
       onPaid: _closePaymentPage,
     ),
+  ),
+  attendanceRepositoryProvider.overrideWith(
+    (Ref ref) => ApiAttendanceRepository(ref.watch(apiClientProvider)),
   ),
   billingAdminRepositoryProvider.overrideWith(
     (Ref ref) => ApiBillingAdminRepository(ref.watch(apiClientProvider)),

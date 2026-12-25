@@ -12,6 +12,20 @@ class UnconfiguredAttendanceRepository implements AttendanceRepository {
   Future<TimesheetEntry> submit(TimesheetDraft draft) => notConfigured();
 
   @override
+  Future<TimesheetDetails> loadEntry(String entryId) => notConfigured();
+
+  @override
+  Future<void> correct(
+    TimesheetEntry entry,
+    TimesheetDraft draft, {
+    String? reason,
+  }) => notConfigured();
+
+  @override
+  Future<void> cancel(TimesheetEntry entry, {required String reason}) =>
+      notConfigured();
+
+  @override
   Future<DisputeDetails> loadDispute(String entryId) => notConfigured();
 
   @override

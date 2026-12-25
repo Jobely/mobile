@@ -57,6 +57,7 @@ class DemoAttendanceRepository extends DemoBase
       breakMinutes: 45,
       durationMinutes: 465,
       status: TimesheetStatus.submitted,
+      editable: true,
     ),
   ];
 
@@ -84,15 +85,81 @@ class DemoAttendanceRepository extends DemoBase
       date: draft.date,
       start: draft.start,
       end: draft.end,
+      endsNextDay: draft.endsNextDay,
       breakMinutes: draft.breakMinutes,
       durationMinutes: draft.estimatedMinutes,
       status: TimesheetStatus.submitted,
+      editable: true,
       project: draft.project,
       comment: draft.comment,
     );
     if (!draft.date.isBefore(DemoBase.monday)) _entries.add(entry);
     return entry;
   });
+
+  @override
+  Future<TimesheetDetails> loadEntry(String entryId) => simulate(() {
+    final TimesheetEntry e = _entries.firstWhere(
+      (TimesheetEntry e) => e.id == entryId,
+    );
+    return TimesheetDetails(
+      entry: e,
+      history: <TimesheetEvent>[
+        TimesheetEvent(
+          type: TimesheetEventType.submitted,
+          at: e.date.add(const Duration(hours: 18)),
+          by: 'Amina Koffi',
+          date: e.date,
+          start: e.start,
+          end: e.end,
+          endsNextDay: e.endsNextDay,
+          durationMinutes: e.durationMinutes,
+        ),
+      ],
+    );
+  });
+
+  void _replace(TimesheetEntry old, TimesheetDraft d, {bool cancel = false}) {
+    _entries[_entries.indexWhere(
+      (TimesheetEntry e) => e.id == old.id,
+    )] = TimesheetEntry(
+      id: old.id,
+      date: d.date,
+      start: d.start,
+      end: d.end,
+      endsNextDay: d.endsNextDay,
+      breakMinutes: d.breakMinutes,
+      durationMinutes: cancel ? 0 : d.estimatedMinutes,
+      status: old.status,
+      cancelled: cancel,
+      version: old.version + 1,
+      editable: true,
+      project: d.project,
+      comment: d.comment,
+    );
+  }
+
+  @override
+  Future<void> correct(
+    TimesheetEntry entry,
+    TimesheetDraft draft, {
+    String? reason,
+  }) => simulate(() => _replace(entry, draft));
+
+  @override
+  Future<void> cancel(TimesheetEntry entry, {required String reason}) =>
+      simulate(
+        () => _replace(
+          entry,
+          TimesheetDraft(
+            date: entry.date,
+            start: entry.start,
+            end: entry.end,
+            breakMinutes: entry.breakMinutes,
+          ),
+          cancel: true,
+        ),
+      );
 
   @override
   Future<DisputeDetails> loadDispute(String entryId) => simulate(

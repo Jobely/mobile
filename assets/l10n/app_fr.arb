@@ -445,8 +445,7 @@
   },
   "hoursEmptyTitle": "Aucune heure cette semaine",
   "hoursEmptyMessage": "Déclarez vos heures pour qu'elles soient contrôlées par votre responsable.",
-  "hoursErrorEndBeforeStart": "L'heure de fin doit être postérieure à l'heure de début.",
-  "hoursErrorBreakTooLong": "La pause ne peut pas dépasser la durée travaillée.",
+  "hoursErrorBreakTooLong": "La pause doit être plus courte que la plage déclarée.",
   "declareTitle": "Déclarer des heures",
   "declareDate": "Date",
   "declareStart": "Début",
@@ -761,7 +760,7 @@
   "inviteLinkMessage": "Ce lien n'est affiché qu'une seule fois. Envoyez-le uniquement à la personne invitée.",
   "inviteLinkCopy": "Copier le lien",
   "inviteLinkCopied": "Lien copié",
-  "homeComingSoon": "Les heures, les congés et la paie arrivent dans une prochaine version.",
+  "homeComingSoon": "Les congés et la paie arrivent dans une prochaine version.",
   "contactOpenMail": "Ouvrir ma messagerie",
   "contactTopicPlans": "Offres",
   "contactTopicSupport": "Assistance",
@@ -809,5 +808,62 @@
         "type": "String"
       }
     }
-  }
+  },
+  "hoursErrorTooLong": "Une déclaration couvre 16 heures au plus. Vérifiez le début et la fin.",
+  "tsStatusCancelled": "Annulée",
+  "hoursEndsNextDay": "La fin est le lendemain (travail de nuit).",
+  "hoursRangeNextDay": "{range} (lendemain)",
+  "@hoursRangeNextDay": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursEntryTitle": "Détail des heures",
+  "hoursRange": "Horaires",
+  "hoursProject": "Projet ou activité",
+  "hoursComment": "Commentaire",
+  "hoursOnBehalf": "Saisie par {name}. Motif : {reason}",
+  "@hoursOnBehalf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursHistory": "Historique",
+  "hoursQuote": "« {text} »",
+  "@hoursQuote": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursEventSubmitted": "Déclarée",
+  "hoursEventCorrected": "Corrigée",
+  "hoursEventCancelled": "Annulée (0 h)",
+  "hoursEventConfirmed": "Confirmée",
+  "hoursEventDisputed": "Contestée",
+  "hoursEventRequested": "Correction demandée",
+  "hoursEventCommented": "Commentaire",
+  "hoursEventClosed": "Clôturée",
+  "hoursEventReopened": "Rouverte",
+  "hoursCorrectAction": "Corriger",
+  "hoursCorrectTitle": "Corriger mes heures",
+  "hoursCorrectSubmit": "Enregistrer la correction",
+  "hoursCorrectReason": "Motif de la correction (facultatif)",
+  "hoursCancelTitle": "Annuler ces heures",
+  "hoursCancelReason": "Pourquoi annuler ces heures ?",
+  "hoursCancelAction": "Ramener à 0 h",
+  "failureHoursOverlap": "Des heures sont déjà déclarées sur cette plage. Corrigez plutôt la déclaration existante.",
+  "failureHoursChanged": "Cette déclaration vient d'être modifiée. Relisez-la avant de recommencer.",
+  "failureHoursNotEditable": "Cette déclaration ne peut plus être modifiée. Adressez-vous à votre responsable.",
+  "failureHoursPeriodClosed": "Ce mois est clôturé : les heures ne peuvent plus y être modifiées.",
+  "failureHoursInFuture": "Vous ne pouvez déclarer que des heures déjà terminées.",
+  "failureHoursTooOld": "Les heures se déclarent jusqu'à 31 jours en arrière. Adressez-vous à votre responsable."
 }

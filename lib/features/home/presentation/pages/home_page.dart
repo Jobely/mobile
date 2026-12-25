@@ -150,7 +150,7 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-/// Accueil tant que le serveur ne fournit ni heures ni congés : aucune donnée
+/// Accueil tant que le serveur ne fournit pas de vue d'ensemble : aucune donnée
 /// inventée, seulement les actions réellement disponibles.
 class _StarterHome extends StatelessWidget {
   const _StarterHome({required this.session});
@@ -164,6 +164,9 @@ class _StarterHome extends StatelessWidget {
         session?.can(AppPermissions.employeesCreate) ?? false;
     final bool canBilling =
         session?.can(AppPermissions.subscriptionsManage) ?? false;
+    final bool canDeclare =
+        !(session?.billingRestricted ?? false) &&
+        (session?.can(AppPermissions.attendanceSubmit) ?? false);
     final String firstName = session?.firstName ?? '';
     return AppTabPage(
       subtitle: session?.teamName,
@@ -179,10 +182,24 @@ class _StarterHome extends StatelessWidget {
           )
         else
           AppBanner(message: l10n.homeComingSoon),
-        if (canInvite || canBilling) ...<Widget>[
+        if (canDeclare || canInvite || canBilling) ...<Widget>[
           AppSpacing.gapXl,
           AppListCard(
             children: <Widget>[
+              if (canDeclare) ...<Widget>[
+                AppListRow(
+                  title: l10n.homeDeclareHours,
+                  leading: const AppIconBadge(icon: Icons.more_time_rounded),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.declareHoursPath),
+                ),
+                AppListRow(
+                  title: l10n.hoursTitle,
+                  leading: const AppIconBadge(icon: Icons.schedule_outlined),
+                  showChevron: true,
+                  onTap: () => context.go(AppRoutes.hoursPath),
+                ),
+              ],
               if (canInvite)
                 AppListRow(
                   title: l10n.inviteTitle,

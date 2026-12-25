@@ -29,9 +29,28 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'price_unavailable': AppFailureType.planUnavailable,
   'region_unavailable': AppFailureType.planUnavailable,
   'invoice_not_payable': AppFailureType.planUnavailable,
+  'time_entry_overlap': AppFailureType.hoursOverlap,
+  'time_entry_changed': AppFailureType.hoursChanged,
+  'time_entry_not_editable': AppFailureType.hoursNotEditable,
+  'period_closed': AppFailureType.hoursPeriodClosed,
 };
 
-AppFailure apiFailure(int status, String? code) {
+/// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).
+const Map<String, AppFailureType> _rules = <String, AppFailureType>{
+  'notInFuture': AppFailureType.hoursInFuture,
+  'tooOld': AppFailureType.hoursTooOld,
+};
+
+AppFailure apiFailure(int status, Object? code, [Object? fields]) {
+  if (code == 'validation_error' && fields is List<dynamic>) {
+    for (final Object? f in fields) {
+      final Object? rules = f is Map<String, dynamic> ? f['rules'] : null;
+      final AppFailureType? type = rules is List<dynamic> && rules.isNotEmpty
+          ? _rules[rules.first]
+          : null;
+      if (type != null) return AppFailure(type);
+    }
+  }
   final AppFailureType? known = _types[code];
   if (known != null) return AppFailure(known);
   return AppFailure(switch (status) {

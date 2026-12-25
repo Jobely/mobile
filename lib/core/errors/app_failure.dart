@@ -27,6 +27,12 @@ enum AppFailureType {
   currentPasswordInvalid,
   passwordChangeRequired,
   temporaryPasswordExpired,
+  hoursOverlap,
+  hoursChanged,
+  hoursNotEditable,
+  hoursPeriodClosed,
+  hoursInFuture,
+  hoursTooOld,
   unknown,
 }
 
@@ -66,6 +72,12 @@ class AppFailure implements Exception {
     AppFailureType.currentPasswordInvalid => l10n.failureCurrentPassword,
     AppFailureType.passwordChangeRequired => l10n.failurePasswordChange,
     AppFailureType.temporaryPasswordExpired => l10n.failureTemporaryExpired,
+    AppFailureType.hoursOverlap => l10n.failureHoursOverlap,
+    AppFailureType.hoursChanged => l10n.failureHoursChanged,
+    AppFailureType.hoursNotEditable => l10n.failureHoursNotEditable,
+    AppFailureType.hoursPeriodClosed => l10n.failureHoursPeriodClosed,
+    AppFailureType.hoursInFuture => l10n.failureHoursInFuture,
+    AppFailureType.hoursTooOld => l10n.failureHoursTooOld,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

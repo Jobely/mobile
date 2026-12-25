@@ -1373,16 +1373,10 @@ abstract class AppLocalizations {
   /// **'Déclarez vos heures pour qu\'elles soient contrôlées par votre responsable.'**
   String get hoursEmptyMessage;
 
-  /// No description provided for @hoursErrorEndBeforeStart.
-  ///
-  /// In fr, this message translates to:
-  /// **'L\'heure de fin doit être postérieure à l\'heure de début.'**
-  String get hoursErrorEndBeforeStart;
-
   /// No description provided for @hoursErrorBreakTooLong.
   ///
   /// In fr, this message translates to:
-  /// **'La pause ne peut pas dépasser la durée travaillée.'**
+  /// **'La pause doit être plus courte que la plage déclarée.'**
   String get hoursErrorBreakTooLong;
 
   /// No description provided for @declareTitle.
@@ -2750,7 +2744,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeComingSoon.
   ///
   /// In fr, this message translates to:
-  /// **'Les heures, les congés et la paie arrivent dans une prochaine version.'**
+  /// **'Les congés et la paie arrivent dans une prochaine version.'**
   String get homeComingSoon;
 
   /// No description provided for @contactOpenMail.
@@ -2878,6 +2872,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Renouveler pour {amount}'**
   String renewalButtonAmount(String amount);
+
+  /// No description provided for @hoursErrorTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une déclaration couvre 16 heures au plus. Vérifiez le début et la fin.'**
+  String get hoursErrorTooLong;
+
+  /// No description provided for @tsStatusCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée'**
+  String get tsStatusCancelled;
+
+  /// No description provided for @hoursEndsNextDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'La fin est le lendemain (travail de nuit).'**
+  String get hoursEndsNextDay;
+
+  /// No description provided for @hoursRangeNextDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{range} (lendemain)'**
+  String hoursRangeNextDay(String range);
+
+  /// No description provided for @hoursEntryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail des heures'**
+  String get hoursEntryTitle;
+
+  /// No description provided for @hoursRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires'**
+  String get hoursRange;
+
+  /// No description provided for @hoursProject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projet ou activité'**
+  String get hoursProject;
+
+  /// No description provided for @hoursComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaire'**
+  String get hoursComment;
+
+  /// No description provided for @hoursOnBehalf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisie par {name}. Motif : {reason}'**
+  String hoursOnBehalf(String name, String reason);
+
+  /// No description provided for @hoursHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get hoursHistory;
+
+  /// No description provided for @hoursQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {text} »'**
+  String hoursQuote(String text);
+
+  /// No description provided for @hoursEventSubmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarée'**
+  String get hoursEventSubmitted;
+
+  /// No description provided for @hoursEventCorrected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corrigée'**
+  String get hoursEventCorrected;
+
+  /// No description provided for @hoursEventCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée (0 h)'**
+  String get hoursEventCancelled;
+
+  /// No description provided for @hoursEventConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmée'**
+  String get hoursEventConfirmed;
+
+  /// No description provided for @hoursEventDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contestée'**
+  String get hoursEventDisputed;
+
+  /// No description provided for @hoursEventRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correction demandée'**
+  String get hoursEventRequested;
+
+  /// No description provided for @hoursEventCommented.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commentaire'**
+  String get hoursEventCommented;
+
+  /// No description provided for @hoursEventClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clôturée'**
+  String get hoursEventClosed;
+
+  /// No description provided for @hoursEventReopened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouverte'**
+  String get hoursEventReopened;
+
+  /// No description provided for @hoursCorrectAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger'**
+  String get hoursCorrectAction;
+
+  /// No description provided for @hoursCorrectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger mes heures'**
+  String get hoursCorrectTitle;
+
+  /// No description provided for @hoursCorrectSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer la correction'**
+  String get hoursCorrectSubmit;
+
+  /// No description provided for @hoursCorrectReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif de la correction (facultatif)'**
+  String get hoursCorrectReason;
+
+  /// No description provided for @hoursCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ces heures'**
+  String get hoursCancelTitle;
+
+  /// No description provided for @hoursCancelReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi annuler ces heures ?'**
+  String get hoursCancelReason;
+
+  /// No description provided for @hoursCancelAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ramener à 0 h'**
+  String get hoursCancelAction;
+
+  /// No description provided for @failureHoursOverlap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des heures sont déjà déclarées sur cette plage. Corrigez plutôt la déclaration existante.'**
+  String get failureHoursOverlap;
+
+  /// No description provided for @failureHoursChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette déclaration vient d\'être modifiée. Relisez-la avant de recommencer.'**
+  String get failureHoursChanged;
+
+  /// No description provided for @failureHoursNotEditable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette déclaration ne peut plus être modifiée. Adressez-vous à votre responsable.'**
+  String get failureHoursNotEditable;
+
+  /// No description provided for @failureHoursPeriodClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois est clôturé : les heures ne peuvent plus y être modifiées.'**
+  String get failureHoursPeriodClosed;
+
+  /// No description provided for @failureHoursInFuture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pouvez déclarer que des heures déjà terminées.'**
+  String get failureHoursInFuture;
+
+  /// No description provided for @failureHoursTooOld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les heures se déclarent jusqu\'à 31 jours en arrière. Adressez-vous à votre responsable.'**
+  String get failureHoursTooOld;
 }
 
 class _AppLocalizationsDelegate
