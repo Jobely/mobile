@@ -1442,7 +1442,7 @@ abstract class AppLocalizations {
   /// No description provided for @declareSubmit.
   ///
   /// In fr, this message translates to:
-  /// **'Envoyer ma déclaration'**
+  /// **'Envoyer la déclaration'**
   String get declareSubmit;
 
   /// No description provided for @declareFixErrors.
@@ -1451,59 +1451,17 @@ abstract class AppLocalizations {
   /// **'Certaines informations sont à corriger. Rien n\'a été envoyé.'**
   String get declareFixErrors;
 
-  /// No description provided for @disputeTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Heures contestées'**
-  String get disputeTitle;
-
-  /// No description provided for @disputeOriginal.
-  ///
-  /// In fr, this message translates to:
-  /// **'Votre déclaration'**
-  String get disputeOriginal;
-
   /// No description provided for @summaryAmountDuration.
   ///
   /// In fr, this message translates to:
   /// **'Durée'**
   String get summaryAmountDuration;
 
-  /// No description provided for @disputeManagerComment.
-  ///
-  /// In fr, this message translates to:
-  /// **'Commentaire de {role}'**
-  String disputeManagerComment(String role);
-
   /// No description provided for @disputeManagerDefault.
   ///
   /// In fr, this message translates to:
   /// **'votre responsable'**
   String get disputeManagerDefault;
-
-  /// No description provided for @disputeYourResponse.
-  ///
-  /// In fr, this message translates to:
-  /// **'Votre réponse'**
-  String get disputeYourResponse;
-
-  /// No description provided for @disputeSend.
-  ///
-  /// In fr, this message translates to:
-  /// **'Envoyer ma réponse'**
-  String get disputeSend;
-
-  /// No description provided for @disputeProposeCorrection.
-  ///
-  /// In fr, this message translates to:
-  /// **'Proposer une correction'**
-  String get disputeProposeCorrection;
-
-  /// No description provided for @disputeCancelCorrection.
-  ///
-  /// In fr, this message translates to:
-  /// **'Annuler la correction'**
-  String get disputeCancelCorrection;
 
   /// No description provided for @leaveTitle.
   ///
@@ -1894,24 +1852,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Confirmer'**
   String get teamConfirm;
-
-  /// No description provided for @teamContest.
-  ///
-  /// In fr, this message translates to:
-  /// **'Contester'**
-  String get teamContest;
-
-  /// No description provided for @teamContestTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Contester la déclaration'**
-  String get teamContestTitle;
-
-  /// No description provided for @teamContestReason.
-  ///
-  /// In fr, this message translates to:
-  /// **'Motif de la contestation (obligatoire)'**
-  String get teamContestReason;
 
   /// No description provided for @employeeTeam.
   ///
@@ -3050,7 +2990,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureHoursNotEditable.
   ///
   /// In fr, this message translates to:
-  /// **'Cette déclaration ne peut plus être modifiée. Adressez-vous à votre responsable.'**
+  /// **'Cette déclaration a changé d\'état : cette action n\'est plus possible.'**
   String get failureHoursNotEditable;
 
   /// No description provided for @failureHoursPeriodClosed.
@@ -3070,6 +3010,210 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les heures se déclarent jusqu\'à 31 jours en arrière. Adressez-vous à votre responsable.'**
   String get failureHoursTooOld;
+
+  /// No description provided for @declareForOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour {name}'**
+  String declareForOther(String name);
+
+  /// No description provided for @hoursReasonRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (visible par le collaborateur et son responsable)'**
+  String get hoursReasonRequired;
+
+  /// No description provided for @hoursSentBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} : « {reason} »'**
+  String hoursSentBack(String name, String reason);
+
+  /// No description provided for @hoursMaintain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenir mes heures'**
+  String get hoursMaintain;
+
+  /// No description provided for @hoursMaintainReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expliquez pourquoi ces heures sont justes'**
+  String get hoursMaintainReason;
+
+  /// No description provided for @hoursConfirmOwn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer mes heures'**
+  String get hoursConfirmOwn;
+
+  /// No description provided for @hoursReopen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvrir ces heures'**
+  String get hoursReopen;
+
+  /// No description provided for @hoursCorrectForOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger à sa place'**
+  String get hoursCorrectForOther;
+
+  /// No description provided for @hoursEventMaintained.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures maintenues'**
+  String get hoursEventMaintained;
+
+  /// No description provided for @sendBackTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer au collaborateur'**
+  String get sendBackTitle;
+
+  /// No description provided for @sendBackAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer'**
+  String get sendBackAction;
+
+  /// No description provided for @sendBackReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (le collaborateur le lira)'**
+  String get sendBackReason;
+
+  /// No description provided for @sendBackCorrection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander une correction'**
+  String get sendBackCorrection;
+
+  /// No description provided for @sendBackCorrectionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est à rectifier.'**
+  String get sendBackCorrectionHint;
+
+  /// No description provided for @sendBackDispute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contester'**
+  String get sendBackDispute;
+
+  /// No description provided for @sendBackDisputeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'êtes pas d\'accord : il corrige ou maintient ses heures.'**
+  String get sendBackDisputeHint;
+
+  /// No description provided for @teamWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente d\'une réponse'**
+  String get teamWaiting;
+
+  /// No description provided for @teamNeedsOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez saisi ces heures : une autre personne doit les confirmer.'**
+  String get teamNeedsOther;
+
+  /// No description provided for @membersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateurs'**
+  String get membersTitle;
+
+  /// No description provided for @membersSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get membersSearch;
+
+  /// No description provided for @membersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun collaborateur trouvé'**
+  String get membersEmpty;
+
+  /// No description provided for @memberHoursTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures du collaborateur'**
+  String get memberHoursTitle;
+
+  /// No description provided for @memberHoursEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune déclaration sur cette semaine.'**
+  String get memberHoursEmpty;
+
+  /// No description provided for @memberHoursAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ses heures'**
+  String get memberHoursAction;
+
+  /// No description provided for @managerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable direct'**
+  String get managerTitle;
+
+  /// No description provided for @managerAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir son responsable'**
+  String get managerAction;
+
+  /// No description provided for @managerNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun responsable'**
+  String get managerNone;
+
+  /// No description provided for @managerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le responsable voit et contrôle les heures de ses collaborateurs directs. Il doit avoir un compte.'**
+  String get managerHint;
+
+  /// No description provided for @homeHoursToAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures à revoir'**
+  String get homeHoursToAnswer;
+
+  /// No description provided for @failureHoursSelfReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez saisi ces heures : une autre personne doit les contrôler.'**
+  String get failureHoursSelfReview;
+
+  /// No description provided for @failureManagerCycle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible : cette personne dépend déjà de ce collaborateur.'**
+  String get failureManagerCycle;
+
+  /// No description provided for @failureManagerNoAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne n\'a pas encore de compte. Invitez-la d\'abord.'**
+  String get failureManagerNoAccount;
+
+  /// No description provided for @failureEmployeeNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateur introuvable, ou hors de votre périmètre.'**
+  String get failureEmployeeNotFound;
+
+  /// No description provided for @failureEmployeeArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce collaborateur est archivé. Réintégrez-le d\'abord.'**
+  String get failureEmployeeArchived;
 }
 
 class _AppLocalizationsDelegate

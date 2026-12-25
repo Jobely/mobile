@@ -9,7 +9,10 @@ import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
+import 'package:jobely/core/utils/validators.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
+import 'package:jobely/features/team/domain/team_models.dart';
+import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
@@ -37,16 +40,47 @@ class CorrectHoursPage extends ConsumerWidget {
         builder: (BuildContext _, TimesheetDetails d) => DeclareHoursPage(
           key: ValueKey<int>(d.entry.version),
           entry: d.entry,
+          employeeId: d.employeeId,
+          employeeName: d.entry.own ? null : d.employeeName,
         ),
+      );
+}
+
+/// Déclarer pour un collaborateur (sans téléphone, par exemple).
+class DeclareForPage extends ConsumerWidget {
+  const DeclareForPage({required this.employeeId, super.key});
+
+  final String employeeId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      AppAsyncView<EmployeeFile>(
+        value: ref.watch(employeeFileProvider(employeeId)),
+        scaffoldStates: true,
+        onRetry: () => ref.invalidate(employeeFileProvider(employeeId)),
+        builder: (BuildContext _, EmployeeFile e) =>
+            DeclareHoursPage(employeeId: e.id, employeeName: e.name),
       );
 }
 
 /// Écrans 22 et 46 · Déclarer des heures (avec erreurs de validation).
 class DeclareHoursPage extends ConsumerStatefulWidget {
-  const DeclareHoursPage({this.entry, super.key});
+  const DeclareHoursPage({
+    this.entry,
+    this.employeeId,
+    this.employeeName,
+    super.key,
+  });
 
   /// Déclaration à corriger ; `null` pour une nouvelle.
   final TimesheetEntry? entry;
+
+  /// Saisie pour un collaborateur si [employeeName] est donné : motif obligatoire.
+  final String? employeeId;
+  final String? employeeName;
+
+  bool get forOther => employeeName != null;
+  bool get reasonRequired => forOther || (entry?.needsAnswer ?? false);
 
   @override
   ConsumerState<DeclareHoursPage> createState() => _DeclareHoursPageState();
@@ -107,25 +141,35 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
         draft?.validate() ?? const <TimesheetIssue>[];
     setState(() => _issues = issues);
     if (!formOk || draft == null || issues.isNotEmpty) return;
-    final SubmitTimesheetController controller = ref.read(
-      submitTimesheetControllerProvider.notifier,
+    final HoursController controller = ref.read(
+      hoursControllerProvider.notifier,
     );
     final TimesheetEntry? entry = widget.entry;
     final String reason = _reason.text.trim();
     final bool ok = entry == null
-        ? await controller.submit(draft)
+        ? await controller.submit(
+            draft,
+            onBehalf: widget.forOther
+                ? (employeeId: widget.employeeId!, reason: reason)
+                : null,
+          )
         : await controller.correct(
             entry,
             draft,
             reason: reason.isEmpty ? null : reason,
           );
-    if (ok && mounted) context.go(AppRoutes.hoursPath);
+    if (!ok || !mounted) return;
+    if (widget.forOther) {
+      context.popOrGo(AppRoutes.memberHoursLocation(widget.employeeId!));
+    } else {
+      context.go(AppRoutes.hoursPath);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final AsyncValue<void> state = ref.watch(submitTimesheetControllerProvider);
+    final AsyncValue<void> state = ref.watch(hoursControllerProvider);
     final bool loading = state.isLoading;
     final TimesheetDraft? preview = _draft();
     final DateTime today = DateUtils.dateOnly(DateTime.now());
@@ -145,6 +189,9 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
     return AppFormPage(
       onBack: () => context.popOrGo(AppRoutes.hoursPath),
       title: widget.entry == null ? l10n.declareTitle : l10n.hoursCorrectTitle,
+      subtitle: widget.employeeName == null
+          ? null
+          : l10n.declareForOther(widget.employeeName!),
       bottom: AppButton(
         label: widget.entry == null
             ? l10n.declareSubmit
@@ -256,11 +303,14 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
                 enabled: !loading,
                 maxLines: 3,
               ),
-              if (widget.entry != null) ...<Widget>[
+              if (widget.entry != null || widget.forOther) ...<Widget>[
                 AppSpacing.gapLg,
                 AppTextField(
-                  label: l10n.hoursCorrectReason,
+                  label: widget.reasonRequired
+                      ? l10n.hoursReasonRequired
+                      : l10n.hoursCorrectReason,
                   controller: _reason,
+                  validator: widget.reasonRequired ? Validators.required : null,
                   inputFormatters: <TextInputFormatter>[
                     LengthLimitingTextInputFormatter(500),
                   ],

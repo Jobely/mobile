@@ -23,3 +23,9 @@ class PermissionGate extends ConsumerWidget {
     return (session?.can(permission) ?? false) ? child : fallback;
   }
 }
+
+extension SessionPermissions on WidgetRef {
+  /// Permission de la session, pour adapter l'affichage seulement.
+  bool can(String permission) =>
+      watch(sessionProvider)?.can(permission) ?? false;
+}

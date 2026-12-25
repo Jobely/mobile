@@ -10,36 +10,60 @@ class ApiAttendanceRepository implements AttendanceRepository {
   final ApiClient _api;
 
   @override
-  Future<WeekHours> loadWeek(DateTime weekStart) async {
-    final DateTime weekEnd = DateTime(
-      weekStart.year,
-      weekStart.month,
-      weekStart.day + 6,
-    );
+  Future<WeekHours> loadWeek(DateTime weekStart, {String? employeeId}) =>
+      loadRange(
+        weekStart,
+        DateTime(weekStart.year, weekStart.month, weekStart.day + 6),
+        employeeId: employeeId,
+      );
+
+  /// Bornes incluses.
+  Future<WeekHours> loadRange(
+    DateTime from,
+    DateTime to, {
+    String? employeeId,
+  }) async {
     final JsonMap json = await _api.get(
       '/time-entries',
-      query: <String, String>{'from': _day(weekStart), 'to': _day(weekEnd)},
+      query: <String, String>{
+        'from': _day(from),
+        'to': _day(to),
+        if (employeeId != null) 'employeeId': employeeId,
+      },
     );
     return WeekHours(
-      weekStart: weekStart,
-      weekEnd: weekEnd,
+      weekStart: from,
+      weekEnd: to,
       declaredMinutes: json['declaredMinutes'] as int,
       entries: <TimesheetEntry>[
         for (final JsonMap e in (json['items'] as List<dynamic>).cast())
-          _entry(e),
+          parseEntry(e),
       ],
     );
   }
 
   @override
-  Future<TimesheetEntry> submit(TimesheetDraft draft) async =>
-      _entry(await _api.post('/time-entries', _body(draft)));
+  Future<TimesheetEntry> submit(
+    TimesheetDraft draft, {
+    OnBehalf? onBehalf,
+  }) async => parseEntry(
+    await _api.post('/time-entries', <String, dynamic>{
+      ..._body(draft),
+      if (onBehalf != null) ...<String, dynamic>{
+        'employeeId': onBehalf.employeeId,
+        'reason': onBehalf.reason,
+      },
+    }),
+  );
 
   @override
   Future<TimesheetDetails> loadEntry(String entryId) async {
     final JsonMap json = await _api.get('/time-entries/$entryId');
+    final JsonMap employee = json['employee'] as JsonMap;
     return TimesheetDetails(
-      entry: _entry(json),
+      employeeId: employee['id'] as String,
+      employeeName: '${employee['firstName']} ${employee['lastName']}',
+      entry: parseEntry(json),
       history: <TimesheetEvent>[
         for (final JsonMap e in (json['history'] as List<dynamic>).cast())
           _event(e),
@@ -60,21 +84,42 @@ class ApiAttendanceRepository implements AttendanceRepository {
 
   @override
   Future<void> cancel(TimesheetEntry entry, {required String reason}) =>
-      _api.post('/time-entries/${entry.id}/cancel', <String, dynamic>{
+      _act(entry, 'cancel', reason);
+
+  @override
+  Future<void> maintain(TimesheetEntry entry, {required String reason}) =>
+      _act(entry, 'maintain', reason);
+
+  @override
+  Future<void> confirm(TimesheetEntry entry) => _act(entry, 'confirm');
+
+  @override
+  Future<void> sendBack(
+    TimesheetEntry entry, {
+    required SendBackKind kind,
+    required String reason,
+  }) => _act(entry, switch (kind) {
+    SendBackKind.correction => 'request-correction',
+    SendBackKind.dispute => 'contest',
+  }, reason);
+
+  Future<void> _act(TimesheetEntry entry, String action, [String? reason]) =>
+      _api.post('/time-entries/${entry.id}/$action', <String, dynamic>{
         'version': entry.version,
-        'reason': reason,
+        if (reason != null) 'reason': reason,
       });
 
-  // Contestations : arrivent avec la validation par le responsable.
   @override
-  Future<DisputeDetails> loadDispute(String entryId) => notConfigured();
-
-  @override
-  Future<void> respondToDispute({
-    required String entryId,
-    required String response,
-    TimesheetDraft? correction,
-  }) => notConfigured();
+  Future<HoursTodo> loadTodo() async {
+    final JsonMap json = await _api.get('/time-entries/todo');
+    return HoursTodo(
+      toReview: json['toReview'] as int,
+      toAnswer: <({String id, DateTime date})>[
+        for (final JsonMap e in (json['toAnswer'] as List<dynamic>).cast())
+          (id: e['id'] as String, date: DateTime.parse(e['date'] as String)),
+      ],
+    );
+  }
 
   /// Heures locales, sans durée : le serveur la calcule.
   static JsonMap _body(TimesheetDraft d) => <String, dynamic>{
@@ -86,7 +131,8 @@ class ApiAttendanceRepository implements AttendanceRepository {
     if (d.comment != null) 'comment': d.comment,
   };
 
-  static TimesheetEntry _entry(JsonMap e) => TimesheetEntry(
+  /// Aussi utilisé par la liste à contrôler (équipe).
+  static TimesheetEntry parseEntry(JsonMap e) => TimesheetEntry(
     id: e['id'] as String,
     date: DateTime.parse(e['date'] as String),
     start: _parseTime(e['start'] as String),
@@ -105,7 +151,10 @@ class ApiAttendanceRepository implements AttendanceRepository {
     },
     cancelled: e['cancelled'] as bool,
     version: e['version'] as int,
+    own: e['own'] as bool,
     editable: e['editable'] as bool,
+    canConfirm: e['canConfirm'] as bool,
+    canContest: e['canContest'] as bool,
     onBehalfOf: e['onBehalf'] as bool,
     submittedBy: e['submittedBy'] as String?,
     reason: e['reason'] as String?,
@@ -122,6 +171,7 @@ class ApiAttendanceRepository implements AttendanceRepository {
         'disputed' => TimesheetEventType.disputed,
         'correction_requested' => TimesheetEventType.correctionRequested,
         'corrected' => TimesheetEventType.corrected,
+        'maintained' => TimesheetEventType.maintained,
         'closed' => TimesheetEventType.closed,
         'reopened' => TimesheetEventType.reopened,
         _ => TimesheetEventType.commented,

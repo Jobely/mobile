@@ -782,40 +782,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'La durée officielle est confirmée par le serveur à l\'envoi.';
 
   @override
-  String get declareSubmit => 'Envoyer ma déclaration';
+  String get declareSubmit => 'Envoyer la déclaration';
 
   @override
   String get declareFixErrors =>
       'Certaines informations sont à corriger. Rien n\'a été envoyé.';
 
   @override
-  String get disputeTitle => 'Heures contestées';
-
-  @override
-  String get disputeOriginal => 'Votre déclaration';
-
-  @override
   String get summaryAmountDuration => 'Durée';
 
   @override
-  String disputeManagerComment(String role) {
-    return 'Commentaire de $role';
-  }
-
-  @override
   String get disputeManagerDefault => 'votre responsable';
-
-  @override
-  String get disputeYourResponse => 'Votre réponse';
-
-  @override
-  String get disputeSend => 'Envoyer ma réponse';
-
-  @override
-  String get disputeProposeCorrection => 'Proposer une correction';
-
-  @override
-  String get disputeCancelCorrection => 'Annuler la correction';
 
   @override
   String get leaveTitle => 'Mes congés';
@@ -1036,15 +1013,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get teamConfirm => 'Confirmer';
-
-  @override
-  String get teamContest => 'Contester';
-
-  @override
-  String get teamContestTitle => 'Contester la déclaration';
-
-  @override
-  String get teamContestReason => 'Motif de la contestation (obligatoire)';
 
   @override
   String get employeeTeam => 'Équipe';
@@ -1697,7 +1665,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureHoursNotEditable =>
-      'Cette déclaration ne peut plus être modifiée. Adressez-vous à votre responsable.';
+      'Cette déclaration a changé d\'état : cette action n\'est plus possible.';
 
   @override
   String get failureHoursPeriodClosed =>
@@ -1710,4 +1678,119 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureHoursTooOld =>
       'Les heures se déclarent jusqu\'à 31 jours en arrière. Adressez-vous à votre responsable.';
+
+  @override
+  String declareForOther(String name) {
+    return 'Pour $name';
+  }
+
+  @override
+  String get hoursReasonRequired =>
+      'Motif (visible par le collaborateur et son responsable)';
+
+  @override
+  String hoursSentBack(String name, String reason) {
+    return '$name : « $reason »';
+  }
+
+  @override
+  String get hoursMaintain => 'Maintenir mes heures';
+
+  @override
+  String get hoursMaintainReason => 'Expliquez pourquoi ces heures sont justes';
+
+  @override
+  String get hoursConfirmOwn => 'Confirmer mes heures';
+
+  @override
+  String get hoursReopen => 'Rouvrir ces heures';
+
+  @override
+  String get hoursCorrectForOther => 'Corriger à sa place';
+
+  @override
+  String get hoursEventMaintained => 'Heures maintenues';
+
+  @override
+  String get sendBackTitle => 'Renvoyer au collaborateur';
+
+  @override
+  String get sendBackAction => 'Renvoyer';
+
+  @override
+  String get sendBackReason => 'Motif (le collaborateur le lira)';
+
+  @override
+  String get sendBackCorrection => 'Demander une correction';
+
+  @override
+  String get sendBackCorrectionHint => 'Une erreur est à rectifier.';
+
+  @override
+  String get sendBackDispute => 'Contester';
+
+  @override
+  String get sendBackDisputeHint =>
+      'Vous n\'êtes pas d\'accord : il corrige ou maintient ses heures.';
+
+  @override
+  String get teamWaiting => 'En attente d\'une réponse';
+
+  @override
+  String get teamNeedsOther =>
+      'Vous avez saisi ces heures : une autre personne doit les confirmer.';
+
+  @override
+  String get membersTitle => 'Collaborateurs';
+
+  @override
+  String get membersSearch => 'Rechercher';
+
+  @override
+  String get membersEmpty => 'Aucun collaborateur trouvé';
+
+  @override
+  String get memberHoursTitle => 'Heures du collaborateur';
+
+  @override
+  String get memberHoursEmpty => 'Aucune déclaration sur cette semaine.';
+
+  @override
+  String get memberHoursAction => 'Ses heures';
+
+  @override
+  String get managerTitle => 'Responsable direct';
+
+  @override
+  String get managerAction => 'Choisir son responsable';
+
+  @override
+  String get managerNone => 'Aucun responsable';
+
+  @override
+  String get managerHint =>
+      'Le responsable voit et contrôle les heures de ses collaborateurs directs. Il doit avoir un compte.';
+
+  @override
+  String get homeHoursToAnswer => 'Heures à revoir';
+
+  @override
+  String get failureHoursSelfReview =>
+      'Vous avez saisi ces heures : une autre personne doit les contrôler.';
+
+  @override
+  String get failureManagerCycle =>
+      'Impossible : cette personne dépend déjà de ce collaborateur.';
+
+  @override
+  String get failureManagerNoAccount =>
+      'Cette personne n\'a pas encore de compte. Invitez-la d\'abord.';
+
+  @override
+  String get failureEmployeeNotFound =>
+      'Collaborateur introuvable, ou hors de votre périmètre.';
+
+  @override
+  String get failureEmployeeArchived =>
+      'Ce collaborateur est archivé. Réintégrez-le d\'abord.';
 }

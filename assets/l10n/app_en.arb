@@ -456,24 +456,10 @@
   "declareComment": "Comment (optional)",
   "declareEstimatedDuration": "Estimated duration",
   "declareServerNote": "The official duration is confirmed by the server on submission.",
-  "declareSubmit": "Submit my declaration",
+  "declareSubmit": "Submit the declaration",
   "declareFixErrors": "Some information needs fixing. Nothing was sent.",
-  "disputeTitle": "Disputed hours",
-  "disputeOriginal": "Your declaration",
   "summaryAmountDuration": "Duration",
-  "disputeManagerComment": "Comment from {role}",
-  "@disputeManagerComment": {
-    "placeholders": {
-      "role": {
-        "type": "String"
-      }
-    }
-  },
   "disputeManagerDefault": "your manager",
-  "disputeYourResponse": "Your response",
-  "disputeSend": "Send my response",
-  "disputeProposeCorrection": "Propose a correction",
-  "disputeCancelCorrection": "Cancel correction",
   "leaveTitle": "My leave",
   "leaveMyRequests": "My requests",
   "leaveNoRequests": "No requests yet.",
@@ -553,9 +539,6 @@
   "teamEmptyTitle": "All caught up",
   "teamEmptyMessage": "No declarations to review right now.",
   "teamConfirm": "Confirm",
-  "teamContest": "Dispute",
-  "teamContestTitle": "Dispute the declaration",
-  "teamContestReason": "Reason for dispute (required)",
   "employeeTeam": "Team",
   "employeeManager": "Manager",
   "employeeContract": "Contract",
@@ -824,8 +807,59 @@
   "hoursCancelAction": "Set to 0 h",
   "failureHoursOverlap": "Hours are already declared for this time range. Correct the existing declaration instead.",
   "failureHoursChanged": "This declaration has just been changed. Review it before trying again.",
-  "failureHoursNotEditable": "This declaration can no longer be changed. Contact your manager.",
+  "failureHoursNotEditable": "This declaration has changed: this action is no longer possible.",
   "failureHoursPeriodClosed": "This month is closed: its hours can no longer be changed.",
   "failureHoursInFuture": "You can only declare hours that are already over.",
-  "failureHoursTooOld": "Hours can be declared up to 31 days back. Contact your manager."
+  "failureHoursTooOld": "Hours can be declared up to 31 days back. Contact your manager.",
+  "declareForOther": "For {name}",
+  "@declareForOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursReasonRequired": "Reason (visible to the employee and their manager)",
+  "hoursSentBack": "{name}: “{reason}”",
+  "@hoursSentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursMaintain": "Keep my hours",
+  "hoursMaintainReason": "Explain why these hours are right",
+  "hoursConfirmOwn": "Confirm my hours",
+  "hoursReopen": "Reopen these hours",
+  "hoursCorrectForOther": "Correct on their behalf",
+  "hoursEventMaintained": "Hours kept",
+  "sendBackTitle": "Send back to the employee",
+  "sendBackAction": "Send back",
+  "sendBackReason": "Reason (the employee will read it)",
+  "sendBackCorrection": "Request a correction",
+  "sendBackCorrectionHint": "A mistake needs fixing.",
+  "sendBackDispute": "Dispute",
+  "sendBackDisputeHint": "You disagree: they correct or keep their hours.",
+  "teamWaiting": "Waiting for an answer",
+  "teamNeedsOther": "You entered these hours: someone else must confirm them.",
+  "membersTitle": "Employees",
+  "membersSearch": "Search",
+  "membersEmpty": "No employee found",
+  "memberHoursTitle": "Employee hours",
+  "memberHoursEmpty": "No declaration for this week.",
+  "memberHoursAction": "Their hours",
+  "managerTitle": "Direct manager",
+  "managerAction": "Choose their manager",
+  "managerNone": "No manager",
+  "managerHint": "The manager sees and reviews the hours of their direct reports. They must have an account.",
+  "homeHoursToAnswer": "Hours to review",
+  "failureHoursSelfReview": "You entered these hours: someone else must review them.",
+  "failureManagerCycle": "Not possible: this person already reports to this employee.",
+  "failureManagerNoAccount": "This person has no account yet. Invite them first.",
+  "failureEmployeeNotFound": "Employee not found, or outside your scope.",
+  "failureEmployeeArchived": "This employee is archived. Restore them first."
 }

@@ -456,24 +456,10 @@
   "declareComment": "Commentaire (facultatif)",
   "declareEstimatedDuration": "Durée estimée",
   "declareServerNote": "La durée officielle est confirmée par le serveur à l'envoi.",
-  "declareSubmit": "Envoyer ma déclaration",
+  "declareSubmit": "Envoyer la déclaration",
   "declareFixErrors": "Certaines informations sont à corriger. Rien n'a été envoyé.",
-  "disputeTitle": "Heures contestées",
-  "disputeOriginal": "Votre déclaration",
   "summaryAmountDuration": "Durée",
-  "disputeManagerComment": "Commentaire de {role}",
-  "@disputeManagerComment": {
-    "placeholders": {
-      "role": {
-        "type": "String"
-      }
-    }
-  },
   "disputeManagerDefault": "votre responsable",
-  "disputeYourResponse": "Votre réponse",
-  "disputeSend": "Envoyer ma réponse",
-  "disputeProposeCorrection": "Proposer une correction",
-  "disputeCancelCorrection": "Annuler la correction",
   "leaveTitle": "Mes congés",
   "leaveMyRequests": "Mes demandes",
   "leaveNoRequests": "Aucune demande pour le moment.",
@@ -553,9 +539,6 @@
   "teamEmptyTitle": "Tout est à jour",
   "teamEmptyMessage": "Aucune déclaration à contrôler pour le moment.",
   "teamConfirm": "Confirmer",
-  "teamContest": "Contester",
-  "teamContestTitle": "Contester la déclaration",
-  "teamContestReason": "Motif de la contestation (obligatoire)",
   "employeeTeam": "Équipe",
   "employeeManager": "Responsable",
   "employeeContract": "Contrat",
@@ -862,8 +845,59 @@
   "hoursCancelAction": "Ramener à 0 h",
   "failureHoursOverlap": "Des heures sont déjà déclarées sur cette plage. Corrigez plutôt la déclaration existante.",
   "failureHoursChanged": "Cette déclaration vient d'être modifiée. Relisez-la avant de recommencer.",
-  "failureHoursNotEditable": "Cette déclaration ne peut plus être modifiée. Adressez-vous à votre responsable.",
+  "failureHoursNotEditable": "Cette déclaration a changé d'état : cette action n'est plus possible.",
   "failureHoursPeriodClosed": "Ce mois est clôturé : les heures ne peuvent plus y être modifiées.",
   "failureHoursInFuture": "Vous ne pouvez déclarer que des heures déjà terminées.",
-  "failureHoursTooOld": "Les heures se déclarent jusqu'à 31 jours en arrière. Adressez-vous à votre responsable."
+  "failureHoursTooOld": "Les heures se déclarent jusqu'à 31 jours en arrière. Adressez-vous à votre responsable.",
+  "declareForOther": "Pour {name}",
+  "@declareForOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursReasonRequired": "Motif (visible par le collaborateur et son responsable)",
+  "hoursSentBack": "{name} : « {reason} »",
+  "@hoursSentBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursMaintain": "Maintenir mes heures",
+  "hoursMaintainReason": "Expliquez pourquoi ces heures sont justes",
+  "hoursConfirmOwn": "Confirmer mes heures",
+  "hoursReopen": "Rouvrir ces heures",
+  "hoursCorrectForOther": "Corriger à sa place",
+  "hoursEventMaintained": "Heures maintenues",
+  "sendBackTitle": "Renvoyer au collaborateur",
+  "sendBackAction": "Renvoyer",
+  "sendBackReason": "Motif (le collaborateur le lira)",
+  "sendBackCorrection": "Demander une correction",
+  "sendBackCorrectionHint": "Une erreur est à rectifier.",
+  "sendBackDispute": "Contester",
+  "sendBackDisputeHint": "Vous n'êtes pas d'accord : il corrige ou maintient ses heures.",
+  "teamWaiting": "En attente d'une réponse",
+  "teamNeedsOther": "Vous avez saisi ces heures : une autre personne doit les confirmer.",
+  "membersTitle": "Collaborateurs",
+  "membersSearch": "Rechercher",
+  "membersEmpty": "Aucun collaborateur trouvé",
+  "memberHoursTitle": "Heures du collaborateur",
+  "memberHoursEmpty": "Aucune déclaration sur cette semaine.",
+  "memberHoursAction": "Ses heures",
+  "managerTitle": "Responsable direct",
+  "managerAction": "Choisir son responsable",
+  "managerNone": "Aucun responsable",
+  "managerHint": "Le responsable voit et contrôle les heures de ses collaborateurs directs. Il doit avoir un compte.",
+  "homeHoursToAnswer": "Heures à revoir",
+  "failureHoursSelfReview": "Vous avez saisi ces heures : une autre personne doit les contrôler.",
+  "failureManagerCycle": "Impossible : cette personne dépend déjà de ce collaborateur.",
+  "failureManagerNoAccount": "Cette personne n'a pas encore de compte. Invitez-la d'abord.",
+  "failureEmployeeNotFound": "Collaborateur introuvable, ou hors de votre périmètre.",
+  "failureEmployeeArchived": "Ce collaborateur est archivé. Réintégrez-le d'abord."
 }

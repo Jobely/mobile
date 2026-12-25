@@ -1,14 +1,16 @@
 import 'package:jobely/features/team/domain/team_models.dart';
 
 abstract interface class TeamRepository {
+  /// Heures à contrôler par l'utilisateur connecté.
   Future<TeamOverview> loadTeam();
 
-  Future<void> confirmEntry(String entryId);
-
-  /// Une contestation n'efface jamais la déclaration initiale.
-  Future<void> contestEntry({required String entryId, required String reason});
+  Future<List<TeamMember>> loadMembers();
 
   Future<EmployeeFile> loadEmployee(String id);
+
+  /// Le responsable contrôle les heures de ses collaborateurs directs ;
+  /// `null` : aucun responsable.
+  Future<void> setManager(String employeeId, String? managerId);
 
   Future<TeamSchedule> loadSchedule();
 

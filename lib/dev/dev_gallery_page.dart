@@ -137,7 +137,7 @@ class DevGalleryPage extends ConsumerWidget {
         const _Screen(21, 'Notifications', AppRoutes.notificationsPath),
         const _Screen(23, 'Mes heures', AppRoutes.hoursPath),
         const _Screen(22, 'Déclarer des heures', AppRoutes.declareHoursPath),
-        _Screen(24, 'Contestation', AppRoutes.disputeLocation('e-disputed')),
+        _Screen(24, 'Contestation', AppRoutes.hoursEntryLocation('e-disputed')),
         const _Screen(26, 'Mes congés', AppRoutes.leavePath),
         const _Screen(25, 'Demander un congé', AppRoutes.requestLeavePath),
         const _Screen(27, 'Ma paie', AppRoutes.payrollPath),

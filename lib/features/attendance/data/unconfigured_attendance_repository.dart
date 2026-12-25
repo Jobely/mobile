@@ -6,10 +6,12 @@ class UnconfiguredAttendanceRepository implements AttendanceRepository {
   const UnconfiguredAttendanceRepository();
 
   @override
-  Future<WeekHours> loadWeek(DateTime weekStart) => notConfigured();
+  Future<WeekHours> loadWeek(DateTime weekStart, {String? employeeId}) =>
+      notConfigured();
 
   @override
-  Future<TimesheetEntry> submit(TimesheetDraft draft) => notConfigured();
+  Future<TimesheetEntry> submit(TimesheetDraft draft, {OnBehalf? onBehalf}) =>
+      notConfigured();
 
   @override
   Future<TimesheetDetails> loadEntry(String entryId) => notConfigured();
@@ -26,12 +28,19 @@ class UnconfiguredAttendanceRepository implements AttendanceRepository {
       notConfigured();
 
   @override
-  Future<DisputeDetails> loadDispute(String entryId) => notConfigured();
+  Future<void> maintain(TimesheetEntry entry, {required String reason}) =>
+      notConfigured();
 
   @override
-  Future<void> respondToDispute({
-    required String entryId,
-    required String response,
-    TimesheetDraft? correction,
+  Future<void> confirm(TimesheetEntry entry) => notConfigured();
+
+  @override
+  Future<void> sendBack(
+    TimesheetEntry entry, {
+    required SendBackKind kind,
+    required String reason,
   }) => notConfigured();
+
+  @override
+  Future<HoursTodo> loadTodo() => notConfigured();
 }

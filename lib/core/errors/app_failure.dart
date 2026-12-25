@@ -33,6 +33,11 @@ enum AppFailureType {
   hoursPeriodClosed,
   hoursInFuture,
   hoursTooOld,
+  hoursSelfReview,
+  managerCycle,
+  managerNoAccount,
+  employeeNotFound,
+  employeeArchived,
   unknown,
 }
 
@@ -78,6 +83,11 @@ class AppFailure implements Exception {
     AppFailureType.hoursPeriodClosed => l10n.failureHoursPeriodClosed,
     AppFailureType.hoursInFuture => l10n.failureHoursInFuture,
     AppFailureType.hoursTooOld => l10n.failureHoursTooOld,
+    AppFailureType.hoursSelfReview => l10n.failureHoursSelfReview,
+    AppFailureType.managerCycle => l10n.failureManagerCycle,
+    AppFailureType.managerNoAccount => l10n.failureManagerNoAccount,
+    AppFailureType.employeeNotFound => l10n.failureEmployeeNotFound,
+    AppFailureType.employeeArchived => l10n.failureEmployeeArchived,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

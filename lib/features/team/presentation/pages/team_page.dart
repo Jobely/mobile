@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/constants/app_permissions.dart';
-import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -15,162 +14,167 @@ import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_card.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
-import 'package:jobely/core/widgets/app_reason_sheet.dart';
+import 'package:jobely/core/widgets/app_list.dart';
+import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
-import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
+import 'package:jobely/features/attendance/presentation/hours_format.dart';
+import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
+import 'package:jobely/features/attendance/presentation/widgets/send_back_sheet.dart';
 import 'package:jobely/features/attendance/presentation/widgets/timesheet_status_badge.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/team/domain/team_models.dart';
 import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 
-/// Écran 30 · Mon équipe : contrôle des heures déclarées.
+/// Écran 30 · Mon équipe : collaborateurs et contrôle des heures déclarées.
 class TeamPage extends ConsumerWidget {
   const TeamPage({super.key});
-
-  String _range(BuildContext context, LocalTime a, LocalTime b) =>
-      '${context.formatTime(TimeOfDay(hour: a.hour, minute: a.minute))} – '
-      '${context.formatTime(TimeOfDay(hour: b.hour, minute: b.minute))}';
-
-  Future<void> _confirm(BuildContext context, WidgetRef ref, String id) async {
-    final bool ok = await ref
-        .read(reviewTimesheetControllerProvider.notifier)
-        .confirm(id);
-    if (!ok && context.mounted) {
-      AppFeedback.showError(
-        context,
-        ref.read(reviewTimesheetControllerProvider).error!,
-      );
-    }
-  }
-
-  Future<void> _contest(BuildContext context, WidgetRef ref, String id) async {
-    final String? reason = await AppReasonSheet.show(
-      context,
-      title: context.l10n.teamContestTitle,
-      fieldLabel: context.l10n.teamContestReason,
-      confirmLabel: context.l10n.teamContest,
-      destructive: true,
-    );
-    if (reason == null) return;
-    final bool ok = await ref
-        .read(reviewTimesheetControllerProvider.notifier)
-        .contest(id, reason);
-    if (!ok && context.mounted) {
-      AppFeedback.showError(
-        context,
-        ref.read(reviewTimesheetControllerProvider).error!,
-      );
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final AsyncValue<TeamOverview> team = ref.watch(teamOverviewProvider);
-    final bool busy = ref.watch(reviewTimesheetControllerProvider).isLoading;
+    final Widget members = AppListCard(
+      children: <Widget>[
+        AppListRow(
+          title: l10n.membersTitle,
+          leading: const AppIconBadge(icon: Icons.groups_outlined),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.membersPath),
+        ),
+      ],
+    );
+    // Consulter les fiches n'implique pas de contrôler les heures.
+    if (!ref.can(AppPermissions.attendanceReview)) {
+      return AppTabPage(title: l10n.teamTitle, children: <Widget>[members]);
+    }
 
     return AppAsyncView<TeamOverview>(
-      value: team,
+      value: ref.watch(teamOverviewProvider),
       onRetry: () => ref.invalidate(teamOverviewProvider),
       builder: (BuildContext _, TeamOverview data) => AppTabPage(
         title: l10n.teamTitle,
-        subtitle: data.teamName,
         onRefresh: () => ref.refresh(teamOverviewProvider.future),
-        actions: <Widget>[
-          IconButton(
-            tooltip: l10n.scheduleTitle,
-            icon: const Icon(Icons.calendar_view_week_rounded),
-            onPressed: () => context.push(AppRoutes.teamSchedulePath),
-          ),
-        ],
         children: <Widget>[
-          Text(
-            l10n.teamPendingCount(data.pendingCount),
-            style: context.textStyles.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
-            ),
-          ),
-          AppSpacing.gapMd,
-          if (data.items.isEmpty)
+          members,
+          AppSpacing.gapXl,
+          AppSectionHeader(title: l10n.teamPendingCount(data.pendingCount)),
+          if (data.pending.isEmpty)
             SizedBox(
-              height: 320,
+              height: 220,
               child: AppEmptyState(
                 emoji: '✅',
                 title: l10n.teamEmptyTitle,
                 message: l10n.teamEmptyMessage,
               ),
             ),
-          for (final TeamTimesheet t in data.items) ...<Widget>[
-            AppCard(
-              onTap: () => context.push(AppRoutes.employeeLocation(t.memberId)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          for (final TeamTimesheet t in data.pending) ...<Widget>[
+            _TimesheetCard(t),
+            AppSpacing.gapMd,
+          ],
+          if (data.waiting.isNotEmpty) ...<Widget>[
+            AppSpacing.gapMd,
+            AppSectionHeader(title: l10n.teamWaiting),
+            for (final TeamTimesheet t in data.waiting) ...<Widget>[
+              _TimesheetCard(t),
+              AppSpacing.gapMd,
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _TimesheetCard extends ConsumerWidget {
+  const _TimesheetCard(this.item);
+
+  final TeamTimesheet item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final TimesheetEntry e = item.entry;
+    final bool busy = ref.watch(hoursControllerProvider).isLoading;
+
+    Future<void> run(Future<bool> Function(HoursController) action) async {
+      final bool ok = await action(ref.read(hoursControllerProvider.notifier));
+      if (ok || !context.mounted) return;
+      final Object? error = ref.read(hoursControllerProvider).error;
+      if (error != null) AppFeedback.showError(context, error);
+    }
+
+    return AppCard(
+      onTap: () => context.push(AppRoutes.hoursEntryLocation(e.id)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              AppAvatar(name: item.memberName, size: AppDimensions.avatarSm),
+              AppSpacing.gapMd,
+              Expanded(
+                child: Text(
+                  item.memberName,
+                  style: context.textStyles.titleMedium,
+                ),
+              ),
+              TimesheetStatusBadge.entry(e),
+            ],
+          ),
+          AppSpacing.gapSm,
+          Text(
+            '${context.formatWeekdayDayMonthShort(e.date)} · '
+            '${context.formatHoursRange(e.start, e.end, endsNextDay: e.endsNextDay)} · '
+            // Insécable : « 7 h 30 » ne se coupe pas en fin de ligne.
+            '${context.formatDuration(e.durationMinutes).replaceAll(' ', '\u00A0')}',
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+          if (item.lastComment != null) ...<Widget>[
+            AppSpacing.gapSm,
+            AppBanner(message: l10n.hoursQuote(item.lastComment!)),
+          ],
+          if (!e.canConfirm && e.canContest) ...<Widget>[
+            AppSpacing.gapSm,
+            Text(l10n.teamNeedsOther, style: context.textStyles.bodySmall),
+          ],
+          if (e.canConfirm || (e.canSendBack && !e.needsAnswer))
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.lg),
+              child: Row(
                 children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      AppAvatar(
-                        name: t.memberName,
-                        size: AppDimensions.avatarSm,
+                  if (e.canSendBack)
+                    Expanded(
+                      child: AppButton(
+                        variant: AppButtonVariant.secondary,
+                        label: l10n.sendBackAction,
+                        onPressed: busy
+                            ? null
+                            : () async {
+                                final ({SendBackKind kind, String reason})? r =
+                                    await showSendBackSheet(context);
+                                if (r == null) return;
+                                await run(
+                                  (HoursController c) =>
+                                      c.sendBack(e, r.kind, r.reason),
+                                );
+                              },
                       ),
-                      AppSpacing.gapMd,
-                      Expanded(
-                        child: Text(
-                          t.memberName,
-                          style: context.textStyles.titleMedium,
-                        ),
-                      ),
-                      TimesheetStatusBadge(status: t.entry.status),
-                    ],
-                  ),
-                  AppSpacing.gapSm,
-                  Text(
-                    '${context.formatWeekdayDayMonthShort(t.entry.date)} · '
-                    '${_range(context, t.entry.start, t.entry.end)} · '
-                    '${context.formatDuration(t.entry.durationMinutes)}',
-                    style: context.textStyles.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
                     ),
-                  ),
-                  if (t.disputeReason != null) ...<Widget>[
-                    AppSpacing.gapSm,
-                    AppBanner(tone: AppTone.warning, message: t.disputeReason!),
-                  ],
-                  if (t.entry.status == TimesheetStatus.submitted ||
-                      t.entry.status == TimesheetStatus.corrected)
-                    PermissionGate(
-                      permission: AppPermissions.attendanceReview,
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.lg),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: AppButton(
-                                variant: AppButtonVariant.secondary,
-                                label: l10n.teamContest,
-                                onPressed: busy
-                                    ? null
-                                    : () => _contest(context, ref, t.entry.id),
-                              ),
-                            ),
-                            AppSpacing.gapMd,
-                            Expanded(
-                              child: AppButton(
-                                label: l10n.teamConfirm,
-                                onPressed: busy
-                                    ? null
-                                    : () => _confirm(context, ref, t.entry.id),
-                              ),
-                            ),
-                          ],
-                        ),
+                  if (e.canSendBack && e.canConfirm) AppSpacing.gapMd,
+                  if (e.canConfirm)
+                    Expanded(
+                      child: AppButton(
+                        label: l10n.teamConfirm,
+                        onPressed: busy
+                            ? null
+                            : () => run((HoursController c) => c.confirm(e)),
                       ),
                     ),
                 ],
               ),
             ),
-            AppSpacing.gapMd,
-          ],
         ],
       ),
     );

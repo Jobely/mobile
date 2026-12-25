@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
@@ -12,6 +13,7 @@ import 'package:jobely/core/widgets/app_avatar.dart';
 import 'package:jobely/core/widgets/app_card.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
+import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_summary_card.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/team/domain/team_models.dart';
@@ -47,12 +49,13 @@ class EmployeePage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(e.name, style: context.textStyles.headlineMedium),
-                    Text(
-                      e.jobTitle,
-                      style: context.textStyles.bodyMedium?.copyWith(
-                        color: context.colors.onSurfaceVariant,
+                    if (e.jobTitle != null)
+                      Text(
+                        e.jobTitle!,
+                        style: context.textStyles.bodyMedium?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -61,40 +64,50 @@ class EmployeePage extends ConsumerWidget {
           AppSpacing.gapXl,
           AppSummaryCard(
             entries: <AppSummaryEntry>[
-              AppSummaryEntry(label: l10n.employeeTeam, value: e.teamName),
+              if (e.teamName != null)
+                AppSummaryEntry(label: l10n.employeeTeam, value: e.teamName!),
               AppSummaryEntry(
                 label: l10n.employeeManager,
-                value: e.managerName,
+                value: e.managerName ?? l10n.managerNone,
               ),
-              AppSummaryEntry(
-                label: l10n.employeeContract,
-                value: e.contractLabel,
-              ),
-              AppSummaryEntry(
-                label: l10n.employeeArrival,
-                value: context.formatDate(e.arrivalDate),
-              ),
-              AppSummaryEntry(label: l10n.authEmailLabel, value: e.email),
+              if (e.contractLabel != null)
+                AppSummaryEntry(
+                  label: l10n.employeeContract,
+                  value: e.contractLabel!,
+                ),
+              if (e.arrivalDate != null)
+                AppSummaryEntry(
+                  label: l10n.employeeArrival,
+                  value: context.formatDate(e.arrivalDate!),
+                ),
+              if (e.email != null)
+                AppSummaryEntry(label: l10n.authEmailLabel, value: e.email!),
             ],
           ),
           AppSpacing.gapMd,
-          AppSummaryCard(
-            entries: <AppSummaryEntry>[
-              AppSummaryEntry(
-                label: l10n.employeeMonthHours,
-                value: context.formatDuration(e.monthMinutes),
-              ),
-              AppSummaryEntry(
-                label: l10n.homeLeaveBalance,
-                value: l10n.daysCount(e.leaveBalanceDays),
-              ),
-              AppSummaryEntry(
-                label: l10n.employeeDisputed,
-                value: '${e.disputedCount}',
-              ),
-            ],
-          ),
-          AppSpacing.gapMd,
+          if (e.monthMinutes != null || e.leaveBalanceDays != null) ...<Widget>[
+            AppSummaryCard(
+              entries: <AppSummaryEntry>[
+                if (e.monthMinutes != null)
+                  AppSummaryEntry(
+                    label: l10n.employeeMonthHours,
+                    value: context.formatDuration(e.monthMinutes!),
+                  ),
+                if (e.leaveBalanceDays != null)
+                  AppSummaryEntry(
+                    label: l10n.homeLeaveBalance,
+                    value: l10n.daysCount(e.leaveBalanceDays!),
+                  ),
+                if (e.disputedCount != null)
+                  AppSummaryEntry(
+                    label: l10n.employeeDisputed,
+                    value: '${e.disputedCount}',
+                  ),
+              ],
+            ),
+            AppSpacing.gapMd,
+          ],
+          ..._actions(context, ref, e),
           PermissionGate(
             permission: AppPermissions.payrollView,
             fallback: AppCard(
@@ -132,5 +145,27 @@ class EmployeePage extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  List<Widget> _actions(BuildContext context, WidgetRef ref, EmployeeFile e) {
+    final l10n = context.l10n;
+    final List<Widget> rows = <Widget>[
+      if (e.monthMinutes != null)
+        AppListRow(
+          title: l10n.memberHoursAction,
+          leading: const AppIconBadge(icon: Icons.schedule_outlined),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.memberHoursLocation(e.id)),
+        ),
+      if (ref.can(AppPermissions.organizationManage))
+        AppListRow(
+          title: l10n.managerAction,
+          leading: const AppIconBadge(icon: Icons.supervisor_account_outlined),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.managerLocation(e.id)),
+        ),
+    ];
+    if (rows.isEmpty) return const <Widget>[];
+    return <Widget>[AppListCard(children: rows), AppSpacing.gapMd];
   }
 }

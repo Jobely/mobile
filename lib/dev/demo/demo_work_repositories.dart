@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/domain/money.dart';
 import 'package:jobely/dev/demo/demo_base.dart';
@@ -48,6 +49,7 @@ class DemoAttendanceRepository extends DemoBase
       breakMinutes: 30,
       durationMinutes: 570,
       status: TimesheetStatus.disputed,
+      editable: true,
     ),
     TimesheetEntry(
       id: 'e3',
@@ -62,40 +64,42 @@ class DemoAttendanceRepository extends DemoBase
   ];
 
   @override
-  Future<WeekHours> loadWeek(DateTime weekStart) => simulate(() {
-    final bool current = weekStart == DemoBase.monday;
-    final List<TimesheetEntry> list = (current && !settings.emptyData)
-        ? List<TimesheetEntry>.of(_entries)
-        : <TimesheetEntry>[];
-    return WeekHours(
-      weekStart: weekStart,
-      weekEnd: weekStart.add(const Duration(days: 6)),
-      declaredMinutes: list.fold<int>(
-        0,
-        (int sum, TimesheetEntry e) => sum + e.durationMinutes,
-      ),
-      entries: list,
-    );
-  });
+  Future<WeekHours> loadWeek(DateTime weekStart, {String? employeeId}) =>
+      simulate(() {
+        final bool current = weekStart == DemoBase.monday;
+        final List<TimesheetEntry> list = (current && !settings.emptyData)
+            ? List<TimesheetEntry>.of(_entries)
+            : <TimesheetEntry>[];
+        return WeekHours(
+          weekStart: weekStart,
+          weekEnd: weekStart.add(const Duration(days: 6)),
+          declaredMinutes: list.fold<int>(
+            0,
+            (int sum, TimesheetEntry e) => sum + e.durationMinutes,
+          ),
+          entries: list,
+        );
+      });
 
   @override
-  Future<TimesheetEntry> submit(TimesheetDraft draft) => simulate(() {
-    final TimesheetEntry entry = TimesheetEntry(
-      id: 'e${_id++}',
-      date: draft.date,
-      start: draft.start,
-      end: draft.end,
-      endsNextDay: draft.endsNextDay,
-      breakMinutes: draft.breakMinutes,
-      durationMinutes: draft.estimatedMinutes,
-      status: TimesheetStatus.submitted,
-      editable: true,
-      project: draft.project,
-      comment: draft.comment,
-    );
-    if (!draft.date.isBefore(DemoBase.monday)) _entries.add(entry);
-    return entry;
-  });
+  Future<TimesheetEntry> submit(TimesheetDraft draft, {OnBehalf? onBehalf}) =>
+      simulate(() {
+        final TimesheetEntry entry = TimesheetEntry(
+          id: 'e${_id++}',
+          date: draft.date,
+          start: draft.start,
+          end: draft.end,
+          endsNextDay: draft.endsNextDay,
+          breakMinutes: draft.breakMinutes,
+          durationMinutes: draft.estimatedMinutes,
+          status: TimesheetStatus.submitted,
+          editable: true,
+          project: draft.project,
+          comment: draft.comment,
+        );
+        if (!draft.date.isBefore(DemoBase.monday)) _entries.add(entry);
+        return entry;
+      });
 
   @override
   Future<TimesheetDetails> loadEntry(String entryId) => simulate(() {
@@ -104,6 +108,8 @@ class DemoAttendanceRepository extends DemoBase
     );
     return TimesheetDetails(
       entry: e,
+      employeeId: 'm1',
+      employeeName: 'Amina Koffi',
       history: <TimesheetEvent>[
         TimesheetEvent(
           type: TimesheetEventType.submitted,
@@ -115,6 +121,18 @@ class DemoAttendanceRepository extends DemoBase
           endsNextDay: e.endsNextDay,
           durationMinutes: e.durationMinutes,
         ),
+        if (e.status == TimesheetStatus.disputed)
+          TimesheetEvent(
+            type: TimesheetEventType.disputed,
+            at: e.date.add(const Duration(hours: 34)),
+            by: 'Marc Dupont',
+            comment: "L'heure de fin semble erronée : le badge indique une sortie à 17 h 30.",
+            date: e.date,
+            start: e.start,
+            end: e.end,
+            endsNextDay: e.endsNextDay,
+            durationMinutes: e.durationMinutes,
+          ),
       ],
     );
   });
@@ -161,41 +179,51 @@ class DemoAttendanceRepository extends DemoBase
         ),
       );
 
-  @override
-  Future<DisputeDetails> loadDispute(String entryId) => simulate(
-    () => DisputeDetails(
-      entry: _entries.firstWhere(
-        (TimesheetEntry e) => e.id == entryId,
-        orElse: () => _entries[1],
-      ),
-      managerRoleLabel: "Chef d'équipe",
-      managerComment: "L'heure de fin semble erronée : le badge indique une sortie à 17 h 30.",
-      commentedAt: DemoBase.today.subtract(const Duration(days: 1)),
-    ),
-  );
+  void _setStatus(TimesheetEntry e, TimesheetStatus status) {
+    _entries[_entries.indexWhere(
+      (TimesheetEntry x) => x.id == e.id,
+    )] = TimesheetEntry(
+      id: e.id,
+      date: e.date,
+      start: e.start,
+      end: e.end,
+      endsNextDay: e.endsNextDay,
+      breakMinutes: e.breakMinutes,
+      durationMinutes: e.durationMinutes,
+      status: status,
+      editable: status == TimesheetStatus.submitted,
+    );
+  }
 
   @override
-  Future<void> respondToDispute({
-    required String entryId,
-    required String response,
-    TimesheetDraft? correction,
-  }) => simulate(() {
-    final int i = _entries.indexWhere((TimesheetEntry e) => e.id == entryId);
-    if (i < 0) return;
-    final TimesheetEntry old = _entries[i];
-    _entries[i] = TimesheetEntry(
-      id: old.id,
-      date: old.date,
-      start: correction?.start ?? old.start,
-      end: correction?.end ?? old.end,
-      breakMinutes: old.breakMinutes,
-      durationMinutes: correction?.estimatedMinutes ?? old.durationMinutes,
-      status: correction == null
-          ? TimesheetStatus.submitted
-          : TimesheetStatus.corrected,
-    );
-  });
+  Future<void> maintain(TimesheetEntry entry, {required String reason}) =>
+      simulate(() => _setStatus(entry, TimesheetStatus.submitted));
+
+  // Contrôle d'équipe : liste fictive, sans effet.
+  @override
+  Future<void> confirm(TimesheetEntry entry) =>
+      simulate(() => ref.read(demoReviewedProvider).add(entry.id));
+
+  @override
+  Future<void> sendBack(
+    TimesheetEntry entry, {
+    required SendBackKind kind,
+    required String reason,
+  }) => simulate(() => ref.read(demoReviewedProvider).add(entry.id));
+
+  @override
+  Future<HoursTodo> loadTodo() => simulate(
+    () => const HoursTodo(
+      toReview: 0,
+      toAnswer: <({String id, DateTime date})>[],
+    ),
+  );
 }
+
+/// Déclarations d'équipe déjà traitées pendant la démonstration.
+final Provider<Set<String>> demoReviewedProvider = Provider<Set<String>>(
+  (Ref ref) => <String>{},
+);
 
 class DemoLeaveRepository extends DemoBase implements LeaveRepository {
   DemoLeaveRepository(super.ref);
@@ -545,6 +573,9 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
         breakMinutes: 60,
         durationMinutes: 480,
         status: TimesheetStatus.submitted,
+        own: false,
+        canConfirm: true,
+        canContest: true,
       ),
     ),
     TeamTimesheet(
@@ -558,6 +589,9 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
         breakMinutes: 30,
         durationMinutes: 600,
         status: TimesheetStatus.submitted,
+        own: false,
+        canConfirm: true,
+        canContest: true,
       ),
     ),
     TeamTimesheet(
@@ -571,63 +605,51 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
         breakMinutes: 30,
         durationMinutes: 450,
         status: TimesheetStatus.disputed,
+        own: false,
+        canConfirm: true,
       ),
-      disputeReason:
-          "Heure de fin à vérifier, en attente de la réponse de Paul.",
+      lastComment: "Heure de fin à vérifier, en attente de la réponse de Paul.",
     ),
   ];
 
   @override
-  Future<TeamOverview> loadTeam() => simulate(
-    () => TeamOverview(
-      teamName: 'Équipe Atelier',
-      pendingCount: settings.emptyData
-          ? 0
-          : _items
-                .where(
-                  (TeamTimesheet t) =>
-                      t.entry.status == TimesheetStatus.submitted,
-                )
-                .length,
-      items: settings.emptyData
-          ? const <TeamTimesheet>[]
-          : List<TeamTimesheet>.of(_items),
-    ),
-    permission: 'attendance.review',
-  );
-
-  void _replace(String entryId, TimesheetStatus status, {String? reason}) {
-    final int i = _items.indexWhere((TeamTimesheet t) => t.entry.id == entryId);
-    if (i < 0) return;
-    final TeamTimesheet t = _items[i];
-    final TimesheetEntry e = t.entry;
-    _items[i] = TeamTimesheet(
-      memberId: t.memberId,
-      memberName: t.memberName,
-      disputeReason: reason,
-      entry: TimesheetEntry(
-        id: e.id,
-        date: e.date,
-        start: e.start,
-        end: e.end,
-        breakMinutes: e.breakMinutes,
-        durationMinutes: e.durationMinutes,
-        status: status,
-      ),
+  Future<TeamOverview> loadTeam() => simulate(() {
+    final Set<String> done = ref.read(demoReviewedProvider);
+    final List<TeamTimesheet> items = <TeamTimesheet>[
+      if (!settings.emptyData)
+        for (final TeamTimesheet t in _items)
+          if (!done.contains(t.entry.id)) t,
+    ];
+    bool waiting(TeamTimesheet t) => t.entry.needsAnswer;
+    final List<TeamTimesheet> pending = <TeamTimesheet>[
+      for (final TeamTimesheet t in items)
+        if (!waiting(t)) t,
+    ];
+    return TeamOverview(
+      pendingCount: pending.length,
+      pending: pending,
+      waiting: items.where(waiting).toList(),
     );
-  }
+  }, permission: 'attendance.review');
 
   @override
-  Future<void> confirmEntry(String entryId) =>
-      simulate(() => _replace(entryId, TimesheetStatus.confirmed));
-
-  @override
-  Future<void> contestEntry({
-    required String entryId,
-    required String reason,
-  }) => simulate(
-    () => _replace(entryId, TimesheetStatus.disputed, reason: reason),
+  Future<List<TeamMember>> loadMembers() => simulate(
+    () => const <TeamMember>[
+      TeamMember(
+        id: 'm1',
+        name: 'Amina Koffi',
+        jobTitle: 'Technicienne atelier',
+        hasAccount: true,
+      ),
+      TeamMember(id: 'm2', name: 'Sara Mensah', hasAccount: true),
+      TeamMember(id: 'm3', name: 'Paul Adjei', hasAccount: false),
+    ],
+    permission: 'employees.view',
   );
+
+  @override
+  Future<void> setManager(String employeeId, String? managerId) =>
+      simulate(() {});
 
   @override
   Future<EmployeeFile> loadEmployee(String id) => simulate(

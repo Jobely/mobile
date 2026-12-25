@@ -31,68 +31,93 @@ class WeekCursor extends Notifier<DateTime> {
 final NotifierProvider<WeekCursor, DateTime> weekCursorProvider =
     NotifierProvider<WeekCursor, DateTime>(WeekCursor.new);
 
-final FutureProvider<WeekHours> weekHoursProvider =
-    FutureProvider.autoDispose<WeekHours>(
-      (Ref ref) => ref
+/// Change après chaque opération : tout écran d'heures se met à jour.
+class HoursRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+final NotifierProvider<HoursRevision, int> hoursRevisionProvider =
+    NotifierProvider<HoursRevision, int>(HoursRevision.new);
+
+/// Semaine de l'utilisateur (`null`) ou d'un collaborateur.
+final FutureProviderFamily<WeekHours, String?> weekHoursProvider =
+    FutureProvider.autoDispose.family<WeekHours, String?>((
+      Ref ref,
+      String? employeeId,
+    ) {
+      ref.watch(hoursRevisionProvider);
+      return ref
           .read(attendanceRepositoryProvider)
-          .loadWeek(ref.watch(weekCursorProvider)),
-      retry: noRetry,
-    );
+          .loadWeek(ref.watch(weekCursorProvider), employeeId: employeeId);
+    }, retry: noRetry);
 
 final FutureProviderFamily<TimesheetDetails, String> timesheetEntryProvider =
-    FutureProvider.autoDispose.family<TimesheetDetails, String>(
-      (Ref ref, String entryId) =>
-          ref.read(attendanceRepositoryProvider).loadEntry(entryId),
-      retry: noRetry,
-    );
+    FutureProvider.autoDispose.family<TimesheetDetails, String>((
+      Ref ref,
+      String entryId,
+    ) {
+      ref.watch(hoursRevisionProvider);
+      return ref.read(attendanceRepositoryProvider).loadEntry(entryId);
+    }, retry: noRetry);
 
-final FutureProviderFamily<DisputeDetails, String> disputeProvider =
-    FutureProvider.autoDispose.family<DisputeDetails, String>(
-      (Ref ref, String entryId) =>
-          ref.read(attendanceRepositoryProvider).loadDispute(entryId),
-      retry: noRetry,
-    );
+final FutureProvider<HoursTodo> hoursTodoProvider =
+    FutureProvider.autoDispose<HoursTodo>((Ref ref) {
+      ref.watch(hoursRevisionProvider);
+      return ref.read(attendanceRepositoryProvider).loadTodo();
+    }, retry: noRetry);
 
-class SubmitTimesheetController extends AsyncActionNotifier {
-  Future<bool> submit(TimesheetDraft draft) async {
-    final TimesheetEntry? entry = await run<TimesheetEntry>(
-      () => ref.read(attendanceRepositoryProvider).submit(draft),
-    );
-    if (entry != null) _refresh(entry.date);
-    return entry != null;
-  }
+/// Toutes les opérations sur les heures : déclarer, corriger, contrôler.
+class HoursController extends AsyncActionNotifier {
+  Future<bool> submit(TimesheetDraft draft, {OnBehalf? onBehalf}) => _do(
+    (AttendanceRepository r) => r.submit(draft, onBehalf: onBehalf),
+    show: draft.date,
+  );
 
   Future<bool> correct(
     TimesheetEntry entry,
     TimesheetDraft draft, {
     String? reason,
-  }) => _change(
-    entry,
-    draft.date,
+  }) => _do(
     (AttendanceRepository r) => r.correct(entry, draft, reason: reason),
+    show: draft.date,
   );
 
-  Future<bool> cancel(TimesheetEntry entry, String reason) => _change(
-    entry,
-    entry.date,
-    (AttendanceRepository r) => r.cancel(entry, reason: reason),
-  );
+  Future<bool> cancel(TimesheetEntry entry, String reason) =>
+      _do((AttendanceRepository r) => r.cancel(entry, reason: reason));
 
-  Future<bool> _change(
+  Future<bool> maintain(TimesheetEntry entry, String reason) =>
+      _do((AttendanceRepository r) => r.maintain(entry, reason: reason));
+
+  Future<bool> confirm(TimesheetEntry entry) =>
+      _do((AttendanceRepository r) => r.confirm(entry));
+
+  Future<bool> sendBack(
     TimesheetEntry entry,
-    DateTime day,
-    Future<void> Function(AttendanceRepository) action,
-  ) async {
-    final bool? ok = await run<bool>(() async {
-      await action(ref.read(attendanceRepositoryProvider));
-      return true;
-    });
-    final bool done = ok ?? false;
+    SendBackKind kind,
+    String reason,
+  ) => _do(
+    (AttendanceRepository r) => r.sendBack(entry, kind: kind, reason: reason),
+  );
+
+  /// [show] : semaine à afficher après l'opération.
+  Future<bool> _do(
+    Future<void> Function(AttendanceRepository) action, {
+    DateTime? show,
+  }) async {
+    final bool done =
+        await run<bool>(() async {
+          await action(ref.read(attendanceRepositoryProvider));
+          return true;
+        }) ??
+        false;
+    if (done && show != null) ref.read(weekCursorProvider.notifier).show(show);
     // Recharger sur un simple échec réseau effacerait la saisie en cours.
     if (done || _outdated.contains(_failureType)) {
-      ref.invalidate(timesheetEntryProvider(entry.id));
+      ref.read(hoursRevisionProvider.notifier).bump();
     }
-    if (done) _refresh(day);
     return done;
   }
 
@@ -107,43 +132,9 @@ class SubmitTimesheetController extends AsyncActionNotifier {
     final Object? error = state.error;
     return error is AppFailure ? error.type : null;
   }
-
-  /// Montre la semaine concernée, à jour.
-  void _refresh(DateTime day) {
-    ref.read(weekCursorProvider.notifier).show(day);
-    ref.invalidate(weekHoursProvider);
-  }
 }
 
-final AsyncNotifierProvider<SubmitTimesheetController, void>
-submitTimesheetControllerProvider =
-    AsyncNotifierProvider.autoDispose<SubmitTimesheetController, void>(
-      SubmitTimesheetController.new,
-    );
-
-class RespondDisputeController extends AsyncActionNotifier {
-  Future<bool> submit({
-    required String entryId,
-    required String response,
-    TimesheetDraft? correction,
-  }) async {
-    final bool? ok = await run<bool>(() async {
-      await ref
-          .read(attendanceRepositoryProvider)
-          .respondToDispute(
-            entryId: entryId,
-            response: response,
-            correction: correction,
-          );
-      return true;
-    });
-    if (ok ?? false) ref.invalidate(weekHoursProvider);
-    return ok ?? false;
-  }
-}
-
-final AsyncNotifierProvider<RespondDisputeController, void>
-respondDisputeControllerProvider =
-    AsyncNotifierProvider.autoDispose<RespondDisputeController, void>(
-      RespondDisputeController.new,
+final AsyncNotifierProvider<HoursController, void> hoursControllerProvider =
+    AsyncNotifierProvider.autoDispose<HoursController, void>(
+      HoursController.new,
     );

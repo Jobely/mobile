@@ -80,10 +80,6 @@ abstract final class AppRoutes {
   static const String correctHoursName = 'correctHours';
   static String correctHoursLocation(String id) => '/hours/entry/$id/correct';
 
-  static const String disputePath = '/hours/dispute/:id';
-  static const String disputeName = 'dispute';
-  static String disputeLocation(String id) => '/hours/dispute/$id';
-
   static const String leavePath = '/leave';
   static const String leaveName = 'leave';
 
@@ -117,6 +113,21 @@ abstract final class AppRoutes {
   static const String employeePath = '/team/member/:id';
   static const String employeeName = 'employee';
   static String employeeLocation(String id) => '/team/member/$id';
+
+  static const String membersPath = '/team/members';
+  static const String membersName = 'members';
+
+  static const String memberHoursPath = '/team/member/:id/hours';
+  static const String memberHoursName = 'memberHours';
+  static String memberHoursLocation(String id) => '/team/member/$id/hours';
+
+  static const String declareForPath = '/team/member/:id/declare';
+  static const String declareForName = 'declareFor';
+  static String declareForLocation(String id) => '/team/member/$id/declare';
+
+  static const String managerPath = '/team/member/:id/manager';
+  static const String managerName = 'manager';
+  static String managerLocation(String id) => '/team/member/$id/manager';
 
   static const String reportsPath = '/reports';
   static const String reportsName = 'reports';

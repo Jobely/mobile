@@ -16,6 +16,8 @@ import 'package:jobely/core/widgets/app_progress_bar.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/attendance/domain/attendance_models.dart';
+import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/billing_admin/presentation/widgets/renewal_notice.dart';
 import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
@@ -31,7 +33,7 @@ class HomePage extends ConsumerWidget {
     switch (todo.kind) {
       case HomeTodoKind.hoursDispute:
         if (todo.targetId != null) {
-          context.push(AppRoutes.disputeLocation(todo.targetId!));
+          context.push(AppRoutes.hoursEntryLocation(todo.targetId!));
         }
       case HomeTodoKind.payslip:
         context.go(AppRoutes.payslipsPath);
@@ -182,6 +184,7 @@ class _StarterHome extends StatelessWidget {
           )
         else
           AppBanner(message: l10n.homeComingSoon),
+        if (!(session?.billingRestricted ?? false)) const _HoursTodo(),
         if (canDeclare || canInvite || canBilling) ...<Widget>[
           AppSpacing.gapXl,
           AppListCard(
@@ -220,6 +223,50 @@ class _StarterHome extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Heures renvoyées à corriger et heures d'équipe à contrôler.
+class _HoursTodo extends ConsumerWidget {
+  const _HoursTodo();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.can(AppPermissions.attendanceView)) return const SizedBox.shrink();
+    // En cas d'échec, l'accueil reste utilisable : les écrans dédiés diront pourquoi.
+    final HoursTodo? todo = ref.watch(hoursTodoProvider).value;
+    if (todo == null || (todo.toReview == 0 && todo.toAnswer.isEmpty)) {
+      return const SizedBox.shrink();
+    }
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          AppSectionHeader(title: l10n.homeTodoTitle),
+          AppListCard(
+            children: <Widget>[
+              for (final ({DateTime date, String id}) e in todo.toAnswer)
+                AppListRow(
+                  title: l10n.homeHoursToAnswer,
+                  subtitle: context.formatWeekdayDayMonth(e.date),
+                  leading: const AppIconBadge(icon: Icons.reply_rounded),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.hoursEntryLocation(e.id)),
+                ),
+              if (todo.toReview > 0)
+                AppListRow(
+                  title: l10n.teamPendingCount(todo.toReview),
+                  leading: const AppIconBadge(icon: Icons.fact_check_outlined),
+                  showChevron: true,
+                  onTap: () => context.go(AppRoutes.teamPath),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

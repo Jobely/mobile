@@ -21,21 +21,26 @@ import 'package:jobely/features/subscriptions/data/api_subscription_repository.d
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 import 'package:jobely/features/support/data/api_support_repository.dart';
 import 'package:jobely/features/support/presentation/providers/support_providers.dart';
+import 'package:jobely/features/team/data/api_team_repository.dart';
+import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 import 'package:jobely/features/team_invitations/data/api_invitation_repository.dart';
 import 'package:jobely/features/team_invitations/presentation/providers/invitation_providers.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Relie les dépôts à l'API. Les modules absents de l'API gardent leur dépôt
 /// « non configuré » et s'affichent comme « bientôt disponibles ».
-List<Override> apiOverrides() => <Override>[
+/// [client] remplace la connexion réelle (tests).
+List<Override> apiOverrides({ApiClient? client}) => <Override>[
   apiClientProvider.overrideWith(
-    (Ref ref) => ApiClient(
-      baseUrl: ApiConfig.baseUrl,
-      tokens: const SecureTokenStore(),
-      onSessionExpired: () => ref.read(sessionProvider.notifier).signOut(),
-      onSubscriptionInactive: () =>
-          ref.read(sessionProvider.notifier).restrictBilling(),
-    ),
+    (Ref ref) =>
+        client ??
+        ApiClient(
+          baseUrl: ApiConfig.baseUrl,
+          tokens: const SecureTokenStore(),
+          onSessionExpired: () => ref.read(sessionProvider.notifier).signOut(),
+          onSubscriptionInactive: () =>
+              ref.read(sessionProvider.notifier).restrictBilling(),
+        ),
   ),
   authRepositoryProvider.overrideWith(
     (Ref ref) => ApiAuthRepository(ref.watch(apiClientProvider)),
@@ -53,6 +58,10 @@ List<Override> apiOverrides() => <Override>[
   attendanceRepositoryProvider.overrideWith(
     (Ref ref) => ApiAttendanceRepository(ref.watch(apiClientProvider)),
   ),
+  teamRepositoryProvider.overrideWith((Ref ref) {
+    final ApiClient api = ref.watch(apiClientProvider);
+    return ApiTeamRepository(api, ApiAttendanceRepository(api));
+  }),
   billingAdminRepositoryProvider.overrideWith(
     (Ref ref) => ApiBillingAdminRepository(ref.watch(apiClientProvider)),
   ),

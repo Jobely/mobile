@@ -9,7 +9,6 @@ import 'package:jobely/dev/dev_config.dart';
 import 'package:jobely/dev/dev_gallery_page.dart';
 import 'package:jobely/features/assistant/presentation/pages/assistant_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/declare_hours_page.dart';
-import 'package:jobely/features/attendance/presentation/pages/dispute_response_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_entry_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
 import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
@@ -52,6 +51,7 @@ import 'package:jobely/features/subscriptions/presentation/pages/trial_activated
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 import 'package:jobely/features/support/presentation/pages/contact_page.dart';
 import 'package:jobely/features/team/presentation/pages/employee_page.dart';
+import 'package:jobely/features/team/presentation/pages/members_page.dart';
 import 'package:jobely/features/team/presentation/pages/reports_page.dart';
 import 'package:jobely/features/team/presentation/pages/schedule_page.dart';
 import 'package:jobely/features/team/presentation/pages/team_page.dart';
@@ -408,12 +408,6 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             CorrectHoursPage(entryId: s.pathParameters['id'] ?? ''),
       ),
       GoRoute(
-        path: AppRoutes.disputePath,
-        name: AppRoutes.disputeName,
-        builder: (BuildContext c, GoRouterState s) =>
-            DisputeResponsePage(entryId: s.pathParameters['id'] ?? ''),
-      ),
-      GoRoute(
         path: AppRoutes.requestLeavePath,
         name: AppRoutes.requestLeaveName,
         builder: (BuildContext c, GoRouterState s) => guarded(
@@ -440,6 +434,42 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             AppPermissions.employeesView,
           ],
           EmployeePage(employeeId: s.pathParameters['id'] ?? ''),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.membersPath,
+        name: AppRoutes.membersName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.employeesView],
+          const MembersPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.memberHoursPath,
+        name: AppRoutes.memberHoursName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.attendanceView],
+          MemberHoursPage(employeeId: s.pathParameters['id'] ?? ''),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.declareForPath,
+        name: AppRoutes.declareForName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.attendanceReview],
+          DeclareForPage(employeeId: s.pathParameters['id'] ?? ''),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.managerPath,
+        name: AppRoutes.managerName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.organizationManage],
+          ManagerPickerPage(employeeId: s.pathParameters['id'] ?? ''),
           scaffold: true,
         ),
       ),

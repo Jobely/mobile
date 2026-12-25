@@ -775,40 +775,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'The official duration is confirmed by the server on submission.';
 
   @override
-  String get declareSubmit => 'Submit my declaration';
+  String get declareSubmit => 'Submit the declaration';
 
   @override
   String get declareFixErrors =>
       'Some information needs fixing. Nothing was sent.';
 
   @override
-  String get disputeTitle => 'Disputed hours';
-
-  @override
-  String get disputeOriginal => 'Your declaration';
-
-  @override
   String get summaryAmountDuration => 'Duration';
 
   @override
-  String disputeManagerComment(String role) {
-    return 'Comment from $role';
-  }
-
-  @override
   String get disputeManagerDefault => 'your manager';
-
-  @override
-  String get disputeYourResponse => 'Your response';
-
-  @override
-  String get disputeSend => 'Send my response';
-
-  @override
-  String get disputeProposeCorrection => 'Propose a correction';
-
-  @override
-  String get disputeCancelCorrection => 'Cancel correction';
 
   @override
   String get leaveTitle => 'My leave';
@@ -1026,15 +1003,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teamConfirm => 'Confirm';
-
-  @override
-  String get teamContest => 'Dispute';
-
-  @override
-  String get teamContestTitle => 'Dispute the declaration';
-
-  @override
-  String get teamContestReason => 'Reason for dispute (required)';
 
   @override
   String get employeeTeam => 'Team';
@@ -1684,7 +1652,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureHoursNotEditable =>
-      'This declaration can no longer be changed. Contact your manager.';
+      'This declaration has changed: this action is no longer possible.';
 
   @override
   String get failureHoursPeriodClosed =>
@@ -1697,4 +1665,119 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureHoursTooOld =>
       'Hours can be declared up to 31 days back. Contact your manager.';
+
+  @override
+  String declareForOther(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String get hoursReasonRequired =>
+      'Reason (visible to the employee and their manager)';
+
+  @override
+  String hoursSentBack(String name, String reason) {
+    return '$name: “$reason”';
+  }
+
+  @override
+  String get hoursMaintain => 'Keep my hours';
+
+  @override
+  String get hoursMaintainReason => 'Explain why these hours are right';
+
+  @override
+  String get hoursConfirmOwn => 'Confirm my hours';
+
+  @override
+  String get hoursReopen => 'Reopen these hours';
+
+  @override
+  String get hoursCorrectForOther => 'Correct on their behalf';
+
+  @override
+  String get hoursEventMaintained => 'Hours kept';
+
+  @override
+  String get sendBackTitle => 'Send back to the employee';
+
+  @override
+  String get sendBackAction => 'Send back';
+
+  @override
+  String get sendBackReason => 'Reason (the employee will read it)';
+
+  @override
+  String get sendBackCorrection => 'Request a correction';
+
+  @override
+  String get sendBackCorrectionHint => 'A mistake needs fixing.';
+
+  @override
+  String get sendBackDispute => 'Dispute';
+
+  @override
+  String get sendBackDisputeHint =>
+      'You disagree: they correct or keep their hours.';
+
+  @override
+  String get teamWaiting => 'Waiting for an answer';
+
+  @override
+  String get teamNeedsOther =>
+      'You entered these hours: someone else must confirm them.';
+
+  @override
+  String get membersTitle => 'Employees';
+
+  @override
+  String get membersSearch => 'Search';
+
+  @override
+  String get membersEmpty => 'No employee found';
+
+  @override
+  String get memberHoursTitle => 'Employee hours';
+
+  @override
+  String get memberHoursEmpty => 'No declaration for this week.';
+
+  @override
+  String get memberHoursAction => 'Their hours';
+
+  @override
+  String get managerTitle => 'Direct manager';
+
+  @override
+  String get managerAction => 'Choose their manager';
+
+  @override
+  String get managerNone => 'No manager';
+
+  @override
+  String get managerHint =>
+      'The manager sees and reviews the hours of their direct reports. They must have an account.';
+
+  @override
+  String get homeHoursToAnswer => 'Hours to review';
+
+  @override
+  String get failureHoursSelfReview =>
+      'You entered these hours: someone else must review them.';
+
+  @override
+  String get failureManagerCycle =>
+      'Not possible: this person already reports to this employee.';
+
+  @override
+  String get failureManagerNoAccount =>
+      'This person has no account yet. Invite them first.';
+
+  @override
+  String get failureEmployeeNotFound =>
+      'Employee not found, or outside your scope.';
+
+  @override
+  String get failureEmployeeArchived =>
+      'This employee is archived. Restore them first.';
 }

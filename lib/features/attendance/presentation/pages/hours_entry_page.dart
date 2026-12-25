@@ -19,40 +19,130 @@ import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/presentation/hours_format.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
+import 'package:jobely/features/attendance/presentation/widgets/send_back_sheet.dart';
 import 'package:jobely/features/attendance/presentation/widgets/timesheet_status_badge.dart';
 
-/// Détail d'une déclaration : heures, historique complet, correction et
-/// annulation tant que le serveur les autorise.
+/// Écran 24 · Une déclaration : heures, historique complet, réponse du
+/// collaborateur et contrôle du responsable. Le serveur décide des actions.
 class HoursEntryPage extends ConsumerWidget {
   const HoursEntryPage({required this.entryId, super.key});
 
   final String entryId;
 
-  Future<void> _cancel(
-    BuildContext context,
-    WidgetRef ref,
-    TimesheetEntry entry,
-  ) async {
-    final l10n = context.l10n;
+  Future<void> _askReason(
+    BuildContext context, {
+    required String title,
+    required String label,
+    required String confirm,
+    required Future<bool> Function(String reason) action,
+    bool destructive = false,
+  }) async {
     final String? reason = await AppReasonSheet.show(
       context,
-      title: l10n.hoursCancelTitle,
-      fieldLabel: l10n.hoursCancelReason,
-      confirmLabel: l10n.hoursCancelAction,
-      destructive: true,
+      title: title,
+      fieldLabel: label,
+      confirmLabel: confirm,
+      destructive: destructive,
     );
-    if (reason == null) return;
-    await ref
-        .read(submitTimesheetControllerProvider.notifier)
-        .cancel(entry, reason);
+    if (reason != null) await action(reason);
+  }
+
+  List<Widget> _actions(
+    BuildContext context,
+    WidgetRef ref,
+    TimesheetEntry e, {
+    required bool loading,
+  }) {
+    final l10n = context.l10n;
+    final HoursController controller = ref.read(
+      hoursControllerProvider.notifier,
+    );
+    AppButton button(
+      String label,
+      VoidCallback onPressed, [
+      AppButtonVariant variant = AppButtonVariant.secondary,
+    ]) => AppButton(
+      label: label,
+      variant: variant,
+      onPressed: loading ? null : onPressed,
+    );
+
+    return <Widget>[
+      if (e.own && e.status == TimesheetStatus.disputed && e.editable)
+        button(
+          l10n.hoursMaintain,
+          () => _askReason(
+            context,
+            title: l10n.hoursMaintain,
+            label: l10n.hoursMaintainReason,
+            confirm: l10n.hoursMaintain,
+            action: (String r) => controller.maintain(e, r),
+          ),
+        ),
+      if (e.own && e.canConfirm)
+        button(l10n.hoursConfirmOwn, () => controller.confirm(e)),
+      if (e.canSendBack)
+        button(
+          e.status == TimesheetStatus.confirmed
+              ? l10n.hoursReopen
+              : l10n.sendBackTitle,
+          () async {
+            final ({SendBackKind kind, String reason})? r =
+                await showSendBackSheet(context);
+            if (r != null) await controller.sendBack(e, r.kind, r.reason);
+          },
+        ),
+      if (!e.own && e.editable)
+        button(
+          l10n.hoursCorrectForOther,
+          () => context.push(AppRoutes.correctHoursLocation(e.id)),
+          AppButtonVariant.tertiary,
+        ),
+      if (e.editable && !e.cancelled)
+        button(
+          l10n.hoursCancelTitle,
+          () => _askReason(
+            context,
+            title: l10n.hoursCancelTitle,
+            label: l10n.hoursCancelReason,
+            confirm: l10n.hoursCancelAction,
+            destructive: true,
+            action: (String r) => controller.cancel(e, r),
+          ),
+          AppButtonVariant.tertiary,
+        ),
+    ];
+  }
+
+  Widget? _mainAction(
+    BuildContext context,
+    WidgetRef ref,
+    TimesheetEntry e, {
+    required bool loading,
+  }) {
+    final l10n = context.l10n;
+    if (e.own && e.editable) {
+      return AppButton(
+        label: l10n.hoursCorrectAction,
+        onPressed: loading
+            ? null
+            : () => context.push(AppRoutes.correctHoursLocation(e.id)),
+      );
+    }
+    if (!e.own && e.canConfirm) {
+      return AppButton(
+        label: l10n.teamConfirm,
+        isLoading: loading,
+        onPressed: () => ref.read(hoursControllerProvider.notifier).confirm(e),
+      );
+    }
+    return null;
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final AsyncValue<void> action = ref.watch(
-      submitTimesheetControllerProvider,
-    );
+    final AsyncValue<void> action = ref.watch(hoursControllerProvider);
     final bool loading = action.isLoading;
 
     return AppAsyncView<TimesheetDetails>(
@@ -61,24 +151,27 @@ class HoursEntryPage extends ConsumerWidget {
       onRetry: () => ref.invalidate(timesheetEntryProvider(entryId)),
       builder: (BuildContext context, TimesheetDetails data) {
         final TimesheetEntry e = data.entry;
+        final TimesheetEvent last = data.history.last;
         return AppFormPage(
           onBack: () => context.popOrGo(AppRoutes.hoursPath),
-          title: l10n.hoursEntryTitle,
+          title: e.own ? l10n.hoursEntryTitle : data.employeeName,
           subtitle: context.formatWeekdayDayMonth(e.date),
-          bottom: e.editable
-              ? AppButton(
-                  label: l10n.hoursCorrectAction,
-                  onPressed: loading
-                      ? null
-                      : () =>
-                            context.push(AppRoutes.correctHoursLocation(e.id)),
-                )
-              : null,
+          bottom: _mainAction(context, ref, e, loading: loading),
           children: <Widget>[
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TimesheetStatusBadge.entry(e),
             ),
+            if (e.needsAnswer && last.comment != null) ...<Widget>[
+              AppSpacing.gapMd,
+              AppBanner(
+                tone: AppTone.warning,
+                message: l10n.hoursSentBack(
+                  last.by ?? l10n.disputeManagerDefault,
+                  last.comment!,
+                ),
+              ),
+            ],
             AppSpacing.gapMd,
             AppSummaryCard(
               entries: <AppSummaryEntry>[
@@ -120,6 +213,12 @@ class HoursEntryPage extends ConsumerWidget {
                 message: errorMessage(action.error!, l10n),
               ),
             ],
+            for (final Widget b in _actions(
+              context,
+              ref,
+              e,
+              loading: loading,
+            )) ...<Widget>[AppSpacing.gapMd, b],
             AppSpacing.gapXl,
             AppSectionHeader(title: l10n.hoursHistory),
             AppListCard(
@@ -131,15 +230,6 @@ class HoursEntryPage extends ConsumerWidget {
                   ),
               ],
             ),
-            if (e.editable && !e.cancelled) ...<Widget>[
-              AppSpacing.gapLg,
-              AppButton(
-                variant: AppButtonVariant.tertiary,
-                label: l10n.hoursCancelTitle,
-                isLoading: loading,
-                onPressed: () => _cancel(context, ref, e),
-              ),
-            ],
           ],
         );
       },
@@ -157,6 +247,7 @@ class HoursEntryPage extends ConsumerWidget {
       TimesheetEventType.disputed => l10n.hoursEventDisputed,
       TimesheetEventType.correctionRequested => l10n.hoursEventRequested,
       TimesheetEventType.corrected => l10n.hoursEventCorrected,
+      TimesheetEventType.maintained => l10n.hoursEventMaintained,
       TimesheetEventType.commented => l10n.hoursEventCommented,
       TimesheetEventType.closed => l10n.hoursEventClosed,
       TimesheetEventType.reopened => l10n.hoursEventReopened,

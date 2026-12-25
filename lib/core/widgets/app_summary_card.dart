@@ -23,36 +23,44 @@ class AppSummaryCard extends StatelessWidget {
         horizontal: AppSpacing.lg,
         vertical: AppSpacing.xs,
       ),
-      child: Column(
-        children: <Widget>[
-          for (int i = 0; i < entries.length; i++) ...<Widget>[
-            if (i > 0) const Divider(),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Text(
-                    entries[i].label,
-                    style: context.textStyles.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                    ),
-                  ),
-                  AppSpacing.gapMd,
-                  Flexible(
-                    child: Text(
-                      entries[i].value,
-                      textAlign: TextAlign.end,
-                      style: context.textStyles.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints box) => Column(
+          children: <Widget>[
+            for (int i = 0; i < entries.length; i++) ...<Widget>[
+              if (i > 0) const Divider(),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: <Widget>[
+                    // Un long libellé passe à la ligne et laisse place à la valeur.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: box.maxWidth * 0.65,
+                      ),
+                      child: Text(
+                        entries[i].label,
+                        style: context.textStyles.bodyMedium?.copyWith(
+                          color: context.colors.onSurfaceVariant,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                    AppSpacing.gapMd,
+                    Flexible(
+                      child: Text(
+                        entries[i].value,
+                        textAlign: TextAlign.end,
+                        style: context.textStyles.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

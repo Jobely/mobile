@@ -6,55 +6,75 @@ class TeamTimesheet {
     required this.memberId,
     required this.memberName,
     required this.entry,
-    this.disputeReason,
+    this.lastComment,
   });
 
   final String memberId;
   final String memberName;
   final TimesheetEntry entry;
 
-  /// Motif de contestation (la déclaration initiale reste conservée).
-  final String? disputeReason;
+  /// Dernier échange : motif du renvoi ou réponse du collaborateur.
+  final String? lastComment;
 }
 
 class TeamOverview {
   const TeamOverview({
-    required this.teamName,
     required this.pendingCount,
-    required this.items,
+    required this.pending,
+    required this.waiting,
   });
 
-  final String teamName;
+  /// Total à contrôler, même si [pending] n'en montre qu'une partie.
   final int pendingCount;
-  final List<TeamTimesheet> items;
+  final List<TeamTimesheet> pending;
+
+  /// Renvoyées au collaborateur, en attente de sa réponse.
+  final List<TeamTimesheet> waiting;
 }
 
-class EmployeeFile {
-  const EmployeeFile({
+class TeamMember {
+  const TeamMember({
     required this.id,
     required this.name,
-    required this.jobTitle,
-    required this.teamName,
-    required this.managerName,
-    required this.contractLabel,
-    required this.arrivalDate,
-    required this.email,
-    required this.monthMinutes,
-    required this.leaveBalanceDays,
-    required this.disputedCount,
+    required this.hasAccount,
+    this.jobTitle,
   });
 
   final String id;
   final String name;
-  final String jobTitle;
-  final String teamName;
-  final String managerName;
-  final String contractLabel;
-  final DateTime arrivalDate;
-  final String email;
-  final int monthMinutes;
-  final int leaveBalanceDays;
-  final int disputedCount;
+  final String? jobTitle;
+  final bool hasAccount;
+}
+
+/// Fiche : un champ `null` est inconnu ou non autorisé, et n'est pas affiché.
+class EmployeeFile {
+  const EmployeeFile({
+    required this.id,
+    required this.name,
+    this.jobTitle,
+    this.teamName,
+    this.managerId,
+    this.managerName,
+    this.contractLabel,
+    this.arrivalDate,
+    this.email,
+    this.monthMinutes,
+    this.leaveBalanceDays,
+    this.disputedCount,
+  });
+
+  final String id;
+  final String name;
+  final String? jobTitle;
+  final String? teamName;
+  final String? managerId;
+  final String? managerName;
+  final String? contractLabel;
+  final DateTime? arrivalDate;
+  final String? email;
+  final int? monthMinutes;
+  final int? leaveBalanceDays;
+  final int? disputedCount;
 }
 
 enum ShiftKind { work, leave, off }

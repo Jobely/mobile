@@ -22,7 +22,10 @@ class TimesheetEntry {
     this.endsNextDay = false,
     this.cancelled = false,
     this.version = 1,
+    this.own = true,
     this.editable = false,
+    this.canConfirm = false,
+    this.canContest = false,
     this.onBehalfOf = false,
     this.submittedBy,
     this.reason,
@@ -49,8 +52,13 @@ class TimesheetEntry {
   /// Version affichée, renvoyée au serveur pour ne rien écraser.
   final int version;
 
-  /// Décidé par le serveur : état, mois clôturé et permissions.
+  /// Heures de l'utilisateur connecté.
+  final bool own;
+
+  /// Décidés par le serveur : état, mois clôturé et permissions.
   final bool editable;
+  final bool canConfirm;
+  final bool canContest;
 
   /// Saisie par une autre personne, qui en a donné le motif.
   final bool onBehalfOf;
@@ -58,6 +66,14 @@ class TimesheetEntry {
   final String? reason;
   final String? project;
   final String? comment;
+
+  /// Renvoyée par le responsable : le collaborateur doit répondre.
+  bool get needsAnswer =>
+      status == TimesheetStatus.disputed ||
+      status == TimesheetStatus.correctionRequested;
+
+  /// Ses propres heures encore modifiables se corrigent, sans se les renvoyer.
+  bool get canSendBack => canContest && !(own && editable);
 }
 
 class WeekHours {
@@ -80,6 +96,7 @@ enum TimesheetEventType {
   disputed,
   correctionRequested,
   corrected,
+  maintained,
   commented,
   closed,
   reopened,
@@ -115,9 +132,16 @@ class TimesheetEvent {
 }
 
 class TimesheetDetails {
-  const TimesheetDetails({required this.entry, required this.history});
+  const TimesheetDetails({
+    required this.entry,
+    required this.employeeId,
+    required this.employeeName,
+    required this.history,
+  });
 
   final TimesheetEntry entry;
+  final String employeeId;
+  final String employeeName;
 
   /// Du plus ancien au plus récent.
   final List<TimesheetEvent> history;
@@ -165,17 +189,20 @@ class TimesheetDraft {
   ];
 }
 
-/// Contestation d'une déclaration par le responsable.
-class DisputeDetails {
-  const DisputeDetails({
-    required this.entry,
-    required this.managerComment,
-    required this.commentedAt,
-    this.managerRoleLabel,
-  });
+/// Saisie pour un collaborateur : le motif reste visible de tous.
+typedef OnBehalf = ({String employeeId, String reason});
 
-  final TimesheetEntry entry;
-  final String managerComment;
-  final DateTime commentedAt;
-  final String? managerRoleLabel;
+/// Renvoi au collaborateur : une erreur à rectifier, ou un désaccord auquel il
+/// répond en corrigeant ou en maintenant ses heures.
+enum SendBackKind { correction, dispute }
+
+/// Ce qui attend l'utilisateur connecté.
+class HoursTodo {
+  const HoursTodo({required this.toReview, required this.toAnswer});
+
+  /// Déclarations à contrôler.
+  final int toReview;
+
+  /// Ses déclarations renvoyées par le responsable, à traiter.
+  final List<({String id, DateTime date})> toAnswer;
 }

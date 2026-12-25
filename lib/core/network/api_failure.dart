@@ -32,6 +32,11 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'time_entry_overlap': AppFailureType.hoursOverlap,
   'time_entry_changed': AppFailureType.hoursChanged,
   'time_entry_not_editable': AppFailureType.hoursNotEditable,
+  'self_review_forbidden': AppFailureType.hoursSelfReview,
+  'manager_cycle': AppFailureType.managerCycle,
+  'manager_without_account': AppFailureType.managerNoAccount,
+  'employee_not_found': AppFailureType.employeeNotFound,
+  'employee_archived': AppFailureType.employeeArchived,
   'period_closed': AppFailureType.hoursPeriodClosed,
 };
 

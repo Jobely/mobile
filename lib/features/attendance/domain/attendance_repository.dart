@@ -1,15 +1,18 @@
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 
-/// Les heures sont calculées et historisées par le serveur.
+/// Les heures sont calculées et historisées par le serveur, qui refuse toute
+/// opération sur une déclaration modifiée depuis son affichage.
 abstract interface class AttendanceRepository {
-  Future<WeekHours> loadWeek(DateTime weekStart);
+  /// Ses propres heures, ou celles de [employeeId].
+  Future<WeekHours> loadWeek(DateTime weekStart, {String? employeeId});
 
-  Future<TimesheetEntry> submit(TimesheetDraft draft);
+  /// [onBehalf] : saisie pour un collaborateur, avec un motif obligatoire.
+  Future<TimesheetEntry> submit(TimesheetDraft draft, {OnBehalf? onBehalf});
 
   /// Une déclaration et tout son historique.
   Future<TimesheetDetails> loadEntry(String entryId);
 
-  /// Nouvelle version ; refusée si [entry] a changé entre-temps.
+  /// Nouvelle version ; l'ancienne reste dans l'historique.
   Future<void> correct(
     TimesheetEntry entry,
     TimesheetDraft draft, {
@@ -19,12 +22,17 @@ abstract interface class AttendanceRepository {
   /// Déclaration faite par erreur : ramenée à 0 h, jamais supprimée.
   Future<void> cancel(TimesheetEntry entry, {required String reason});
 
-  Future<DisputeDetails> loadDispute(String entryId);
+  /// Réponse à une contestation : les heures étaient justes.
+  Future<void> maintain(TimesheetEntry entry, {required String reason});
 
-  /// Réponse à une contestation, avec éventuellement une version corrigée.
-  Future<void> respondToDispute({
-    required String entryId,
-    required String response,
-    TimesheetDraft? correction,
+  Future<void> confirm(TimesheetEntry entry);
+
+  /// Rouvre la déclaration, sans jamais effacer l'original.
+  Future<void> sendBack(
+    TimesheetEntry entry, {
+    required SendBackKind kind,
+    required String reason,
   });
+
+  Future<HoursTodo> loadTodo();
 }
