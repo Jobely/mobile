@@ -19,12 +19,18 @@ flutter run --dart-define=JOBELY_API_URL=http://10.0.2.2:3000
 | Aucune option | tous les services répondent « pas encore disponible » |
 
 ## Relié à l'API
-Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, renouvellement en un geste (bandeau à l'approche de l'échéance), résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), changement de mot de passe, contact par la messagerie de l'appareil, profil, heures (déclaration, correction, contrôle, saisie pour un autre, clôture du mois), collaborateurs et responsable direct, congés (demande, déclaration, décision, annulation, saisie pour un autre, absences de l'équipe, soldes, types d'absence, jours fériés, fin d'année), départ et réintégration d'un collaborateur, responsabilités (RH, paie, finance), rémunérations et paie du mois (préparer, valider, réglages ; mot de passe redemandé avant de changer un salaire ou de valider), cotisations (créées par l'entreprise, aucun taux fourni), versements (notés après coup, Jobely n'envoie pas d'argent), récapitulatif PDF et export comptable par la feuille de partage du téléphone, « Ma paie », notifications dans l'application (liste, non lues, ouverture de la bonne page).
+Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, renouvellement en un geste (bandeau à l'approche de l'échéance), résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), changement de mot de passe, contact par la messagerie de l'appareil, profil, heures (déclaration, correction, contrôle, saisie pour un autre, clôture du mois), collaborateurs et responsable direct, congés (demande, déclaration, décision, annulation, saisie pour un autre, absences de l'équipe, soldes, types d'absence, jours fériés, fin d'année), départ et réintégration d'un collaborateur, responsabilités (RH, paie, finance), rémunérations et paie du mois (préparer, valider, réglages ; mot de passe redemandé avant de changer un salaire ou de valider), cotisations (créées par l'entreprise, aucun taux fourni), versements (notés après coup, Jobely n'envoie pas d'argent), récapitulatif PDF et export comptable par la feuille de partage du téléphone, « Ma paie », notifications dans l'application (liste, non lues, ouverture de la bonne page) et sur le téléphone (Firebase).
 
-**Pas encore dans l'API** (affiché « Bientôt disponible », jamais de fausses données) : plannings, rapports, journal d'audit, notifications sur le téléphone, mot de passe oublié, choix de l'entreprise pour un compte rattaché à plusieurs.
+**Pas encore dans l'API** (affiché « Bientôt disponible », jamais de fausses données) : plannings, rapports, journal d'audit, mot de passe oublié, choix de l'entreprise pour un compte rattaché à plusieurs.
 
 ## Identifiant de l'application
 `com.jobely.app` sur Android et iOS. Il ne pourra plus changer après la première publication dans un magasin ; l'application enregistrée dans Firebase doit porter exactement le même.
+
+## Notifications sur le téléphone
+- **Android** : console Firebase, application Android `com.jobely.app`, télécharger `google-services.json` dans `android/app/`. Il n'est pas commité (dépôt public) ; sans lui, l'application se compile et fonctionne sans notification sur le téléphone. L'appareil doit avoir les services Google.
+- **iPhone, à compléter avec le compte Apple Developer** : application iOS `com.jobely.app` dans Firebase, `GoogleService-Info.plist` à ajouter à la cible Runner dans Xcode, capacité « Push Notifications » sur l'identifiant, clé APNs (`.p8`) à déposer dans Firebase. Le code, les droits (`Runner.entitlements`) et `Info.plist` sont prêts.
+- L'autorisation est demandée après la connexion, une seule fois, et seulement si le serveur envoie vraiment. Ensuite, un bouton dans la liste des notifications.
+- Rien n'est créé chez Firebase avant la connexion ; la déconnexion désinscrit le téléphone.
 
 ## Règles
 - `lib/app/api_overrides.dart` relie chaque dépôt à l'API ; un nouveau module s'ajoute là.

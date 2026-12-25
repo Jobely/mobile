@@ -335,8 +335,10 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
           GoRoute(
             path: AppRoutes.notificationsPath,
             name: AppRoutes.notificationsName,
-            builder: (BuildContext c, GoRouterState s) =>
-                const NotificationsPage(),
+            builder: (BuildContext c, GoRouterState s) => NotificationsPage(
+              key: ValueKey<String>('${s.uri}'),
+              open: s.uri.queryParameters['open'],
+            ),
           ),
           GoRoute(
             path: AppRoutes.hoursPath,

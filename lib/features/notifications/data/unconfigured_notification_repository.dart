@@ -16,5 +16,12 @@ class UnconfiguredNotificationRepository implements NotificationRepository {
   Future<int> markAsRead(String id) => notConfigured();
 
   @override
+  Future<bool> registerDevice(
+    String installationId, {
+    required bool ios,
+    required String language,
+  }) => notConfigured();
+
+  @override
   Future<int> markAllAsRead(String lastId) => notConfigured();
 }

@@ -880,6 +880,13 @@ class DemoNotificationRepository extends DemoBase
   });
 
   @override
+  Future<bool> registerDevice(
+    String installationId, {
+    required bool ios,
+    required String language,
+  }) => simulate(() => false);
+
+  @override
   Future<int> markAllAsRead(String lastId) => simulate(() {
     _read.addAll(<String>['n1', 'n2', 'n3', 'n4']);
     return _unread;

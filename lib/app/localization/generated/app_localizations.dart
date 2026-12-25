@@ -5590,6 +5590,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =1{1 déclaration} other{{count} déclarations}}'**
   String notifHoursCount(int count);
+
+  /// No description provided for @notifPhoneOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les notifications ne s\'affichent pas sur ce téléphone.'**
+  String get notifPhoneOff;
+
+  /// No description provided for @notifPhoneEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les activer'**
+  String get notifPhoneEnable;
+
+  /// No description provided for @notifPhoneSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisez les notifications de Jobely dans les réglages du téléphone.'**
+  String get notifPhoneSettings;
 }
 
 class _AppLocalizationsDelegate

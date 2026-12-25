@@ -17,7 +17,9 @@ import 'package:jobely/features/leave/presentation/providers/leave_providers.dar
 import 'package:jobely/features/legal/data/api_legal_repository.dart';
 import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
 import 'package:jobely/features/notifications/data/api_notification_repository.dart';
+import 'package:jobely/features/notifications/data/firebase_push_messaging.dart';
 import 'package:jobely/features/notifications/presentation/providers/notification_providers.dart';
+import 'package:jobely/features/notifications/presentation/providers/push_providers.dart';
 import 'package:jobely/features/payroll/data/api_compensation_repository.dart';
 import 'package:jobely/features/payroll/data/api_contribution_repository.dart';
 import 'package:jobely/features/payroll/data/api_payroll_repository.dart';
@@ -80,6 +82,8 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
   notificationRepositoryProvider.overrideWith(
     (Ref ref) => ApiNotificationRepository(ref.watch(apiClientProvider)),
   ),
+  if (client == null)
+    pushMessagingProvider.overrideWith((Ref ref) => FirebasePushMessaging()),
   roleRepositoryProvider.overrideWith(
     (Ref ref) => ApiRoleRepository(ref.watch(apiClientProvider)),
   ),

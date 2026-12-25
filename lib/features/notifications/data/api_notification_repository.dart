@@ -39,6 +39,23 @@ class ApiNotificationRepository implements NotificationRepository {
       _unread(await _api.post('/notifications/$id/read'));
 
   @override
+  Future<bool> registerDevice(
+    String installationId, {
+    required bool ios,
+    required String language,
+  }) async {
+    final JsonMap json = await _api.put(
+      '/notifications/device',
+      <String, dynamic>{
+        'installationId': installationId,
+        'platform': ios ? 'ios' : 'android',
+        'locale': language,
+      },
+    );
+    return json['enabled'] as bool;
+  }
+
+  @override
   Future<int> markAllAsRead(String lastId) async => _unread(
     await _api.post('/notifications/read-all', <String, dynamic>{
       'lastId': lastId,

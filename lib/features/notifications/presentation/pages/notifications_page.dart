@@ -7,6 +7,7 @@ import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/feedback.dart';
 import 'package:jobely/core/utils/relative_time.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
+import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
@@ -20,18 +21,54 @@ import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/presentation/notification_labels.dart';
 import 'package:jobely/features/notifications/presentation/notification_target.dart';
 import 'package:jobely/features/notifications/presentation/providers/notification_providers.dart';
+import 'package:jobely/features/notifications/presentation/providers/push_providers.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 
 /// Écrans 21 et 42 · Notifications (avec état vide).
-class NotificationsPage extends ConsumerWidget {
-  const NotificationsPage({super.key});
+class NotificationsPage extends ConsumerStatefulWidget {
+  const NotificationsPage({this.open, super.key});
 
-  Future<void> _open(
-    BuildContext context,
-    WidgetRef ref,
-    AppNotification n,
-  ) async {
+  /// Notification touchée sur le téléphone : sa page s'ouvre par-dessus.
+  final String? open;
+
+  @override
+  ConsumerState<NotificationsPage> createState() => _NotificationsPageState();
+}
+
+class _NotificationsPageState extends ConsumerState<NotificationsPage> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.open != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openTapped());
+    }
+  }
+
+  Future<void> _openTapped() async {
+    final NotificationList list;
+    try {
+      list = await ref.refresh(notificationsProvider.future);
+    } on Object {
+      return; // l'écran affiche déjà l'erreur
+    }
+    if (!mounted) return;
+    for (final AppNotification n in list.items) {
+      if (n.id == widget.open) return _open(n);
+    }
+  }
+
+  Future<void> _enablePush() async {
+    final bool enabled = await ref
+        .read(pushControllerProvider.notifier)
+        .enable();
+    if (enabled || !mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(context.l10n.notifPhoneSettings)));
+  }
+
+  Future<void> _open(AppNotification n) async {
     if (n.isUnread) {
       // Sans attendre : un échec la laisse simplement non lue.
       ref
@@ -46,7 +83,7 @@ class NotificationsPage extends ConsumerWidget {
             !(ref.read(sessionProvider)?.can(target!.permission!) ?? false));
     if (newRights) {
       try {
-        await _reloadRights(ref);
+        await _reloadRights();
       } on Object catch (e) {
         if (context.mounted) AppFeedback.showError(context, e);
         return;
@@ -68,7 +105,7 @@ class NotificationsPage extends ConsumerWidget {
   }
 
   /// Les droits affichés datent de la connexion ; le serveur a pu en ajouter.
-  Future<void> _reloadRights(WidgetRef ref) async {
+  Future<void> _reloadRights() async {
     final SessionNotifier session = ref.read(sessionProvider.notifier);
     final AppSession? fresh = await ref
         .read(authRepositoryProvider)
@@ -77,7 +114,7 @@ class NotificationsPage extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final NotificationListController controller = ref.read(
       notificationsProvider.notifier,
@@ -98,6 +135,17 @@ class NotificationsPage extends ConsumerWidget {
         title: l10n.notificationsTitle,
         onRefresh: () => ref.refresh(notificationsProvider.future),
         children: <Widget>[
+          if (ref.watch(pushControllerProvider) ==
+              PushStatus.blocked) ...<Widget>[
+            AppBanner(message: l10n.notifPhoneOff),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: AppLink(
+                label: l10n.notifPhoneEnable,
+                onPressed: () => run(_enablePush),
+              ),
+            ),
+          ],
           AppSegmentedControl<bool>(
             selected: ref.watch(unreadOnlyProvider),
             onChanged: ref.read(unreadOnlyProvider.notifier).set,
@@ -132,7 +180,7 @@ class NotificationsPage extends ConsumerWidget {
             AppListCard(
               children: <Widget>[
                 for (final AppNotification n in data.items)
-                  _Row(n, onTap: () => _open(context, ref, n)),
+                  _Row(n, onTap: () => _open(n)),
               ],
             ),
           if (data.nextCursor != null) ...<Widget>[

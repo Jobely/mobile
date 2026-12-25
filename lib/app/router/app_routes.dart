@@ -64,6 +64,8 @@ abstract final class AppRoutes {
   static const String privacyName = 'privacy';
 
   static const String notificationsPath = '/notifications';
+  static String notificationsLocation(String? open) =>
+      open == null ? notificationsPath : '$notificationsPath?open=$open';
   static const String notificationsName = 'notifications';
 
   static const String hoursPath = '/hours';

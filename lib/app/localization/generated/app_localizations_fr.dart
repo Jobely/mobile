@@ -3318,4 +3318,15 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get notifPhoneOff =>
+      'Les notifications ne s\'affichent pas sur ce téléphone.';
+
+  @override
+  String get notifPhoneEnable => 'Les activer';
+
+  @override
+  String get notifPhoneSettings =>
+      'Autorisez les notifications de Jobely dans les réglages du téléphone.';
 }

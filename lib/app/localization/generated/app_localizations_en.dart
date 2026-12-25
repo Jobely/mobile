@@ -3282,4 +3282,14 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get notifPhoneOff => 'Notifications are not shown on this phone.';
+
+  @override
+  String get notifPhoneEnable => 'Turn them on';
+
+  @override
+  String get notifPhoneSettings =>
+      'Allow Jobely notifications in the phone settings.';
 }

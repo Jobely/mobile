@@ -3,8 +3,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/app/localization/generated/app_localizations.dart';
 import 'package:jobely/app/router/app_router.dart';
+import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/theme/app_theme.dart';
 import 'package:jobely/dev/dev_overlay.dart';
+import 'package:jobely/features/notifications/presentation/providers/push_providers.dart';
 
 class JobelyApp extends ConsumerWidget {
   const JobelyApp({super.key});
@@ -14,6 +16,19 @@ class JobelyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref
+      ..listen(pushControllerProvider, (_, _) {})
+      ..listen(pushToOpenProvider, (_, PushTap? tap) {
+        if (tap == null) return;
+        // Après l'ouverture de l'accueil, qui suit la reprise de la session.
+        Future<void>(() {
+          if (!context.mounted) return;
+          ref.read(pushTapProvider.notifier).clear();
+          ref
+              .read(appRouterProvider)
+              .go(AppRoutes.notificationsLocation(tap.notificationId));
+        });
+      });
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (BuildContext ctx) => AppLocalizations.of(ctx).appName,

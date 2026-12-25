@@ -37,6 +37,11 @@ android {
     }
 }
 
+// Notifications sur le téléphone. Sans ce fichier (non publié), l'application se compile et fonctionne sans elles.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
