@@ -1664,7 +1664,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get failureHoursTooOld =>
-      'Hours can be declared up to 31 days back. Contact your manager.';
+      'Hours can be declared up to 31 days back. Beyond that, contact HR or the owner.';
 
   @override
   String declareForOther(String name) {
@@ -1780,4 +1780,91 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureEmployeeArchived =>
       'This employee is archived. Restore them first.';
+
+  @override
+  String get closingTitle => 'Month closing';
+
+  @override
+  String get closingPreviousMonth => 'Previous month';
+
+  @override
+  String get closingNextMonth => 'Next month';
+
+  @override
+  String get closingOpen => 'Open';
+
+  @override
+  String get closingStatusClosed => 'Closed';
+
+  @override
+  String get closingEventReopened => 'Reopened';
+
+  @override
+  String get closingTotal => 'Confirmed hours';
+
+  @override
+  String get closingPending => 'Declarations to confirm';
+
+  @override
+  String get closingPendingTitle => 'To confirm before closing';
+
+  @override
+  String closingMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'And $count more declarations.',
+      one: 'And one more declaration.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get closingNoHours => 'No hours declared';
+
+  @override
+  String get closingNotEnded =>
+      'This month is not over yet: it can be closed from next month.';
+
+  @override
+  String get closingAction => 'Close the month';
+
+  @override
+  String closingConfirmTitle(String month) {
+    return '$month: close this month?';
+  }
+
+  @override
+  String get closingConfirmMessage =>
+      'No hours of this month can be added or changed afterwards. Only the owner can reopen the month.';
+
+  @override
+  String get closingConfirmAction => 'Close';
+
+  @override
+  String closingWithoutHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count employees have declared no hours.',
+      one: 'One employee has declared no hours.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get closingReopen => 'Reopen the month';
+
+  @override
+  String get closingReopenReason => 'Reason (kept in the history)';
+
+  @override
+  String get closingOwnerOnly => 'Only the owner can reopen this month.';
+
+  @override
+  String get failureMonthPending =>
+      'Some hours must still be confirmed before closing this month.';
+
+  @override
+  String get failureMonthNotClosed => 'This month is no longer closed.';
 }

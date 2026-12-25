@@ -11,6 +11,7 @@ import 'package:jobely/features/assistant/presentation/pages/assistant_page.dart
 import 'package:jobely/features/attendance/presentation/pages/declare_hours_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_entry_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
+import 'package:jobely/features/attendance/presentation/pages/month_closing_page.dart';
 import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/change_password_page.dart';
@@ -443,6 +444,24 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.employeesView],
           const MembersPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.monthClosingPath,
+        name: AppRoutes.monthClosingName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.attendanceClosePeriod],
+          const MonthClosingPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.memberMonthPath,
+        name: AppRoutes.memberMonthName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.attendanceClosePeriod],
+          MemberMonthPage(employeeId: s.pathParameters['id']!),
           scaffold: true,
         ),
       ),

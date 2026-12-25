@@ -1677,7 +1677,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureHoursTooOld =>
-      'Les heures se déclarent jusqu\'à 31 jours en arrière. Adressez-vous à votre responsable.';
+      'Les heures se déclarent jusqu\'à 31 jours en arrière. Au-delà, adressez-vous aux RH ou au propriétaire.';
 
   @override
   String declareForOther(String name) {
@@ -1793,4 +1793,91 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureEmployeeArchived =>
       'Ce collaborateur est archivé. Réintégrez-le d\'abord.';
+
+  @override
+  String get closingTitle => 'Clôture du mois';
+
+  @override
+  String get closingPreviousMonth => 'Mois précédent';
+
+  @override
+  String get closingNextMonth => 'Mois suivant';
+
+  @override
+  String get closingOpen => 'Ouvert';
+
+  @override
+  String get closingStatusClosed => 'Clôturé';
+
+  @override
+  String get closingEventReopened => 'Rouvert';
+
+  @override
+  String get closingTotal => 'Heures confirmées';
+
+  @override
+  String get closingPending => 'Déclarations à confirmer';
+
+  @override
+  String get closingPendingTitle => 'À confirmer avant de clôturer';
+
+  @override
+  String closingMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Et $count autres déclarations.',
+      one: 'Et une autre déclaration.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get closingNoHours => 'Aucune heure déclarée';
+
+  @override
+  String get closingNotEnded =>
+      'Ce mois n\'est pas terminé : il se clôture à partir du mois suivant.';
+
+  @override
+  String get closingAction => 'Clôturer le mois';
+
+  @override
+  String closingConfirmTitle(String month) {
+    return '$month : clôturer ce mois ?';
+  }
+
+  @override
+  String get closingConfirmMessage =>
+      'Plus aucune heure de ce mois ne pourra être ajoutée ni modifiée. Seul le propriétaire pourra rouvrir le mois.';
+
+  @override
+  String get closingConfirmAction => 'Clôturer';
+
+  @override
+  String closingWithoutHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count collaborateurs n\'ont déclaré aucune heure.',
+      one: 'Un collaborateur n\'a déclaré aucune heure.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get closingReopen => 'Rouvrir le mois';
+
+  @override
+  String get closingReopenReason => 'Motif (conservé dans l\'historique)';
+
+  @override
+  String get closingOwnerOnly => 'Seul le propriétaire peut rouvrir ce mois.';
+
+  @override
+  String get failureMonthPending =>
+      'Il reste des heures à confirmer avant de clôturer ce mois.';
+
+  @override
+  String get failureMonthNotClosed => 'Ce mois n\'est plus clôturé.';
 }

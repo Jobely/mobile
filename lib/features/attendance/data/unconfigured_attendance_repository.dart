@@ -1,6 +1,7 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/domain/attendance_repository.dart';
+import 'package:jobely/features/attendance/domain/month_summary.dart';
 
 class UnconfiguredAttendanceRepository implements AttendanceRepository {
   const UnconfiguredAttendanceRepository();
@@ -43,4 +44,18 @@ class UnconfiguredAttendanceRepository implements AttendanceRepository {
 
   @override
   Future<HoursTodo> loadTodo() => notConfigured();
+
+  @override
+  Future<MonthSummary> loadMonth(DateTime month) => notConfigured();
+
+  @override
+  Future<WeekHours> loadMemberMonth(DateTime month, String employeeId) =>
+      notConfigured();
+
+  @override
+  Future<void> closeMonth(DateTime month) => notConfigured();
+
+  @override
+  Future<void> reopenMonth(DateTime month, {required String reason}) =>
+      notConfigured();
 }

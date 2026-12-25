@@ -1,36 +1,15 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
-import 'package:jobely/app/api_overrides.dart';
-import 'package:jobely/app/localization/generated/app_localizations.dart';
-import 'package:jobely/app/router/app_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/network/api_client.dart';
-import 'package:jobely/core/theme/app_theme.dart';
-import 'package:jobely/features/session/domain/app_session.dart';
-import 'package:jobely/features/session/presentation/session_provider.dart';
+import 'package:jobely/core/widgets/app_picker_fields.dart';
 
+import '../../helpers/app_harness.dart';
 import '../../helpers/fake_api.dart';
-
-class _Session extends SessionNotifier {
-  _Session(this._permissions);
-
-  final Set<String> _permissions;
-
-  @override
-  AppSession? build() => AppSession(
-    userId: 'u1',
-    displayName: 'Awa Koffi',
-    firstName: 'Awa',
-    permissions: _permissions,
-  );
-}
 
 /// Serveur fictif : une déclaration de Kossi et trois collaborateurs.
 class _Server {
@@ -173,40 +152,12 @@ const Set<String> _manager = <String>{
   AppPermissions.organizationManage,
 };
 
-/// Vraie application (routes et dépôts réels) devant le serveur fictif.
 Future<void> _open(
   WidgetTester tester,
   _Server server,
   String location, {
   Set<String> permissions = _manager,
-}) async {
-  tester.view
-    ..physicalSize = const Size(1170, 3600)
-    ..devicePixelRatio = 3;
-  addTearDown(tester.view.reset);
-  final ProviderContainer container = ProviderContainer(
-    overrides: <Override>[
-      ...apiOverrides(client: server.api.client),
-      sessionProvider.overrideWith(() => _Session(permissions)),
-    ],
-  );
-  addTearDown(container.dispose);
-  final GoRouter router = container.read(appRouterProvider);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: MaterialApp.router(
-        routerConfig: router,
-        theme: AppTheme.light(),
-        locale: const Locale('fr'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-      ),
-    ),
-  );
-  router.go(location);
-  await tester.pumpAndSettle();
-}
+}) => openApp(tester, server.api, location, permissions: permissions);
 
 void main() {
   testWidgets('confirmer renvoie la version affichée puis vide la liste', (
@@ -379,6 +330,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Pour Kossi Mensah'), findsOneWidget);
     expect(find.textContaining('Motif (visible'), findsOneWidget);
+    // Responsable : 31 jours ; RH et propriétaire : sans cette limite.
+    final DateTime now = DateTime.now();
+    final DateTime month = DateTime(now.year, now.month, now.day - 31);
+    expect(
+      tester.widget<AppDateField>(find.byType(AppDateField)).firstDate,
+      month,
+    );
+    await _open(
+      tester,
+      s,
+      AppRoutes.declareForLocation('m1'),
+      permissions: <String>{..._manager, AppPermissions.attendanceClosePeriod},
+    );
+    expect(
+      tester.widget<AppDateField>(find.byType(AppDateField)).firstDate,
+      DateTime(now.year - 1),
+    );
   });
 
   testWidgets("l'accueil montre ce qui attend l'utilisateur", (

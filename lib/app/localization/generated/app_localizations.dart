@@ -3008,7 +3008,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureHoursTooOld.
   ///
   /// In fr, this message translates to:
-  /// **'Les heures se déclarent jusqu\'à 31 jours en arrière. Adressez-vous à votre responsable.'**
+  /// **'Les heures se déclarent jusqu\'à 31 jours en arrière. Au-delà, adressez-vous aux RH ou au propriétaire.'**
   String get failureHoursTooOld;
 
   /// No description provided for @declareForOther.
@@ -3214,6 +3214,138 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ce collaborateur est archivé. Réintégrez-le d\'abord.'**
   String get failureEmployeeArchived;
+
+  /// No description provided for @closingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clôture du mois'**
+  String get closingTitle;
+
+  /// No description provided for @closingPreviousMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get closingPreviousMonth;
+
+  /// No description provided for @closingNextMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get closingNextMonth;
+
+  /// No description provided for @closingOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvert'**
+  String get closingOpen;
+
+  /// No description provided for @closingStatusClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clôturé'**
+  String get closingStatusClosed;
+
+  /// No description provided for @closingEventReopened.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvert'**
+  String get closingEventReopened;
+
+  /// No description provided for @closingTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures confirmées'**
+  String get closingTotal;
+
+  /// No description provided for @closingPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarations à confirmer'**
+  String get closingPending;
+
+  /// No description provided for @closingPendingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À confirmer avant de clôturer'**
+  String get closingPendingTitle;
+
+  /// No description provided for @closingMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Et une autre déclaration.} other{Et {count} autres déclarations.}}'**
+  String closingMore(int count);
+
+  /// No description provided for @closingNoHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune heure déclarée'**
+  String get closingNoHours;
+
+  /// No description provided for @closingNotEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois n\'est pas terminé : il se clôture à partir du mois suivant.'**
+  String get closingNotEnded;
+
+  /// No description provided for @closingAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clôturer le mois'**
+  String get closingAction;
+
+  /// No description provided for @closingConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} : clôturer ce mois ?'**
+  String closingConfirmTitle(String month);
+
+  /// No description provided for @closingConfirmMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus aucune heure de ce mois ne pourra être ajoutée ni modifiée. Seul le propriétaire pourra rouvrir le mois.'**
+  String get closingConfirmMessage;
+
+  /// No description provided for @closingConfirmAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clôturer'**
+  String get closingConfirmAction;
+
+  /// No description provided for @closingWithoutHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Un collaborateur n\'a déclaré aucune heure.} other{{count} collaborateurs n\'ont déclaré aucune heure.}}'**
+  String closingWithoutHours(int count);
+
+  /// No description provided for @closingReopen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rouvrir le mois'**
+  String get closingReopen;
+
+  /// No description provided for @closingReopenReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (conservé dans l\'historique)'**
+  String get closingReopenReason;
+
+  /// No description provided for @closingOwnerOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seul le propriétaire peut rouvrir ce mois.'**
+  String get closingOwnerOnly;
+
+  /// No description provided for @failureMonthPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il reste des heures à confirmer avant de clôturer ce mois.'**
+  String get failureMonthPending;
+
+  /// No description provided for @failureMonthNotClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois n\'est plus clôturé.'**
+  String get failureMonthNotClosed;
 }
 
 class _AppLocalizationsDelegate

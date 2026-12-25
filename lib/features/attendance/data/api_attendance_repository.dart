@@ -3,6 +3,7 @@ import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/domain/attendance_repository.dart';
+import 'package:jobely/features/attendance/domain/month_summary.dart';
 
 class ApiAttendanceRepository implements AttendanceRepository {
   const ApiAttendanceRepository(this._api);
@@ -62,7 +63,7 @@ class ApiAttendanceRepository implements AttendanceRepository {
     final JsonMap employee = json['employee'] as JsonMap;
     return TimesheetDetails(
       employeeId: employee['id'] as String,
-      employeeName: '${employee['firstName']} ${employee['lastName']}',
+      employeeName: _name(employee),
       entry: parseEntry(json),
       history: <TimesheetEvent>[
         for (final JsonMap e in (json['history'] as List<dynamic>).cast())
@@ -121,6 +122,77 @@ class ApiAttendanceRepository implements AttendanceRepository {
     );
   }
 
+  @override
+  Future<MonthSummary> loadMonth(DateTime month) async {
+    final JsonMap json = await _api.get(_monthPath(month));
+    return MonthSummary(
+      closed: json['status'] == 'closed',
+      ended: json['ended'] as bool,
+      canClose: json['canClose'] as bool,
+      canReopen: json['canReopen'] as bool,
+      totalMinutes: json['totalMinutes'] as int,
+      pendingCount: json['pendingCount'] as int,
+      members: <MonthMember>[
+        for (final JsonMap e in (json['employees'] as List<dynamic>).cast())
+          MonthMember(
+            id: e['id'] as String,
+            name: _name(e),
+            minutes: e['minutes'] as int,
+            pending: e['pending'] as int,
+          ),
+      ],
+      pending: <MonthPending>[
+        for (final JsonMap e in (json['pending'] as List<dynamic>).cast())
+          MonthPending(
+            id: e['id'] as String,
+            name: _name(e['employee'] as JsonMap),
+            date: DateTime.parse(e['date'] as String),
+            status: _status(e['status']),
+          ),
+      ],
+      history: <MonthEvent>[
+        for (final JsonMap e in (json['history'] as List<dynamic>).cast())
+          MonthEvent(
+            reopened: e['type'] == 'reopened',
+            at: DateTime.parse(e['at'] as String).toLocal(),
+            by: e['by'] as String?,
+            comment: e['comment'] as String?,
+          ),
+      ],
+    );
+  }
+
+  @override
+  Future<WeekHours> loadMemberMonth(DateTime month, String employeeId) =>
+      loadRange(
+        DateTime(month.year, month.month),
+        DateTime(month.year, month.month + 1, 0),
+        employeeId: employeeId,
+      );
+
+  @override
+  Future<void> closeMonth(DateTime month) =>
+      _api.post('${_monthPath(month)}/close', const <String, dynamic>{});
+
+  @override
+  Future<void> reopenMonth(DateTime month, {required String reason}) => _api
+      .post('${_monthPath(month)}/reopen', <String, dynamic>{'reason': reason});
+
+  static String _monthPath(DateTime m) =>
+      '/time-periods/${_day(m).substring(0, 7)}';
+
+  static String _name(JsonMap e) => '${e['firstName']} ${e['lastName']}';
+
+  static TimesheetStatus _status(Object? v) => switch (v) {
+    'submitted' => TimesheetStatus.submitted,
+    'confirmed' => TimesheetStatus.confirmed,
+    'disputed' => TimesheetStatus.disputed,
+    'correction_requested' => TimesheetStatus.correctionRequested,
+    'corrected' => TimesheetStatus.corrected,
+    'closed' => TimesheetStatus.closed,
+    _ => throw const AppFailure(AppFailureType.unknown),
+  };
+
   /// Heures locales, sans durée : le serveur la calcule.
   static JsonMap _body(TimesheetDraft d) => <String, dynamic>{
     'date': _day(d.date),
@@ -140,15 +212,7 @@ class ApiAttendanceRepository implements AttendanceRepository {
     endsNextDay: e['endsNextDay'] as bool,
     breakMinutes: e['breakMinutes'] as int,
     durationMinutes: e['durationMinutes'] as int,
-    status: switch (e['status']) {
-      'submitted' => TimesheetStatus.submitted,
-      'confirmed' => TimesheetStatus.confirmed,
-      'disputed' => TimesheetStatus.disputed,
-      'correction_requested' => TimesheetStatus.correctionRequested,
-      'corrected' => TimesheetStatus.corrected,
-      'closed' => TimesheetStatus.closed,
-      _ => throw const AppFailure(AppFailureType.unknown),
-    },
+    status: _status(e['status']),
     cancelled: e['cancelled'] as bool,
     version: e['version'] as int,
     own: e['own'] as bool,

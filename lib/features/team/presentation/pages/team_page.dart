@@ -41,6 +41,13 @@ class TeamPage extends ConsumerWidget {
           showChevron: true,
           onTap: () => context.push(AppRoutes.membersPath),
         ),
+        if (ref.can(AppPermissions.attendanceClosePeriod))
+          AppListRow(
+            title: l10n.closingTitle,
+            leading: const AppIconBadge(icon: Icons.event_available_outlined),
+            showChevron: true,
+            onTap: () => context.push(AppRoutes.monthClosingPath),
+          ),
       ],
     );
     // Consulter les fiches n'implique pas de contrôler les heures.

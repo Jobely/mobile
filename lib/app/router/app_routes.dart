@@ -129,6 +129,13 @@ abstract final class AppRoutes {
   static const String managerName = 'manager';
   static String managerLocation(String id) => '/team/member/$id/manager';
 
+  static const String monthClosingPath = '/team/closing';
+  static const String monthClosingName = 'monthClosing';
+
+  static const String memberMonthPath = '/team/closing/:id';
+  static const String memberMonthName = 'memberMonth';
+  static String memberMonthLocation(String id) => '/team/closing/$id';
+
   static const String reportsPath = '/reports';
   static const String reportsName = 'reports';
 

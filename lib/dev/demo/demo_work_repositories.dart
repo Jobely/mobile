@@ -1,3 +1,4 @@
+import 'package:jobely/core/errors/app_failure.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/domain/money.dart';
@@ -5,6 +6,7 @@ import 'package:jobely/dev/demo/demo_base.dart';
 import 'package:jobely/features/assistant/domain/assistant_repository.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/domain/attendance_repository.dart';
+import 'package:jobely/features/attendance/domain/month_summary.dart';
 import 'package:jobely/features/audit/domain/audit_models.dart';
 import 'package:jobely/features/audit/domain/audit_repository.dart';
 import 'package:jobely/features/billing_admin/domain/billing_models.dart';
@@ -218,6 +220,21 @@ class DemoAttendanceRepository extends DemoBase
       toAnswer: <({String id, DateTime date})>[],
     ),
   );
+
+  // Clôture : non simulée, aucun profil de démo n'en a la permission.
+  @override
+  Future<MonthSummary> loadMonth(DateTime month) => notConfigured();
+
+  @override
+  Future<WeekHours> loadMemberMonth(DateTime month, String employeeId) =>
+      notConfigured();
+
+  @override
+  Future<void> closeMonth(DateTime month) => notConfigured();
+
+  @override
+  Future<void> reopenMonth(DateTime month, {required String reason}) =>
+      notConfigured();
 }
 
 /// Déclarations d'équipe déjà traitées pendant la démonstration.

@@ -38,6 +38,9 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'employee_not_found': AppFailureType.employeeNotFound,
   'employee_archived': AppFailureType.employeeArchived,
   'period_closed': AppFailureType.hoursPeriodClosed,
+  'period_has_pending': AppFailureType.monthPending,
+  'period_not_ended': AppFailureType.monthNotEnded,
+  'period_not_closed': AppFailureType.monthNotClosed,
 };
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).

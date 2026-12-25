@@ -1,4 +1,5 @@
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
+import 'package:jobely/features/attendance/domain/month_summary.dart';
 
 /// Les heures sont calculées et historisées par le serveur, qui refuse toute
 /// opération sur une déclaration modifiée depuis son affichage.
@@ -35,4 +36,15 @@ abstract interface class AttendanceRepository {
   });
 
   Future<HoursTodo> loadTodo();
+
+  /// Récapitulatif d'un mois ([month] : n'importe quel jour du mois).
+  Future<MonthSummary> loadMonth(DateTime month);
+
+  /// Toutes les heures d'un collaborateur sur ce mois.
+  Future<WeekHours> loadMemberMonth(DateTime month, String employeeId);
+
+  /// Fige tout le mois ; refusée s'il reste des heures à confirmer.
+  Future<void> closeMonth(DateTime month);
+
+  Future<void> reopenMonth(DateTime month, {required String reason});
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jobely/features/session/presentation/permission_gate.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/errors/app_failure.dart';
@@ -173,11 +175,15 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
     final bool loading = state.isLoading;
     final TimesheetDraft? preview = _draft();
     final DateTime today = DateUtils.dateOnly(DateTime.now());
-    final DateTime oldest = DateTime(
-      today.year,
-      today.month,
-      today.day - TimesheetDraft.maxDaysBack,
-    );
+    // Un oubli découvert tard : les RH et le propriétaire, pour un autre.
+    final DateTime oldest =
+        widget.forOther && ref.can(AppPermissions.attendanceClosePeriod)
+        ? DateTime(today.year - 1)
+        : DateTime(
+            today.year,
+            today.month,
+            today.day - TimesheetDraft.maxDaysBack,
+          );
 
     final String? endError = _issues.contains(TimesheetIssue.tooLong)
         ? l10n.hoursErrorTooLong

@@ -13,12 +13,10 @@ import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
-import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
-import 'package:jobely/features/attendance/presentation/hours_format.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
-import 'package:jobely/features/attendance/presentation/widgets/timesheet_status_badge.dart';
+import 'package:jobely/features/attendance/presentation/widgets/hours_list.dart';
 
 /// Écrans 23 et 41 · Mes heures (historique de la semaine, avec état vide).
 class HoursHistoryPage extends ConsumerWidget {
@@ -141,20 +139,7 @@ class WeekHoursView extends ConsumerWidget {
             ),
           )
         else
-          AppListCard(
-            children: <Widget>[
-              for (final TimesheetEntry e in data.entries)
-                AppListRow(
-                  title: context.formatWeekdayDayMonthShort(e.date),
-                  subtitle:
-                      '${context.formatHoursRange(e.start, e.end, endsNextDay: e.endsNextDay)}'
-                      ' · ${context.formatDuration(e.durationMinutes)}',
-                  trailing: TimesheetStatusBadge.entry(e),
-                  showChevron: true,
-                  onTap: () => context.push(AppRoutes.hoursEntryLocation(e.id)),
-                ),
-            ],
-          ),
+          HoursList(entries: data.entries),
         if (canDeclare) ...<Widget>[
           AppSpacing.gapLg,
           AppButton(

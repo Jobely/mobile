@@ -6,6 +6,7 @@ import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/attendance/data/unconfigured_attendance_repository.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/domain/attendance_repository.dart';
+import 'package:jobely/features/attendance/domain/month_summary.dart';
 
 final Provider<AttendanceRepository> attendanceRepositoryProvider =
     Provider<AttendanceRepository>(
@@ -69,7 +70,44 @@ final FutureProvider<HoursTodo> hoursTodoProvider =
       return ref.read(attendanceRepositoryProvider).loadTodo();
     }, retry: noRetry);
 
-/// Toutes les opérations sur les heures : déclarer, corriger, contrôler.
+/// Premier jour du mois à clôturer (par défaut : le mois précédent).
+class MonthCursor extends Notifier<DateTime> {
+  @override
+  DateTime build() {
+    final DateTime now = DateTime.now();
+    return DateTime(now.year, now.month - 1);
+  }
+
+  void previous() => state = DateTime(state.year, state.month - 1);
+
+  void next() => state = DateTime(state.year, state.month + 1);
+}
+
+final NotifierProvider<MonthCursor, DateTime> monthCursorProvider =
+    NotifierProvider.autoDispose<MonthCursor, DateTime>(MonthCursor.new);
+
+final FutureProvider<MonthSummary> monthSummaryProvider =
+    FutureProvider.autoDispose<MonthSummary>((Ref ref) {
+      ref.watch(hoursRevisionProvider);
+      return ref
+          .read(attendanceRepositoryProvider)
+          .loadMonth(ref.watch(monthCursorProvider));
+    }, retry: noRetry);
+
+/// Heures d'un collaborateur sur le mois à clôturer.
+final FutureProviderFamily<WeekHours, String> memberMonthProvider =
+    FutureProvider.autoDispose.family<WeekHours, String>((
+      Ref ref,
+      String employeeId,
+    ) {
+      ref.watch(hoursRevisionProvider);
+      return ref
+          .read(attendanceRepositoryProvider)
+          .loadMemberMonth(ref.watch(monthCursorProvider), employeeId);
+    }, retry: noRetry);
+
+/// Toutes les opérations sur les heures : déclarer, corriger, contrôler,
+/// clôturer.
 class HoursController extends AsyncActionNotifier {
   Future<bool> submit(TimesheetDraft draft, {OnBehalf? onBehalf}) => _do(
     (AttendanceRepository r) => r.submit(draft, onBehalf: onBehalf),
@@ -102,6 +140,12 @@ class HoursController extends AsyncActionNotifier {
     (AttendanceRepository r) => r.sendBack(entry, kind: kind, reason: reason),
   );
 
+  Future<bool> closeMonth(DateTime month) =>
+      _do((AttendanceRepository r) => r.closeMonth(month));
+
+  Future<bool> reopenMonth(DateTime month, String reason) =>
+      _do((AttendanceRepository r) => r.reopenMonth(month, reason: reason));
+
   /// [show] : semaine à afficher après l'opération.
   Future<bool> _do(
     Future<void> Function(AttendanceRepository) action, {
@@ -121,11 +165,13 @@ class HoursController extends AsyncActionNotifier {
     return done;
   }
 
-  /// Refus qui prouvent que la déclaration affichée n'est plus à jour.
+  /// Refus qui prouvent que l'écran affiché n'est plus à jour.
   static const Set<AppFailureType> _outdated = <AppFailureType>{
     AppFailureType.hoursChanged,
     AppFailureType.hoursNotEditable,
     AppFailureType.hoursPeriodClosed,
+    AppFailureType.monthPending,
+    AppFailureType.monthNotClosed,
   };
 
   AppFailureType? get _failureType {
