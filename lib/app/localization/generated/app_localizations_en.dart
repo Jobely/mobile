@@ -3053,4 +3053,148 @@ class AppLocalizationsEn extends AppLocalizations {
   String payContributionsWithheld(String amount) {
     return 'Employees: $amount';
   }
+
+  @override
+  String get payStatusToPay => 'To pay';
+
+  @override
+  String get payStatusPartial => 'Partly paid';
+
+  @override
+  String get payStatusPaid => 'Paid';
+
+  @override
+  String get payMonthPaid => 'Paid';
+
+  @override
+  String get payMonthRemaining => 'Still to pay';
+
+  @override
+  String get payoutsTitle => 'Payments';
+
+  @override
+  String get payoutsNone => 'No payment recorded to date.';
+
+  @override
+  String get payoutAllPaid => 'Everything has been paid.';
+
+  @override
+  String payoutRemaining(String amount) {
+    return 'Still to pay: $amount';
+  }
+
+  @override
+  String get payoutAdd => 'Record a payment';
+
+  @override
+  String get payoutAddSeveral => 'Record payments';
+
+  @override
+  String get payoutHint =>
+      'Jobely does not send money: record here what your company has already paid.';
+
+  @override
+  String payoutTooMuch(String amount) {
+    return 'At most $amount. Record any extra as an advance on next month\'s pay.';
+  }
+
+  @override
+  String payoutTotal(String amount) {
+    return 'Total: $amount';
+  }
+
+  @override
+  String get payoutDate => 'Payment date';
+
+  @override
+  String get payoutMethod => 'Payment method';
+
+  @override
+  String get payoutMethodHint => 'Choose';
+
+  @override
+  String get payoutCash => 'Cash';
+
+  @override
+  String get payoutBankTransfer => 'Bank transfer';
+
+  @override
+  String get payoutMobileMoney => 'Mobile money';
+
+  @override
+  String get payoutCheque => 'Cheque';
+
+  @override
+  String get payoutOther => 'Other';
+
+  @override
+  String get payoutReference => 'Reference (optional)';
+
+  @override
+  String get payoutVisible =>
+      'The person will see the date, amount, method and reference.';
+
+  @override
+  String get payoutConfirm => 'Record as paid';
+
+  @override
+  String payoutBy(String name, String date) {
+    return 'Recorded by $name on $date';
+  }
+
+  @override
+  String get payoutCancel => 'Cancel this payment';
+
+  @override
+  String get payoutCancelTitle => 'Cancel this payment?';
+
+  @override
+  String get payoutCancelMessage =>
+      'To correct an entry error. The payment stays visible here but no longer counts, and the person no longer sees it. No money is recovered.';
+
+  @override
+  String get payoutCancelReason => 'Reason (stays internal)';
+
+  @override
+  String payoutCancelledBy(String name, String date) {
+    return 'Cancelled by $name on $date';
+  }
+
+  @override
+  String get payRecapShare => 'Share the PDF';
+
+  @override
+  String get payExport => 'Export for the accountant';
+
+  @override
+  String get payExportHint =>
+      'CSV file to open in a spreadsheet, with approved pay only. It contains salaries: choose carefully who you send it to.';
+
+  @override
+  String get payExportPays => 'Pay details';
+
+  @override
+  String get payExportPaysHint =>
+      'One line per item: salary, bonus, contribution…';
+
+  @override
+  String get payExportPayoutsHint =>
+      'One line per payment: date, method, reference.';
+
+  @override
+  String get failurePayNotValidated => 'This pay has not been approved yet.';
+
+  @override
+  String get failurePaymentChanged =>
+      'A payment has just been recorded or cancelled. Check what is still to pay, then try again.';
+
+  @override
+  String get failurePayoutCancelled => 'This payment is already cancelled.';
+
+  @override
+  String get failurePayoutDate =>
+      'The date must be between the start of the pay month and today.';
+
+  @override
+  String get failureNothingToExport => 'Nothing to export for this month.';
 }

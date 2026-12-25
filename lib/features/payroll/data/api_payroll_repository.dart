@@ -1,5 +1,7 @@
 import 'package:jobely/core/domain/money.dart';
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/core/network/api_client.dart';
+import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/features/payroll/domain/compensation.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
@@ -25,6 +27,8 @@ class ApiPayrollRepository implements PayrollRepository {
       monthNotEnded: warnings.contains('month_not_ended'),
       hoursNotClosed: warnings.contains('hours_not_closed'),
       fourEyes: json['fourEyes'] as bool,
+      paid: _money(json['paid'], currency),
+      remaining: _money(json['remaining'], currency),
       items: <PayItem>[
         for (final JsonMap i in (json['items'] as List<dynamic>).cast())
           _item(i, currency),
@@ -53,6 +57,7 @@ class ApiPayrollRepository implements PayrollRepository {
       month: _date(json['month'])!,
       canEdit: json['canEdit'] as bool,
       lines: _lines(json['lines'], currency),
+      payouts: _payouts(json['payouts'], currency),
       employerTotal: _money(json['employerTotal'], currency),
       gap: _money(json['gap'], currency),
       preparedBy: json['preparedBy'] as String?,
@@ -116,6 +121,60 @@ class ApiPayrollRepository implements PayrollRepository {
   };
 
   @override
+  Future<void> addPayouts(DateTime month, PayoutDraft draft) =>
+      _api.post('${_monthPath(month)}/payouts', <String, dynamic>{
+        'items': <JsonMap>[
+          for (final ({PayItem item, Money amount}) i in draft.items)
+            <String, dynamic>{
+              'employeeId': i.item.employeeId,
+              // Ce qui est affiché : refusé si un versement a été noté depuis.
+              'remaining': AppFormatters.plainAmount(i.item.payment!.remaining),
+              'amount': AppFormatters.plainAmount(i.amount),
+            },
+        ],
+        'paidOn': draft.paidOn.toIso8601String().substring(0, 10),
+        'method': draft.method.code,
+        'reference': ?draft.reference,
+      });
+
+  @override
+  Future<void> cancelPayout(
+    DateTime month,
+    String employeeId,
+    String payoutId,
+    String reason,
+  ) => _api.post(
+    '${_sheetPath(month, employeeId)}/payouts/$payoutId/cancel',
+    <String, dynamic>{'reason': reason},
+  );
+
+  @override
+  Future<SharedDocument> recap(
+    DateTime month,
+    String employeeId,
+    String lang,
+  ) => _api.download(
+    '${_sheetPath(month, employeeId)}/recap',
+    query: <String, String>{'lang': lang},
+  );
+
+  @override
+  Future<SharedDocument> ownRecap(DateTime month, String lang) => _api.download(
+    '/payroll/mine/${_month(month)}/recap',
+    query: <String, String>{'lang': lang},
+  );
+
+  @override
+  Future<SharedDocument> export(
+    DateTime month,
+    PayExport content,
+    String lang,
+  ) => _api.download(
+    '${_monthPath(month)}/export',
+    query: <String, String>{'content': content.name, 'lang': lang},
+  );
+
+  @override
   Future<PayrollSettings> loadSettings() async {
     final JsonMap json = await _api.get('/payroll/settings');
     return PayrollSettings(
@@ -159,6 +218,8 @@ class ApiPayrollRepository implements PayrollRepository {
       month: _date(json['month'])!,
       total: Money.parse(json['total'] as String, currency),
       validatedAt: _instant(json['validatedAt']),
+      payment: _payment(json['payment'], currency),
+      payouts: _payouts(json['payouts'], currency),
       lines: _lines(json['lines'] ?? const <dynamic>[], currency),
     );
   }
@@ -173,6 +234,8 @@ class ApiPayrollRepository implements PayrollRepository {
       total: Money.parse(json['total'] as String, currency),
       version: json['version'] as String,
       canValidate: json['canValidate'] as bool,
+      payment: _payment(json['payment'], currency),
+      canPay: json['canPay'] as bool,
       alerts: <PayAlert>[
         for (final JsonMap a in (json['alerts'] as List<dynamic>).cast())
           if (PayAlertKind.tryParse(a['code'] as String) case final kind?)
@@ -180,6 +243,37 @@ class ApiPayrollRepository implements PayrollRepository {
       ],
     );
   }
+
+  static PayPayment? _payment(Object? json, String currency) => json is! JsonMap
+      ? null
+      : PayPayment(
+          status: PaymentStatus.values.byName(json['status'] as String),
+          paid: Money.parse(json['paid'] as String, currency),
+          remaining: Money.parse(json['remaining'] as String, currency),
+        );
+
+  /// Absents de la liste de ses paies : lus dans le détail.
+  static List<Payout> _payouts(Object? json, String currency) => <Payout>[
+    for (final JsonMap p in (json as List<dynamic>? ?? <dynamic>[]).cast())
+      Payout(
+        id: p['id'] as String?,
+        paidOn: DateTime.parse(p['paidOn'] as String),
+        amount: Money.parse(p['amount'] as String, currency),
+        method: PayoutMethod.parse(p['method'] as String),
+        reference: p['reference'] as String?,
+        by: p['by'] as String?,
+        at: _instant(p['at']),
+        cancelled: switch (p['cancelled']) {
+          final JsonMap c => (
+            reason: c['reason'] as String,
+            by: c['by'] as String?,
+            at: _instant(c['at'])!,
+          ),
+          _ => null,
+        },
+        canCancel: p['canCancel'] as bool? ?? false,
+      ),
+  ];
 
   static List<PayLine> _lines(Object? json, String currency) => <PayLine>[
     for (final JsonMap l in (json! as List<dynamic>).cast())

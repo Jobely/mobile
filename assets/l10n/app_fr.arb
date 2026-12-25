@@ -1717,5 +1717,88 @@
         "type": "String"
       }
     }
-  }
+  },
+  "payStatusToPay": "À payer",
+  "payStatusPartial": "Payée en partie",
+  "payStatusPaid": "Payée",
+  "payMonthPaid": "Versé",
+  "payMonthRemaining": "Reste à verser",
+  "payoutsTitle": "Versements",
+  "payoutsNone": "Aucun versement noté à ce jour.",
+  "payoutAllPaid": "Tout a été versé.",
+  "payoutRemaining": "Reste à verser : {amount}",
+  "@payoutRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutAdd": "Noter un versement",
+  "payoutAddSeveral": "Noter les versements",
+  "payoutHint": "Jobely n'envoie pas d'argent : notez ici ce que votre entreprise a déjà versé.",
+  "payoutTooMuch": "Au plus {amount}. Un surplus se note comme avance sur la paie du mois suivant.",
+  "@payoutTooMuch": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutTotal": "Total : {amount}",
+  "@payoutTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutDate": "Date du versement",
+  "payoutMethod": "Moyen de paiement",
+  "payoutMethodHint": "Choisir",
+  "payoutCash": "Espèces",
+  "payoutBankTransfer": "Virement",
+  "payoutMobileMoney": "Mobile money",
+  "payoutCheque": "Chèque",
+  "payoutOther": "Autre",
+  "payoutReference": "Référence (facultatif)",
+  "payoutVisible": "La personne verra la date, le montant, le moyen et la référence.",
+  "payoutConfirm": "Noter comme versé",
+  "payoutBy": "Noté par {name} le {date}",
+  "@payoutBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutCancel": "Annuler ce versement",
+  "payoutCancelTitle": "Annuler ce versement ?",
+  "payoutCancelMessage": "Pour corriger une erreur de saisie. Le versement reste visible ici mais ne compte plus, et la personne ne le voit plus. Aucun argent n'est récupéré.",
+  "payoutCancelReason": "Motif (reste interne)",
+  "payoutCancelledBy": "Annulé par {name} le {date}",
+  "@payoutCancelledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payRecapShare": "Partager le PDF",
+  "payExport": "Exporter pour le comptable",
+  "payExportHint": "Fichier CSV à ouvrir dans un tableur, avec les paies validées seulement. Il contient des salaires : choisissez bien à qui vous l'envoyez.",
+  "payExportPays": "Détail des paies",
+  "payExportPaysHint": "Une ligne par élément : salaire, prime, cotisation…",
+  "payExportPayoutsHint": "Une ligne par versement : date, moyen, référence.",
+  "failurePayNotValidated": "Cette paie n'est pas encore validée.",
+  "failurePaymentChanged": "Un versement vient d'être noté ou annulé. Vérifiez le reste à verser, puis recommencez.",
+  "failurePayoutCancelled": "Ce versement est déjà annulé.",
+  "failurePayoutDate": "La date doit être comprise entre le début du mois de paie et aujourd'hui.",
+  "failureNothingToExport": "Aucune donnée à exporter pour ce mois."
 }

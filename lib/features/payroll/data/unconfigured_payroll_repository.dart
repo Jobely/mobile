@@ -1,3 +1,4 @@
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
@@ -38,6 +39,35 @@ class UnconfiguredPayrollRepository implements PayrollRepository {
 
   @override
   Future<void> validate(DateTime month, List<PayItem> items) => notConfigured();
+
+  @override
+  Future<void> addPayouts(DateTime month, PayoutDraft draft) => notConfigured();
+
+  @override
+  Future<void> cancelPayout(
+    DateTime month,
+    String employeeId,
+    String payoutId,
+    String reason,
+  ) => notConfigured();
+
+  @override
+  Future<SharedDocument> recap(
+    DateTime month,
+    String employeeId,
+    String lang,
+  ) => notConfigured();
+
+  @override
+  Future<SharedDocument> ownRecap(DateTime month, String lang) =>
+      notConfigured();
+
+  @override
+  Future<SharedDocument> export(
+    DateTime month,
+    PayExport content,
+    String lang,
+  ) => notConfigured();
 
   @override
   Future<PayrollSettings> loadSettings() => notConfigured();

@@ -83,6 +83,8 @@ class _Server {
     'alerts': alerts,
     'version': 'v1',
     'canValidate': canValidate,
+    'canPay': false,
+    'payment': status == 'validated' ? _toPay(total) : null,
     'isOwn': false,
   };
 
@@ -98,7 +100,19 @@ class _Server {
     'alerts': <JsonMap>[],
     'version': 'v2',
     'canValidate': false,
+    'canPay': false,
+    'payment': <String, dynamic>{
+      'status': 'paid',
+      'paid': '90000',
+      'remaining': '0',
+    },
     'isOwn': false,
+  };
+
+  static JsonMap _toPay(String total) => <String, dynamic>{
+    'status': 'pending',
+    'paid': '0',
+    'remaining': total,
   };
 
   JsonMap get _settings => <String, dynamic>{
@@ -254,7 +268,7 @@ void main() {
     expect(_shows('240 000 F CFA'), findsOneWidget);
     expect(find.text('1 sur 2'), findsOneWidget);
     expect(find.text('À valider'), findsOneWidget);
-    expect(find.text('Validée'), findsOneWidget);
+    expect(find.text('Payée'), findsOneWidget);
     expect(_shows('2 déclarations d\'heures ne sont pas'), findsOneWidget);
     expect(_shows('ne sont pas clôturées'), findsOneWidget);
     expect(find.text('Paul Adjei'), findsOneWidget);

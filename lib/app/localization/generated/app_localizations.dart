@@ -5188,6 +5188,258 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Collaborateurs : {amount}'**
   String payContributionsWithheld(String amount);
+
+  /// No description provided for @payStatusToPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'À payer'**
+  String get payStatusToPay;
+
+  /// No description provided for @payStatusPartial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée en partie'**
+  String get payStatusPartial;
+
+  /// No description provided for @payStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée'**
+  String get payStatusPaid;
+
+  /// No description provided for @payMonthPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versé'**
+  String get payMonthPaid;
+
+  /// No description provided for @payMonthRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste à verser'**
+  String get payMonthRemaining;
+
+  /// No description provided for @payoutsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versements'**
+  String get payoutsTitle;
+
+  /// No description provided for @payoutsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun versement noté à ce jour.'**
+  String get payoutsNone;
+
+  /// No description provided for @payoutAllPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout a été versé.'**
+  String get payoutAllPaid;
+
+  /// No description provided for @payoutRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste à verser : {amount}'**
+  String payoutRemaining(String amount);
+
+  /// No description provided for @payoutAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter un versement'**
+  String get payoutAdd;
+
+  /// No description provided for @payoutAddSeveral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter les versements'**
+  String get payoutAddSeveral;
+
+  /// No description provided for @payoutHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobely n\'envoie pas d\'argent : notez ici ce que votre entreprise a déjà versé.'**
+  String get payoutHint;
+
+  /// No description provided for @payoutTooMuch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au plus {amount}. Un surplus se note comme avance sur la paie du mois suivant.'**
+  String payoutTooMuch(String amount);
+
+  /// No description provided for @payoutTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total : {amount}'**
+  String payoutTotal(String amount);
+
+  /// No description provided for @payoutDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date du versement'**
+  String get payoutDate;
+
+  /// No description provided for @payoutMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen de paiement'**
+  String get payoutMethod;
+
+  /// No description provided for @payoutMethodHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir'**
+  String get payoutMethodHint;
+
+  /// No description provided for @payoutCash.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espèces'**
+  String get payoutCash;
+
+  /// No description provided for @payoutBankTransfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Virement'**
+  String get payoutBankTransfer;
+
+  /// No description provided for @payoutMobileMoney.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mobile money'**
+  String get payoutMobileMoney;
+
+  /// No description provided for @payoutCheque.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chèque'**
+  String get payoutCheque;
+
+  /// No description provided for @payoutOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get payoutOther;
+
+  /// No description provided for @payoutReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Référence (facultatif)'**
+  String get payoutReference;
+
+  /// No description provided for @payoutVisible.
+  ///
+  /// In fr, this message translates to:
+  /// **'La personne verra la date, le montant, le moyen et la référence.'**
+  String get payoutVisible;
+
+  /// No description provided for @payoutConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter comme versé'**
+  String get payoutConfirm;
+
+  /// No description provided for @payoutBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noté par {name} le {date}'**
+  String payoutBy(String name, String date);
+
+  /// No description provided for @payoutCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce versement'**
+  String get payoutCancel;
+
+  /// No description provided for @payoutCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce versement ?'**
+  String get payoutCancelTitle;
+
+  /// No description provided for @payoutCancelMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour corriger une erreur de saisie. Le versement reste visible ici mais ne compte plus, et la personne ne le voit plus. Aucun argent n\'est récupéré.'**
+  String get payoutCancelMessage;
+
+  /// No description provided for @payoutCancelReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (reste interne)'**
+  String get payoutCancelReason;
+
+  /// No description provided for @payoutCancelledBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé par {name} le {date}'**
+  String payoutCancelledBy(String name, String date);
+
+  /// No description provided for @payRecapShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager le PDF'**
+  String get payRecapShare;
+
+  /// No description provided for @payExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter pour le comptable'**
+  String get payExport;
+
+  /// No description provided for @payExportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier CSV à ouvrir dans un tableur, avec les paies validées seulement. Il contient des salaires : choisissez bien à qui vous l\'envoyez.'**
+  String get payExportHint;
+
+  /// No description provided for @payExportPays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail des paies'**
+  String get payExportPays;
+
+  /// No description provided for @payExportPaysHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une ligne par élément : salaire, prime, cotisation…'**
+  String get payExportPaysHint;
+
+  /// No description provided for @payExportPayoutsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une ligne par versement : date, moyen, référence.'**
+  String get payExportPayoutsHint;
+
+  /// No description provided for @failurePayNotValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette paie n\'est pas encore validée.'**
+  String get failurePayNotValidated;
+
+  /// No description provided for @failurePaymentChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un versement vient d\'être noté ou annulé. Vérifiez le reste à verser, puis recommencez.'**
+  String get failurePaymentChanged;
+
+  /// No description provided for @failurePayoutCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce versement est déjà annulé.'**
+  String get failurePayoutCancelled;
+
+  /// No description provided for @failurePayoutDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'La date doit être comprise entre le début du mois de paie et aujourd\'hui.'**
+  String get failurePayoutDate;
+
+  /// No description provided for @failureNothingToExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune donnée à exporter pour ce mois.'**
+  String get failureNothingToExport;
 }
 
 class _AppLocalizationsDelegate

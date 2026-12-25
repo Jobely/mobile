@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/core/network/token_store.dart';
 
@@ -41,6 +42,16 @@ class FakeApi {
     client: MockClient((http.Request request) async {
       requests.add(request);
       final (int status, Object? body) = await handler(request);
+      if (body is SharedDocument) {
+        return http.Response.bytes(
+          body.bytes,
+          status,
+          headers: <String, String>{
+            'content-type': '${body.mimeType}; charset=utf-8',
+            'content-disposition': 'attachment; filename="${body.name}"',
+          },
+        );
+      }
       return http.Response.bytes(
         body == null ? <int>[] : utf8.encode(jsonEncode(body)),
         status,

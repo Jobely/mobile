@@ -32,6 +32,7 @@ Future<void> openApp(
   FakeApi api,
   String location, {
   required Set<String> permissions,
+  List<Override> overrides = const <Override>[],
 }) async {
   tester.view
     ..physicalSize = const Size(1170, 3600)
@@ -41,6 +42,7 @@ Future<void> openApp(
     overrides: <Override>[
       ...apiOverrides(client: api.client),
       sessionProvider.overrideWith(() => _Session(permissions)),
+      ...overrides,
     ],
   );
   addTearDown(container.dispose);

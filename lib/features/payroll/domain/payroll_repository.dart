@@ -1,3 +1,4 @@
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
 
 abstract interface class PayrollRepository {
@@ -26,6 +27,22 @@ abstract interface class PayrollRepository {
 
   /// Exige un mot de passe confirmé. Ne déclenche aucun paiement.
   Future<void> validate(DateTime month, List<PayItem> items);
+
+  /// Note des sommes déjà versées. Jobely n'envoie pas d'argent.
+  Future<void> addPayouts(DateTime month, PayoutDraft draft);
+  Future<void> cancelPayout(
+    DateTime month,
+    String employeeId,
+    String payoutId,
+    String reason,
+  );
+
+  /// Récapitulatif PDF d'une paie validée, dans la langue [lang].
+  Future<SharedDocument> recap(DateTime month, String employeeId, String lang);
+  Future<SharedDocument> ownRecap(DateTime month, String lang);
+
+  /// CSV pour le comptable. Exige un mot de passe confirmé.
+  Future<SharedDocument> export(DateTime month, PayExport content, String lang);
 
   Future<PayrollSettings> loadSettings();
   Future<void> saveSettings(PayrollSettings settings, {bool? fourEyes});

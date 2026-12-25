@@ -3082,4 +3082,148 @@ class AppLocalizationsFr extends AppLocalizations {
   String payContributionsWithheld(String amount) {
     return 'Collaborateurs : $amount';
   }
+
+  @override
+  String get payStatusToPay => 'À payer';
+
+  @override
+  String get payStatusPartial => 'Payée en partie';
+
+  @override
+  String get payStatusPaid => 'Payée';
+
+  @override
+  String get payMonthPaid => 'Versé';
+
+  @override
+  String get payMonthRemaining => 'Reste à verser';
+
+  @override
+  String get payoutsTitle => 'Versements';
+
+  @override
+  String get payoutsNone => 'Aucun versement noté à ce jour.';
+
+  @override
+  String get payoutAllPaid => 'Tout a été versé.';
+
+  @override
+  String payoutRemaining(String amount) {
+    return 'Reste à verser : $amount';
+  }
+
+  @override
+  String get payoutAdd => 'Noter un versement';
+
+  @override
+  String get payoutAddSeveral => 'Noter les versements';
+
+  @override
+  String get payoutHint =>
+      'Jobely n\'envoie pas d\'argent : notez ici ce que votre entreprise a déjà versé.';
+
+  @override
+  String payoutTooMuch(String amount) {
+    return 'Au plus $amount. Un surplus se note comme avance sur la paie du mois suivant.';
+  }
+
+  @override
+  String payoutTotal(String amount) {
+    return 'Total : $amount';
+  }
+
+  @override
+  String get payoutDate => 'Date du versement';
+
+  @override
+  String get payoutMethod => 'Moyen de paiement';
+
+  @override
+  String get payoutMethodHint => 'Choisir';
+
+  @override
+  String get payoutCash => 'Espèces';
+
+  @override
+  String get payoutBankTransfer => 'Virement';
+
+  @override
+  String get payoutMobileMoney => 'Mobile money';
+
+  @override
+  String get payoutCheque => 'Chèque';
+
+  @override
+  String get payoutOther => 'Autre';
+
+  @override
+  String get payoutReference => 'Référence (facultatif)';
+
+  @override
+  String get payoutVisible =>
+      'La personne verra la date, le montant, le moyen et la référence.';
+
+  @override
+  String get payoutConfirm => 'Noter comme versé';
+
+  @override
+  String payoutBy(String name, String date) {
+    return 'Noté par $name le $date';
+  }
+
+  @override
+  String get payoutCancel => 'Annuler ce versement';
+
+  @override
+  String get payoutCancelTitle => 'Annuler ce versement ?';
+
+  @override
+  String get payoutCancelMessage =>
+      'Pour corriger une erreur de saisie. Le versement reste visible ici mais ne compte plus, et la personne ne le voit plus. Aucun argent n\'est récupéré.';
+
+  @override
+  String get payoutCancelReason => 'Motif (reste interne)';
+
+  @override
+  String payoutCancelledBy(String name, String date) {
+    return 'Annulé par $name le $date';
+  }
+
+  @override
+  String get payRecapShare => 'Partager le PDF';
+
+  @override
+  String get payExport => 'Exporter pour le comptable';
+
+  @override
+  String get payExportHint =>
+      'Fichier CSV à ouvrir dans un tableur, avec les paies validées seulement. Il contient des salaires : choisissez bien à qui vous l\'envoyez.';
+
+  @override
+  String get payExportPays => 'Détail des paies';
+
+  @override
+  String get payExportPaysHint =>
+      'Une ligne par élément : salaire, prime, cotisation…';
+
+  @override
+  String get payExportPayoutsHint =>
+      'Une ligne par versement : date, moyen, référence.';
+
+  @override
+  String get failurePayNotValidated => 'Cette paie n\'est pas encore validée.';
+
+  @override
+  String get failurePaymentChanged =>
+      'Un versement vient d\'être noté ou annulé. Vérifiez le reste à verser, puis recommencez.';
+
+  @override
+  String get failurePayoutCancelled => 'Ce versement est déjà annulé.';
+
+  @override
+  String get failurePayoutDate =>
+      'La date doit être comprise entre le début du mois de paie et aujourd\'hui.';
+
+  @override
+  String get failureNothingToExport => 'Aucune donnée à exporter pour ce mois.';
 }

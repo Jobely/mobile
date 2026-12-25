@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/network/api_failure.dart';
 import 'package:jobely/core/network/token_store.dart';
@@ -41,18 +42,40 @@ class ApiClient {
       _accessToken != null || await tokens.read() != null;
 
   Future<JsonMap> get(String path, {Map<String, String>? query}) =>
-      _authorized('GET', path, query: query);
+      _json('GET', path, query: query);
+
+  /// Télécharge un document ; son nom est choisi par le serveur.
+  Future<SharedDocument> download(
+    String path, {
+    Map<String, String>? query,
+  }) async {
+    final http.Response r = await _authorized('GET', path, query: query);
+    // Lettres, chiffres, point et tiret seulement : jamais un chemin.
+    final String? name = RegExp(r'filename="([\w-]+\.\w+)"')
+        .firstMatch(r.headers['content-disposition'] ?? '')
+        ?.group(1);
+    if (name == null || r.bodyBytes.isEmpty) {
+      throw const AppFailure(AppFailureType.unknown);
+    }
+    return (
+      name: name,
+      mimeType: (r.headers['content-type'] ?? 'application/octet-stream')
+          .split(';')
+          .first,
+      bytes: r.bodyBytes,
+    );
+  }
 
   Future<JsonMap> post(String path, [JsonMap? body]) =>
-      _authorized('POST', path, body: body);
+      _json('POST', path, body: body);
 
   Future<JsonMap> put(String path, JsonMap body) =>
-      _authorized('PUT', path, body: body);
+      _json('PUT', path, body: body);
 
   Future<JsonMap> patch(String path, JsonMap body) =>
-      _authorized('PATCH', path, body: body);
+      _json('PATCH', path, body: body);
 
-  Future<void> delete(String path) => _authorized('DELETE', path);
+  Future<void> delete(String path) => _json('DELETE', path);
 
   /// Routes ouvertes sans session (inscription, connexion, invitation).
   Future<JsonMap> public(
@@ -60,7 +83,7 @@ class ApiClient {
     String path, {
     JsonMap? body,
     Map<String, String>? query,
-  }) => _send(method, path, body: body, query: query);
+  }) async => _decode(await _send(method, path, body: body, query: query));
 
   /// Enregistre la session renvoyée par l'inscription, la connexion ou
   /// l'acceptation d'une invitation.
@@ -76,7 +99,15 @@ class ApiClient {
     await tokens.clear();
   }
 
-  Future<JsonMap> _authorized(
+  Future<JsonMap> _json(
+    String method,
+    String path, {
+    JsonMap? body,
+    Map<String, String>? query,
+  }) async =>
+      _decode(await _authorized(method, path, body: body, query: query));
+
+  Future<http.Response> _authorized(
     String method,
     String path, {
     JsonMap? body,
@@ -119,10 +150,12 @@ class ApiClient {
     }
     final JsonMap session;
     try {
-      session = await _send(
-        'POST',
-        '/auth/refresh',
-        body: <String, dynamic>{'refreshToken': refreshToken},
+      session = _decode(
+        await _send(
+          'POST',
+          '/auth/refresh',
+          body: <String, dynamic>{'refreshToken': refreshToken},
+        ),
       );
     } on AppFailure catch (e) {
       if (e.type == AppFailureType.sessionExpired &&
@@ -140,7 +173,7 @@ class ApiClient {
     return _accessToken = session['accessToken'] as String;
   }
 
-  Future<JsonMap> _send(
+  Future<http.Response> _send(
     String method,
     String path, {
     JsonMap? body,
@@ -173,11 +206,11 @@ class ApiClient {
       throw const AppFailure(AppFailureType.network);
     }
 
-    final JsonMap json = _decode(response);
     if (response.statusCode >= 400) {
+      final JsonMap json = _decode(response);
       throw apiFailure(response.statusCode, json['code'], json['fields']);
     }
-    return json;
+    return response;
   }
 
   static JsonMap _decode(http.Response response) {

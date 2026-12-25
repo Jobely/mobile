@@ -2,6 +2,7 @@ import 'package:jobely/core/errors/app_failure.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/domain/money.dart';
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/dev/demo/demo_base.dart';
 import 'package:jobely/features/assistant/domain/assistant_repository.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
@@ -608,6 +609,14 @@ class DemoPayrollRepository extends DemoBase implements PayrollRepository {
     alerts: alerts,
     version: id,
     canValidate: status != PayStatus.validated,
+    payment: status == PayStatus.validated ? _payment(total) : null,
+    canPay: status == PayStatus.validated,
+  );
+
+  static PayPayment _payment(int total) => PayPayment(
+    status: PaymentStatus.pending,
+    paid: _eur(0),
+    remaining: _eur(total),
   );
 
   static List<PayItem> get _items => <PayItem>[
@@ -693,6 +702,36 @@ class DemoPayrollRepository extends DemoBase implements PayrollRepository {
 
   @override
   Future<void> validate(DateTime month, List<PayItem> items) => simulate(() {});
+
+  @override
+  Future<void> addPayouts(DateTime month, PayoutDraft draft) => simulate(() {});
+
+  @override
+  Future<void> cancelPayout(
+    DateTime month,
+    String employeeId,
+    String payoutId,
+    String reason,
+  ) => simulate(() {});
+
+  // Pas de faux document : les fichiers viennent du serveur.
+  @override
+  Future<SharedDocument> recap(
+    DateTime month,
+    String employeeId,
+    String lang,
+  ) => notConfigured();
+
+  @override
+  Future<SharedDocument> ownRecap(DateTime month, String lang) =>
+      notConfigured();
+
+  @override
+  Future<SharedDocument> export(
+    DateTime month,
+    PayExport content,
+    String lang,
+  ) => notConfigured();
 
   @override
   Future<PayrollSettings> loadSettings() => simulate(

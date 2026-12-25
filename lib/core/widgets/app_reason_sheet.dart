@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/widgets/app_button.dart';
+import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 
 /// Feuille demandant une justification obligatoire (refus, contestation).
@@ -12,6 +14,8 @@ abstract final class AppReasonSheet {
     required String title,
     required String fieldLabel,
     required String confirmLabel,
+    String? message,
+    int? maxLength,
     bool destructive = false,
   }) {
     return showModalBottomSheet<String>(
@@ -22,6 +26,8 @@ abstract final class AppReasonSheet {
         title: title,
         fieldLabel: fieldLabel,
         confirmLabel: confirmLabel,
+        message: message,
+        maxLength: maxLength,
         destructive: destructive,
       ),
     );
@@ -33,12 +39,16 @@ class _ReasonForm extends StatefulWidget {
     required this.title,
     required this.fieldLabel,
     required this.confirmLabel,
+    required this.message,
+    required this.maxLength,
     required this.destructive,
   });
 
   final String title;
   final String fieldLabel;
   final String confirmLabel;
+  final String? message;
+  final int? maxLength;
   final bool destructive;
 
   @override
@@ -68,11 +78,19 @@ class _ReasonFormState extends State<_ReasonForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(widget.title, style: context.textStyles.titleLarge),
+          if (widget.message != null) ...<Widget>[
+            AppSpacing.gapSm,
+            AppFootnote.hint(widget.message!),
+          ],
           AppSpacing.gapLg,
           AppTextField(
             label: widget.fieldLabel,
             controller: _controller,
             maxLines: 3,
+            inputFormatters: <TextInputFormatter>[
+              if (widget.maxLength != null)
+                LengthLimitingTextInputFormatter(widget.maxLength),
+            ],
             onChanged: (_) => setState(() {}),
           ),
           AppSpacing.gapLg,
@@ -92,7 +110,10 @@ class _ReasonFormState extends State<_ReasonForm> {
           AppSpacing.gapSm,
           AppButton(
             variant: AppButtonVariant.tertiary,
-            label: context.l10n.commonCancel,
+            // « Annuler » serait ambigu sous « Annuler ce versement ».
+            label: widget.destructive
+                ? context.l10n.commonBack
+                : context.l10n.commonCancel,
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],

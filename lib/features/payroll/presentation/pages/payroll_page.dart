@@ -14,8 +14,11 @@ import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
+import 'package:jobely/features/payroll/presentation/pay_labels.dart';
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
+import 'package:jobely/features/payroll/presentation/widgets/pay_documents.dart';
 import 'package:jobely/features/payroll/presentation/widgets/pay_line_list.dart';
+import 'package:jobely/features/payroll/presentation/widgets/payout_widgets.dart';
 
 /// Écran 27 · Ma paie : ses paies validées, et une estimation si l'entreprise
 /// l'autorise.
@@ -51,6 +54,12 @@ class PayrollPage extends ConsumerWidget {
                   for (final OwnPay p in data.items)
                     AppListRow(
                       title: context.formatMonthYear(p.month),
+                      // « À payer » serait trompeur si l'entreprise ne note
+                      // pas ses versements.
+                      subtitle: switch (p.payment?.status) {
+                        null || PaymentStatus.pending => null,
+                        final PaymentStatus s => s.badge(l10n).$1,
+                      },
                       trailing: Text(
                         context.formatMoney(p.total),
                         style: context.textStyles.titleSmall,
@@ -99,6 +108,10 @@ class OwnPayPage extends ConsumerWidget {
             label: l10n.payOwnTotal,
             value: context.formatMoney(data.total),
           ),
+          if (data.payment != null)
+            PayoutList(payment: data.payment!, payouts: data.payouts),
+          PayRecapButton(month: data.month),
+          AppSpacing.gapMd,
           if (data.validatedAt != null)
             AppFootnote(
               l10n.payOwnValidatedOn(context.formatDate(data.validatedAt!)),

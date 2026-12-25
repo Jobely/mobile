@@ -114,6 +114,39 @@ extension PayAlertLabels on PayAlert {
   }
 }
 
+extension PayoutMethodLabels on PayoutMethod {
+  String label(AppLocalizations l10n) => switch (this) {
+    PayoutMethod.cash => l10n.payoutCash,
+    PayoutMethod.bankTransfer => l10n.payoutBankTransfer,
+    PayoutMethod.mobileMoney => l10n.payoutMobileMoney,
+    PayoutMethod.cheque => l10n.payoutCheque,
+    PayoutMethod.other => l10n.payoutOther,
+  };
+}
+
+extension PayoutLabels on Payout {
+  /// Moyen et référence, puis qui l'a noté ou annulé (côté entreprise).
+  String details(BuildContext context) {
+    final l10n = context.l10n;
+    return <String>[
+      <String>[method.label(l10n), ?reference].join(' · '),
+      if (cancelled case final c?) ...<String>[
+        l10n.payoutCancelledBy(c.by ?? '—', context.formatDate(c.at)),
+        l10n.hoursQuote(c.reason),
+      ] else if (at != null)
+        l10n.payoutBy(by ?? '—', context.formatDate(at!)),
+    ].join('\n');
+  }
+}
+
+extension PaymentStatusLabels on PaymentStatus {
+  (String, AppTone) badge(AppLocalizations l10n) => switch (this) {
+    PaymentStatus.pending => (l10n.payStatusToPay, AppTone.info),
+    PaymentStatus.partial => (l10n.payStatusPartial, AppTone.warning),
+    PaymentStatus.paid => (l10n.payStatusPaid, AppTone.success),
+  };
+}
+
 class PayStatusBadge extends StatelessWidget {
   const PayStatusBadge(this.item, {super.key});
 
@@ -123,7 +156,9 @@ class PayStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final (String label, AppTone tone) = switch (item.status) {
-      PayStatus.validated => (l10n.payStatusValidated, AppTone.success),
+      PayStatus.validated =>
+        item.payment?.status.badge(l10n) ??
+            (l10n.payStatusValidated, AppTone.success),
       _ when item.blocked => (l10n.payStatusIncomplete, AppTone.warning),
       PayStatus.prepared when item.outdated => (
         l10n.payStatusOutdated,

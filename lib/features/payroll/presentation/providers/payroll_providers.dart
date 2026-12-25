@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
@@ -87,6 +88,14 @@ class PayrollController extends AsyncActionNotifier {
   Future<bool> validate(DateTime month, List<PayItem> items) =>
       _do((PayrollRepository r) => r.validate(month, items));
 
+  Future<bool> addPayouts(DateTime month, PayoutDraft draft) =>
+      _do((PayrollRepository r) => r.addPayouts(month, draft));
+
+  Future<bool> cancelPayout(PayKey k, String payoutId, String reason) => _do(
+    (PayrollRepository r) =>
+        r.cancelPayout(k.month, k.employeeId, payoutId, reason),
+  );
+
   Future<bool> saveSettings(PayrollSettings settings, {bool? fourEyes}) => _do(
     (PayrollRepository r) => r.saveSettings(settings, fourEyes: fourEyes),
   );
@@ -109,4 +118,21 @@ class PayrollController extends AsyncActionNotifier {
 final AsyncNotifierProvider<PayrollController, void> payrollControllerProvider =
     AsyncNotifierProvider.autoDispose<PayrollController, void>(
       PayrollController.new,
+    );
+
+/// PDF et CSV préparés par le serveur. À part de [PayrollController] : un échec
+/// ne concerne pas la paie affichée.
+class PayDocumentController extends AsyncActionNotifier {
+  Object? get failure => state.error;
+
+  /// `null` en cas d'échec.
+  Future<SharedDocument?> load(
+    Future<SharedDocument> Function(PayrollRepository) load,
+  ) => run<SharedDocument>(() => load(ref.read(payrollRepositoryProvider)));
+}
+
+final AsyncNotifierProvider<PayDocumentController, void>
+payDocumentControllerProvider =
+    AsyncNotifierProvider.autoDispose<PayDocumentController, void>(
+      PayDocumentController.new,
     );

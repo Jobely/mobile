@@ -66,6 +66,10 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'pay_not_prepared': AppFailureType.payNotPrepared,
   'second_person_required': AppFailureType.paySecondPerson,
   'too_many_lines': AppFailureType.payTooManyLines,
+  'pay_not_validated': AppFailureType.payNotValidated,
+  'payment_changed': AppFailureType.paymentChanged,
+  'payout_cancelled': AppFailureType.payoutCancelled,
+  'nothing_to_export': AppFailureType.nothingToExport,
   'owner_has_all_rights': AppFailureType.ownerHasAllRights,
 };
 
@@ -76,6 +80,8 @@ const Map<String, AppFailureType> _rules = <String, AppFailureType>{
   'leaveTooOld': AppFailureType.leaveTooOld,
   'noCountedDay': AppFailureType.leaveNoCountedDay,
   'notBeforeStart': AppFailureType.beforeStart,
+  'notFuture': AppFailureType.payoutDate,
+  'notBeforeMonth': AppFailureType.payoutDate,
 };
 
 AppFailure apiFailure(int status, Object? code, [Object? fields]) {

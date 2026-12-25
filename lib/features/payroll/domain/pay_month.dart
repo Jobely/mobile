@@ -126,6 +126,82 @@ class PayLine {
   final String? reason;
 }
 
+enum PaymentStatus { pending, partial, paid }
+
+enum PayoutMethod {
+  cash('cash'),
+  bankTransfer('bank_transfer'),
+  mobileMoney('mobile_money'),
+  cheque('cheque'),
+  other('other');
+
+  const PayoutMethod(this.code);
+
+  final String code;
+
+  static PayoutMethod parse(String code) =>
+      values.firstWhere((PayoutMethod m) => m.code == code);
+}
+
+/// Où en est le règlement d'une paie validée, d'après les versements notés.
+class PayPayment {
+  const PayPayment({
+    required this.status,
+    required this.paid,
+    required this.remaining,
+  });
+
+  final PaymentStatus status;
+  final Money paid;
+  final Money remaining;
+}
+
+/// Somme déjà versée par l'entreprise, notée après coup.
+class Payout {
+  const Payout({
+    required this.paidOn,
+    required this.amount,
+    required this.method,
+    this.id,
+    this.reference,
+    this.by,
+    this.at,
+    this.cancelled,
+    this.canCancel = false,
+  });
+
+  /// `null` dans sa propre paie, simplement consultée.
+  final String? id;
+  final DateTime paidOn;
+  final Money amount;
+  final PayoutMethod method;
+  final String? reference;
+  final String? by;
+  final DateTime? at;
+
+  /// Un versement annulé reste visible, mais ne compte plus.
+  final ({String reason, String? by, DateTime at})? cancelled;
+  final bool canCancel;
+}
+
+/// Versement à noter : une ou plusieurs paies, même date et même moyen.
+class PayoutDraft {
+  const PayoutDraft({
+    required this.items,
+    required this.paidOn,
+    required this.method,
+    this.reference,
+  });
+
+  final List<({PayItem item, Money amount})> items;
+  final DateTime paidOn;
+  final PayoutMethod method;
+  final String? reference;
+}
+
+/// Contenu de l'export comptable.
+enum PayExport { pays, payouts }
+
 /// Une personne dans la paie du mois.
 class PayItem {
   const PayItem({
@@ -137,6 +213,8 @@ class PayItem {
     required this.version,
     required this.canValidate,
     this.outdated = false,
+    this.payment,
+    this.canPay = false,
   });
 
   final String employeeId;
@@ -151,6 +229,12 @@ class PayItem {
 
   /// Préparée, mais une donnée a changé depuis.
   final bool outdated;
+
+  /// `null` tant que la paie n'est pas validée.
+  final PayPayment? payment;
+
+  /// Un versement peut être noté par l'utilisateur.
+  final bool canPay;
 
   bool get blocked => alerts.any((PayAlert a) => a.kind.blocking);
   bool get canPrepare =>
@@ -187,6 +271,8 @@ class PayMonth {
     this.monthNotEnded = false,
     this.hoursNotClosed = false,
     this.fourEyes = false,
+    this.paid,
+    this.remaining,
   });
 
   final DateTime month;
@@ -199,6 +285,10 @@ class PayMonth {
   final bool monthNotEnded;
   final bool hoursNotClosed;
   final bool fourEyes;
+
+  /// Versé et reste à verser, sur les paies validées.
+  final Money? paid;
+  final Money? remaining;
 }
 
 class PaySheet {
@@ -207,6 +297,7 @@ class PaySheet {
     required this.month,
     required this.canEdit,
     required this.lines,
+    this.payouts = const <Payout>[],
     this.employerTotal,
     this.gap,
     this.preparedBy,
@@ -219,6 +310,7 @@ class PaySheet {
   final DateTime month;
   final bool canEdit;
   final List<PayLine> lines;
+  final List<Payout> payouts;
 
   /// À la charge de l'entreprise, en plus du total ; `null` : rien.
   final Money? employerTotal;
@@ -249,12 +341,16 @@ class OwnPay {
     required this.month,
     required this.total,
     this.validatedAt,
+    this.payment,
+    this.payouts = const <Payout>[],
     this.lines = const <PayLine>[],
   });
 
   final DateTime month;
   final Money total;
   final DateTime? validatedAt;
+  final PayPayment? payment;
+  final List<Payout> payouts;
   final List<PayLine> lines;
 }
 

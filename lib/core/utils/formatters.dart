@@ -40,6 +40,16 @@ abstract final class AppFormatters {
   static int decimalDigits(String currency) =>
       NumberFormat.simpleCurrency(name: currency).decimalDigits ?? 2;
 
+  /// « 150000 », « 12.50 » : la forme attendue par l'API.
+  static String plainAmount(Money value) {
+    final int digits = decimalDigits(value.currency);
+    if (digits == 0) return '${value.minorUnits}';
+    final String all = '${value.minorUnits.abs()}'.padLeft(digits + 1, '0');
+    final int cut = all.length - digits;
+    return '${value.isNegative ? '-' : ''}${all.substring(0, cut)}'
+        '.${all.substring(cut)}';
+  }
+
   static String date(DateTime value, String locale) =>
       DateFormat.yMMMMd(locale).format(value);
 

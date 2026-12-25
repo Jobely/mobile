@@ -64,6 +64,11 @@ enum AppFailureType {
   payNotPrepared,
   paySecondPerson,
   payTooManyLines,
+  payNotValidated,
+  paymentChanged,
+  payoutCancelled,
+  payoutDate,
+  nothingToExport,
   ownerHasAllRights,
   unknown,
 }
@@ -141,6 +146,11 @@ class AppFailure implements Exception {
     AppFailureType.payNotPrepared => l10n.failurePayNotPrepared,
     AppFailureType.paySecondPerson => l10n.failurePaySecondPerson,
     AppFailureType.payTooManyLines => l10n.failurePayTooManyLines,
+    AppFailureType.payNotValidated => l10n.failurePayNotValidated,
+    AppFailureType.paymentChanged => l10n.failurePaymentChanged,
+    AppFailureType.payoutCancelled => l10n.failurePayoutCancelled,
+    AppFailureType.payoutDate => l10n.failurePayoutDate,
+    AppFailureType.nothingToExport => l10n.failureNothingToExport,
     AppFailureType.ownerHasAllRights => l10n.failureOwnerHasAllRights,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };

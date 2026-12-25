@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
+import 'package:jobely/core/utils/feedback.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
@@ -19,8 +21,11 @@ import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/presentation/pay_labels.dart';
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
 import 'package:jobely/features/payroll/presentation/widgets/pay_actions.dart';
+import 'package:jobely/features/payroll/presentation/widgets/pay_documents.dart';
 import 'package:jobely/features/payroll/presentation/widgets/pay_line_list.dart';
 import 'package:jobely/features/payroll/presentation/widgets/pay_line_sheet.dart';
+import 'package:jobely/features/payroll/presentation/widgets/payout_widgets.dart';
+import 'package:jobely/features/session/presentation/permission_gate.dart';
 
 /// La paie d'une personne pour un mois : lignes calculées, modifiables tant que
 /// la paie n'est pas validée.
@@ -58,6 +63,19 @@ class PaySheetPage extends ConsumerWidget {
         .addExtra(_key, kind: d.kind, label: d.label, amount: d.amount);
   }
 
+  Future<void> _cancelPayout(
+    BuildContext context,
+    WidgetRef ref,
+    Payout payout,
+  ) async {
+    final String? reason = await PayoutList.askReason(context);
+    if (reason == null) return;
+    final PayrollController c = ref.read(payrollControllerProvider.notifier);
+    if (!await c.cancelPayout(_key, payout.id!, reason) && context.mounted) {
+      AppFeedback.showError(context, c.failure!);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -77,7 +95,9 @@ class PaySheetPage extends ConsumerWidget {
           onBack: () => context.popOrGo(AppRoutes.payMonthPath),
           title: item.name,
           subtitle: context.formatMonthYear(data.month),
-          bottom: validated || data.lines.isEmpty
+          bottom: item.canPay
+              ? PayoutButton(month: data.month, items: <PayItem>[item])
+              : validated || data.lines.isEmpty
               ? null
               : PayActions(
                   month: data.month,
@@ -150,6 +170,19 @@ class PaySheetPage extends ConsumerWidget {
                   onTap: onTap,
                 ),
                 AppSpacing.gapXl,
+              ],
+            ],
+            if (item.payment != null) ...<Widget>[
+              PayoutList(
+                payment: item.payment!,
+                payouts: data.payouts,
+                onCancel: action.isLoading
+                    ? null
+                    : (Payout p) => _cancelPayout(context, ref, p),
+              ),
+              if (ref.can(AppPermissions.payrollExport)) ...<Widget>[
+                PayRecapButton(month: data.month, employeeId: employeeId),
+                AppSpacing.gapSm,
               ],
             ],
             if (data.canEdit) ...<Widget>[
