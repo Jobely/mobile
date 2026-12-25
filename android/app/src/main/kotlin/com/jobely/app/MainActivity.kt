@@ -1,4 +1,4 @@
-package com.example.jobely
+package com.jobely.app
 
 import io.flutter.embedding.android.FlutterActivity
 

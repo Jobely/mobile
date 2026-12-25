@@ -16,7 +16,6 @@ class HomeTodo {
 
 class HomeOverview {
   const HomeOverview({
-    required this.unreadNotifications,
     required this.todos,
     required this.todayMinutes,
     required this.weekMinutes,
@@ -25,7 +24,6 @@ class HomeOverview {
     this.leaveBalanceDays,
   });
 
-  final int unreadNotifications;
   final List<HomeTodo> todos;
   final int todayMinutes;
   final int weekMinutes;

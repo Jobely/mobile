@@ -426,7 +426,6 @@
   "notifCategoryLeave": "Leave",
   "notifCategoryPayroll": "Pay",
   "notifCategoryTeam": "Team",
-  "notifCategorySecurity": "Security",
   "tsStatusSubmitted": "Submitted",
   "tsStatusConfirmed": "Confirmed",
   "tsStatusDisputed": "Disputed",
@@ -1762,5 +1761,45 @@
   "failurePaymentChanged": "A payment has just been recorded or cancelled. Check what is still to pay, then try again.",
   "failurePayoutCancelled": "This payment is already cancelled.",
   "failurePayoutDate": "The date must be between the start of the pay month and today.",
-  "failureNothingToExport": "Nothing to export for this month."
+  "failureNothingToExport": "Nothing to export for this month.",
+  "notifHoursToReview": "Hours to review",
+  "notifHoursDisputed": "Your hours are disputed",
+  "notifHoursCorrection": "Correction requested on your hours",
+  "notifHoursEntered": "Hours entered for you",
+  "notifHoursChanged": "Your hours were changed",
+  "notifLeaveRequested": "Absence request to review",
+  "notifLeaveDeclared": "Absence reported",
+  "notifLeaveWithdrawn": "Absence request withdrawn",
+  "notifLeaveApproved": "Your absence is approved",
+  "notifLeaveRejected": "Your absence request is declined",
+  "notifLeaveCancelled": "Your absence is cancelled",
+  "notifLeaveEntered": "Absence entered for you",
+  "notifPayPrepared": "Pay to approve",
+  "notifPayValidated": "Your pay is available",
+  "notifPayPayout": "A payment was recorded",
+  "notifManagerChanged": "Your manager has changed",
+  "notifMemberAssigned": "New person in your team",
+  "notifRoleGranted": "New responsibility",
+  "notifInvitationAccepted": "Invitation accepted",
+  "notifUnknown": "News in Jobely",
+  "notifUnknownBody": "Update the app to see the details.",
+  "notifUnread": "Unread",
+  "notifMarkAllRead": "Mark all as read",
+  "notifShowMore": "Show more",
+  "notifBellUnread": "Notifications, {count} unread",
+  "@notifBellUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifHoursCount": "{count, plural, =1{1 entry} other{{count} entries}}",
+  "@notifHoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

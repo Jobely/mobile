@@ -709,9 +709,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifCategoryTeam => 'Équipe';
 
   @override
-  String get notifCategorySecurity => 'Sécurité';
-
-  @override
   String get tsStatusSubmitted => 'Soumise';
 
   @override
@@ -3226,4 +3223,99 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureNothingToExport => 'Aucune donnée à exporter pour ce mois.';
+
+  @override
+  String get notifHoursToReview => 'Heures à valider';
+
+  @override
+  String get notifHoursDisputed => 'Vos heures sont contestées';
+
+  @override
+  String get notifHoursCorrection => 'Correction demandée sur vos heures';
+
+  @override
+  String get notifHoursEntered => 'Heures saisies pour vous';
+
+  @override
+  String get notifHoursChanged => 'Vos heures ont été modifiées';
+
+  @override
+  String get notifLeaveRequested => 'Demande d\'absence à traiter';
+
+  @override
+  String get notifLeaveDeclared => 'Absence déclarée';
+
+  @override
+  String get notifLeaveWithdrawn => 'Demande d\'absence retirée';
+
+  @override
+  String get notifLeaveApproved => 'Votre absence est acceptée';
+
+  @override
+  String get notifLeaveRejected => 'Votre demande d\'absence est refusée';
+
+  @override
+  String get notifLeaveCancelled => 'Votre absence est annulée';
+
+  @override
+  String get notifLeaveEntered => 'Absence saisie pour vous';
+
+  @override
+  String get notifPayPrepared => 'Paie à valider';
+
+  @override
+  String get notifPayValidated => 'Votre paie est disponible';
+
+  @override
+  String get notifPayPayout => 'Un versement a été noté';
+
+  @override
+  String get notifManagerChanged => 'Votre responsable a changé';
+
+  @override
+  String get notifMemberAssigned => 'Nouvelle personne dans votre équipe';
+
+  @override
+  String get notifRoleGranted => 'Nouvelle responsabilité';
+
+  @override
+  String get notifInvitationAccepted => 'Invitation acceptée';
+
+  @override
+  String get notifUnknown => 'Nouveauté dans Jobely';
+
+  @override
+  String get notifUnknownBody =>
+      'Mettez l\'application à jour pour voir le détail.';
+
+  @override
+  String get notifUnread => 'Non lue';
+
+  @override
+  String get notifMarkAllRead => 'Tout marquer comme lu';
+
+  @override
+  String get notifShowMore => 'Afficher plus';
+
+  @override
+  String notifBellUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non lues',
+      one: '1 non lue',
+    );
+    return 'Notifications, $_temp0';
+  }
+
+  @override
+  String notifHoursCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations',
+      one: '1 déclaration',
+    );
+    return '$_temp0';
+  }
 }

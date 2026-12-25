@@ -22,6 +22,7 @@ import 'package:jobely/features/billing_admin/presentation/widgets/renewal_notic
 import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
+import 'package:jobely/features/notifications/presentation/widgets/notification_bell.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
@@ -63,17 +64,7 @@ class HomePage extends ConsumerWidget {
         subtitle: context.formatWeekdayDayMonth(DateTime.now()),
         title: l10n.homeGreeting(session?.firstName ?? ''),
         onRefresh: () => ref.refresh(homeOverviewProvider.future),
-        actions: <Widget>[
-          Badge(
-            isLabelVisible: data.unreadNotifications > 0,
-            label: Text('${data.unreadNotifications}'),
-            child: IconButton(
-              tooltip: l10n.notificationsTitle,
-              icon: const Icon(Icons.notifications_none_rounded),
-              onPressed: () => context.push(AppRoutes.notificationsPath),
-            ),
-          ),
-        ],
+        actions: const <Widget>[NotificationBell()],
         children: <Widget>[
           const PermissionGate(
             permission: AppPermissions.subscriptionsManage,
@@ -182,6 +173,9 @@ class _StarterHome extends StatelessWidget {
       title: l10n.homeGreeting(
         firstName.isEmpty ? session?.displayName ?? '' : firstName,
       ),
+      actions: <Widget>[
+        if (!(session?.billingRestricted ?? false)) const NotificationBell(),
+      ],
       children: <Widget>[
         if (canBilling) const RenewalNotice(),
         if (session?.billingRestricted ?? false)

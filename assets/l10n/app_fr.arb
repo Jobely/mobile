@@ -426,7 +426,6 @@
   "notifCategoryLeave": "Congés",
   "notifCategoryPayroll": "Paie",
   "notifCategoryTeam": "Équipe",
-  "notifCategorySecurity": "Sécurité",
   "tsStatusSubmitted": "Soumise",
   "tsStatusConfirmed": "Confirmée",
   "tsStatusDisputed": "Contestée",
@@ -1800,5 +1799,45 @@
   "failurePaymentChanged": "Un versement vient d'être noté ou annulé. Vérifiez le reste à verser, puis recommencez.",
   "failurePayoutCancelled": "Ce versement est déjà annulé.",
   "failurePayoutDate": "La date doit être comprise entre le début du mois de paie et aujourd'hui.",
-  "failureNothingToExport": "Aucune donnée à exporter pour ce mois."
+  "failureNothingToExport": "Aucune donnée à exporter pour ce mois.",
+  "notifHoursToReview": "Heures à valider",
+  "notifHoursDisputed": "Vos heures sont contestées",
+  "notifHoursCorrection": "Correction demandée sur vos heures",
+  "notifHoursEntered": "Heures saisies pour vous",
+  "notifHoursChanged": "Vos heures ont été modifiées",
+  "notifLeaveRequested": "Demande d'absence à traiter",
+  "notifLeaveDeclared": "Absence déclarée",
+  "notifLeaveWithdrawn": "Demande d'absence retirée",
+  "notifLeaveApproved": "Votre absence est acceptée",
+  "notifLeaveRejected": "Votre demande d'absence est refusée",
+  "notifLeaveCancelled": "Votre absence est annulée",
+  "notifLeaveEntered": "Absence saisie pour vous",
+  "notifPayPrepared": "Paie à valider",
+  "notifPayValidated": "Votre paie est disponible",
+  "notifPayPayout": "Un versement a été noté",
+  "notifManagerChanged": "Votre responsable a changé",
+  "notifMemberAssigned": "Nouvelle personne dans votre équipe",
+  "notifRoleGranted": "Nouvelle responsabilité",
+  "notifInvitationAccepted": "Invitation acceptée",
+  "notifUnknown": "Nouveauté dans Jobely",
+  "notifUnknownBody": "Mettez l'application à jour pour voir le détail.",
+  "notifUnread": "Non lue",
+  "notifMarkAllRead": "Tout marquer comme lu",
+  "notifShowMore": "Afficher plus",
+  "notifBellUnread": "Notifications, {count, plural, =1{1 non lue} other{{count} non lues}}",
+  "@notifBellUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifHoursCount": "{count, plural, =1{1 déclaration} other{{count} déclarations}}",
+  "@notifHoursCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

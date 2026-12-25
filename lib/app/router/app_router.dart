@@ -156,8 +156,9 @@ String? sessionGuard(String location, AppSession? session) {
 
 /// Mois d'une adresse (« 2026-11 ») ; `null` s'il est mal écrit.
 DateTime? _monthOf(GoRouterState s) {
-  final RegExpMatch? m = RegExp(r'^(20\d{2})-(0[1-9]|1[0-2])$')
-      .firstMatch(s.pathParameters['month'] ?? '');
+  final RegExpMatch? m = RegExp(r'^(20\d{2})-(0[1-9]|1[0-2])$').firstMatch(
+    s.pathParameters['month'] ?? s.uri.queryParameters['month'] ?? '',
+  );
   return m == null
       ? null
       : DateTime(int.parse(m.group(1)!), int.parse(m.group(2)!));
@@ -369,7 +370,10 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             name: AppRoutes.payMonthName,
             builder: (BuildContext c, GoRouterState s) => guarded(
               const <String>[AppPermissions.payrollEstimateView],
-              const PayMonthPage(),
+              PayMonthPage(
+                key: ValueKey<String>('${s.uri}'),
+                month: _monthOf(s),
+              ),
             ),
           ),
           GoRoute(

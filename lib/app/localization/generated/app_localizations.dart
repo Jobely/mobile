@@ -1295,12 +1295,6 @@ abstract class AppLocalizations {
   /// **'Équipe'**
   String get notifCategoryTeam;
 
-  /// No description provided for @notifCategorySecurity.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sécurité'**
-  String get notifCategorySecurity;
-
   /// No description provided for @tsStatusSubmitted.
   ///
   /// In fr, this message translates to:
@@ -5440,6 +5434,162 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune donnée à exporter pour ce mois.'**
   String get failureNothingToExport;
+
+  /// No description provided for @notifHoursToReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures à valider'**
+  String get notifHoursToReview;
+
+  /// No description provided for @notifHoursDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos heures sont contestées'**
+  String get notifHoursDisputed;
+
+  /// No description provided for @notifHoursCorrection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correction demandée sur vos heures'**
+  String get notifHoursCorrection;
+
+  /// No description provided for @notifHoursEntered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures saisies pour vous'**
+  String get notifHoursEntered;
+
+  /// No description provided for @notifHoursChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos heures ont été modifiées'**
+  String get notifHoursChanged;
+
+  /// No description provided for @notifLeaveRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande d\'absence à traiter'**
+  String get notifLeaveRequested;
+
+  /// No description provided for @notifLeaveDeclared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence déclarée'**
+  String get notifLeaveDeclared;
+
+  /// No description provided for @notifLeaveWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande d\'absence retirée'**
+  String get notifLeaveWithdrawn;
+
+  /// No description provided for @notifLeaveApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre absence est acceptée'**
+  String get notifLeaveApproved;
+
+  /// No description provided for @notifLeaveRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre demande d\'absence est refusée'**
+  String get notifLeaveRejected;
+
+  /// No description provided for @notifLeaveCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre absence est annulée'**
+  String get notifLeaveCancelled;
+
+  /// No description provided for @notifLeaveEntered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence saisie pour vous'**
+  String get notifLeaveEntered;
+
+  /// No description provided for @notifPayPrepared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie à valider'**
+  String get notifPayPrepared;
+
+  /// No description provided for @notifPayValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre paie est disponible'**
+  String get notifPayValidated;
+
+  /// No description provided for @notifPayPayout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un versement a été noté'**
+  String get notifPayPayout;
+
+  /// No description provided for @notifManagerChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre responsable a changé'**
+  String get notifManagerChanged;
+
+  /// No description provided for @notifMemberAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle personne dans votre équipe'**
+  String get notifMemberAssigned;
+
+  /// No description provided for @notifRoleGranted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle responsabilité'**
+  String get notifRoleGranted;
+
+  /// No description provided for @notifInvitationAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation acceptée'**
+  String get notifInvitationAccepted;
+
+  /// No description provided for @notifUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveauté dans Jobely'**
+  String get notifUnknown;
+
+  /// No description provided for @notifUnknownBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettez l\'application à jour pour voir le détail.'**
+  String get notifUnknownBody;
+
+  /// No description provided for @notifUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lue'**
+  String get notifUnread;
+
+  /// No description provided for @notifMarkAllRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout marquer comme lu'**
+  String get notifMarkAllRead;
+
+  /// No description provided for @notifShowMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher plus'**
+  String get notifShowMore;
+
+  /// No description provided for @notifBellUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications, {count, plural, =1{1 non lue} other{{count} non lues}}'**
+  String notifBellUnread(int count);
+
+  /// No description provided for @notifHoursCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 déclaration} other{{count} déclarations}}'**
+  String notifHoursCount(int count);
 }
 
 class _AppLocalizationsDelegate

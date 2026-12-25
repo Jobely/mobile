@@ -28,11 +28,30 @@ import 'package:jobely/features/session/presentation/permission_gate.dart';
 
 /// Paie du mois : ce que chacun doit recevoir, ce qui reste à vérifier,
 /// validation. Jobely ne verse rien.
-class PayMonthPage extends ConsumerWidget {
-  const PayMonthPage({super.key});
+class PayMonthPage extends ConsumerStatefulWidget {
+  const PayMonthPage({this.month, super.key});
+
+  /// Mois à ouvrir (par défaut : le mois précédent).
+  final DateTime? month;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PayMonthPage> createState() => _PayMonthPageState();
+}
+
+class _PayMonthPageState extends ConsumerState<PayMonthPage> {
+  @override
+  void initState() {
+    super.initState();
+    final DateTime? month = widget.month;
+    if (month == null) return;
+    // Un fournisseur ne se modifie pas pendant la construction de l'écran.
+    Future<void>.microtask(() {
+      if (mounted) ref.read(payMonthCursorProvider.notifier).show(month);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final AsyncValue<void> action = ref.watch(payrollControllerProvider);
     final MonthCursor cursor = ref.read(payMonthCursorProvider.notifier);

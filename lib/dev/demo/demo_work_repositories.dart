@@ -775,7 +775,6 @@ class DemoHomeRepository extends DemoBase implements HomeRepository {
   @override
   Future<HomeOverview> loadOverview() => simulate(
     () => HomeOverview(
-      unreadNotifications: settings.emptyData ? 0 : 3,
       todos: settings.emptyData
           ? const <HomeTodo>[]
           : const <HomeTodo>[
@@ -804,48 +803,87 @@ class DemoNotificationRepository extends DemoBase
     implements NotificationRepository {
   DemoNotificationRepository(super.ref);
 
-  @override
-  Future<List<AppNotification>> loadNotifications() => simulate(() {
+  final Set<String> _read = <String>{'n4'};
+
+  List<AppNotification> get _all {
     if (settings.emptyData) return const <AppNotification>[];
     final DateTime now = DateTime.now();
+    AppNotification item(
+      String id,
+      NotificationKind kind,
+      Duration age, {
+      String? person,
+      String? subject,
+      DateTime? month,
+      DateTime? start,
+    }) => AppNotification(
+      id: id,
+      kind: kind,
+      createdAt: now.subtract(age),
+      isUnread: !_read.contains(id),
+      personName: person,
+      subjectId: subject,
+      date: kind == NotificationKind.hoursDisputed ? DemoBase.today : null,
+      month: month,
+      start: start,
+      end: start,
+    );
     return <AppNotification>[
-      AppNotification(
-        id: 'n1',
-        category: NotificationCategory.hours,
-        title: 'Heures contestées',
-        body: 'Votre responsable a commenté mardi.',
-        createdAt: now.subtract(const Duration(hours: 2)),
-        isUnread: true,
+      item(
+        'n1',
+        NotificationKind.hoursDisputed,
+        const Duration(hours: 2),
+        subject: 'e-disputed',
       ),
-      AppNotification(
-        id: 'n2',
-        category: NotificationCategory.leave,
-        title: 'Congé approuvé',
-        body: 'Votre demande a été validée.',
-        createdAt: now.subtract(const Duration(hours: 20)),
-        isUnread: true,
+      item(
+        'n2',
+        NotificationKind.leaveApproved,
+        const Duration(hours: 20),
+        start: DemoBase.today,
       ),
-      AppNotification(
-        id: 'n3',
-        category: NotificationCategory.payroll,
-        title: 'Paie validée',
-        body: 'Votre paie du mois dernier est consultable.',
-        createdAt: now.subtract(const Duration(days: 1, hours: 3)),
-        isUnread: true,
+      item(
+        'n3',
+        NotificationKind.payValidated,
+        const Duration(days: 1, hours: 3),
+        month: DateTime(now.year, now.month - 1),
       ),
-      AppNotification(
-        id: 'n4',
-        category: NotificationCategory.security,
-        title: 'Nouvelle connexion',
-        body: 'Un nouvel appareil a été utilisé.',
-        createdAt: now.subtract(const Duration(days: 4)),
-        isUnread: false,
+      item(
+        'n4',
+        NotificationKind.managerChanged,
+        const Duration(days: 4),
+        person: 'Kossi Mensah',
       ),
     ];
+  }
+
+  int get _unread => _all.where((AppNotification n) => n.isUnread).length;
+
+  @override
+  Future<NotificationList> load({required bool unreadOnly, String? cursor}) =>
+      simulate(
+        () => NotificationList(
+          unread: _unread,
+          items: <AppNotification>[
+            for (final AppNotification n in _all)
+              if (n.isUnread || !unreadOnly) n,
+          ],
+        ),
+      );
+
+  @override
+  Future<int> countUnread() => simulate(() => _unread);
+
+  @override
+  Future<int> markAsRead(String id) => simulate(() {
+    _read.add(id);
+    return _unread;
   });
 
   @override
-  Future<void> markAsRead(String id) => simulate(() {});
+  Future<int> markAllAsRead(String lastId) => simulate(() {
+    _read.addAll(<String>['n1', 'n2', 'n3', 'n4']);
+    return _unread;
+  });
 }
 
 class DemoProfileRepository extends DemoBase implements ProfileRepository {

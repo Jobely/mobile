@@ -6,8 +6,15 @@ class UnconfiguredNotificationRepository implements NotificationRepository {
   const UnconfiguredNotificationRepository();
 
   @override
-  Future<List<AppNotification>> loadNotifications() => notConfigured();
+  Future<NotificationList> load({required bool unreadOnly, String? cursor}) =>
+      notConfigured();
 
   @override
-  Future<void> markAsRead(String id) => notConfigured();
+  Future<int> countUnread() => notConfigured();
+
+  @override
+  Future<int> markAsRead(String id) => notConfigured();
+
+  @override
+  Future<int> markAllAsRead(String lastId) => notConfigured();
 }

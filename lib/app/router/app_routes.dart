@@ -146,6 +146,8 @@ abstract final class AppRoutes {
 
   static const String payMonthPath = '/team/payroll';
   static const String payMonthName = 'payMonth';
+  static String payMonthLocation([DateTime? month]) =>
+      month == null ? payMonthPath : '$payMonthPath?month=${_month(month)}';
 
   static const String payrollSettingsPath = '/team/payroll/settings';
   static const String payrollSettingsName = 'payrollSettings';
