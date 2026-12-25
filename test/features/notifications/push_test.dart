@@ -13,6 +13,8 @@ import 'package:jobely/features/session/presentation/session_provider.dart';
 
 import '../../helpers/fake_api.dart';
 
+const String _list = 'GET /notifications';
+
 class _Phone implements PushMessaging {
   _Phone({this.configured = true, this.current = PushPermission.notAsked});
 
@@ -280,5 +282,20 @@ void main() {
     phone.incoming.add(null);
     await _settle(tester);
     expect(find.byTooltip('Notifications, 2 non lues'), findsOneWidget);
+  });
+
+  testWidgets('liste gardée en arrière-plan : relue au retour', (
+    WidgetTester tester,
+  ) async {
+    final _Server s = _Server();
+    final _Phone phone = _Phone();
+    await _launch(tester, s, phone);
+    phone.taps.add(null);
+    await _settle(tester);
+    int loads() => s.api.calls.where((String c) => c == _list).length;
+    final int before = loads();
+    expect(before, greaterThan(0));
+    await _comeBack(tester);
+    expect(loads(), before + 1);
   });
 }

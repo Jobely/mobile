@@ -40,6 +40,11 @@ class NotificationListController extends AsyncNotifier<NotificationList> {
   @override
   Future<NotificationList> build() {
     _loadingMore = false;
+    // Une notification du téléphone ramène souvent à une liste déjà ouverte.
+    final AppLifecycleListener listener = AppLifecycleListener(
+      onResume: ref.invalidateSelf,
+    );
+    ref.onDispose(listener.dispose);
     return _repository.load(unreadOnly: ref.watch(unreadOnlyProvider));
   }
 
