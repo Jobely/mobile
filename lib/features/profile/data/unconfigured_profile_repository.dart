@@ -9,9 +9,6 @@ class UnconfiguredProfileRepository implements ProfileRepository {
   Future<ProfileOverview> loadProfile() => notConfigured();
 
   @override
-  Future<void> setTwoFactor({required bool enabled}) => notConfigured();
-
-  @override
   Future<void> setBiometric({required bool enabled}) => notConfigured();
 
   @override

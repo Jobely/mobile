@@ -917,7 +917,6 @@ class DemoNotificationRepository extends DemoBase
 class DemoProfileRepository extends DemoBase implements ProfileRepository {
   DemoProfileRepository(super.ref);
 
-  bool _twoFactor = true;
   bool _biometric = false;
 
   @override
@@ -926,15 +925,9 @@ class DemoProfileRepository extends DemoBase implements ProfileRepository {
       displayName: 'Amina Koffi',
       roleLabel: 'Collaboratrice',
       teamName: 'Équipe Atelier',
-      twoFactorEnabled: _twoFactor,
       biometricEnabled: _biometric,
-      connectedDevices: 2,
     ),
   );
-
-  @override
-  Future<void> setTwoFactor({required bool enabled}) =>
-      simulate(() => _twoFactor = enabled);
 
   @override
   Future<void> setBiometric({required bool enabled}) =>
@@ -1358,38 +1351,40 @@ class DemoAuditRepository extends DemoBase implements AuditRepository {
   DemoAuditRepository(super.ref);
 
   @override
-  Future<List<AuditEntry>> loadEntries() => simulate(() {
-    if (settings.emptyData) return const <AuditEntry>[];
+  Future<AuditPageData> load({
+    AuditCategory? category,
+    String? cursor,
+  }) => simulate(() {
     final DateTime now = DateTime.now();
-    return <AuditEntry>[
-      AuditEntry(
-        id: 'a1',
-        category: AuditCategory.payroll,
-        title: 'Bulletins consultés',
-        actor: 'Sophie Laurent',
-        at: now.subtract(const Duration(minutes: 40)),
-      ),
-      AuditEntry(
-        id: 'a2',
-        category: AuditCategory.roles,
-        title: 'Permission « Valider la paie » accordée',
-        actor: 'Jean Martin',
-        at: now.subtract(const Duration(hours: 5)),
-      ),
-      AuditEntry(
-        id: 'a3',
-        category: AuditCategory.hours,
-        title: 'Heures contestées',
-        actor: 'Marc Dupont',
-        at: now.subtract(const Duration(days: 1)),
-      ),
-      AuditEntry(
-        id: 'a4',
-        category: AuditCategory.access,
-        title: 'Connexion depuis un nouvel appareil',
-        actor: 'Amina Koffi',
-        at: now.subtract(const Duration(days: 3)),
-      ),
-    ];
-  }, permission: 'roles.manage');
+    return AuditPageData(
+      items: <AuditEntry>[
+        if (!settings.emptyData)
+          for (final (AuditCategory c, String action, String actor, int hours)
+              in <(AuditCategory, String, String, int)>[
+                (
+                  AuditCategory.payroll,
+                  'payroll.month.view',
+                  'Sophie Laurent',
+                  1,
+                ),
+                (AuditCategory.roles, 'roles.changed', 'Jean Martin', 5),
+                (AuditCategory.hours, 'time_period.close', 'Marc Dupont', 24),
+                (
+                  AuditCategory.access,
+                  'account.mfa_enabled',
+                  'Amina Koffi',
+                  72,
+                ),
+              ])
+            if (category == null || category == c)
+              AuditEntry(
+                id: action,
+                action: action,
+                category: c,
+                actor: actor,
+                at: now.subtract(Duration(hours: hours)),
+              ),
+      ],
+    );
+  }, permission: 'audit.view');
 }

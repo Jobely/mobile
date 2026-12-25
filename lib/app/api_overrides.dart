@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/core/network/api_config.dart';
+import 'package:jobely/core/network/device_label.dart';
 import 'package:jobely/core/network/token_store.dart';
 import 'package:jobely/features/attendance/data/api_attendance_repository.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
+import 'package:jobely/features/audit/data/api_audit_repository.dart';
+import 'package:jobely/features/audit/presentation/providers/audit_providers.dart';
 import 'package:jobely/features/authentication/data/api_auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
 import 'package:jobely/features/billing_admin/data/api_billing_repository.dart';
@@ -30,6 +33,8 @@ import 'package:jobely/features/profile/data/api_profile_repository.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/roles/data/api_role_repository.dart';
 import 'package:jobely/features/roles/presentation/providers/role_providers.dart';
+import 'package:jobely/features/security/data/api_security_repository.dart';
+import 'package:jobely/features/security/presentation/providers/security_providers.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/subscriptions/data/api_subscription_repository.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
@@ -54,6 +59,8 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
           onSessionExpired: () => ref.read(sessionProvider.notifier).signOut(),
           onSubscriptionInactive: () =>
               ref.read(sessionProvider.notifier).restrictBilling(),
+          onMfaRequired: () => ref.read(sessionProvider.notifier).requireMfa(),
+          readDeviceLabel: readDeviceLabel,
         ),
   ),
   authRepositoryProvider.overrideWith(
@@ -108,6 +115,12 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
   supportRepositoryProvider.overrideWith(
     (Ref ref) =>
         ApiSupportRepository(ref.watch(apiClientProvider), openUrl: _openMail),
+  ),
+  securityRepositoryProvider.overrideWith(
+    (Ref ref) => ApiSecurityRepository(ref.watch(apiClientProvider)),
+  ),
+  auditRepositoryProvider.overrideWith(
+    (Ref ref) => ApiAuditRepository(ref.watch(apiClientProvider)),
   ),
   profileRepositoryProvider.overrideWith(
     (Ref ref) => ApiProfileRepository(ref.watch(apiClientProvider)),

@@ -9,6 +9,8 @@ AppSession sessionFromJson(JsonMap json) {
   final JsonMap user = json['user'] as JsonMap;
   final JsonMap company = json['company'] as JsonMap;
   final JsonMap? employee = json['employee'] as JsonMap?;
+  final JsonMap? mfa = json['mfa'] as JsonMap?;
+  final String? deadline = mfa?['deadline'] as String?;
   final String email = user['email'] as String;
   final String firstName = employee?['firstName'] as String? ?? '';
   return AppSession(
@@ -25,5 +27,15 @@ AppSession sessionFromJson(JsonMap json) {
     passwordChangeRequired: json['passwordChangeRequired'] as bool? ?? false,
     email: email,
     emailVerified: user['emailVerified'] as bool? ?? true,
+    mfa: mfa == null
+        ? const MfaStatus()
+        : MfaStatus(
+            enabled: mfa['enabled'] as bool,
+            recoveryCodesLeft: mfa['recoveryCodesLeft'] as int,
+            deadline: deadline == null
+                ? null
+                : DateTime.parse(deadline).toLocal(),
+            setupRequired: mfa['setupRequired'] as bool,
+          ),
   );
 }

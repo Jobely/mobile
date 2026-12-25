@@ -57,6 +57,21 @@ abstract final class AppRoutes {
   static const String activatePath = '/activate';
   static const String activateName = 'activate';
 
+  static const String loginCodePath = '/login/code';
+  static const String loginCodeName = 'loginCode';
+
+  static const String loginCompanyPath = '/login/company';
+  static const String loginCompanyName = 'loginCompany';
+
+  static const String mfaPath = '/profile/two-step';
+  static const String mfaName = 'twoStep';
+
+  static const String mfaSetupPath = '/profile/two-step/setup';
+  static const String mfaSetupName = 'twoStepSetup';
+
+  static const String devicesPath = '/profile/devices';
+  static const String devicesName = 'devices';
+
   static const String changePasswordPath = '/password/change';
   static const String changePasswordName = 'changePassword';
 
@@ -249,6 +264,9 @@ abstract final class AppRoutes {
 
   static const String subscriptionAdminPath = '/admin/subscription';
   static const String subscriptionAdminName = 'subscriptionAdmin';
+
+  static const String companySecurityPath = '/admin/security';
+  static const String companySecurityName = 'companySecurity';
 
   static const String auditPath = '/admin/audit';
   static const String auditName = 'audit';

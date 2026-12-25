@@ -69,7 +69,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get failureInvalidCode =>
-      'Code incorrect. Vérifiez les chiffres reçus.';
+      'Code incorrect. Vérifiez les chiffres saisis.';
 
   @override
   String get failureCodeExpired =>
@@ -226,10 +226,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authLoginButton => 'Se connecter';
-
-  @override
-  String get authTwoFactorNotice =>
-      'Une vérification en deux étapes peut être demandée pour les accès sensibles.';
 
   @override
   String get authNewCompanyPrompt => 'Nouvelle entreprise ?';
@@ -975,7 +971,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileSecurity => 'Sécurité';
 
   @override
-  String get profileTwoFactor => 'Vérification en deux étapes';
+  String get profileTwoFactor => 'Double authentification';
 
   @override
   String get profileBiometric => 'Déverrouillage biométrique';
@@ -1226,10 +1222,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureSubscriptionInactive =>
       'L\'accès de votre entreprise est suspendu. Contactez votre administrateur.';
-
-  @override
-  String get failureMultipleCompanies =>
-      'Ce compte appartient à plusieurs entreprises. Le choix de l\'entreprise n\'est pas encore disponible dans l\'application.';
 
   @override
   String get failureSignInAgain =>
@@ -3584,4 +3576,578 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get remindersNote =>
       'Les jours ouvrés et les jours fériés se règlent dans l\'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones.';
+
+  @override
+  String mfaCodesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Il vous reste $count codes de secours.',
+      one: 'Il vous reste 1 code de secours.',
+      zero: 'Il ne vous reste aucun code de secours. Demandez-en de nouveaux.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get failureMfaCodeRequired =>
+      'Ce compte est protégé : saisissez aussi le code de votre application d\'authentification.';
+
+  @override
+  String get failureMfaSetupRequired =>
+      'Votre entreprise exige la double authentification. Activez-la pour continuer.';
+
+  @override
+  String get failureMfaAlreadyEnabled =>
+      'La double authentification est déjà active sur ce compte.';
+
+  @override
+  String get failureMfaNotEnabled =>
+      'La double authentification n\'est pas active sur ce compte.';
+
+  @override
+  String get failureMfaEnableFirst =>
+      'Activez d\'abord la double authentification sur votre propre compte, depuis votre profil.';
+
+  @override
+  String get failureMfaResetBySupport =>
+      'Cette personne travaille aussi dans une autre entreprise : elle doit écrire à l\'équipe Jobely, depuis « Nous contacter ».';
+
+  @override
+  String get failureCurrentDevice =>
+      'C\'est l\'appareil que vous utilisez : passez par « Se déconnecter ».';
+
+  @override
+  String get validationSecondFactor =>
+      'Saisissez les 6 chiffres du code, ou un code de secours.';
+
+  @override
+  String get mfaCodeLabel => 'Code à 6 chiffres ou code de secours';
+
+  @override
+  String get mfaRecoveryCodeLabel => 'Code de secours';
+
+  @override
+  String get mfaLoginTitle => 'Double authentification';
+
+  @override
+  String get mfaLoginSubtitle =>
+      'Ouvrez votre application d\'authentification et saisissez le code affiché pour Jobely.';
+
+  @override
+  String get mfaLoginRecovery =>
+      'Saisissez un des codes de secours notés à l\'activation. Chacun ne sert qu\'une fois.';
+
+  @override
+  String get mfaUseRecovery => 'Utiliser un code de secours';
+
+  @override
+  String get mfaUseApp => 'Utiliser mon application';
+
+  @override
+  String get mfaLoginLost =>
+      'Ni téléphone ni codes de secours ? Le propriétaire de l\'entreprise peut réinitialiser votre protection. Si c\'est vous, écrivez à l\'équipe Jobely.';
+
+  @override
+  String get companyChoiceTitle => 'Choisissez l\'entreprise';
+
+  @override
+  String get companyChoiceSubtitle =>
+      'Votre compte est rattaché à plusieurs entreprises. Pour en changer, déconnectez-vous puis reconnectez-vous.';
+
+  @override
+  String get mfaOn => 'Activée';
+
+  @override
+  String get mfaOff => 'Non activée';
+
+  @override
+  String get mfaAdvised =>
+      'Conseillée : vous avez accès à des informations sensibles';
+
+  @override
+  String get mfaEnable => 'Activer';
+
+  @override
+  String get mfaOffSubtitle =>
+      'En plus de votre mot de passe, un code affiché par votre téléphone est demandé à chaque nouvelle connexion.';
+
+  @override
+  String get mfaOnSubtitle =>
+      'Votre compte est protégé : un code est demandé à chaque nouvelle connexion.';
+
+  @override
+  String get mfaStepApp =>
+      'Fonctionne avec Google Authenticator, Microsoft Authenticator ou une application équivalente, même sans Internet';
+
+  @override
+  String get mfaStepLogin =>
+      'Le code n\'est pas redemandé tant que vous restez connecté';
+
+  @override
+  String get mfaStepCodes =>
+      'Des codes de secours vous sont donnés, au cas où vous perdriez votre téléphone';
+
+  @override
+  String mfaDeadlineNotice(String date) {
+    return 'Votre entreprise demande d\'activer la double authentification avant le $date.';
+  }
+
+  @override
+  String get mfaRequiredNow =>
+      'Votre entreprise exige la double authentification. Activez-la pour retrouver l\'accès à Jobely.';
+
+  @override
+  String get mfaRenew => 'Nouveaux codes de secours';
+
+  @override
+  String get mfaRenewHint => 'Les codes actuels ne fonctionneront plus';
+
+  @override
+  String get mfaRenewMessage =>
+      'Saisissez un code pour recevoir 10 nouveaux codes de secours. Les anciens ne fonctionneront plus.';
+
+  @override
+  String get mfaDisable => 'Désactiver';
+
+  @override
+  String get mfaDisableHint => 'Le mot de passe suffira de nouveau';
+
+  @override
+  String get mfaDisableMessage =>
+      'Votre compte ne sera plus protégé que par votre mot de passe. Saisissez un code pour confirmer.';
+
+  @override
+  String get mfaDisabledDone => 'Double authentification désactivée';
+
+  @override
+  String get mfaLost =>
+      'Vous changez de téléphone ? Désactivez puis réactivez la protection, ou transférez-la depuis votre application d\'authentification.';
+
+  @override
+  String get mfaSetupTitle => 'Activer la double authentification';
+
+  @override
+  String get mfaSetupSubtitle =>
+      'La protection commence quand le premier code est accepté.';
+
+  @override
+  String get mfaSetupAdd => '1. Ajoutez Jobely à votre application';
+
+  @override
+  String get mfaOpenApp => 'Ouvrir mon application';
+
+  @override
+  String get mfaNoApp =>
+      'Aucune application d\'authentification n\'a été trouvée. Installez-en une (Google Authenticator, Microsoft Authenticator…), puis réessayez.';
+
+  @override
+  String get mfaSetupOther =>
+      'Ou ajoutez cette clé à la main. Ne la partagez avec personne.';
+
+  @override
+  String get mfaCopyKey => 'Copier la clé';
+
+  @override
+  String get mfaKeyCopied => 'Clé copiée';
+
+  @override
+  String get mfaShowQr => 'QR code pour un autre appareil';
+
+  @override
+  String get mfaHideQr => 'Masquer le QR code';
+
+  @override
+  String get mfaQrLabel =>
+      'QR code à scanner avec votre application d\'authentification';
+
+  @override
+  String get mfaSetupCode => '2. Saisissez le code affiché';
+
+  @override
+  String get mfaCodesTitle => 'Vos codes de secours';
+
+  @override
+  String get mfaCodesSubtitle =>
+      'Ils remplacent votre téléphone si vous le perdez. Chacun ne sert qu\'une fois, et ils ne seront plus jamais affichés.';
+
+  @override
+  String get mfaCodesCopy => 'Copier les codes';
+
+  @override
+  String get mfaCodesCopied =>
+      'Codes copiés. Gardez-les ailleurs que sur ce téléphone.';
+
+  @override
+  String get mfaCodesSaved => 'J\'ai gardé ces codes en lieu sûr';
+
+  @override
+  String get mfaCodesDone => 'Terminer';
+
+  @override
+  String get deviceUnknown => 'Appareil inconnu';
+
+  @override
+  String get deviceCurrent => 'Cet appareil';
+
+  @override
+  String deviceSince(String date) {
+    return 'Connecté depuis le $date';
+  }
+
+  @override
+  String deviceLastSeen(String date) {
+    return 'Utilisé pour la dernière fois vers le $date';
+  }
+
+  @override
+  String get deviceDisconnect => 'Déconnecter';
+
+  @override
+  String deviceDisconnectTitle(String name) {
+    return 'Déconnecter « $name » ?';
+  }
+
+  @override
+  String get deviceDisconnectMessage =>
+      'Il faudra s\'y reconnecter avec le mot de passe. L\'effet est immédiat.';
+
+  @override
+  String get devicesDisconnectOthers => 'Déconnecter tous les autres';
+
+  @override
+  String get devicesSubtitle =>
+      'Les téléphones où votre compte est ouvert en ce moment.';
+
+  @override
+  String get devicesNote =>
+      'Vous ne reconnaissez pas une connexion ? Changez votre mot de passe : tous les autres appareils seront déconnectés.';
+
+  @override
+  String get loginsTitle => 'Dernières connexions';
+
+  @override
+  String get loginsEmpty => 'Aucune connexion enregistrée pour l\'instant.';
+
+  @override
+  String get loginSuccess => 'Connexion';
+
+  @override
+  String get loginPassword => 'Mot de passe incorrect';
+
+  @override
+  String get loginCode => 'Code incorrect';
+
+  @override
+  String get loginRefused => 'Refusée';
+
+  @override
+  String loginAddress(String ip) {
+    return 'Adresse Internet : $ip';
+  }
+
+  @override
+  String get securityTitle => 'Sécurité de l\'entreprise';
+
+  @override
+  String get securitySubtitle =>
+      'Qui doit protéger son compte par un code, en plus du mot de passe.';
+
+  @override
+  String get securityOff => 'Conseillée seulement';
+
+  @override
+  String get securityOffHint => 'Chacun choisit';
+
+  @override
+  String get securitySensitive => 'Obligatoire pour les accès sensibles';
+
+  @override
+  String get securitySensitiveHint =>
+      'Propriétaire, responsables paie et finance';
+
+  @override
+  String get securityAll => 'Obligatoire pour tout le monde';
+
+  @override
+  String get securityAllHint => 'Tous les comptes de l\'entreprise';
+
+  @override
+  String get securityDelay =>
+      'Les personnes concernées sont prévenues et ont 7 jours pour l\'activer. Passé ce délai, Jobely ne s\'ouvre plus sans.';
+
+  @override
+  String get securityMembers => 'Collaborateurs';
+
+  @override
+  String securityBefore(String date) {
+    return 'À activer avant le $date';
+  }
+
+  @override
+  String get securityMembersNote =>
+      'Un collaborateur a perdu son téléphone et ses codes de secours ? Touchez son nom pour réinitialiser sa protection, après avoir vérifié que la demande vient bien de lui.';
+
+  @override
+  String get securityReset => 'Réinitialiser';
+
+  @override
+  String securityResetTitle(String name) {
+    return 'Réinitialiser la protection de $name ?';
+  }
+
+  @override
+  String get securityResetMessage =>
+      'Son mot de passe suffira pour se connecter, jusqu\'à une nouvelle activation. La personne est prévenue, et l\'opération est inscrite au journal.';
+
+  @override
+  String securityResetDone(String name) {
+    return 'Protection de $name réinitialisée';
+  }
+
+  @override
+  String get notifNewLogin => 'Nouvelle connexion à votre compte';
+
+  @override
+  String get notifNewLoginBody =>
+      'Si ce n\'est pas vous, déconnectez cet appareil et changez votre mot de passe.';
+
+  @override
+  String get notifMfaRequired => 'Double authentification demandée';
+
+  @override
+  String get notifMfaRequiredBody =>
+      'Votre entreprise vous demande de l\'activer sous 7 jours.';
+
+  @override
+  String get notifMfaReset => 'Double authentification réinitialisée';
+
+  @override
+  String get notifMfaResetBody =>
+      'Votre mot de passe suffit de nouveau. Réactivez la protection dès que possible.';
+
+  @override
+  String get auditCategoryAll => 'Tout';
+
+  @override
+  String get auditCategoryLeave => 'Congés';
+
+  @override
+  String get auditCategoryTeam => 'Équipe';
+
+  @override
+  String get auditSystem => 'Automatique ou équipe Jobely';
+
+  @override
+  String auditAbout(String name) {
+    return 'Concerne $name';
+  }
+
+  @override
+  String get auditDenied => 'Refusé';
+
+  @override
+  String get auditActOther => 'Autre opération';
+
+  @override
+  String get auditActAccessDenied => 'Accès refusé';
+
+  @override
+  String get auditActAccountCredentialsChanged => 'Mot de passe changé';
+
+  @override
+  String get auditActAccountCredentialsReset =>
+      'Mot de passe réinitialisé par e-mail';
+
+  @override
+  String get auditActAccountEmailVerified => 'Adresse e-mail vérifiée';
+
+  @override
+  String get auditActAccountMfaEnabled => 'Double authentification activée';
+
+  @override
+  String get auditActAccountMfaDisabled => 'Double authentification désactivée';
+
+  @override
+  String get auditActAccountMfaReset => 'Double authentification réinitialisée';
+
+  @override
+  String get auditActAccountRecoveryCodesRenewed =>
+      'Codes de secours renouvelés';
+
+  @override
+  String get auditActAccountDeviceDisconnected => 'Appareil déconnecté';
+
+  @override
+  String get auditActSecurityMfaPolicyChanged =>
+      'Règle de double authentification modifiée';
+
+  @override
+  String get auditActRolesChanged => 'Responsabilités modifiées';
+
+  @override
+  String get auditActCompensationView => 'Rémunération consultée';
+
+  @override
+  String get auditActCompensationCreated => 'Rémunération ajoutée';
+
+  @override
+  String get auditActCompensationChanged => 'Rémunération modifiée';
+
+  @override
+  String get auditActCompensationEnded => 'Rémunération terminée';
+
+  @override
+  String get auditActPayrollContributionCreated => 'Cotisation créée';
+
+  @override
+  String get auditActPayrollContributionChanged => 'Cotisation modifiée';
+
+  @override
+  String get auditActPayrollContributionEnded => 'Cotisation terminée';
+
+  @override
+  String get auditActPayrollSettingsChanged => 'Réglages de la paie modifiés';
+
+  @override
+  String get auditActPayrollMonthView => 'Paie du mois consultée';
+
+  @override
+  String get auditActPayrollMonthPrepared => 'Paie du mois préparée';
+
+  @override
+  String get auditActPayrollSheetView => 'Détail d\'une paie consulté';
+
+  @override
+  String get auditActPayrollLineChanged => 'Ligne de paie modifiée';
+
+  @override
+  String get auditActPayrollValidated => 'Paie validée';
+
+  @override
+  String get auditActPayrollPayoutRecorded => 'Versement noté';
+
+  @override
+  String get auditActPayrollPayoutCancelled => 'Versement annulé';
+
+  @override
+  String get auditActPayrollRecapDownloaded =>
+      'Récapitulatif de paie téléchargé';
+
+  @override
+  String get auditActPayrollExported => 'Export de la paie';
+
+  @override
+  String get auditActTimeEntryDeclare => 'Heures saisies pour un collaborateur';
+
+  @override
+  String get auditActTimeEntryCorrect =>
+      'Heures corrigées pour un collaborateur';
+
+  @override
+  String get auditActTimeEntryCancel => 'Heures annulées pour un collaborateur';
+
+  @override
+  String get auditActTimeEntryMaintain =>
+      'Heures maintenues après contestation';
+
+  @override
+  String get auditActTimeEntrySelfConfirm => 'Heures validées par leur auteur';
+
+  @override
+  String get auditActTimePeriodClose => 'Mois clôturé';
+
+  @override
+  String get auditActTimePeriodReopen => 'Mois rouvert';
+
+  @override
+  String get auditActLeaveRecord => 'Absence enregistrée';
+
+  @override
+  String get auditActLeaveSelfDecide => 'Demande décidée par son auteur';
+
+  @override
+  String get auditActLeaveCancel => 'Absence annulée';
+
+  @override
+  String get auditActLeaveBalanceAdjust => 'Solde de congés ajusté';
+
+  @override
+  String get auditActLeaveCarryOverLimit => 'Report de fin d\'année limité';
+
+  @override
+  String get auditActLeaveHolidayAdd => 'Jour férié ajouté';
+
+  @override
+  String get auditActLeaveHolidayRemove => 'Jour férié retiré';
+
+  @override
+  String get auditActLeavePolicyUpdate => 'Règles de congés modifiées';
+
+  @override
+  String get auditActLeaveTypeCreate => 'Type d\'absence créé';
+
+  @override
+  String get auditActLeaveTypeUpdate => 'Type d\'absence modifié';
+
+  @override
+  String get auditActEmployeeCreated => 'Collaborateur ajouté';
+
+  @override
+  String get auditActEmployeeUpdated => 'Fiche modifiée';
+
+  @override
+  String get auditActEmployeeArchived => 'Départ enregistré';
+
+  @override
+  String get auditActEmployeeRestored => 'Collaborateur réintégré';
+
+  @override
+  String get auditActEmployeeManagerChanged => 'Responsable modifié';
+
+  @override
+  String get auditActInvitationCreated => 'Invitation envoyée';
+
+  @override
+  String get auditActInvitationEmailFailed => 'E-mail d\'invitation non envoyé';
+
+  @override
+  String get auditActInvitationRevoked => 'Invitation annulée';
+
+  @override
+  String get auditActInvitationAccepted => 'Invitation acceptée';
+
+  @override
+  String get auditActInvitationTemporaryAccessRenewed =>
+      'Accès provisoire renouvelé';
+
+  @override
+  String get auditActRemindersUpdate => 'Rappels modifiés';
+
+  @override
+  String get auditActPaymentStarted => 'Paiement commencé';
+
+  @override
+  String get auditActSubscriptionStart => 'Abonnement choisi';
+
+  @override
+  String get auditActSubscriptionKeep => 'Formule conservée';
+
+  @override
+  String get auditActSubscriptionUpgrade => 'Passage à une formule supérieure';
+
+  @override
+  String get auditActSubscriptionSchedule => 'Changement de formule programmé';
+
+  @override
+  String get auditActSubscriptionRenewal => 'Renouvellement demandé';
+
+  @override
+  String get auditActSubscriptionCancel => 'Fin de l\'abonnement demandée';
+
+  @override
+  String get auditActSubscriptionResume => 'Abonnement repris';
+
+  @override
+  String get auditActCompanyProvisioned => 'Entreprise créée';
 }

@@ -7,6 +7,7 @@ import 'package:jobely/core/domain/money.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/authentication/data/api_auth_repository.dart';
+import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/companies/data/api_company_repository.dart';
 import 'package:jobely/features/companies/domain/company_setup.dart';
 import 'package:jobely/features/legal/data/api_legal_repository.dart';
@@ -199,10 +200,10 @@ void main() {
         },
       }, token: null);
       final ApiAuthRepository repo = ApiAuthRepository(api.client);
-      final AppSession first = await repo.signIn(
+      final AppSession first = (await repo.signIn(
         email: 'a@b.fr',
         password: 'p',
-      );
+      ) as SignedIn).session;
       expect(first.passwordChangeRequired, isTrue);
       final AppSession next = await repo.changePassword(newPassword: 'Nouveau');
       expect(next.passwordChangeRequired, isFalse);
@@ -241,20 +242,6 @@ void main() {
         );
       });
     }
-
-    test('plusieurs entreprises : refus explicite, aucune session', () async {
-      final FakeApi api = _api(<String, Object? Function(JsonMap)>{
-        'POST /auth/login': (_) => <String, dynamic>{
-          'status': 'company_selection_required',
-          'companies': <JsonMap>[],
-        },
-      }, token: null);
-      await expectLater(
-        ApiAuthRepository(api.client).signIn(email: 'a@b.fr', password: 'p'),
-        _fails(AppFailureType.multipleCompanies),
-      );
-      expect(api.tokens.value, isNull);
-    });
 
     test(
       'déconnexion : jeton local effacé même si le serveur échoue',

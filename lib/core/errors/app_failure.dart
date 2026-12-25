@@ -19,7 +19,6 @@ enum AppFailureType {
   emailUnavailable,
   invalidData,
   subscriptionInactive,
-  multipleCompanies,
   signInAgain,
   alreadyOnPlan,
   planUnavailable,
@@ -75,6 +74,13 @@ enum AppFailureType {
   payoutDate,
   nothingToExport,
   ownerHasAllRights,
+  mfaCodeRequired,
+  mfaSetupRequired,
+  mfaAlreadyEnabled,
+  mfaNotEnabled,
+  mfaEnableFirst,
+  mfaResetBySupport,
+  currentDevice,
   unknown,
 }
 
@@ -106,7 +112,6 @@ class AppFailure implements Exception {
     AppFailureType.emailUnavailable => l10n.failureEmailUnavailable,
     AppFailureType.invalidData => l10n.failureInvalidData,
     AppFailureType.subscriptionInactive => l10n.failureSubscriptionInactive,
-    AppFailureType.multipleCompanies => l10n.failureMultipleCompanies,
     AppFailureType.signInAgain => l10n.failureSignInAgain,
     AppFailureType.alreadyOnPlan => l10n.failureAlreadyOnPlan,
     AppFailureType.planUnavailable => l10n.failurePlanUnavailable,
@@ -162,6 +167,13 @@ class AppFailure implements Exception {
     AppFailureType.payoutDate => l10n.failurePayoutDate,
     AppFailureType.nothingToExport => l10n.failureNothingToExport,
     AppFailureType.ownerHasAllRights => l10n.failureOwnerHasAllRights,
+    AppFailureType.mfaCodeRequired => l10n.failureMfaCodeRequired,
+    AppFailureType.mfaSetupRequired => l10n.failureMfaSetupRequired,
+    AppFailureType.mfaAlreadyEnabled => l10n.failureMfaAlreadyEnabled,
+    AppFailureType.mfaNotEnabled => l10n.failureMfaNotEnabled,
+    AppFailureType.mfaEnableFirst => l10n.failureMfaEnableFirst,
+    AppFailureType.mfaResetBySupport => l10n.failureMfaResetBySupport,
+    AppFailureType.currentDevice => l10n.failureCurrentDevice,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

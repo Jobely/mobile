@@ -26,6 +26,12 @@ Inscription, connexion, reprise de session, déconnexion, formules, devis, paiem
 ## Identifiant de l'application
 `com.jobely.app` sur Android et iOS. Il ne pourra plus changer après la première publication dans un magasin ; l'application enregistrée dans Firebase doit porter exactement le même.
 
+## Sécurité du compte
+- Connexion en trois étapes au plus : mot de passe, code (`/login/code`), entreprise (`/login/company`). La demande reste en mémoire, libérée avec la page de connexion ; elle n'est jamais enregistrée.
+- Double authentification : clé, QR code (dessiné sur l'appareil) et codes de secours ne sont ni conservés ni journalisés. Délai de l'entreprise dépassé : `sessionGuard` n'ouvre plus que l'activation.
+- Appareils, sécurité de l'entreprise (propriétaire) et journal d'audit (`audit.view`). Une action d'audit inconnue s'affiche « Autre opération » : ajouter son texte dans `audit_labels.dart`.
+- L'en-tête `x-device-label` donne le modèle de l'appareil, jamais le nom choisi par la personne.
+
 ## Notifications sur le téléphone
 - **Android** : console Firebase, application Android `com.jobely.app`, télécharger `google-services.json` dans `android/app/`. Il n'est pas commité (dépôt public) ; sans lui, l'application se compile et fonctionne sans notification sur le téléphone. L'appareil doit avoir les services Google.
 - **iPhone, à compléter avec le compte Apple Developer** : application iOS `com.jobely.app` dans Firebase, `GoogleService-Info.plist` à ajouter à la cible Runner dans Xcode, capacité « Push Notifications » sur l'identifiant, clé APNs (`.p8`) à déposer dans Firebase. Le code, les droits (`Runner.entitlements`) et `Info.plist` sont prêts.

@@ -10,10 +10,12 @@ class UnconfiguredAuthRepository implements AuthRepository {
   static const AppFailure _failure = AppFailure(AppFailureType.notConfigured);
 
   @override
-  Future<AppSession> signIn({
+  Future<SignInResult> signIn({
     required String email,
     required String password,
-  }) => Future<AppSession>.error(_failure);
+    String? code,
+    String? companyId,
+  }) => Future<SignInResult>.error(_failure);
 
   @override
   Future<void> requestPasswordReset({required String email}) =>
@@ -40,6 +42,7 @@ class UnconfiguredAuthRepository implements AuthRepository {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   }) => Future<AppSession>.error(_failure);
 
   @override

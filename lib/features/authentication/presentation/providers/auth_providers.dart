@@ -15,16 +15,84 @@ final Provider<AuthRepository> authRepositoryProvider =
 /// Base commune des actions d'authentification.
 abstract class AuthActionNotifier extends AsyncActionNotifier {}
 
+/// Demande de connexion en cours, renvoyée au serveur à chaque étape. En mémoire
+/// seulement, et libérée avec la page de connexion qui l'observe.
+class SignInRequest {
+  const SignInRequest({
+    required this.email,
+    required this.password,
+    this.code,
+    this.companies = const <CompanyChoice>[],
+  });
+
+  final String email;
+  final String password;
+  final String? code;
+  final List<CompanyChoice> companies;
+}
+
+class SignInFlow extends Notifier<SignInRequest?> {
+  @override
+  SignInRequest? build() => null;
+
+  void update(SignInRequest request) => state = request;
+}
+
+final NotifierProvider<SignInFlow, SignInRequest?> signInFlowProvider =
+    NotifierProvider.autoDispose<SignInFlow, SignInRequest?>(SignInFlow.new);
+
+/// Une étape de la connexion. `null` : échec.
 class SignInController extends AuthActionNotifier {
-  Future<bool> submit({required String email, required String password}) async {
-    final AppSession? session = await run<AppSession>(
+  Future<SignInResult?> start({
+    required String email,
+    required String password,
+  }) => _send(SignInRequest(email: email.trim(), password: password));
+
+  Future<SignInResult?> withCode(String code) async {
+    final SignInRequest? r = ref.read(signInFlowProvider);
+    return r == null
+        ? null
+        : _send(
+            SignInRequest(email: r.email, password: r.password, code: code),
+          );
+  }
+
+  Future<SignInResult?> withCompany(String companyId) async {
+    final SignInRequest? r = ref.read(signInFlowProvider);
+    return r == null ? null : _send(r, companyId: companyId);
+  }
+
+  Future<SignInResult?> _send(SignInRequest r, {String? companyId}) async {
+    final SignInFlow flow = ref.read(signInFlowProvider.notifier);
+    final SignInResult? result = await run<SignInResult>(
       () => ref
           .read(authRepositoryProvider)
-          .signIn(email: email.trim(), password: password),
+          .signIn(
+            email: r.email,
+            password: r.password,
+            code: r.code,
+            companyId: companyId,
+          ),
     );
-    if (session == null) return false;
-    ref.read(sessionProvider.notifier).signedIn(session);
-    return true;
+    if (!ref.mounted) return null;
+    switch (result) {
+      case null:
+        break;
+      case SignedIn(:final AppSession session):
+        ref.read(sessionProvider.notifier).signedIn(session);
+      case SecondFactorRequired():
+        flow.update(r);
+      case CompanyChoiceRequired(:final List<CompanyChoice> companies):
+        flow.update(
+          SignInRequest(
+            email: r.email,
+            password: r.password,
+            code: r.code,
+            companies: companies,
+          ),
+        );
+    }
+    return result;
   }
 }
 
@@ -33,6 +101,7 @@ class ActivateAccountController extends AuthActionNotifier {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   }) async {
     final AppSession? session = await run<AppSession>(
       () => ref
@@ -41,6 +110,7 @@ class ActivateAccountController extends AuthActionNotifier {
             token: token,
             password: password,
             privacyPolicyVersion: privacyPolicyVersion,
+            code: code,
           ),
     );
     if (session == null) return false;
@@ -181,6 +251,19 @@ class ResetPasswordController extends AuthActionNotifier {
 }
 
 final AsyncNotifierProvider<SignInController, void> signInControllerProvider =
+    AsyncNotifierProvider.autoDispose<SignInController, void>(
+      SignInController.new,
+    );
+
+/// Une par page : l'erreur d'une étape ne s'affiche pas sur la précédente.
+final AsyncNotifierProvider<SignInController, void>
+secondFactorControllerProvider =
+    AsyncNotifierProvider.autoDispose<SignInController, void>(
+      SignInController.new,
+    );
+
+final AsyncNotifierProvider<SignInController, void>
+companyChoiceControllerProvider =
     AsyncNotifierProvider.autoDispose<SignInController, void>(
       SignInController.new,
     );

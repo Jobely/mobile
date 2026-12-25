@@ -10,6 +10,7 @@ enum ValidationError {
   passwordWeak,
   passwordMismatch,
   invalidCode,
+  invalidSecondFactor,
   invalidAmount,
   invalidDays,
   invalidPercent,
@@ -69,6 +70,13 @@ String? parsePercent(String? value) {
 
 /// Validateurs réutilisables (aucune dépendance UI). Le backend revalide toujours.
 abstract final class Validators {
+  /// 6 chiffres, ou code de secours « ABCDE-FGHIJ » (tiret facultatif).
+  static ValidationError? secondFactor(String? value) =>
+      RegExp(r'^(\d{6}|[A-Za-z2-7]{5}[- ]?[A-Za-z2-7]{5})$')
+          .hasMatch((value ?? '').trim())
+      ? null
+      : ValidationError.invalidSecondFactor;
+
   static final RegExp _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
 
   static ValidationError? required(String? value) =>
@@ -235,6 +243,7 @@ extension ValidationErrorMessage on ValidationError {
     ValidationError.passwordWeak => l10n.validationPasswordWeak,
     ValidationError.passwordMismatch => l10n.validationPasswordMismatch,
     ValidationError.invalidCode => l10n.validationCodeInvalid,
+    ValidationError.invalidSecondFactor => l10n.validationSecondFactor,
     ValidationError.invalidAmount => l10n.validationAmountInvalid,
     ValidationError.invalidDays => l10n.validationDaysInvalid,
     ValidationError.invalidPercent => l10n.validationPercentInvalid,

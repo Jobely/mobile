@@ -10,6 +10,7 @@ import 'package:jobely/features/companies/domain/company_setup.dart';
 import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/legal/domain/legal_repository.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_models.dart';
 import 'package:jobely/features/subscriptions/domain/subscription_repository.dart';
 import 'package:jobely/features/support/domain/support_models.dart';
@@ -20,22 +21,38 @@ import 'package:jobely/features/team_invitations/domain/invitation_repository.da
 class DemoAuthRepository extends DemoBase implements AuthRepository {
   DemoAuthRepository(super.ref);
 
-  /// `admin@…` `finance@…` `manager@…` choisissent le profil ; `wrong` échoue.
+  /// `admin@…` `finance@…` `manager@…` choisissent le profil ; `wrong` échoue ;
+  /// `code` et `choix` montrent les étapes de la connexion (code : 123456).
   @override
-  Future<AppSession> signIn({
+  Future<SignInResult> signIn({
     required String email,
     required String password,
+    String? code,
+    String? companyId,
   }) => simulate(() {
     if (password == 'wrong') {
       throw const AppFailure(AppFailureType.invalidCredentials);
     }
-    final String e = email.toLowerCase();
-    if (e.startsWith('admin')) return DemoSessions.admin;
-    if (e.startsWith('finance') || e.startsWith('rh')) {
-      return DemoSessions.finance;
+    if (password == 'code') {
+      if (code == null) return const SecondFactorRequired();
+      if (code != '123456') throw const AppFailure(AppFailureType.invalidCode);
     }
-    if (e.startsWith('manager')) return DemoSessions.manager;
-    return DemoSessions.employee;
+    if (password == 'choix' && companyId == null) {
+      return const CompanyChoiceRequired(<CompanyChoice>[
+        (id: 'c1', name: 'Atelier Démo'),
+        (id: 'c2', name: 'Boutique Démo'),
+      ]);
+    }
+    final String e = email.toLowerCase();
+    return SignedIn(
+      e.startsWith('admin')
+          ? DemoSessions.admin
+          : e.startsWith('finance') || e.startsWith('rh')
+          ? DemoSessions.finance
+          : e.startsWith('manager')
+          ? DemoSessions.manager
+          : DemoSessions.employee,
+    );
   });
 
   @override
@@ -72,6 +89,7 @@ class DemoAuthRepository extends DemoBase implements AuthRepository {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   }) => simulate(() => DemoSessions.employee);
 
   @override
@@ -98,7 +116,7 @@ class DemoAuthRepository extends DemoBase implements AuthRepository {
   Future<void> signOut() => simulate(() {});
 
   @override
-  Future<AppSession?> restoreSession() async => null;
+  Future<AppSession?> restoreSession() async => ref.read(sessionProvider);
 }
 
 class DemoCompanyRepository extends DemoBase implements CompanyRepository {

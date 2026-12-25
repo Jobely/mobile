@@ -3,6 +3,25 @@ import 'package:jobely/core/constants/app_permissions.dart';
 /// Profil de navigation, déduit des permissions (jamais du seul rôle affiché).
 enum NavProfile { employee, manager, finance, admin }
 
+/// Double authentification du compte.
+class MfaStatus {
+  const MfaStatus({
+    this.enabled = false,
+    this.recoveryCodesLeft = 0,
+    this.deadline,
+    this.setupRequired = false,
+  });
+
+  final bool enabled;
+  final int recoveryCodesLeft;
+
+  /// Date à partir de laquelle l'entreprise l'exige ; `null` : jamais, ou déjà active.
+  final DateTime? deadline;
+
+  /// Délai dépassé : le serveur refuse tout sauf l'activation.
+  final bool setupRequired;
+}
+
 /// Session de l'utilisateur connecté. Les permissions viennent du serveur ;
 /// elles ne servent ici qu'à masquer ou désactiver l'interface.
 class AppSession {
@@ -18,6 +37,7 @@ class AppSession {
     this.passwordChangeRequired = false,
     this.email = '',
     this.emailVerified = true,
+    this.mfa = const MfaStatus(),
   });
 
   final String userId;
@@ -40,10 +60,18 @@ class AppSession {
   /// Sans adresse vérifiée, le serveur refuse d'envoyer des invitations par e-mail.
   final bool emailVerified;
 
+  final MfaStatus mfa;
+
   /// Change quand l'utilisateur ou l'entreprise change (jamais aux rafraîchissements).
   String get key => '$companyId/$userId';
 
   bool can(String permission) => permissions.contains(permission);
+
+  /// Seul le propriétaire a ces deux droits. Affichage seulement : le serveur
+  /// vérifie le rôle.
+  bool get isOwner =>
+      can(AppPermissions.rolesManage) &&
+      can(AppPermissions.subscriptionsManage);
 
   NavProfile get navProfile {
     if (can(AppPermissions.rolesManage) ||
@@ -63,6 +91,7 @@ class AppSession {
     bool? billingRestricted,
     String? email,
     bool? emailVerified,
+    MfaStatus? mfa,
   }) => AppSession(
     userId: userId,
     displayName: displayName,
@@ -75,5 +104,6 @@ class AppSession {
     passwordChangeRequired: passwordChangeRequired,
     email: email ?? this.email,
     emailVerified: emailVerified ?? this.emailVerified,
+    mfa: mfa ?? this.mfa,
   );
 }

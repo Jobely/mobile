@@ -15,6 +15,19 @@ class SessionNotifier extends Notifier<AppSession?> {
   void emailVerified([String? email]) =>
       state = state?.copyWith(emailVerified: true, email: email);
 
+  void mfaEnabled({required int recoveryCodesLeft}) => state = state?.copyWith(
+    mfa: MfaStatus(enabled: true, recoveryCodesLeft: recoveryCodesLeft),
+  );
+
+  /// Le serveur a refusé une opération : la double authentification est
+  /// devenue obligatoire depuis la connexion.
+  void requireMfa() {
+    final AppSession? session = state;
+    if (session != null && !session.mfa.setupRequired) {
+      state = session.copyWith(mfa: const MfaStatus(setupRequired: true));
+    }
+  }
+
   /// Le serveur a refusé une opération faute d'abonnement actif.
   void restrictBilling() {
     final AppSession? session = state;

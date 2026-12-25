@@ -2,17 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/feedback.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_avatar.dart';
+import 'package:jobely/core/widgets/app_badge.dart';
 import 'package:jobely/core/widgets/app_card.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_toggle_row.dart';
+import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/profile/presentation/widgets/sign_out_button.dart';
@@ -22,6 +25,13 @@ import 'package:jobely/features/session/presentation/session_provider.dart';
 /// Écran 29 · Profil et sécurité.
 class ProfilePage extends ConsumerWidget {
   const ProfilePage({super.key});
+
+  /// Droits qui ouvrent les salaires, la paie ou l'abonnement.
+  static bool _isAdvised(AppSession s) => <String>[
+    AppPermissions.compensationConfigure,
+    AppPermissions.payrollValidate,
+    AppPermissions.subscriptionsManage,
+  ].any(s.can);
 
   Future<void> _run(
     BuildContext context,
@@ -85,17 +95,20 @@ class ProfilePage extends ConsumerWidget {
           AppSectionHeader(title: l10n.profileSecurity),
           AppListCard(
             children: <Widget>[
-              if (data.twoFactorEnabled case final bool enabled)
-                AppToggleRow(
-                  label: l10n.profileTwoFactor,
-                  value: enabled,
-                  onChanged: busy
-                      ? null
-                      : (bool v) => _run(
-                          context,
-                          ref,
-                          (SecuritySettingsController c) => c.setTwoFactor(v),
-                        ),
+              if (session != null)
+                AppListRow(
+                  title: l10n.profileTwoFactor,
+                  subtitle: !session.mfa.enabled && _isAdvised(session)
+                      ? l10n.mfaAdvised
+                      : null,
+                  trailing: AppBadge(
+                    label: session.mfa.enabled ? l10n.mfaOn : l10n.mfaOff,
+                    tone: session.mfa.enabled
+                        ? AppTone.success
+                        : AppTone.neutral,
+                  ),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.mfaPath),
                 ),
               if (data.biometricEnabled case final bool enabled)
                 AppToggleRow(
@@ -109,13 +122,11 @@ class ProfilePage extends ConsumerWidget {
                           (SecuritySettingsController c) => c.setBiometric(v),
                         ),
                 ),
-              if (data.connectedDevices case final int devices)
-                AppListRow(
-                  title: l10n.profileDevices,
-                  trailing: Text('$devices'),
-                  showChevron: true,
-                  onTap: () => context.push(AppRoutes.profilePendingPath),
-                ),
+              AppListRow(
+                title: l10n.profileDevices,
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.devicesPath),
+              ),
               AppListRow(
                 title: l10n.notificationsTitle,
                 showChevron: true,

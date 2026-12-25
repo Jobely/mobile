@@ -5,8 +5,14 @@ import 'package:jobely/features/session/domain/app_session.dart';
 ///
 /// Toutes les méthodes lèvent une `AppFailure` en cas d'échec.
 abstract interface class AuthRepository {
-  /// Retourne la session (profil et permissions) telle que décidée par le serveur.
-  Future<AppSession> signIn({required String email, required String password});
+  /// Le serveur ne garde rien entre deux étapes : la demande est renvoyée,
+  /// complétée du [code] puis de l'entreprise choisie.
+  Future<SignInResult> signIn({
+    required String email,
+    required String password,
+    String? code,
+    String? companyId,
+  });
 
   /// Envoie (ou renvoie) un code de réinitialisation par e-mail.
   /// Ne révèle jamais si l'adresse existe.
@@ -27,6 +33,7 @@ abstract interface class AuthRepository {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   });
 
   /// [current] est inutile si le mot de passe actuel est provisoire.
@@ -51,6 +58,32 @@ abstract interface class AuthRepository {
   /// abonnement à jour). `null` = personne n'est connecté.
   Future<AppSession?> restoreSession();
 }
+
+/// Réponse du serveur à une demande de connexion.
+sealed class SignInResult {
+  const SignInResult();
+}
+
+/// Session (profil et permissions) telle que décidée par le serveur.
+class SignedIn extends SignInResult {
+  const SignedIn(this.session);
+
+  final AppSession session;
+}
+
+/// Mot de passe accepté ; il manque le code de la double authentification.
+class SecondFactorRequired extends SignInResult {
+  const SecondFactorRequired();
+}
+
+/// Compte rattaché à plusieurs entreprises.
+class CompanyChoiceRequired extends SignInResult {
+  const CompanyChoiceRequired(this.companies);
+
+  final List<CompanyChoice> companies;
+}
+
+typedef CompanyChoice = ({String id, String name});
 
 class InvitationPreview {
   const InvitationPreview({

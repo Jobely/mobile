@@ -22,7 +22,7 @@ class SettingsPage extends ConsumerWidget {
     final AppSession? session = ref.watch(sessionProvider);
     final bool canBilling =
         session?.can(AppPermissions.subscriptionsManage) ?? false;
-    final bool canAudit = session?.can(AppPermissions.rolesManage) ?? false;
+    final bool canAudit = session?.can(AppPermissions.auditView) ?? false;
 
     return AppTabPage(
       title: l10n.navSettings,
@@ -35,6 +35,13 @@ class SettingsPage extends ConsumerWidget {
                 leading: const AppIconBadge(icon: Icons.credit_card_outlined),
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.subscriptionAdminPath),
+              ),
+            if (session?.isOwner ?? false)
+              AppListRow(
+                title: l10n.securityTitle,
+                leading: const AppIconBadge(icon: Icons.lock_outline_rounded),
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.companySecurityPath),
               ),
             if (canAudit)
               AppListRow(

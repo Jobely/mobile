@@ -121,6 +121,11 @@ extension FormattersContext on BuildContext {
   String formatWeekdayDayMonthShort(DateTime value) =>
       AppFormatters.weekdayDayMonthShort(value, _locale);
 
+  /// « 25 déc. 2026, 14:05 ».
+  String formatDayTime(DateTime value) =>
+      '${DateFormat.yMMMd(_locale).format(value)}, '
+      '${AppFormatters.time(value.hour, value.minute, _locale)}';
+
   String formatMonthYear(DateTime value) =>
       AppFormatters.monthYear(value, _locale);
 

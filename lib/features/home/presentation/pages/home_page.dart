@@ -24,6 +24,7 @@ import 'package:jobely/features/home/domain/home_models.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/notifications/presentation/widgets/notification_bell.dart';
+import 'package:jobely/features/security/presentation/widgets/mfa_deadline_banner.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
@@ -68,6 +69,7 @@ class HomePage extends ConsumerWidget {
         actions: const <Widget>[NotificationBell()],
         children: <Widget>[
           const EmailUnverifiedBanner(),
+          const MfaDeadlineBanner(),
           const PermissionGate(
             permission: AppPermissions.subscriptionsManage,
             child: RenewalNotice(),
@@ -180,6 +182,7 @@ class _StarterHome extends StatelessWidget {
       ],
       children: <Widget>[
         const EmailUnverifiedBanner(),
+        const MfaDeadlineBanner(),
         if (canBilling) const RenewalNotice(),
         if (session?.billingRestricted ?? false)
           AppBanner(

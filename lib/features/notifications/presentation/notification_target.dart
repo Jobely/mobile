@@ -75,6 +75,11 @@ extension NotificationTargets on AppNotification {
           AppRoutes.monthClosingPath,
           permission: AppPermissions.attendanceClosePeriod,
         );
+      case NotificationKind.newLogin:
+        return page(AppRoutes.devicesPath);
+      case NotificationKind.mfaRequired:
+      case NotificationKind.mfaReset:
+        return page(AppRoutes.mfaPath);
       case NotificationKind.managerChanged:
       case NotificationKind.roleGranted:
       case null:

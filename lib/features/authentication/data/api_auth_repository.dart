@@ -10,20 +10,37 @@ class ApiAuthRepository implements AuthRepository {
   final ApiClient _api;
 
   @override
-  Future<AppSession> signIn({
+  Future<SignInResult> signIn({
     required String email,
     required String password,
+    String? code,
+    String? companyId,
   }) async {
     final JsonMap session = await _api.public(
       'POST',
       '/auth/login',
-      body: <String, dynamic>{'email': email, 'password': password},
+      body: <String, dynamic>{
+        'email': email,
+        'password': password,
+        'code': ?code,
+        'companyId': ?companyId,
+      },
     );
-    if (session['status'] != 'authenticated') {
-      throw const AppFailure(AppFailureType.multipleCompanies);
+    switch (session['status']) {
+      case 'mfa_required':
+        return const SecondFactorRequired();
+      case 'company_selection_required':
+        return CompanyChoiceRequired(<CompanyChoice>[
+          for (final JsonMap c
+              in (session['companies'] as List<dynamic>).cast())
+            (id: c['companyId'] as String, name: c['displayName'] as String),
+        ]);
+      case 'authenticated':
+        await _api.openSession(session);
+        return SignedIn(await loadApiSession(_api));
+      default:
+        throw const AppFailure(AppFailureType.unknown);
     }
-    await _api.openSession(session);
-    return loadApiSession(_api);
   }
 
   @override
@@ -84,6 +101,7 @@ class ApiAuthRepository implements AuthRepository {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   }) async {
     await _api.openSession(
       await _api.public(
@@ -93,6 +111,7 @@ class ApiAuthRepository implements AuthRepository {
           'token': token,
           'password': password,
           'privacyPolicyVersion': privacyPolicyVersion,
+          'code': ?code,
         },
       ),
     );

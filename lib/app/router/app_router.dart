@@ -16,10 +16,12 @@ import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/change_email_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/change_password_page.dart';
+import 'package:jobely/features/authentication/presentation/pages/company_choice_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/forgot_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/login_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/password_updated_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/reset_password_page.dart';
+import 'package:jobely/features/authentication/presentation/pages/second_factor_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/verify_code_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/verify_email_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/welcome_page.dart';
@@ -53,6 +55,10 @@ import 'package:jobely/features/payroll/presentation/pages/payroll_settings_page
 import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
 import 'package:jobely/features/roles/presentation/pages/employee_roles_page.dart';
 import 'package:jobely/features/roles/presentation/pages/roles_page.dart';
+import 'package:jobely/features/security/presentation/pages/company_security_page.dart';
+import 'package:jobely/features/security/presentation/pages/devices_page.dart';
+import 'package:jobely/features/security/presentation/pages/mfa_page.dart';
+import 'package:jobely/features/security/presentation/pages/mfa_setup_page.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/pages/startup_page.dart';
 import 'package:jobely/features/session/presentation/require_permission.dart';
@@ -139,8 +145,19 @@ bool _isProtected(String location) {
   );
 }
 
+/// Les étapes de la connexion n'ont de sens qu'après le mot de passe.
+String? signInGuard(String location, SignInRequest? request) =>
+    switch (location) {
+      AppRoutes.loginCodePath when request == null => AppRoutes.loginPath,
+      AppRoutes.loginCompanyPath
+          when request == null || request.companies.isEmpty =>
+        AppRoutes.loginPath,
+      _ => null,
+    };
+
 /// Garde de session : l'espace connecté exige une session ; un mot de passe
-/// provisoire se change avant toute autre chose ; en cas de défaut de paiement,
+/// provisoire se change avant toute autre chose, puis la double authentification
+/// s'active si l'entreprise l'exige et que le délai est passé ; en cas de défaut de paiement,
 /// l'administrateur est dirigé vers l'écran de régularisation.
 String? sessionGuard(String location, AppSession? session) {
   if (session != null && session.passwordChangeRequired) {
@@ -148,6 +165,14 @@ String? sessionGuard(String location, AppSession? session) {
             location == AppRoutes.privacyPath
         ? null
         : AppRoutes.changePasswordPath;
+  }
+  if (session != null && session.mfa.setupRequired) {
+    return location == AppRoutes.mfaPath ||
+            location == AppRoutes.mfaSetupPath ||
+            location == AppRoutes.privacyPath ||
+            location == AppRoutes.contactSalesPath
+        ? null
+        : AppRoutes.mfaPath;
   }
   if (!_isProtected(location)) return null;
   if (session == null) return AppRoutes.loginPath;
@@ -184,6 +209,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       (AppSession? s) => (
         s?.key,
         s?.passwordChangeRequired,
+        s?.mfa.setupRequired,
         s?.billingRestricted,
         s?.can(AppPermissions.subscriptionsManage),
       ),
@@ -219,6 +245,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             trial: ref.read(trialControllerProvider).value,
             receipt: ref.read(paymentControllerProvider).value,
           ) ??
+          signInGuard(location, ref.read(signInFlowProvider)) ??
           sessionGuard(location, ref.read(sessionProvider));
     },
     routes: <RouteBase>[
@@ -243,6 +270,16 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.loginPath,
         name: AppRoutes.loginName,
         builder: (BuildContext c, GoRouterState s) => const LoginPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.loginCodePath,
+        name: AppRoutes.loginCodeName,
+        builder: (BuildContext c, GoRouterState s) => const SecondFactorPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.loginCompanyPath,
+        name: AppRoutes.loginCompanyName,
+        builder: (BuildContext c, GoRouterState s) => const CompanyChoicePage(),
       ),
       GoRoute(
         path: AppRoutes.forgotPasswordPath,
@@ -287,6 +324,21 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.changeEmailPath,
         name: AppRoutes.changeEmailName,
         builder: (BuildContext c, GoRouterState s) => const ChangeEmailPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.mfaPath,
+        name: AppRoutes.mfaName,
+        builder: (BuildContext c, GoRouterState s) => const MfaPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.mfaSetupPath,
+        name: AppRoutes.mfaSetupName,
+        builder: (BuildContext c, GoRouterState s) => const MfaSetupPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.devicesPath,
+        name: AppRoutes.devicesName,
+        builder: (BuildContext c, GoRouterState s) => const DevicesPage(),
       ),
       GoRoute(
         path: AppRoutes.privacyPath,
@@ -781,8 +833,17 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.auditPath,
         name: AppRoutes.auditName,
         builder: (BuildContext c, GoRouterState s) => guarded(
-          const <String>[AppPermissions.rolesManage],
+          const <String>[AppPermissions.auditView],
           const AuditPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.companySecurityPath,
+        name: AppRoutes.companySecurityName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.rolesManage],
+          const CompanySecurityPage(),
           scaffold: true,
         ),
       ),

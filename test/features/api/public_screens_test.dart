@@ -30,9 +30,38 @@ class _ChangingPolicy extends FakeAuthRepository {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   }) async {
     sent.add(privacyPolicyVersion);
     throw const AppFailure(AppFailureType.privacyPolicyChanged);
+  }
+}
+
+/// L'invité a déjà un compte, protégé par la double authentification.
+class _ProtectedAccount extends FakeAuthRepository {
+  final List<String?> codes = <String?>[];
+
+  @override
+  Future<InvitationPreview> loadInvitation(String token) async =>
+      const InvitationPreview(
+        companyName: 'Atelier',
+        email: 'kossi@demo.test',
+        accountExists: true,
+      );
+
+  @override
+  Future<AppSession> activateAccount({
+    required String token,
+    required String password,
+    String? privacyPolicyVersion,
+    String? code,
+  }) async {
+    codes.add(code);
+    throw AppFailure(
+      code == null
+          ? AppFailureType.mfaCodeRequired
+          : AppFailureType.invalidCode,
+    );
   }
 }
 
@@ -88,6 +117,35 @@ void main() {
     await tester.tap(button);
     await tester.pumpAndSettle();
     expect(repo.sent, <String>['v1', 'v2']);
+  });
+
+  testWidgets('activation : le code est demandé si le compte est protégé', (
+    WidgetTester tester,
+  ) async {
+    final _ProtectedAccount repo = _ProtectedAccount();
+    await pumpApp(
+      tester,
+      const ActivateAccountPage(token: 't'),
+      overrides: [authRepositoryProvider.overrideWithValue(repo)],
+    );
+    Finder field(int i) => find.byType(TextFormField).at(i);
+    await tester.enterText(field(1), 'Motdepasse-2026');
+    await tester.tap(find.byType(Checkbox));
+    await tester.pump();
+    final Finder button = find.text('Activer mon compte');
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Code à 6 chiffres ou code de secours'), findsOneWidget);
+
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(repo.codes, <String?>[null]); // code vide : rien n'est envoyé
+
+    await tester.enterText(field(2), '123456');
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(repo.codes, <String?>[null, '123456']);
+    expect(find.textContaining('Code incorrect'), findsOneWidget);
   });
 
   for (final bool hasMailApp in <bool>[true, false]) {

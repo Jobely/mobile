@@ -17,15 +17,6 @@ final FutureProvider<ProfileOverview> profileProvider =
     );
 
 class SecuritySettingsController extends AsyncActionNotifier {
-  Future<bool> setTwoFactor(bool enabled) async {
-    final bool? ok = await run<bool>(() async {
-      await ref.read(profileRepositoryProvider).setTwoFactor(enabled: enabled);
-      return true;
-    });
-    if (ok ?? false) ref.invalidate(profileProvider);
-    return ok ?? false;
-  }
-
   Future<bool> setBiometric(bool enabled) async {
     final bool? ok = await run<bool>(() async {
       await ref.read(profileRepositoryProvider).setBiometric(enabled: enabled);

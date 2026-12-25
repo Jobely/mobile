@@ -20,6 +20,8 @@ class ApiClient {
     http.Client? client,
     this.onSessionExpired,
     this.onSubscriptionInactive,
+    this.onMfaRequired,
+    this.readDeviceLabel,
     this.timeout = const Duration(seconds: 20),
   }) : _http = client ?? http.Client();
 
@@ -33,6 +35,15 @@ class ApiClient {
 
   /// Le serveur refuse l'opération : essai terminé ou abonnement inactif.
   final VoidCallback? onSubscriptionInactive;
+
+  /// Le serveur refuse l'opération : double authentification à activer.
+  final VoidCallback? onMfaRequired;
+
+  /// Nom de cet appareil, pour que l'utilisateur le reconnaisse dans sa liste.
+  final Future<String> Function()? readDeviceLabel;
+  late final Future<String> _deviceLabel =
+      readDeviceLabel?.call() ??
+      Future<String>.value(defaultTargetPlatform.name);
 
   String? _accessToken;
   Future<String>? _refreshing;
@@ -120,6 +131,7 @@ class ApiClient {
       if (e.type == AppFailureType.subscriptionInactive) {
         onSubscriptionInactive?.call();
       }
+      if (e.type == AppFailureType.mfaSetupRequired) onMfaRequired?.call();
       if (e.type != AppFailureType.sessionExpired) rethrow;
     }
     // Jeton d'accès expiré : un seul renouvellement, puis un seul nouvel essai.
@@ -187,7 +199,7 @@ class ApiClient {
           )
           ..headers.addAll(<String, String>{
             'accept': 'application/json',
-            'x-device-label': defaultTargetPlatform.name,
+            'x-device-label': await _deviceLabel,
             if (token != null) 'authorization': 'Bearer $token',
           });
     if (body != null) {

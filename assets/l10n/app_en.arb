@@ -18,7 +18,7 @@
   "pendingFeatureMessage": "This screen will be available in an upcoming version.",
   "failureNetwork": "Unable to connect. Check your network and try again.",
   "failureInvalidCredentials": "Incorrect email address or password.",
-  "failureInvalidCode": "Incorrect code. Check the digits you received.",
+  "failureInvalidCode": "Incorrect code. Check the digits you entered.",
   "failureCodeExpired": "This code is no longer valid. Request a new one.",
   "failurePasswordUnchanged": "Choose a password different from the current one.",
   "failureEmailNotVerified": "Confirm your email address first, or share a link.",
@@ -98,7 +98,6 @@
   "authPasswordLabel": "Password",
   "authForgotPasswordLink": "Forgot your password?",
   "authLoginButton": "Sign in",
-  "authTwoFactorNotice": "Two-step verification may be required for sensitive access.",
   "authNewCompanyPrompt": "New company?",
   "authCreateCompanyLink": "Create my workspace",
   "authForgotTitle": "Forgot your password",
@@ -654,7 +653,6 @@
   "failureEmailUnavailable": "This email address cannot be used. If you already have an account, sign in.",
   "failureInvalidData": "Some information is not valid. Please check your entries.",
   "failureSubscriptionInactive": "Your company's access is suspended. Contact your administrator.",
-  "failureMultipleCompanies": "This account belongs to several companies. Choosing a company is not available in the app yet.",
   "failureSignInAgain": "Your account has been created. Sign in to continue.",
   "failureAlreadyOnPlan": "You are already on this plan and the current period is paid.",
   "failurePlanUnavailable": "This change is not possible at the moment.",
@@ -1935,5 +1933,242 @@
   "remindersCloseHint": "Once a month, to HR and the owner, if the previous month has hours and is not closed.",
   "remindersHour": "Sending time",
   "remindersHourHint": "Company time, working days only. A change made after this time applies from the next day.",
-  "remindersNote": "Working days and public holidays are set in the leave settings. Everyone can silence reminders on their phones."
+  "remindersNote": "Working days and public holidays are set in the leave settings. Everyone can silence reminders on their phones.",
+  "mfaCodesLeft": "{count, plural, =0{You have no recovery codes left. Get new ones.} =1{You have 1 recovery code left.} other{You have {count} recovery codes left.}}",
+  "@mfaCodesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureMfaCodeRequired": "This account is protected: also enter the code from your authenticator app.",
+  "failureMfaSetupRequired": "Your company requires two-step verification. Turn it on to continue.",
+  "failureMfaAlreadyEnabled": "Two-step verification is already on for this account.",
+  "failureMfaNotEnabled": "Two-step verification is not on for this account.",
+  "failureMfaEnableFirst": "First turn on two-step verification for your own account, from your profile.",
+  "failureMfaResetBySupport": "This person also works for another company: they need to write to the Jobely team, from \"Contact us\".",
+  "failureCurrentDevice": "This is the device you are using: use \"Sign out\" instead.",
+  "validationSecondFactor": "Enter the 6-digit code, or a recovery code.",
+  "mfaCodeLabel": "6-digit code or recovery code",
+  "mfaRecoveryCodeLabel": "Recovery code",
+  "mfaLoginTitle": "Two-step verification",
+  "mfaLoginSubtitle": "Open your authenticator app and enter the code shown for Jobely.",
+  "mfaLoginRecovery": "Enter one of the recovery codes you saved when you turned this on. Each works only once.",
+  "mfaUseRecovery": "Use a recovery code",
+  "mfaUseApp": "Use my app",
+  "mfaLoginLost": "No phone and no recovery codes? The company owner can reset your protection. If that is you, write to the Jobely team.",
+  "companyChoiceTitle": "Choose the company",
+  "companyChoiceSubtitle": "Your account belongs to several companies. To switch, sign out and sign in again.",
+  "mfaOn": "On",
+  "mfaOff": "Off",
+  "mfaAdvised": "Recommended: you have access to sensitive information",
+  "mfaEnable": "Turn on",
+  "mfaOffSubtitle": "In addition to your password, a code shown by your phone is asked for at each new sign-in.",
+  "mfaOnSubtitle": "Your account is protected: a code is asked for at each new sign-in.",
+  "mfaStepApp": "Works with Google Authenticator, Microsoft Authenticator or a similar app, even offline",
+  "mfaStepLogin": "The code is not asked for again while you stay signed in",
+  "mfaStepCodes": "You are given recovery codes in case you lose your phone",
+  "mfaDeadlineNotice": "Your company asks you to turn on two-step verification before {date}.",
+  "@mfaDeadlineNotice": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mfaRequiredNow": "Your company requires two-step verification. Turn it on to regain access to Jobely.",
+  "mfaRenew": "New recovery codes",
+  "mfaRenewHint": "The current codes will stop working",
+  "mfaRenewMessage": "Enter a code to get 10 new recovery codes. The old ones will stop working.",
+  "mfaDisable": "Turn off",
+  "mfaDisableHint": "The password alone will be enough again",
+  "mfaDisableMessage": "Your account will be protected by your password only. Enter a code to confirm.",
+  "mfaDisabledDone": "Two-step verification turned off",
+  "mfaLost": "Changing phones? Turn the protection off and on again, or transfer it from your authenticator app.",
+  "mfaSetupTitle": "Turn on two-step verification",
+  "mfaSetupSubtitle": "Protection starts once the first code is accepted.",
+  "mfaSetupAdd": "1. Add Jobely to your app",
+  "mfaOpenApp": "Open my app",
+  "mfaNoApp": "No authenticator app was found. Install one (Google Authenticator, Microsoft Authenticator…), then try again.",
+  "mfaSetupOther": "Or add this key by hand. Never share it with anyone.",
+  "mfaCopyKey": "Copy the key",
+  "mfaKeyCopied": "Key copied",
+  "mfaShowQr": "QR code for another device",
+  "mfaHideQr": "Hide the QR code",
+  "mfaQrLabel": "QR code to scan with your authenticator app",
+  "mfaSetupCode": "2. Enter the code shown",
+  "mfaCodesTitle": "Your recovery codes",
+  "mfaCodesSubtitle": "They replace your phone if you lose it. Each works only once, and they will never be shown again.",
+  "mfaCodesCopy": "Copy the codes",
+  "mfaCodesCopied": "Codes copied. Keep them somewhere other than this phone.",
+  "mfaCodesSaved": "I have stored these codes safely",
+  "mfaCodesDone": "Finish",
+  "deviceUnknown": "Unknown device",
+  "deviceCurrent": "This device",
+  "deviceSince": "Signed in since {date}",
+  "@deviceSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceLastSeen": "Last used around {date}",
+  "@deviceLastSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceDisconnect": "Sign out",
+  "deviceDisconnectTitle": "Sign out \"{name}\"?",
+  "@deviceDisconnectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceDisconnectMessage": "The password will be needed to sign in there again. This takes effect immediately.",
+  "devicesDisconnectOthers": "Sign out all others",
+  "devicesSubtitle": "The phones where your account is currently open.",
+  "devicesNote": "Don't recognise a sign-in? Change your password: all other devices will be signed out.",
+  "loginsTitle": "Recent sign-ins",
+  "loginsEmpty": "No sign-in recorded yet.",
+  "loginSuccess": "Sign-in",
+  "loginPassword": "Wrong password",
+  "loginCode": "Wrong code",
+  "loginRefused": "Refused",
+  "loginAddress": "Internet address: {ip}",
+  "@loginAddress": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "securityTitle": "Company security",
+  "securitySubtitle": "Who must protect their account with a code, in addition to the password.",
+  "securityOff": "Recommended only",
+  "securityOffHint": "Everyone chooses",
+  "securitySensitive": "Required for sensitive access",
+  "securitySensitiveHint": "Owner, payroll and finance managers",
+  "securityAll": "Required for everyone",
+  "securityAllHint": "All the company's accounts",
+  "securityDelay": "Those concerned are notified and have 7 days to turn it on. After that, Jobely will not open without it.",
+  "securityMembers": "Team members",
+  "securityBefore": "To turn on before {date}",
+  "@securityBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "securityMembersNote": "A team member lost their phone and recovery codes? Tap their name to reset their protection, after checking that the request really comes from them.",
+  "securityReset": "Reset",
+  "securityResetTitle": "Reset protection for {name}?",
+  "@securityResetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "securityResetMessage": "Their password alone will be enough to sign in until they turn it on again. The person is notified, and the action is recorded in the log.",
+  "securityResetDone": "Protection reset for {name}",
+  "@securityResetDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNewLogin": "New sign-in to your account",
+  "notifNewLoginBody": "If this wasn't you, sign that device out and change your password.",
+  "notifMfaRequired": "Two-step verification requested",
+  "notifMfaRequiredBody": "Your company asks you to turn it on within 7 days.",
+  "notifMfaReset": "Two-step verification reset",
+  "notifMfaResetBody": "Your password alone is enough again. Turn the protection back on as soon as you can.",
+  "auditCategoryAll": "All",
+  "auditCategoryLeave": "Leave",
+  "auditCategoryTeam": "Team",
+  "auditSystem": "Automatic or Jobely team",
+  "auditAbout": "About {name}",
+  "@auditAbout": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "auditDenied": "Denied",
+  "auditActOther": "Other operation",
+  "auditActAccessDenied": "Access denied",
+  "auditActAccountCredentialsChanged": "Password changed",
+  "auditActAccountCredentialsReset": "Password reset by email",
+  "auditActAccountEmailVerified": "Email address verified",
+  "auditActAccountMfaEnabled": "Two-step verification turned on",
+  "auditActAccountMfaDisabled": "Two-step verification turned off",
+  "auditActAccountMfaReset": "Two-step verification reset",
+  "auditActAccountRecoveryCodesRenewed": "Recovery codes renewed",
+  "auditActAccountDeviceDisconnected": "Device signed out",
+  "auditActSecurityMfaPolicyChanged": "Two-step verification rule changed",
+  "auditActRolesChanged": "Responsibilities changed",
+  "auditActCompensationView": "Compensation viewed",
+  "auditActCompensationCreated": "Compensation added",
+  "auditActCompensationChanged": "Compensation changed",
+  "auditActCompensationEnded": "Compensation ended",
+  "auditActPayrollContributionCreated": "Contribution created",
+  "auditActPayrollContributionChanged": "Contribution changed",
+  "auditActPayrollContributionEnded": "Contribution ended",
+  "auditActPayrollSettingsChanged": "Pay settings changed",
+  "auditActPayrollMonthView": "Monthly pay viewed",
+  "auditActPayrollMonthPrepared": "Monthly pay prepared",
+  "auditActPayrollSheetView": "Pay details viewed",
+  "auditActPayrollLineChanged": "Pay line changed",
+  "auditActPayrollValidated": "Pay approved",
+  "auditActPayrollPayoutRecorded": "Payment recorded",
+  "auditActPayrollPayoutCancelled": "Payment cancelled",
+  "auditActPayrollRecapDownloaded": "Pay summary downloaded",
+  "auditActPayrollExported": "Pay exported",
+  "auditActTimeEntryDeclare": "Hours entered for a team member",
+  "auditActTimeEntryCorrect": "Hours corrected for a team member",
+  "auditActTimeEntryCancel": "Hours cancelled for a team member",
+  "auditActTimeEntryMaintain": "Hours kept after a dispute",
+  "auditActTimeEntrySelfConfirm": "Own hours approved",
+  "auditActTimePeriodClose": "Month closed",
+  "auditActTimePeriodReopen": "Month reopened",
+  "auditActLeaveRecord": "Absence recorded",
+  "auditActLeaveSelfDecide": "Own request decided",
+  "auditActLeaveCancel": "Absence cancelled",
+  "auditActLeaveBalanceAdjust": "Leave balance adjusted",
+  "auditActLeaveCarryOverLimit": "Year-end carry-over limited",
+  "auditActLeaveHolidayAdd": "Public holiday added",
+  "auditActLeaveHolidayRemove": "Public holiday removed",
+  "auditActLeavePolicyUpdate": "Leave rules changed",
+  "auditActLeaveTypeCreate": "Absence type created",
+  "auditActLeaveTypeUpdate": "Absence type changed",
+  "auditActEmployeeCreated": "Team member added",
+  "auditActEmployeeUpdated": "Record changed",
+  "auditActEmployeeArchived": "Departure recorded",
+  "auditActEmployeeRestored": "Team member reinstated",
+  "auditActEmployeeManagerChanged": "Manager changed",
+  "auditActInvitationCreated": "Invitation sent",
+  "auditActInvitationEmailFailed": "Invitation email not sent",
+  "auditActInvitationRevoked": "Invitation cancelled",
+  "auditActInvitationAccepted": "Invitation accepted",
+  "auditActInvitationTemporaryAccessRenewed": "Temporary access renewed",
+  "auditActRemindersUpdate": "Reminders changed",
+  "auditActPaymentStarted": "Payment started",
+  "auditActSubscriptionStart": "Subscription chosen",
+  "auditActSubscriptionKeep": "Plan kept",
+  "auditActSubscriptionUpgrade": "Plan upgraded",
+  "auditActSubscriptionSchedule": "Plan change scheduled",
+  "auditActSubscriptionRenewal": "Renewal requested",
+  "auditActSubscriptionCancel": "Subscription end requested",
+  "auditActSubscriptionResume": "Subscription resumed",
+  "auditActCompanyProvisioned": "Company created"
 }

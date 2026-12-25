@@ -14,7 +14,9 @@ import 'package:jobely/core/widgets/app_link.dart';
 import 'package:jobely/core/widgets/app_password_field.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
+import 'package:jobely/features/authentication/presentation/widgets/sign_in_steps.dart';
 
 /// Écran 2 · Connexion.
 class LoginPage extends ConsumerStatefulWidget {
@@ -39,10 +41,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final bool ok = await ref
+    final SignInResult? result = await ref
         .read(signInControllerProvider.notifier)
-        .submit(email: _email.text, password: _password.text);
-    if (ok && mounted) context.go(AppRoutes.homePath);
+        .start(email: _email.text, password: _password.text);
+    if (result != null && mounted) openSignInStep(context, result);
   }
 
   @override
@@ -50,6 +52,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final l10n = context.l10n;
     final AsyncValue<void> state = ref.watch(signInControllerProvider);
     final bool loading = state.isLoading;
+    // Garde la demande en mémoire tant que cette page est ouverte, même dessous.
+    ref.watch(signInFlowProvider);
 
     return AppFormPage(
       header: const AppBrandHeader(),
@@ -125,8 +129,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             message: errorMessage(state.error!, l10n),
           ),
         ],
-        AppSpacing.gapXl,
-        AppBanner(message: l10n.authTwoFactorNotice),
       ],
     );
   }

@@ -18,7 +18,7 @@
   "pendingFeatureMessage": "Cet écran sera disponible dans une prochaine version.",
   "failureNetwork": "Connexion impossible. Vérifiez votre réseau et réessayez.",
   "failureInvalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
-  "failureInvalidCode": "Code incorrect. Vérifiez les chiffres reçus.",
+  "failureInvalidCode": "Code incorrect. Vérifiez les chiffres saisis.",
   "failureCodeExpired": "Ce code n'est plus valable. Demandez-en un nouveau.",
   "failurePasswordUnchanged": "Choisissez un mot de passe différent de l'actuel.",
   "failureEmailNotVerified": "Confirmez d'abord votre adresse e-mail, ou partagez un lien.",
@@ -105,7 +105,6 @@
   "authPasswordLabel": "Mot de passe",
   "authForgotPasswordLink": "Mot de passe oublié ?",
   "authLoginButton": "Se connecter",
-  "authTwoFactorNotice": "Une vérification en deux étapes peut être demandée pour les accès sensibles.",
   "authNewCompanyPrompt": "Nouvelle entreprise ?",
   "authCreateCompanyLink": "Créer mon espace",
   "authForgotTitle": "Mot de passe oublié",
@@ -557,7 +556,7 @@
   "payHistory": "Historique",
   "profileTitle": "Profil",
   "profileSecurity": "Sécurité",
-  "profileTwoFactor": "Vérification en deux étapes",
+  "profileTwoFactor": "Double authentification",
   "profileBiometric": "Déverrouillage biométrique",
   "profileDevices": "Appareils connectés",
   "profileEmail": "Adresse e-mail",
@@ -654,7 +653,6 @@
   "failureEmailUnavailable": "Cette adresse e-mail ne peut pas être utilisée. Si vous avez déjà un compte, connectez-vous.",
   "failureInvalidData": "Certaines informations ne sont pas valides. Vérifiez votre saisie.",
   "failureSubscriptionInactive": "L'accès de votre entreprise est suspendu. Contactez votre administrateur.",
-  "failureMultipleCompanies": "Ce compte appartient à plusieurs entreprises. Le choix de l'entreprise n'est pas encore disponible dans l'application.",
   "failureSignInAgain": "Votre compte est créé. Connectez-vous pour continuer.",
   "failureAlreadyOnPlan": "Cette formule est déjà la vôtre et la période en cours est payée.",
   "failurePlanUnavailable": "Ce changement n'est pas possible pour le moment.",
@@ -1973,5 +1971,242 @@
   "remindersCloseHint": "Une fois par mois, aux RH et au propriétaire, si le mois précédent a des heures et n'est pas clôturé.",
   "remindersHour": "Heure d'envoi",
   "remindersHourHint": "À l'heure de l'entreprise, les jours ouvrés seulement. Un changement fait après cette heure compte dès le lendemain.",
-  "remindersNote": "Les jours ouvrés et les jours fériés se règlent dans l'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones."
+  "remindersNote": "Les jours ouvrés et les jours fériés se règlent dans l'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones.",
+  "mfaCodesLeft": "{count, plural, =0{Il ne vous reste aucun code de secours. Demandez-en de nouveaux.} =1{Il vous reste 1 code de secours.} other{Il vous reste {count} codes de secours.}}",
+  "@mfaCodesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureMfaCodeRequired": "Ce compte est protégé : saisissez aussi le code de votre application d'authentification.",
+  "failureMfaSetupRequired": "Votre entreprise exige la double authentification. Activez-la pour continuer.",
+  "failureMfaAlreadyEnabled": "La double authentification est déjà active sur ce compte.",
+  "failureMfaNotEnabled": "La double authentification n'est pas active sur ce compte.",
+  "failureMfaEnableFirst": "Activez d'abord la double authentification sur votre propre compte, depuis votre profil.",
+  "failureMfaResetBySupport": "Cette personne travaille aussi dans une autre entreprise : elle doit écrire à l'équipe Jobely, depuis « Nous contacter ».",
+  "failureCurrentDevice": "C'est l'appareil que vous utilisez : passez par « Se déconnecter ».",
+  "validationSecondFactor": "Saisissez les 6 chiffres du code, ou un code de secours.",
+  "mfaCodeLabel": "Code à 6 chiffres ou code de secours",
+  "mfaRecoveryCodeLabel": "Code de secours",
+  "mfaLoginTitle": "Double authentification",
+  "mfaLoginSubtitle": "Ouvrez votre application d'authentification et saisissez le code affiché pour Jobely.",
+  "mfaLoginRecovery": "Saisissez un des codes de secours notés à l'activation. Chacun ne sert qu'une fois.",
+  "mfaUseRecovery": "Utiliser un code de secours",
+  "mfaUseApp": "Utiliser mon application",
+  "mfaLoginLost": "Ni téléphone ni codes de secours ? Le propriétaire de l'entreprise peut réinitialiser votre protection. Si c'est vous, écrivez à l'équipe Jobely.",
+  "companyChoiceTitle": "Choisissez l'entreprise",
+  "companyChoiceSubtitle": "Votre compte est rattaché à plusieurs entreprises. Pour en changer, déconnectez-vous puis reconnectez-vous.",
+  "mfaOn": "Activée",
+  "mfaOff": "Non activée",
+  "mfaAdvised": "Conseillée : vous avez accès à des informations sensibles",
+  "mfaEnable": "Activer",
+  "mfaOffSubtitle": "En plus de votre mot de passe, un code affiché par votre téléphone est demandé à chaque nouvelle connexion.",
+  "mfaOnSubtitle": "Votre compte est protégé : un code est demandé à chaque nouvelle connexion.",
+  "mfaStepApp": "Fonctionne avec Google Authenticator, Microsoft Authenticator ou une application équivalente, même sans Internet",
+  "mfaStepLogin": "Le code n'est pas redemandé tant que vous restez connecté",
+  "mfaStepCodes": "Des codes de secours vous sont donnés, au cas où vous perdriez votre téléphone",
+  "mfaDeadlineNotice": "Votre entreprise demande d'activer la double authentification avant le {date}.",
+  "@mfaDeadlineNotice": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mfaRequiredNow": "Votre entreprise exige la double authentification. Activez-la pour retrouver l'accès à Jobely.",
+  "mfaRenew": "Nouveaux codes de secours",
+  "mfaRenewHint": "Les codes actuels ne fonctionneront plus",
+  "mfaRenewMessage": "Saisissez un code pour recevoir 10 nouveaux codes de secours. Les anciens ne fonctionneront plus.",
+  "mfaDisable": "Désactiver",
+  "mfaDisableHint": "Le mot de passe suffira de nouveau",
+  "mfaDisableMessage": "Votre compte ne sera plus protégé que par votre mot de passe. Saisissez un code pour confirmer.",
+  "mfaDisabledDone": "Double authentification désactivée",
+  "mfaLost": "Vous changez de téléphone ? Désactivez puis réactivez la protection, ou transférez-la depuis votre application d'authentification.",
+  "mfaSetupTitle": "Activer la double authentification",
+  "mfaSetupSubtitle": "La protection commence quand le premier code est accepté.",
+  "mfaSetupAdd": "1. Ajoutez Jobely à votre application",
+  "mfaOpenApp": "Ouvrir mon application",
+  "mfaNoApp": "Aucune application d'authentification n'a été trouvée. Installez-en une (Google Authenticator, Microsoft Authenticator…), puis réessayez.",
+  "mfaSetupOther": "Ou ajoutez cette clé à la main. Ne la partagez avec personne.",
+  "mfaCopyKey": "Copier la clé",
+  "mfaKeyCopied": "Clé copiée",
+  "mfaShowQr": "QR code pour un autre appareil",
+  "mfaHideQr": "Masquer le QR code",
+  "mfaQrLabel": "QR code à scanner avec votre application d'authentification",
+  "mfaSetupCode": "2. Saisissez le code affiché",
+  "mfaCodesTitle": "Vos codes de secours",
+  "mfaCodesSubtitle": "Ils remplacent votre téléphone si vous le perdez. Chacun ne sert qu'une fois, et ils ne seront plus jamais affichés.",
+  "mfaCodesCopy": "Copier les codes",
+  "mfaCodesCopied": "Codes copiés. Gardez-les ailleurs que sur ce téléphone.",
+  "mfaCodesSaved": "J'ai gardé ces codes en lieu sûr",
+  "mfaCodesDone": "Terminer",
+  "deviceUnknown": "Appareil inconnu",
+  "deviceCurrent": "Cet appareil",
+  "deviceSince": "Connecté depuis le {date}",
+  "@deviceSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceLastSeen": "Utilisé pour la dernière fois vers le {date}",
+  "@deviceLastSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceDisconnect": "Déconnecter",
+  "deviceDisconnectTitle": "Déconnecter « {name} » ?",
+  "@deviceDisconnectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceDisconnectMessage": "Il faudra s'y reconnecter avec le mot de passe. L'effet est immédiat.",
+  "devicesDisconnectOthers": "Déconnecter tous les autres",
+  "devicesSubtitle": "Les téléphones où votre compte est ouvert en ce moment.",
+  "devicesNote": "Vous ne reconnaissez pas une connexion ? Changez votre mot de passe : tous les autres appareils seront déconnectés.",
+  "loginsTitle": "Dernières connexions",
+  "loginsEmpty": "Aucune connexion enregistrée pour l'instant.",
+  "loginSuccess": "Connexion",
+  "loginPassword": "Mot de passe incorrect",
+  "loginCode": "Code incorrect",
+  "loginRefused": "Refusée",
+  "loginAddress": "Adresse Internet : {ip}",
+  "@loginAddress": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "securityTitle": "Sécurité de l'entreprise",
+  "securitySubtitle": "Qui doit protéger son compte par un code, en plus du mot de passe.",
+  "securityOff": "Conseillée seulement",
+  "securityOffHint": "Chacun choisit",
+  "securitySensitive": "Obligatoire pour les accès sensibles",
+  "securitySensitiveHint": "Propriétaire, responsables paie et finance",
+  "securityAll": "Obligatoire pour tout le monde",
+  "securityAllHint": "Tous les comptes de l'entreprise",
+  "securityDelay": "Les personnes concernées sont prévenues et ont 7 jours pour l'activer. Passé ce délai, Jobely ne s'ouvre plus sans.",
+  "securityMembers": "Collaborateurs",
+  "securityBefore": "À activer avant le {date}",
+  "@securityBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "securityMembersNote": "Un collaborateur a perdu son téléphone et ses codes de secours ? Touchez son nom pour réinitialiser sa protection, après avoir vérifié que la demande vient bien de lui.",
+  "securityReset": "Réinitialiser",
+  "securityResetTitle": "Réinitialiser la protection de {name} ?",
+  "@securityResetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "securityResetMessage": "Son mot de passe suffira pour se connecter, jusqu'à une nouvelle activation. La personne est prévenue, et l'opération est inscrite au journal.",
+  "securityResetDone": "Protection de {name} réinitialisée",
+  "@securityResetDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNewLogin": "Nouvelle connexion à votre compte",
+  "notifNewLoginBody": "Si ce n'est pas vous, déconnectez cet appareil et changez votre mot de passe.",
+  "notifMfaRequired": "Double authentification demandée",
+  "notifMfaRequiredBody": "Votre entreprise vous demande de l'activer sous 7 jours.",
+  "notifMfaReset": "Double authentification réinitialisée",
+  "notifMfaResetBody": "Votre mot de passe suffit de nouveau. Réactivez la protection dès que possible.",
+  "auditCategoryAll": "Tout",
+  "auditCategoryLeave": "Congés",
+  "auditCategoryTeam": "Équipe",
+  "auditSystem": "Automatique ou équipe Jobely",
+  "auditAbout": "Concerne {name}",
+  "@auditAbout": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "auditDenied": "Refusé",
+  "auditActOther": "Autre opération",
+  "auditActAccessDenied": "Accès refusé",
+  "auditActAccountCredentialsChanged": "Mot de passe changé",
+  "auditActAccountCredentialsReset": "Mot de passe réinitialisé par e-mail",
+  "auditActAccountEmailVerified": "Adresse e-mail vérifiée",
+  "auditActAccountMfaEnabled": "Double authentification activée",
+  "auditActAccountMfaDisabled": "Double authentification désactivée",
+  "auditActAccountMfaReset": "Double authentification réinitialisée",
+  "auditActAccountRecoveryCodesRenewed": "Codes de secours renouvelés",
+  "auditActAccountDeviceDisconnected": "Appareil déconnecté",
+  "auditActSecurityMfaPolicyChanged": "Règle de double authentification modifiée",
+  "auditActRolesChanged": "Responsabilités modifiées",
+  "auditActCompensationView": "Rémunération consultée",
+  "auditActCompensationCreated": "Rémunération ajoutée",
+  "auditActCompensationChanged": "Rémunération modifiée",
+  "auditActCompensationEnded": "Rémunération terminée",
+  "auditActPayrollContributionCreated": "Cotisation créée",
+  "auditActPayrollContributionChanged": "Cotisation modifiée",
+  "auditActPayrollContributionEnded": "Cotisation terminée",
+  "auditActPayrollSettingsChanged": "Réglages de la paie modifiés",
+  "auditActPayrollMonthView": "Paie du mois consultée",
+  "auditActPayrollMonthPrepared": "Paie du mois préparée",
+  "auditActPayrollSheetView": "Détail d'une paie consulté",
+  "auditActPayrollLineChanged": "Ligne de paie modifiée",
+  "auditActPayrollValidated": "Paie validée",
+  "auditActPayrollPayoutRecorded": "Versement noté",
+  "auditActPayrollPayoutCancelled": "Versement annulé",
+  "auditActPayrollRecapDownloaded": "Récapitulatif de paie téléchargé",
+  "auditActPayrollExported": "Export de la paie",
+  "auditActTimeEntryDeclare": "Heures saisies pour un collaborateur",
+  "auditActTimeEntryCorrect": "Heures corrigées pour un collaborateur",
+  "auditActTimeEntryCancel": "Heures annulées pour un collaborateur",
+  "auditActTimeEntryMaintain": "Heures maintenues après contestation",
+  "auditActTimeEntrySelfConfirm": "Heures validées par leur auteur",
+  "auditActTimePeriodClose": "Mois clôturé",
+  "auditActTimePeriodReopen": "Mois rouvert",
+  "auditActLeaveRecord": "Absence enregistrée",
+  "auditActLeaveSelfDecide": "Demande décidée par son auteur",
+  "auditActLeaveCancel": "Absence annulée",
+  "auditActLeaveBalanceAdjust": "Solde de congés ajusté",
+  "auditActLeaveCarryOverLimit": "Report de fin d'année limité",
+  "auditActLeaveHolidayAdd": "Jour férié ajouté",
+  "auditActLeaveHolidayRemove": "Jour férié retiré",
+  "auditActLeavePolicyUpdate": "Règles de congés modifiées",
+  "auditActLeaveTypeCreate": "Type d'absence créé",
+  "auditActLeaveTypeUpdate": "Type d'absence modifié",
+  "auditActEmployeeCreated": "Collaborateur ajouté",
+  "auditActEmployeeUpdated": "Fiche modifiée",
+  "auditActEmployeeArchived": "Départ enregistré",
+  "auditActEmployeeRestored": "Collaborateur réintégré",
+  "auditActEmployeeManagerChanged": "Responsable modifié",
+  "auditActInvitationCreated": "Invitation envoyée",
+  "auditActInvitationEmailFailed": "E-mail d'invitation non envoyé",
+  "auditActInvitationRevoked": "Invitation annulée",
+  "auditActInvitationAccepted": "Invitation acceptée",
+  "auditActInvitationTemporaryAccessRenewed": "Accès provisoire renouvelé",
+  "auditActRemindersUpdate": "Rappels modifiés",
+  "auditActPaymentStarted": "Paiement commencé",
+  "auditActSubscriptionStart": "Abonnement choisi",
+  "auditActSubscriptionKeep": "Formule conservée",
+  "auditActSubscriptionUpgrade": "Passage à une formule supérieure",
+  "auditActSubscriptionSchedule": "Changement de formule programmé",
+  "auditActSubscriptionRenewal": "Renouvellement demandé",
+  "auditActSubscriptionCancel": "Fin de l'abonnement demandée",
+  "auditActSubscriptionResume": "Abonnement repris",
+  "auditActCompanyProvisioned": "Entreprise créée"
 }

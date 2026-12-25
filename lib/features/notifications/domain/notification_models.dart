@@ -40,13 +40,18 @@ enum NotificationKind {
   remindHours('reminder.hours_missing', NotificationCategory.reminder),
   remindHoursReview('reminder.hours_to_review', NotificationCategory.reminder),
   remindLeaveReview('reminder.leave_to_review', NotificationCategory.reminder),
-  remindMonth('reminder.month_to_close', NotificationCategory.reminder);
+  remindMonth('reminder.month_to_close', NotificationCategory.reminder),
+  newLogin('security.new_login', null),
+  mfaRequired('security.mfa_required', null),
+  mfaReset('security.mfa_reset', null);
 
   const NotificationKind(this.code, this.category);
 
   /// Identifiant côté serveur.
   final String code;
-  final NotificationCategory category;
+
+  /// `null` : sécurité du compte, impossible à couper.
+  final NotificationCategory? category;
 
   static NotificationKind? fromCode(String code) {
     for (final NotificationKind k in values) {

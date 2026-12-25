@@ -15,6 +15,7 @@ import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_link.dart';
 import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_password_field.dart';
+import 'package:jobely/core/widgets/app_second_factor_field.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
@@ -37,12 +38,17 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirm = TextEditingController();
+  final TextEditingController _code = TextEditingController();
   bool _accepted = false;
+
+  /// Le compte de l'invité est protégé : un code est exigé.
+  bool _needsCode = false;
 
   @override
   void dispose() {
     _password.dispose();
     _confirm.dispose();
+    _code.dispose();
     super.dispose();
   }
 
@@ -55,10 +61,14 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
           token: widget.token,
           password: _password.text,
           privacyPolicyVersion: invitation.privacyPolicyVersion,
+          code: _needsCode ? _code.text.trim() : null,
         );
     if (!mounted) return;
     if (ok) return context.go(AppRoutes.homePath);
     final Object? error = ref.read(activateAccountControllerProvider).error;
+    if (error is AppFailure && error.type == AppFailureType.mfaCodeRequired) {
+      setState(() => _needsCode = true);
+    }
     if (error is AppFailure &&
         error.type == AppFailureType.privacyPolicyChanged) {
       // Nouvelle version à lire : la case est à cocher de nouveau.
@@ -124,6 +134,10 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
                     confirm: _confirm,
                     enabled: !loading,
                   ),
+                if (_needsCode) ...<Widget>[
+                  AppSpacing.gapLg,
+                  AppSecondFactorField(controller: _code, enabled: !loading),
+                ],
                 AppSpacing.gapLg,
                 AppCheckboxField(
                   // Nouvelle version de la politique : case décochée.

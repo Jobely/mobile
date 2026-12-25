@@ -9,16 +9,16 @@ class FakeAuthRepository implements AuthRepository {
   int signInCalls = 0;
 
   @override
-  Future<AppSession> signIn({
+  Future<SignInResult> signIn({
     required String email,
     required String password,
+    String? code,
+    String? companyId,
   }) async {
     signInCalls++;
     if (failure != null) throw failure!;
-    return const AppSession(
-      userId: 'u1',
-      displayName: 'Amina K.',
-      firstName: 'Amina',
+    return const SignedIn(
+      AppSession(userId: 'u1', displayName: 'Amina K.', firstName: 'Amina'),
     );
   }
 
@@ -58,6 +58,7 @@ class FakeAuthRepository implements AuthRepository {
     required String token,
     required String password,
     String? privacyPolicyVersion,
+    String? code,
   }) async {
     if (failure != null) throw failure!;
     return const AppSession(

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:jobely/dev/demo/demo_account_repositories.dart';
+import 'package:jobely/dev/demo/demo_security_repository.dart';
 import 'package:jobely/dev/demo/demo_sessions.dart';
 import 'package:jobely/dev/demo/demo_work_repositories.dart';
 import 'package:jobely/features/assistant/presentation/providers/assistant_providers.dart';
@@ -18,6 +19,7 @@ import 'package:jobely/features/payroll/presentation/providers/contribution_prov
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/roles/presentation/providers/role_providers.dart';
+import 'package:jobely/features/security/presentation/providers/security_providers.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 import 'package:jobely/features/support/presentation/providers/support_providers.dart';
@@ -63,4 +65,5 @@ List<Override> demoOverrides() => <Override>[
     (Ref r) => DemoBillingAdminRepository(r),
   ),
   auditRepositoryProvider.overrideWith((Ref r) => DemoAuditRepository(r)),
+  securityRepositoryProvider.overrideWith((Ref r) => DemoSecurityRepository(r)),
 ];

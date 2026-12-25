@@ -215,6 +215,9 @@ void main() {
       NotificationKind.remindHoursReview: '/team',
       NotificationKind.remindLeaveReview: '/team/leave',
       NotificationKind.remindMonth: '/team/closing',
+      NotificationKind.newLogin: '/profile/devices',
+      NotificationKind.mfaRequired: '/profile/two-step',
+      NotificationKind.mfaReset: '/profile/two-step',
     };
     for (final NotificationKind k in NotificationKind.values) {
       expect(expected.containsKey(k), isTrue, reason: k.code);

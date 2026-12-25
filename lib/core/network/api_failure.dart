@@ -76,6 +76,14 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'payout_cancelled': AppFailureType.payoutCancelled,
   'nothing_to_export': AppFailureType.nothingToExport,
   'owner_has_all_rights': AppFailureType.ownerHasAllRights,
+  'mfa_code_required': AppFailureType.mfaCodeRequired,
+  'mfa_setup_required': AppFailureType.mfaSetupRequired,
+  'mfa_already_enabled': AppFailureType.mfaAlreadyEnabled,
+  'mfa_not_enabled': AppFailureType.mfaNotEnabled,
+  'mfa_enable_first': AppFailureType.mfaEnableFirst,
+  'mfa_reset_by_support': AppFailureType.mfaResetBySupport,
+  'mfa_not_configured': AppFailureType.notConfigured,
+  'current_device': AppFailureType.currentDevice,
 };
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).

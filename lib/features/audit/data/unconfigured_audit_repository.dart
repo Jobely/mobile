@@ -6,5 +6,6 @@ class UnconfiguredAuditRepository implements AuditRepository {
   const UnconfiguredAuditRepository();
 
   @override
-  Future<List<AuditEntry>> loadEntries() => notConfigured();
+  Future<AuditPageData> load({AuditCategory? category, String? cursor}) =>
+      notConfigured();
 }

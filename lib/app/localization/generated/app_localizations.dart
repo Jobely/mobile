@@ -206,7 +206,7 @@ abstract class AppLocalizations {
   /// No description provided for @failureInvalidCode.
   ///
   /// In fr, this message translates to:
-  /// **'Code incorrect. Vérifiez les chiffres reçus.'**
+  /// **'Code incorrect. Vérifiez les chiffres saisis.'**
   String get failureInvalidCode;
 
   /// No description provided for @failureCodeExpired.
@@ -472,12 +472,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Se connecter'**
   String get authLoginButton;
-
-  /// No description provided for @authTwoFactorNotice.
-  ///
-  /// In fr, this message translates to:
-  /// **'Une vérification en deux étapes peut être demandée pour les accès sensibles.'**
-  String get authTwoFactorNotice;
 
   /// No description provided for @authNewCompanyPrompt.
   ///
@@ -1748,7 +1742,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileTwoFactor.
   ///
   /// In fr, this message translates to:
-  /// **'Vérification en deux étapes'**
+  /// **'Double authentification'**
   String get profileTwoFactor;
 
   /// No description provided for @profileBiometric.
@@ -2200,12 +2194,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L\'accès de votre entreprise est suspendu. Contactez votre administrateur.'**
   String get failureSubscriptionInactive;
-
-  /// No description provided for @failureMultipleCompanies.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce compte appartient à plusieurs entreprises. Le choix de l\'entreprise n\'est pas encore disponible dans l\'application.'**
-  String get failureMultipleCompanies;
 
   /// No description provided for @failureSignInAgain.
   ///
@@ -5974,6 +5962,1008 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les jours ouvrés et les jours fériés se règlent dans l\'organisation des congés. Chacun peut couper la sonnerie des rappels sur ses téléphones.'**
   String get remindersNote;
+
+  /// No description provided for @mfaCodesLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Il ne vous reste aucun code de secours. Demandez-en de nouveaux.} =1{Il vous reste 1 code de secours.} other{Il vous reste {count} codes de secours.}}'**
+  String mfaCodesLeft(int count);
+
+  /// No description provided for @failureMfaCodeRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte est protégé : saisissez aussi le code de votre application d\'authentification.'**
+  String get failureMfaCodeRequired;
+
+  /// No description provided for @failureMfaSetupRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre entreprise exige la double authentification. Activez-la pour continuer.'**
+  String get failureMfaSetupRequired;
+
+  /// No description provided for @failureMfaAlreadyEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'La double authentification est déjà active sur ce compte.'**
+  String get failureMfaAlreadyEnabled;
+
+  /// No description provided for @failureMfaNotEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'La double authentification n\'est pas active sur ce compte.'**
+  String get failureMfaNotEnabled;
+
+  /// No description provided for @failureMfaEnableFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activez d\'abord la double authentification sur votre propre compte, depuis votre profil.'**
+  String get failureMfaEnableFirst;
+
+  /// No description provided for @failureMfaResetBySupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne travaille aussi dans une autre entreprise : elle doit écrire à l\'équipe Jobely, depuis « Nous contacter ».'**
+  String get failureMfaResetBySupport;
+
+  /// No description provided for @failureCurrentDevice.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est l\'appareil que vous utilisez : passez par « Se déconnecter ».'**
+  String get failureCurrentDevice;
+
+  /// No description provided for @validationSecondFactor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez les 6 chiffres du code, ou un code de secours.'**
+  String get validationSecondFactor;
+
+  /// No description provided for @mfaCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code à 6 chiffres ou code de secours'**
+  String get mfaCodeLabel;
+
+  /// No description provided for @mfaRecoveryCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de secours'**
+  String get mfaRecoveryCodeLabel;
+
+  /// No description provided for @mfaLoginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification'**
+  String get mfaLoginTitle;
+
+  /// No description provided for @mfaLoginSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez votre application d\'authentification et saisissez le code affiché pour Jobely.'**
+  String get mfaLoginSubtitle;
+
+  /// No description provided for @mfaLoginRecovery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un des codes de secours notés à l\'activation. Chacun ne sert qu\'une fois.'**
+  String get mfaLoginRecovery;
+
+  /// No description provided for @mfaUseRecovery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser un code de secours'**
+  String get mfaUseRecovery;
+
+  /// No description provided for @mfaUseApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utiliser mon application'**
+  String get mfaUseApp;
+
+  /// No description provided for @mfaLoginLost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ni téléphone ni codes de secours ? Le propriétaire de l\'entreprise peut réinitialiser votre protection. Si c\'est vous, écrivez à l\'équipe Jobely.'**
+  String get mfaLoginLost;
+
+  /// No description provided for @companyChoiceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez l\'entreprise'**
+  String get companyChoiceTitle;
+
+  /// No description provided for @companyChoiceSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est rattaché à plusieurs entreprises. Pour en changer, déconnectez-vous puis reconnectez-vous.'**
+  String get companyChoiceSubtitle;
+
+  /// No description provided for @mfaOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activée'**
+  String get mfaOn;
+
+  /// No description provided for @mfaOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non activée'**
+  String get mfaOff;
+
+  /// No description provided for @mfaAdvised.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseillée : vous avez accès à des informations sensibles'**
+  String get mfaAdvised;
+
+  /// No description provided for @mfaEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get mfaEnable;
+
+  /// No description provided for @mfaOffSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'En plus de votre mot de passe, un code affiché par votre téléphone est demandé à chaque nouvelle connexion.'**
+  String get mfaOffSubtitle;
+
+  /// No description provided for @mfaOnSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est protégé : un code est demandé à chaque nouvelle connexion.'**
+  String get mfaOnSubtitle;
+
+  /// No description provided for @mfaStepApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonctionne avec Google Authenticator, Microsoft Authenticator ou une application équivalente, même sans Internet'**
+  String get mfaStepApp;
+
+  /// No description provided for @mfaStepLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code n\'est pas redemandé tant que vous restez connecté'**
+  String get mfaStepLogin;
+
+  /// No description provided for @mfaStepCodes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des codes de secours vous sont donnés, au cas où vous perdriez votre téléphone'**
+  String get mfaStepCodes;
+
+  /// No description provided for @mfaDeadlineNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre entreprise demande d\'activer la double authentification avant le {date}.'**
+  String mfaDeadlineNotice(String date);
+
+  /// No description provided for @mfaRequiredNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre entreprise exige la double authentification. Activez-la pour retrouver l\'accès à Jobely.'**
+  String get mfaRequiredNow;
+
+  /// No description provided for @mfaRenew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveaux codes de secours'**
+  String get mfaRenew;
+
+  /// No description provided for @mfaRenewHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les codes actuels ne fonctionneront plus'**
+  String get mfaRenewHint;
+
+  /// No description provided for @mfaRenewMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un code pour recevoir 10 nouveaux codes de secours. Les anciens ne fonctionneront plus.'**
+  String get mfaRenewMessage;
+
+  /// No description provided for @mfaDisable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver'**
+  String get mfaDisable;
+
+  /// No description provided for @mfaDisableHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe suffira de nouveau'**
+  String get mfaDisableHint;
+
+  /// No description provided for @mfaDisableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte ne sera plus protégé que par votre mot de passe. Saisissez un code pour confirmer.'**
+  String get mfaDisableMessage;
+
+  /// No description provided for @mfaDisabledDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification désactivée'**
+  String get mfaDisabledDone;
+
+  /// No description provided for @mfaLost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous changez de téléphone ? Désactivez puis réactivez la protection, ou transférez-la depuis votre application d\'authentification.'**
+  String get mfaLost;
+
+  /// No description provided for @mfaSetupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer la double authentification'**
+  String get mfaSetupTitle;
+
+  /// No description provided for @mfaSetupSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La protection commence quand le premier code est accepté.'**
+  String get mfaSetupSubtitle;
+
+  /// No description provided for @mfaSetupAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'1. Ajoutez Jobely à votre application'**
+  String get mfaSetupAdd;
+
+  /// No description provided for @mfaOpenApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir mon application'**
+  String get mfaOpenApp;
+
+  /// No description provided for @mfaNoApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune application d\'authentification n\'a été trouvée. Installez-en une (Google Authenticator, Microsoft Authenticator…), puis réessayez.'**
+  String get mfaNoApp;
+
+  /// No description provided for @mfaSetupOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ou ajoutez cette clé à la main. Ne la partagez avec personne.'**
+  String get mfaSetupOther;
+
+  /// No description provided for @mfaCopyKey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier la clé'**
+  String get mfaCopyKey;
+
+  /// No description provided for @mfaKeyCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clé copiée'**
+  String get mfaKeyCopied;
+
+  /// No description provided for @mfaShowQr.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code pour un autre appareil'**
+  String get mfaShowQr;
+
+  /// No description provided for @mfaHideQr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le QR code'**
+  String get mfaHideQr;
+
+  /// No description provided for @mfaQrLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code à scanner avec votre application d\'authentification'**
+  String get mfaQrLabel;
+
+  /// No description provided for @mfaSetupCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'2. Saisissez le code affiché'**
+  String get mfaSetupCode;
+
+  /// No description provided for @mfaCodesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos codes de secours'**
+  String get mfaCodesTitle;
+
+  /// No description provided for @mfaCodesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ils remplacent votre téléphone si vous le perdez. Chacun ne sert qu\'une fois, et ils ne seront plus jamais affichés.'**
+  String get mfaCodesSubtitle;
+
+  /// No description provided for @mfaCodesCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier les codes'**
+  String get mfaCodesCopy;
+
+  /// No description provided for @mfaCodesCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes copiés. Gardez-les ailleurs que sur ce téléphone.'**
+  String get mfaCodesCopied;
+
+  /// No description provided for @mfaCodesSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai gardé ces codes en lieu sûr'**
+  String get mfaCodesSaved;
+
+  /// No description provided for @mfaCodesDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get mfaCodesDone;
+
+  /// No description provided for @deviceUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareil inconnu'**
+  String get deviceUnknown;
+
+  /// No description provided for @deviceCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet appareil'**
+  String get deviceCurrent;
+
+  /// No description provided for @deviceSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecté depuis le {date}'**
+  String deviceSince(String date);
+
+  /// No description provided for @deviceLastSeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisé pour la dernière fois vers le {date}'**
+  String deviceLastSeen(String date);
+
+  /// No description provided for @deviceDisconnect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter'**
+  String get deviceDisconnect;
+
+  /// No description provided for @deviceDisconnectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter « {name} » ?'**
+  String deviceDisconnectTitle(String name);
+
+  /// No description provided for @deviceDisconnectMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il faudra s\'y reconnecter avec le mot de passe. L\'effet est immédiat.'**
+  String get deviceDisconnectMessage;
+
+  /// No description provided for @devicesDisconnectOthers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déconnecter tous les autres'**
+  String get devicesDisconnectOthers;
+
+  /// No description provided for @devicesSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les téléphones où votre compte est ouvert en ce moment.'**
+  String get devicesSubtitle;
+
+  /// No description provided for @devicesNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne reconnaissez pas une connexion ? Changez votre mot de passe : tous les autres appareils seront déconnectés.'**
+  String get devicesNote;
+
+  /// No description provided for @loginsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernières connexions'**
+  String get loginsTitle;
+
+  /// No description provided for @loginsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune connexion enregistrée pour l\'instant.'**
+  String get loginsEmpty;
+
+  /// No description provided for @loginSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get loginSuccess;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe incorrect'**
+  String get loginPassword;
+
+  /// No description provided for @loginCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code incorrect'**
+  String get loginCode;
+
+  /// No description provided for @loginRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée'**
+  String get loginRefused;
+
+  /// No description provided for @loginAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse Internet : {ip}'**
+  String loginAddress(String ip);
+
+  /// No description provided for @securityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sécurité de l\'entreprise'**
+  String get securityTitle;
+
+  /// No description provided for @securitySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui doit protéger son compte par un code, en plus du mot de passe.'**
+  String get securitySubtitle;
+
+  /// No description provided for @securityOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseillée seulement'**
+  String get securityOff;
+
+  /// No description provided for @securityOffHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chacun choisit'**
+  String get securityOffHint;
+
+  /// No description provided for @securitySensitive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obligatoire pour les accès sensibles'**
+  String get securitySensitive;
+
+  /// No description provided for @securitySensitiveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Propriétaire, responsables paie et finance'**
+  String get securitySensitiveHint;
+
+  /// No description provided for @securityAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obligatoire pour tout le monde'**
+  String get securityAll;
+
+  /// No description provided for @securityAllHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes de l\'entreprise'**
+  String get securityAllHint;
+
+  /// No description provided for @securityDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les personnes concernées sont prévenues et ont 7 jours pour l\'activer. Passé ce délai, Jobely ne s\'ouvre plus sans.'**
+  String get securityDelay;
+
+  /// No description provided for @securityMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateurs'**
+  String get securityMembers;
+
+  /// No description provided for @securityBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'À activer avant le {date}'**
+  String securityBefore(String date);
+
+  /// No description provided for @securityMembersNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un collaborateur a perdu son téléphone et ses codes de secours ? Touchez son nom pour réinitialiser sa protection, après avoir vérifié que la demande vient bien de lui.'**
+  String get securityMembersNote;
+
+  /// No description provided for @securityReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get securityReset;
+
+  /// No description provided for @securityResetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser la protection de {name} ?'**
+  String securityResetTitle(String name);
+
+  /// No description provided for @securityResetMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son mot de passe suffira pour se connecter, jusqu\'à une nouvelle activation. La personne est prévenue, et l\'opération est inscrite au journal.'**
+  String get securityResetMessage;
+
+  /// No description provided for @securityResetDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Protection de {name} réinitialisée'**
+  String securityResetDone(String name);
+
+  /// No description provided for @notifNewLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle connexion à votre compte'**
+  String get notifNewLogin;
+
+  /// No description provided for @notifNewLoginBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si ce n\'est pas vous, déconnectez cet appareil et changez votre mot de passe.'**
+  String get notifNewLoginBody;
+
+  /// No description provided for @notifMfaRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification demandée'**
+  String get notifMfaRequired;
+
+  /// No description provided for @notifMfaRequiredBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre entreprise vous demande de l\'activer sous 7 jours.'**
+  String get notifMfaRequiredBody;
+
+  /// No description provided for @notifMfaReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification réinitialisée'**
+  String get notifMfaReset;
+
+  /// No description provided for @notifMfaResetBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre mot de passe suffit de nouveau. Réactivez la protection dès que possible.'**
+  String get notifMfaResetBody;
+
+  /// No description provided for @auditCategoryAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get auditCategoryAll;
+
+  /// No description provided for @auditCategoryLeave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Congés'**
+  String get auditCategoryLeave;
+
+  /// No description provided for @auditCategoryTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe'**
+  String get auditCategoryTeam;
+
+  /// No description provided for @auditSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique ou équipe Jobely'**
+  String get auditSystem;
+
+  /// No description provided for @auditAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Concerne {name}'**
+  String auditAbout(String name);
+
+  /// No description provided for @auditDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusé'**
+  String get auditDenied;
+
+  /// No description provided for @auditActOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre opération'**
+  String get auditActOther;
+
+  /// No description provided for @auditActAccessDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès refusé'**
+  String get auditActAccessDenied;
+
+  /// No description provided for @auditActAccountCredentialsChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe changé'**
+  String get auditActAccountCredentialsChanged;
+
+  /// No description provided for @auditActAccountCredentialsReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe réinitialisé par e-mail'**
+  String get auditActAccountCredentialsReset;
+
+  /// No description provided for @auditActAccountEmailVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail vérifiée'**
+  String get auditActAccountEmailVerified;
+
+  /// No description provided for @auditActAccountMfaEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification activée'**
+  String get auditActAccountMfaEnabled;
+
+  /// No description provided for @auditActAccountMfaDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification désactivée'**
+  String get auditActAccountMfaDisabled;
+
+  /// No description provided for @auditActAccountMfaReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Double authentification réinitialisée'**
+  String get auditActAccountMfaReset;
+
+  /// No description provided for @auditActAccountRecoveryCodesRenewed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Codes de secours renouvelés'**
+  String get auditActAccountRecoveryCodesRenewed;
+
+  /// No description provided for @auditActAccountDeviceDisconnected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appareil déconnecté'**
+  String get auditActAccountDeviceDisconnected;
+
+  /// No description provided for @auditActSecurityMfaPolicyChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règle de double authentification modifiée'**
+  String get auditActSecurityMfaPolicyChanged;
+
+  /// No description provided for @auditActRolesChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsabilités modifiées'**
+  String get auditActRolesChanged;
+
+  /// No description provided for @auditActCompensationView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunération consultée'**
+  String get auditActCompensationView;
+
+  /// No description provided for @auditActCompensationCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunération ajoutée'**
+  String get auditActCompensationCreated;
+
+  /// No description provided for @auditActCompensationChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunération modifiée'**
+  String get auditActCompensationChanged;
+
+  /// No description provided for @auditActCompensationEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rémunération terminée'**
+  String get auditActCompensationEnded;
+
+  /// No description provided for @auditActPayrollContributionCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cotisation créée'**
+  String get auditActPayrollContributionCreated;
+
+  /// No description provided for @auditActPayrollContributionChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cotisation modifiée'**
+  String get auditActPayrollContributionChanged;
+
+  /// No description provided for @auditActPayrollContributionEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cotisation terminée'**
+  String get auditActPayrollContributionEnded;
+
+  /// No description provided for @auditActPayrollSettingsChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages de la paie modifiés'**
+  String get auditActPayrollSettingsChanged;
+
+  /// No description provided for @auditActPayrollMonthView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie du mois consultée'**
+  String get auditActPayrollMonthView;
+
+  /// No description provided for @auditActPayrollMonthPrepared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie du mois préparée'**
+  String get auditActPayrollMonthPrepared;
+
+  /// No description provided for @auditActPayrollSheetView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail d\'une paie consulté'**
+  String get auditActPayrollSheetView;
+
+  /// No description provided for @auditActPayrollLineChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ligne de paie modifiée'**
+  String get auditActPayrollLineChanged;
+
+  /// No description provided for @auditActPayrollValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paie validée'**
+  String get auditActPayrollValidated;
+
+  /// No description provided for @auditActPayrollPayoutRecorded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versement noté'**
+  String get auditActPayrollPayoutRecorded;
+
+  /// No description provided for @auditActPayrollPayoutCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versement annulé'**
+  String get auditActPayrollPayoutCancelled;
+
+  /// No description provided for @auditActPayrollRecapDownloaded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif de paie téléchargé'**
+  String get auditActPayrollRecapDownloaded;
+
+  /// No description provided for @auditActPayrollExported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export de la paie'**
+  String get auditActPayrollExported;
+
+  /// No description provided for @auditActTimeEntryDeclare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures saisies pour un collaborateur'**
+  String get auditActTimeEntryDeclare;
+
+  /// No description provided for @auditActTimeEntryCorrect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures corrigées pour un collaborateur'**
+  String get auditActTimeEntryCorrect;
+
+  /// No description provided for @auditActTimeEntryCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures annulées pour un collaborateur'**
+  String get auditActTimeEntryCancel;
+
+  /// No description provided for @auditActTimeEntryMaintain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures maintenues après contestation'**
+  String get auditActTimeEntryMaintain;
+
+  /// No description provided for @auditActTimeEntrySelfConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures validées par leur auteur'**
+  String get auditActTimeEntrySelfConfirm;
+
+  /// No description provided for @auditActTimePeriodClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois clôturé'**
+  String get auditActTimePeriodClose;
+
+  /// No description provided for @auditActTimePeriodReopen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois rouvert'**
+  String get auditActTimePeriodReopen;
+
+  /// No description provided for @auditActLeaveRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence enregistrée'**
+  String get auditActLeaveRecord;
+
+  /// No description provided for @auditActLeaveSelfDecide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande décidée par son auteur'**
+  String get auditActLeaveSelfDecide;
+
+  /// No description provided for @auditActLeaveCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absence annulée'**
+  String get auditActLeaveCancel;
+
+  /// No description provided for @auditActLeaveBalanceAdjust.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde de congés ajusté'**
+  String get auditActLeaveBalanceAdjust;
+
+  /// No description provided for @auditActLeaveCarryOverLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Report de fin d\'année limité'**
+  String get auditActLeaveCarryOverLimit;
+
+  /// No description provided for @auditActLeaveHolidayAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour férié ajouté'**
+  String get auditActLeaveHolidayAdd;
+
+  /// No description provided for @auditActLeaveHolidayRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour férié retiré'**
+  String get auditActLeaveHolidayRemove;
+
+  /// No description provided for @auditActLeavePolicyUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles de congés modifiées'**
+  String get auditActLeavePolicyUpdate;
+
+  /// No description provided for @auditActLeaveTypeCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type d\'absence créé'**
+  String get auditActLeaveTypeCreate;
+
+  /// No description provided for @auditActLeaveTypeUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type d\'absence modifié'**
+  String get auditActLeaveTypeUpdate;
+
+  /// No description provided for @auditActEmployeeCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateur ajouté'**
+  String get auditActEmployeeCreated;
+
+  /// No description provided for @auditActEmployeeUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche modifiée'**
+  String get auditActEmployeeUpdated;
+
+  /// No description provided for @auditActEmployeeArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ enregistré'**
+  String get auditActEmployeeArchived;
+
+  /// No description provided for @auditActEmployeeRestored.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collaborateur réintégré'**
+  String get auditActEmployeeRestored;
+
+  /// No description provided for @auditActEmployeeManagerChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable modifié'**
+  String get auditActEmployeeManagerChanged;
+
+  /// No description provided for @auditActInvitationCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée'**
+  String get auditActInvitationCreated;
+
+  /// No description provided for @auditActInvitationEmailFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail d\'invitation non envoyé'**
+  String get auditActInvitationEmailFailed;
+
+  /// No description provided for @auditActInvitationRevoked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation annulée'**
+  String get auditActInvitationRevoked;
+
+  /// No description provided for @auditActInvitationAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation acceptée'**
+  String get auditActInvitationAccepted;
+
+  /// No description provided for @auditActInvitationTemporaryAccessRenewed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès provisoire renouvelé'**
+  String get auditActInvitationTemporaryAccessRenewed;
+
+  /// No description provided for @auditActRemindersUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels modifiés'**
+  String get auditActRemindersUpdate;
+
+  /// No description provided for @auditActPaymentStarted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement commencé'**
+  String get auditActPaymentStarted;
+
+  /// No description provided for @auditActSubscriptionStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement choisi'**
+  String get auditActSubscriptionStart;
+
+  /// No description provided for @auditActSubscriptionKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule conservée'**
+  String get auditActSubscriptionKeep;
+
+  /// No description provided for @auditActSubscriptionUpgrade.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passage à une formule supérieure'**
+  String get auditActSubscriptionUpgrade;
+
+  /// No description provided for @auditActSubscriptionSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changement de formule programmé'**
+  String get auditActSubscriptionSchedule;
+
+  /// No description provided for @auditActSubscriptionRenewal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renouvellement demandé'**
+  String get auditActSubscriptionRenewal;
+
+  /// No description provided for @auditActSubscriptionCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de l\'abonnement demandée'**
+  String get auditActSubscriptionCancel;
+
+  /// No description provided for @auditActSubscriptionResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abonnement repris'**
+  String get auditActSubscriptionResume;
+
+  /// No description provided for @auditActCompanyProvisioned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entreprise créée'**
+  String get auditActCompanyProvisioned;
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,7 @@ extension NotificationLabels on AppNotification {
     NotificationCategory.payroll => Icons.payments_outlined,
     NotificationCategory.team => Icons.groups_outlined,
     NotificationCategory.reminder => Icons.alarm_rounded,
+    null when kind != null => Icons.shield_outlined,
     null => Icons.notifications_none_rounded,
   };
 
@@ -41,6 +42,9 @@ extension NotificationLabels on AppNotification {
       NotificationKind.remindHoursReview => l10n.notifRemindHoursReview,
       NotificationKind.remindLeaveReview => l10n.notifRemindLeaveReview,
       NotificationKind.remindMonth => l10n.notifRemindMonth,
+      NotificationKind.newLogin => l10n.notifNewLogin,
+      NotificationKind.mfaRequired => l10n.notifMfaRequired,
+      NotificationKind.mfaReset => l10n.notifMfaReset,
       null => l10n.notifUnknown,
     };
   }
@@ -49,6 +53,16 @@ extension NotificationLabels on AppNotification {
   String body(BuildContext context) {
     final l10n = context.l10n;
     if (kind == null) return l10n.notifUnknownBody;
+    switch (kind) {
+      case NotificationKind.newLogin:
+        return l10n.notifNewLoginBody;
+      case NotificationKind.mfaRequired:
+        return l10n.notifMfaRequiredBody;
+      case NotificationKind.mfaReset:
+        return l10n.notifMfaResetBody;
+      default:
+        break;
+    }
     final bool grouped =
         count > 1 && kind!.category == NotificationCategory.hours;
     return <String>[

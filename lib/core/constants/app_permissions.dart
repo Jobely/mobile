@@ -27,6 +27,7 @@ abstract final class AppPermissions {
   static const String companySettingsManage = 'company.settings.manage';
   static const String organizationManage = 'organization.manage';
   static const String rolesAssign = 'roles.assign';
+  static const String auditView = 'audit.view';
   static const String rolesManage = 'roles.manage';
   static const String subscriptionsManage = 'subscriptions.manage';
 }
