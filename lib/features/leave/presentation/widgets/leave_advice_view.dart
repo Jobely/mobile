@@ -32,6 +32,7 @@ class LeaveAdviceView extends StatelessWidget {
         ].join('\n'),
       if (advice.balanceInsufficient) l10n.leaveIssueBalance,
       if (advice.hoursDeclared) l10n.leaveIssueHours,
+      if (advice.monthClosed) l10n.leaveIssueMonthClosed,
     ];
     return Column(
       children: <Widget>[

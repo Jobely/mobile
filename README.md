@@ -19,7 +19,7 @@ flutter run --dart-define=JOBELY_API_URL=http://10.0.2.2:3000
 | Aucune option | tous les services répondent « pas encore disponible » |
 
 ## Relié à l'API
-Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, renouvellement en un geste (bandeau à l'approche de l'échéance), résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), changement de mot de passe, contact par la messagerie de l'appareil, profil, heures (déclaration, correction, contrôle, saisie pour un autre, clôture du mois), collaborateurs et responsable direct, congés (demande, déclaration, décision, annulation, saisie pour un autre, absences de l'équipe, soldes, types d'absence, jours fériés).
+Inscription, connexion, reprise de session, déconnexion, formules, devis, paiement, renouvellement en un geste (bandeau à l'approche de l'échéance), résiliation, factures, accès bloqué, invitations (e-mail ou lien), activation d'un compte invité (politique de confidentialité lue), changement de mot de passe, contact par la messagerie de l'appareil, profil, heures (déclaration, correction, contrôle, saisie pour un autre, clôture du mois), collaborateurs et responsable direct, congés (demande, déclaration, décision, annulation, saisie pour un autre, absences de l'équipe, soldes, types d'absence, jours fériés, fin d'année), départ et réintégration d'un collaborateur.
 
 **Pas encore dans l'API** (affiché « Bientôt disponible », jamais de fausses données) : plannings, rapports, paie, rôles, journal d'audit, notifications, mot de passe oublié, choix de l'entreprise pour un compte rattaché à plusieurs.
 

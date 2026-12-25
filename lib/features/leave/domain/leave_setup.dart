@@ -42,6 +42,9 @@ enum LeaveMovementType {
   carryOver,
   expiry,
   reversal,
+
+  /// Solde calculé au départ : mois au prorata, jours d'après le départ.
+  departure,
 }
 
 class LeaveMovement {
@@ -133,4 +136,54 @@ class Holiday {
   final DateTime date;
   final String name;
   final bool halfDay;
+}
+
+/// Soldes d'un type d'absence au 31 décembre.
+class YearEndType {
+  const YearEndType({
+    required this.id,
+    required this.name,
+    required this.ended,
+    required this.members,
+  });
+
+  final String id;
+  final String name;
+
+  /// Année terminée et dernier mois crédité.
+  final bool ended;
+  final List<YearEndMember> members;
+}
+
+class YearEndMember {
+  const YearEndMember({
+    required this.id,
+    required this.name,
+    required this.days,
+    required this.excess,
+  });
+
+  final String id;
+  final String name;
+  final double days;
+
+  /// Jours au-delà du maximum demandé, calculés par le serveur.
+  final double excess;
+}
+
+/// Décision de l'entreprise de ne pas tout reporter.
+class CarryOverLimit {
+  const CarryOverLimit({
+    required this.year,
+    required this.typeId,
+    required this.keepDays,
+    required this.employeeIds,
+    required this.reason,
+  });
+
+  final int year;
+  final String typeId;
+  final double keepDays;
+  final List<String> employeeIds;
+  final String reason;
 }

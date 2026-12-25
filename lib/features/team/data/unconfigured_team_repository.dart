@@ -9,7 +9,19 @@ class UnconfiguredTeamRepository implements TeamRepository {
   Future<TeamOverview> loadTeam() => notConfigured();
 
   @override
-  Future<List<TeamMember>> loadMembers() => notConfigured();
+  Future<List<TeamMember>> loadMembers({bool departed = false}) =>
+      notConfigured();
+
+  @override
+  Future<Departure> previewDeparture(String employeeId, DateTime? leftOn) =>
+      notConfigured();
+
+  @override
+  Future<void> recordDeparture(String employeeId, DateTime? leftOn) =>
+      notConfigured();
+
+  @override
+  Future<void> restore(String employeeId) => notConfigured();
 
   @override
   Future<void> setManager(String employeeId, String? managerId) =>

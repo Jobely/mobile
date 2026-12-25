@@ -40,7 +40,7 @@ class MemberLeavePage extends ConsumerWidget {
         onBack: () => context.popOrGo(AppRoutes.employeeLocation(employeeId)),
         title: l10n.memberLeaveTitle,
         subtitle: e.name,
-        bottom: ref.can(AppPermissions.leaveReview)
+        bottom: ref.can(AppPermissions.leaveReview) && !e.departed
             ? AppButton(
                 label: l10n.memberLeaveRecord,
                 icon: Icons.add_rounded,

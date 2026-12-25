@@ -132,6 +132,8 @@ class ApiAttendanceRepository implements AttendanceRepository {
       canReopen: json['canReopen'] as bool,
       totalMinutes: json['totalMinutes'] as int,
       pendingCount: json['pendingCount'] as int,
+      pendingAbsences: json['pendingAbsences'] as int,
+      absencesChanged: json['absencesChanged'] as bool,
       members: <MonthMember>[
         for (final JsonMap e in (json['employees'] as List<dynamic>).cast())
           MonthMember(
@@ -139,6 +141,14 @@ class ApiAttendanceRepository implements AttendanceRepository {
             name: _name(e),
             minutes: e['minutes'] as int,
             pending: e['pending'] as int,
+            absences: <MonthAbsence>[
+              for (final JsonMap a in (e['absences'] as List<dynamic>).cast())
+                MonthAbsence(
+                  typeName: a['typeName'] as String?,
+                  days: (a['days'] as num).toDouble(),
+                  paid: a['isPaid'] as bool,
+                ),
+            ],
           ),
       ],
       pending: <MonthPending>[

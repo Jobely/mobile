@@ -37,6 +37,9 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'manager_without_account': AppFailureType.managerNoAccount,
   'employee_not_found': AppFailureType.employeeNotFound,
   'employee_archived': AppFailureType.employeeArchived,
+  'cannot_archive_self': AppFailureType.departureSelf,
+  'owner_protected': AppFailureType.departureOwner,
+  'last_owner': AppFailureType.departureOwner,
   'period_closed': AppFailureType.hoursPeriodClosed,
   'period_has_pending': AppFailureType.monthPending,
   'period_not_ended': AppFailureType.monthNotEnded,
@@ -48,6 +51,7 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'own_balance_forbidden': AppFailureType.leaveOwnBalance,
   'leave_type_name_taken': AppFailureType.leaveTypeNameTaken,
   'holiday_exists': AppFailureType.holidayExists,
+  'year_not_ended': AppFailureType.yearNotEnded,
 };
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).

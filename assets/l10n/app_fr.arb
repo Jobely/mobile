@@ -1065,5 +1065,116 @@
     }
   },
   "failureLeaveNotActionable": "Cette demande vient d'être traitée ou ne peut plus être annulée.",
-  "failureLeaveOwnRequest": "Votre demande doit être traitée par quelqu'un d'autre."
+  "failureLeaveOwnRequest": "Votre demande doit être traitée par quelqu'un d'autre.",
+  "leaveMoveDeparture": "Solde au départ",
+  "leaveIssueMonthClosed": "Les heures de ce mois sont déjà clôturées : prévenez la personne qui prépare la paie.",
+  "yearEndTitle": "Fin d'année",
+  "yearEndIntro": "Les jours non pris sont tous reportés sur l'année suivante. Vous pouvez décider d'un maximum.",
+  "yearEndBalances": "Soldes au 31 décembre {year}",
+  "@yearEndBalances": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "yearEndNotEnded": "Cette année n'est pas terminée, ou son dernier mois n'est pas encore crédité.",
+  "yearEndLimitTitle": "Limiter le report (facultatif)",
+  "yearEndKeep": "Jours gardés au plus",
+  "yearEndLegalHint": "Vérifiez la loi et vos contrats avant de retirer des jours acquis.",
+  "yearEndCompute": "Voir qui dépasse",
+  "yearEndNobody": "Personne ne dépasse ce maximum.",
+  "yearEndRemoved": "Jours à retirer",
+  "yearEndLine": "{days} au 31 décembre · {removed}",
+  "@yearEndLine": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "yearEndSpareHint": "Désactivez une ligne pour garder tous les jours de cette personne.",
+  "yearEndConfirmTitle": "Retirer {days} ?",
+  "@yearEndConfirmTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "yearEndConfirmMessage": "{count, plural, =1{Un collaborateur est concerné. Il verra ce retrait et son motif.} other{{count} collaborateurs sont concernés. Ils verront ce retrait et son motif.}}",
+  "@yearEndConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearEndConfirmAction": "Retirer ces jours",
+  "formerMembersTitle": "Anciens collaborateurs",
+  "formerMembersEmpty": "Aucun départ enregistré.",
+  "departureTitle": "Enregistrer un départ",
+  "departureDate": "Dernier jour de travail",
+  "departurePending": "{count, plural, =1{Une demande d'absence en attente sera annulée. Traitez-la d'abord si besoin.} other{{count} demandes d'absence en attente seront annulées. Traitez-les d'abord si besoin.}}",
+  "@departurePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departureFuture": "{count, plural, =1{Une absence prévue après cette date sera annulée et ses jours rendus.} other{{count} absences prévues après cette date seront annulées et leurs jours rendus.}}",
+  "@departureFuture": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departureBalance": "Solde de congés au départ",
+  "departureBalanceHint": "Dernier mois compté au prorata. Jobely ne paie pas ce solde : à régler avec votre comptable.",
+  "departureHint": "Son accès sera coupé aussitôt. Sa fiche, ses heures et ses congés sont conservés, et vous pourrez le réintégrer.",
+  "departureAction": "Enregistrer le départ",
+  "departureConfirmTitle": "Départ de {name} ?",
+  "@departureConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "departureConfirmMessage": "Son accès sera coupé et ses congés soldés.",
+  "departedOn": "Parti le {date}. Fiche conservée.",
+  "@departedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "departedNoDate": "Fiche archivée avant l'arrivée.",
+  "restoreAction": "Réintégrer",
+  "restoreConfirmTitle": "Réintégrer {name} ?",
+  "@restoreConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirmMessage": "Son compte retrouve un accès de simple collaborateur. Les absences annulées au départ ne reviennent pas.",
+  "closingPendingAbsences": "{count, plural, =1{Une demande d'absence est encore en attente sur ce mois.} other{{count} demandes d'absence sont encore en attente sur ce mois.}}",
+  "@closingPendingAbsences": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closingAbsencesChanged": "Des absences de ce mois ont changé depuis la clôture : vérifiez-les avant la paie.",
+  "failureDepartureSelf": "Vous ne pouvez pas enregistrer votre propre départ.",
+  "failureDepartureOwner": "Le départ d'un propriétaire ne peut pas être enregistré ainsi."
 }

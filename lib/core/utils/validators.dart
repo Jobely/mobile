@@ -27,12 +27,17 @@ abstract final class PasswordRules {
       RegExp(r'[A-Z]').hasMatch(v) && RegExp(r'[0-9]').hasMatch(v);
 }
 
-/// Jours saisis, au centième au plus ; `null` si vide, nul ou hors limites.
-double? parseDays(String? value, {required double max}) {
+/// Jours saisis, au centième au plus ; `null` si vide, hors limites ou nul
+/// (sauf [allowZero]).
+double? parseDays(
+  String? value, {
+  required double max,
+  bool allowZero = false,
+}) {
   final String v = (value ?? '').trim().replaceAll(',', '.');
   if (!RegExp(r'^\d{1,3}(\.\d{1,2})?$').hasMatch(v)) return null;
   final double days = double.parse(v);
-  return days > 0 && days <= max ? days : null;
+  return (days > 0 || allowZero) && days <= max ? days : null;
 }
 
 /// Validateurs réutilisables (aucune dépendance UI). Le backend revalide toujours.

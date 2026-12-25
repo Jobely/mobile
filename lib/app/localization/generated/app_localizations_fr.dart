@@ -2228,4 +2228,177 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get failureLeaveOwnRequest =>
       'Votre demande doit être traitée par quelqu\'un d\'autre.';
+
+  @override
+  String get leaveMoveDeparture => 'Solde au départ';
+
+  @override
+  String get leaveIssueMonthClosed =>
+      'Les heures de ce mois sont déjà clôturées : prévenez la personne qui prépare la paie.';
+
+  @override
+  String get yearEndTitle => 'Fin d\'année';
+
+  @override
+  String get yearEndIntro =>
+      'Les jours non pris sont tous reportés sur l\'année suivante. Vous pouvez décider d\'un maximum.';
+
+  @override
+  String yearEndBalances(int year) {
+    return 'Soldes au 31 décembre $year';
+  }
+
+  @override
+  String get yearEndNotEnded =>
+      'Cette année n\'est pas terminée, ou son dernier mois n\'est pas encore crédité.';
+
+  @override
+  String get yearEndLimitTitle => 'Limiter le report (facultatif)';
+
+  @override
+  String get yearEndKeep => 'Jours gardés au plus';
+
+  @override
+  String get yearEndLegalHint =>
+      'Vérifiez la loi et vos contrats avant de retirer des jours acquis.';
+
+  @override
+  String get yearEndCompute => 'Voir qui dépasse';
+
+  @override
+  String get yearEndNobody => 'Personne ne dépasse ce maximum.';
+
+  @override
+  String get yearEndRemoved => 'Jours à retirer';
+
+  @override
+  String yearEndLine(String days, String removed) {
+    return '$days au 31 décembre · $removed';
+  }
+
+  @override
+  String get yearEndSpareHint =>
+      'Désactivez une ligne pour garder tous les jours de cette personne.';
+
+  @override
+  String yearEndConfirmTitle(String days) {
+    return 'Retirer $days ?';
+  }
+
+  @override
+  String yearEndConfirmMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count collaborateurs sont concernés. Ils verront ce retrait et son motif.',
+      one: 'Un collaborateur est concerné. Il verra ce retrait et son motif.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yearEndConfirmAction => 'Retirer ces jours';
+
+  @override
+  String get formerMembersTitle => 'Anciens collaborateurs';
+
+  @override
+  String get formerMembersEmpty => 'Aucun départ enregistré.';
+
+  @override
+  String get departureTitle => 'Enregistrer un départ';
+
+  @override
+  String get departureDate => 'Dernier jour de travail';
+
+  @override
+  String departurePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count demandes d\'absence en attente seront annulées. Traitez-les d\'abord si besoin.',
+      one: 'Une demande d\'absence en attente sera annulée. Traitez-la d\'abord si besoin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departureFuture(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count absences prévues après cette date seront annulées et leurs jours rendus.',
+      one: 'Une absence prévue après cette date sera annulée et ses jours rendus.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get departureBalance => 'Solde de congés au départ';
+
+  @override
+  String get departureBalanceHint =>
+      'Dernier mois compté au prorata. Jobely ne paie pas ce solde : à régler avec votre comptable.';
+
+  @override
+  String get departureHint =>
+      'Son accès sera coupé aussitôt. Sa fiche, ses heures et ses congés sont conservés, et vous pourrez le réintégrer.';
+
+  @override
+  String get departureAction => 'Enregistrer le départ';
+
+  @override
+  String departureConfirmTitle(String name) {
+    return 'Départ de $name ?';
+  }
+
+  @override
+  String get departureConfirmMessage =>
+      'Son accès sera coupé et ses congés soldés.';
+
+  @override
+  String departedOn(String date) {
+    return 'Parti le $date. Fiche conservée.';
+  }
+
+  @override
+  String get departedNoDate => 'Fiche archivée avant l\'arrivée.';
+
+  @override
+  String get restoreAction => 'Réintégrer';
+
+  @override
+  String restoreConfirmTitle(String name) {
+    return 'Réintégrer $name ?';
+  }
+
+  @override
+  String get restoreConfirmMessage =>
+      'Son compte retrouve un accès de simple collaborateur. Les absences annulées au départ ne reviennent pas.';
+
+  @override
+  String closingPendingAbsences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes d\'absence sont encore en attente sur ce mois.',
+      one: 'Une demande d\'absence est encore en attente sur ce mois.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get closingAbsencesChanged =>
+      'Des absences de ce mois ont changé depuis la clôture : vérifiez-les avant la paie.';
+
+  @override
+  String get failureDepartureSelf =>
+      'Vous ne pouvez pas enregistrer votre propre départ.';
+
+  @override
+  String get failureDepartureOwner =>
+      'Le départ d\'un propriétaire ne peut pas être enregistré ainsi.';
 }

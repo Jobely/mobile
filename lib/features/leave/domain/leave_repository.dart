@@ -51,4 +51,10 @@ abstract interface class LeaveRepository {
 
   /// Retirer une demande en attente, ou annuler une absence (motif exigé).
   Future<void> cancel(String id, {String? reason});
+
+  /// Soldes au 31 décembre ; avec [keepDays], ce qui dépasse ce maximum.
+  Future<List<YearEndType>> loadYearEnd(int year, {double? keepDays});
+
+  /// Retire les jours au-delà du maximum choisi par l'entreprise.
+  Future<void> limitCarryOver(CarryOverLimit limit);
 }

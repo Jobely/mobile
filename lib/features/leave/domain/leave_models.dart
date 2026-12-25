@@ -71,12 +71,14 @@ class LeaveAdvice {
   const LeaveAdvice({
     this.balanceInsufficient = false,
     this.hoursDeclared = false,
+    this.monthClosed = false,
     this.absentCount = 0,
     this.absent = const <TeamAbsence>[],
   });
 
   final bool balanceInsufficient;
   final bool hoursDeclared;
+  final bool monthClosed;
 
   /// Collègues absents ou en demande ; [absent] n'en liste que quelques-uns.
   final int absentCount;
@@ -136,6 +138,9 @@ enum LeaveIssueType {
   overlap,
   balanceInsufficient,
   hoursDeclared,
+
+  /// Les heures de ce mois sont déjà clôturées.
+  monthClosed,
 }
 
 /// [blocking] : l'envoi serait refusé ; sinon, simple avertissement.

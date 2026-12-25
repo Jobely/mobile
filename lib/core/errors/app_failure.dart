@@ -43,6 +43,7 @@ enum AppFailureType {
   leaveNoCountedDay,
   leaveTypeNameTaken,
   holidayExists,
+  yearNotEnded,
   hoursInFuture,
   hoursTooOld,
   hoursSelfReview,
@@ -50,6 +51,8 @@ enum AppFailureType {
   managerNoAccount,
   employeeNotFound,
   employeeArchived,
+  departureSelf,
+  departureOwner,
   unknown,
 }
 
@@ -105,6 +108,7 @@ class AppFailure implements Exception {
     AppFailureType.leaveOwnBalance => l10n.failureLeaveOwnBalance,
     AppFailureType.leaveTypeNameTaken => l10n.failureLeaveTypeNameTaken,
     AppFailureType.holidayExists => l10n.failureHolidayExists,
+    AppFailureType.yearNotEnded => l10n.yearEndNotEnded,
     AppFailureType.hoursInFuture => l10n.failureHoursInFuture,
     AppFailureType.hoursTooOld => l10n.failureHoursTooOld,
     AppFailureType.hoursSelfReview => l10n.failureHoursSelfReview,
@@ -112,6 +116,8 @@ class AppFailure implements Exception {
     AppFailureType.managerNoAccount => l10n.failureManagerNoAccount,
     AppFailureType.employeeNotFound => l10n.failureEmployeeNotFound,
     AppFailureType.employeeArchived => l10n.failureEmployeeArchived,
+    AppFailureType.departureSelf => l10n.failureDepartureSelf,
+    AppFailureType.departureOwner => l10n.failureDepartureOwner,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

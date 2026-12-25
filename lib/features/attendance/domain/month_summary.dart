@@ -13,6 +13,8 @@ class MonthSummary {
     required this.members,
     required this.pending,
     required this.history,
+    this.pendingAbsences = 0,
+    this.absencesChanged = false,
   });
 
   final bool closed;
@@ -29,6 +31,12 @@ class MonthSummary {
   final List<MonthPending> pending;
   final List<MonthEvent> history;
 
+  /// Demandes d'absence encore en attente sur ce mois.
+  final int pendingAbsences;
+
+  /// Une absence du mois a changé depuis la clôture.
+  final bool absencesChanged;
+
   int get withoutHours => members.where((MonthMember m) => m.isEmpty).length;
 }
 
@@ -38,14 +46,26 @@ class MonthMember {
     required this.name,
     required this.minutes,
     required this.pending,
+    this.absences = const <MonthAbsence>[],
   });
 
   final String id;
   final String name;
   final int minutes;
   final int pending;
+  final List<MonthAbsence> absences;
 
   bool get isEmpty => minutes == 0 && pending == 0;
+}
+
+/// Jours d'absence accordés dans le mois, pour un type.
+class MonthAbsence {
+  const MonthAbsence({required this.days, required this.paid, this.typeName});
+
+  /// `null` : type confidentiel.
+  final String? typeName;
+  final double days;
+  final bool paid;
 }
 
 class MonthPending {

@@ -27,6 +27,8 @@ String _month(int offset) {
 /// Serveur fictif : le mois précédent, avec Kossi et Paul (sans heures).
 class _Server {
   int pendingCount = 0;
+  int pendingAbsences = 0;
+  bool absencesChanged = false;
   bool closed = false;
   bool owner = true;
   List<JsonMap> history = <JsonMap>[];
@@ -43,6 +45,8 @@ class _Server {
       'canReopen': closed && owner,
       'totalMinutes': 9120,
       'pendingCount': pendingCount,
+      'pendingAbsences': pendingAbsences,
+      'absencesChanged': absencesChanged,
       'employees': <JsonMap>[
         <String, dynamic>{
           'id': 'm1',
@@ -50,6 +54,7 @@ class _Server {
           'lastName': 'Mensah',
           'minutes': 9120,
           'pending': pendingCount,
+          'absences': <JsonMap>[],
         },
         <String, dynamic>{
           'id': 'm3',
@@ -57,6 +62,14 @@ class _Server {
           'lastName': 'Adjei',
           'minutes': 0,
           'pending': 0,
+          'absences': <JsonMap>[
+            <String, dynamic>{
+              'typeName': 'Congé payé',
+              'isPaid': true,
+              'days': 2.5,
+            },
+            <String, dynamic>{'typeName': null, 'isPaid': true, 'days': 1},
+          ],
         },
       ],
       'pending': <JsonMap>[
@@ -121,6 +134,38 @@ Future<void> _open(WidgetTester tester, _Server server) => openApp(
 Finder _button(String label) => find.widgetWithText(FilledButton, label);
 
 void main() {
+  testWidgets('absences : jours par type, demandes en attente, sans bloquer', (
+    WidgetTester tester,
+  ) async {
+    final _Server s = _Server()..pendingAbsences = 2;
+    await _open(tester, s);
+    expect(
+      find.text(
+        'Aucune heure déclarée\nCongé payé · 2,5 jours\nAbsence · 1 jour',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining("2 demandes d'absence"), findsOneWidget);
+    await tester.tap(_button('Clôturer le mois'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("2 demandes d'absence"), findsNWidgets(2));
+    await tester.tap(_button('Clôturer'));
+    await tester.pumpAndSettle();
+    expect(s.closed, isTrue);
+  });
+
+  testWidgets('absence changée après la clôture : signalée', (
+    WidgetTester tester,
+  ) async {
+    await _open(
+      tester,
+      _Server()
+        ..closed = true
+        ..absencesChanged = true,
+    );
+    expect(find.textContaining('ont changé depuis la clôture'), findsOneWidget);
+  });
+
   testWidgets('heures à confirmer : montrées, et clôture impossible', (
     WidgetTester tester,
   ) async {
@@ -141,7 +186,7 @@ void main() {
     final _Server s = _Server();
     final String path = '/time-periods/${_month(-1)}/close';
     await _open(tester, s);
-    expect(find.text('Aucune heure déclarée'), findsOneWidget);
+    expect(find.textContaining('Aucune heure déclarée'), findsOneWidget);
     await tester.tap(find.text('Clôturer le mois'));
     await tester.pumpAndSettle();
     expect(

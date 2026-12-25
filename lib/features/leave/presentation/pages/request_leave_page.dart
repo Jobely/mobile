@@ -327,6 +327,7 @@ class _Issues extends StatelessWidget {
                 l10n.leaveIssueBalanceBlocked,
               LeaveIssueType.balanceInsufficient => l10n.leaveIssueBalance,
               LeaveIssueType.hoursDeclared => l10n.leaveIssueHours,
+              LeaveIssueType.monthClosed => l10n.leaveIssueMonthClosed,
             },
           ),
         ],

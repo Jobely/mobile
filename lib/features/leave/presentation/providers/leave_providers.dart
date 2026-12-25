@@ -47,6 +47,17 @@ final FutureProviderFamily<List<Holiday>, int> holidaysProvider = FutureProvider
       retry: noRetry,
     );
 
+/// Fin d'année ; `keepDays` : maximum à garder, pour voir ce qui dépasse.
+typedef YearEndQuery = ({int year, double? keepDays});
+
+final FutureProviderFamily<List<YearEndType>, YearEndQuery> yearEndProvider =
+    FutureProvider.autoDispose.family<List<YearEndType>, YearEndQuery>(
+      (Ref ref, YearEndQuery q) => ref
+          .read(leaveRepositoryProvider)
+          .loadYearEnd(q.year, keepDays: q.keepDays),
+      retry: noRetry,
+    );
+
 /// Organisation des congés et correction des soldes.
 class LeaveSetupController extends AsyncActionNotifier {
   LeaveRepository get _repository => ref.read(leaveRepositoryProvider);
@@ -76,6 +87,9 @@ class LeaveSetupController extends AsyncActionNotifier {
 
   Future<bool> adjust(LeaveAdjustment adjustment) =>
       _do(() => _repository.adjustBalance(adjustment), leaveAccountProvider);
+
+  Future<bool> limitCarryOver(CarryOverLimit limit) =>
+      _do(() => _repository.limitCarryOver(limit), yearEndProvider);
 
   Future<bool> _do(
     Future<void> Function() action,

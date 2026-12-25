@@ -34,6 +34,7 @@ import 'package:jobely/features/leave/presentation/pages/member_leave_page.dart'
 import 'package:jobely/features/leave/presentation/pages/my_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/request_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
+import 'package:jobely/features/leave/presentation/pages/year_end_page.dart';
 import 'package:jobely/features/legal/presentation/pages/privacy_policy_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_page.dart';
@@ -56,6 +57,7 @@ import 'package:jobely/features/subscriptions/presentation/pages/subscription_ac
 import 'package:jobely/features/subscriptions/presentation/pages/trial_activated_page.dart';
 import 'package:jobely/features/subscriptions/presentation/providers/subscription_providers.dart';
 import 'package:jobely/features/support/presentation/pages/contact_page.dart';
+import 'package:jobely/features/team/presentation/pages/departure_page.dart';
 import 'package:jobely/features/team/presentation/pages/employee_page.dart';
 import 'package:jobely/features/team/presentation/pages/members_page.dart';
 import 'package:jobely/features/team/presentation/pages/reports_page.dart';
@@ -450,6 +452,15 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         ),
       ),
       GoRoute(
+        path: AppRoutes.yearEndPath,
+        name: AppRoutes.yearEndName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.leaveAdjustBalance],
+          const YearEndPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
         path: AppRoutes.leaveTypePath,
         name: AppRoutes.leaveTypeName,
         builder: (BuildContext c, GoRouterState s) => guarded(
@@ -506,6 +517,24 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.employeesView],
           const MembersPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.formerMembersPath,
+        name: AppRoutes.formerMembersName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.employeesArchive],
+          const FormerMembersPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.departurePath,
+        name: AppRoutes.departureName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.employeesArchive],
+          DeparturePage(employeeId: s.pathParameters['id']!),
           scaffold: true,
         ),
       ),

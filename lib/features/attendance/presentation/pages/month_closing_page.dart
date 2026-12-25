@@ -106,6 +106,8 @@ class _MonthView extends ConsumerWidget {
       title: l10n.closingConfirmTitle(context.formatMonthYear(month)),
       message: <String>[
         if (data.withoutHours > 0) l10n.closingWithoutHours(data.withoutHours),
+        if (data.pendingAbsences > 0)
+          l10n.closingPendingAbsences(data.pendingAbsences),
         l10n.closingConfirmMessage,
       ].join('\n\n'),
       confirmLabel: l10n.closingConfirmAction,
@@ -164,6 +166,20 @@ class _MonthView extends ConsumerWidget {
           AppBanner(message: l10n.closingNotEnded),
           AppSpacing.gapMd,
         ],
+        if (data.pendingAbsences > 0) ...<Widget>[
+          AppBanner(
+            tone: AppTone.warning,
+            message: l10n.closingPendingAbsences(data.pendingAbsences),
+          ),
+          AppSpacing.gapMd,
+        ],
+        if (data.absencesChanged) ...<Widget>[
+          AppBanner(
+            tone: AppTone.warning,
+            message: l10n.closingAbsencesChanged,
+          ),
+          AppSpacing.gapMd,
+        ],
         AppSummaryCard(
           entries: <AppSummaryEntry>[
             AppSummaryEntry(
@@ -205,7 +221,7 @@ class _MonthView extends ConsumerWidget {
               for (final MonthMember m in data.members)
                 AppListRow(
                   title: m.name,
-                  subtitle: m.isEmpty ? l10n.closingNoHours : null,
+                  subtitle: _subtitle(context, m),
                   trailing: m.isEmpty
                       ? null
                       : Text(
@@ -248,6 +264,17 @@ class _MonthView extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// « Aucune heure déclarée », puis une ligne par type d'absence.
+String? _subtitle(BuildContext context, MonthMember m) {
+  final l10n = context.l10n;
+  final List<String> lines = <String>[
+    if (m.isEmpty) l10n.closingNoHours,
+    for (final MonthAbsence a in m.absences)
+      '${a.typeName ?? l10n.leaveTypeHidden} · ${context.formatDays(a.days)}',
+  ];
+  return lines.isEmpty ? null : lines.join('\n');
 }
 
 /// Mois affiché et son état ; pas de mois à venir.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -18,6 +19,7 @@ import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/leave/domain/leave_setup.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
+import 'package:jobely/features/session/presentation/permission_gate.dart';
 
 /// Organisation des congés : Jobely propose, l'entreprise décide.
 class LeaveSettingsPage extends ConsumerWidget {
@@ -115,6 +117,15 @@ class LeaveSettingsPage extends ConsumerWidget {
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.holidaysPath),
               ),
+              if (ref.can(AppPermissions.leaveAdjustBalance))
+                AppListRow(
+                  title: l10n.yearEndTitle,
+                  leading: const AppIconBadge(
+                    icon: Icons.event_repeat_outlined,
+                  ),
+                  showChevron: true,
+                  onTap: () => context.push(AppRoutes.yearEndPath),
+                ),
             ],
           ),
         ],

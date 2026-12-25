@@ -362,6 +362,7 @@ void main() {
         'advice': <String, dynamic>{
           'balanceInsufficient': true,
           'hoursDeclared': false,
+          'monthClosed': true,
           'absentCount': 2,
           'absent': <JsonMap>[
             <String, dynamic>{
@@ -384,6 +385,7 @@ void main() {
     expect(find.textContaining('2 collègues absents'), findsOneWidget);
     expect(find.textContaining('Marc Dupont'), findsOneWidget);
     expect(find.textContaining('et 1 autre'), findsOneWidget);
+    expect(find.textContaining('déjà clôturées'), findsOneWidget);
     expect(find.textContaining('ne couvre pas toute'), findsOneWidget);
     await _tap(tester, 'Kossi Mensah');
     expect(

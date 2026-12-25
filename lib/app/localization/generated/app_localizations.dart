@@ -3934,6 +3934,234 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Votre demande doit être traitée par quelqu\'un d\'autre.'**
   String get failureLeaveOwnRequest;
+
+  /// No description provided for @leaveMoveDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde au départ'**
+  String get leaveMoveDeparture;
+
+  /// No description provided for @leaveIssueMonthClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les heures de ce mois sont déjà clôturées : prévenez la personne qui prépare la paie.'**
+  String get leaveIssueMonthClosed;
+
+  /// No description provided for @yearEndTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin d\'année'**
+  String get yearEndTitle;
+
+  /// No description provided for @yearEndIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les jours non pris sont tous reportés sur l\'année suivante. Vous pouvez décider d\'un maximum.'**
+  String get yearEndIntro;
+
+  /// No description provided for @yearEndBalances.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soldes au 31 décembre {year}'**
+  String yearEndBalances(int year);
+
+  /// No description provided for @yearEndNotEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette année n\'est pas terminée, ou son dernier mois n\'est pas encore crédité.'**
+  String get yearEndNotEnded;
+
+  /// No description provided for @yearEndLimitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Limiter le report (facultatif)'**
+  String get yearEndLimitTitle;
+
+  /// No description provided for @yearEndKeep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours gardés au plus'**
+  String get yearEndKeep;
+
+  /// No description provided for @yearEndLegalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez la loi et vos contrats avant de retirer des jours acquis.'**
+  String get yearEndLegalHint;
+
+  /// No description provided for @yearEndCompute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir qui dépasse'**
+  String get yearEndCompute;
+
+  /// No description provided for @yearEndNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne ne dépasse ce maximum.'**
+  String get yearEndNobody;
+
+  /// No description provided for @yearEndRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours à retirer'**
+  String get yearEndRemoved;
+
+  /// No description provided for @yearEndLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} au 31 décembre · {removed}'**
+  String yearEndLine(String days, String removed);
+
+  /// No description provided for @yearEndSpareHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivez une ligne pour garder tous les jours de cette personne.'**
+  String get yearEndSpareHint;
+
+  /// No description provided for @yearEndConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {days} ?'**
+  String yearEndConfirmTitle(String days);
+
+  /// No description provided for @yearEndConfirmMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Un collaborateur est concerné. Il verra ce retrait et son motif.} other{{count} collaborateurs sont concernés. Ils verront ce retrait et son motif.}}'**
+  String yearEndConfirmMessage(int count);
+
+  /// No description provided for @yearEndConfirmAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ces jours'**
+  String get yearEndConfirmAction;
+
+  /// No description provided for @formerMembersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Anciens collaborateurs'**
+  String get formerMembersTitle;
+
+  /// No description provided for @formerMembersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun départ enregistré.'**
+  String get formerMembersEmpty;
+
+  /// No description provided for @departureTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer un départ'**
+  String get departureTitle;
+
+  /// No description provided for @departureDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier jour de travail'**
+  String get departureDate;
+
+  /// No description provided for @departurePending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Une demande d\'absence en attente sera annulée. Traitez-la d\'abord si besoin.} other{{count} demandes d\'absence en attente seront annulées. Traitez-les d\'abord si besoin.}}'**
+  String departurePending(int count);
+
+  /// No description provided for @departureFuture.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Une absence prévue après cette date sera annulée et ses jours rendus.} other{{count} absences prévues après cette date seront annulées et leurs jours rendus.}}'**
+  String departureFuture(int count);
+
+  /// No description provided for @departureBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde de congés au départ'**
+  String get departureBalance;
+
+  /// No description provided for @departureBalanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier mois compté au prorata. Jobely ne paie pas ce solde : à régler avec votre comptable.'**
+  String get departureBalanceHint;
+
+  /// No description provided for @departureHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son accès sera coupé aussitôt. Sa fiche, ses heures et ses congés sont conservés, et vous pourrez le réintégrer.'**
+  String get departureHint;
+
+  /// No description provided for @departureAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le départ'**
+  String get departureAction;
+
+  /// No description provided for @departureConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ de {name} ?'**
+  String departureConfirmTitle(String name);
+
+  /// No description provided for @departureConfirmMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son accès sera coupé et ses congés soldés.'**
+  String get departureConfirmMessage;
+
+  /// No description provided for @departedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parti le {date}. Fiche conservée.'**
+  String departedOn(String date);
+
+  /// No description provided for @departedNoDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche archivée avant l\'arrivée.'**
+  String get departedNoDate;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réintégrer'**
+  String get restoreAction;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réintégrer {name} ?'**
+  String restoreConfirmTitle(String name);
+
+  /// No description provided for @restoreConfirmMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son compte retrouve un accès de simple collaborateur. Les absences annulées au départ ne reviennent pas.'**
+  String get restoreConfirmMessage;
+
+  /// No description provided for @closingPendingAbsences.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Une demande d\'absence est encore en attente sur ce mois.} other{{count} demandes d\'absence sont encore en attente sur ce mois.}}'**
+  String closingPendingAbsences(int count);
+
+  /// No description provided for @closingAbsencesChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des absences de ce mois ont changé depuis la clôture : vérifiez-les avant la paie.'**
+  String get closingAbsencesChanged;
+
+  /// No description provided for @failureDepartureSelf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pouvez pas enregistrer votre propre départ.'**
+  String get failureDepartureSelf;
+
+  /// No description provided for @failureDepartureOwner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le départ d\'un propriétaire ne peut pas être enregistré ainsi.'**
+  String get failureDepartureOwner;
 }
 
 class _AppLocalizationsDelegate

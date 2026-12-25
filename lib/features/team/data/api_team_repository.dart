@@ -44,7 +44,7 @@ class ApiTeamRepository implements TeamRepository {
   static String _name(JsonMap e) => '${e['firstName']} ${e['lastName']}';
 
   @override
-  Future<List<TeamMember>> loadMembers() async {
+  Future<List<TeamMember>> loadMembers({bool departed = false}) async {
     final List<TeamMember> members = <TeamMember>[];
     String? cursor;
     do {
@@ -52,6 +52,7 @@ class ApiTeamRepository implements TeamRepository {
         '/employees',
         query: <String, String>{
           'limit': '100',
+          if (departed) 'status': 'archived',
           if (cursor != null) 'cursor': cursor,
         },
       );
@@ -77,6 +78,7 @@ class ApiTeamRepository implements TeamRepository {
     final JsonMap? manager = e['manager'] as JsonMap?;
     final JsonMap? department = e['department'] as JsonMap?;
     final String? hiredOn = e['hiredOn'] as String?;
+    final String? leftOn = e['leftOn'] as String?;
     return EmployeeFile(
       id: e['id'] as String,
       name: _name(e),
@@ -85,6 +87,8 @@ class ApiTeamRepository implements TeamRepository {
       managerId: manager?['id'] as String?,
       managerName: manager == null ? null : _name(manager),
       arrivalDate: hiredOn == null ? null : DateTime.parse(hiredOn),
+      departed: e['status'] == 'archived',
+      departureDate: leftOn == null ? null : DateTime.parse(leftOn),
       email: e['workEmail'] as String?,
       monthMinutes: month?.declaredMinutes,
       disputedCount: month?.entries
@@ -116,6 +120,40 @@ class ApiTeamRepository implements TeamRepository {
     '/employees/$employeeId/manager',
     <String, dynamic>{'managerId': managerId},
   );
+
+  static String _day(DateTime d) => d.toIso8601String().substring(0, 10);
+
+  @override
+  Future<Departure> previewDeparture(
+    String employeeId,
+    DateTime? leftOn,
+  ) async {
+    final JsonMap json = await _api.get(
+      '/employees/$employeeId/departure',
+      query: leftOn == null ? null : <String, String>{'leftOn': _day(leftOn)},
+    );
+    final String? day = json['leftOn'] as String?;
+    return Departure(
+      leftOn: day == null ? null : DateTime.parse(day),
+      pendingRequests: json['pendingRequests'] as int,
+      futureAbsences: json['futureAbsences'] as int,
+      balances: <({String name, double days})>[
+        for (final JsonMap b
+            in ((json['balances'] ?? <dynamic>[]) as List<dynamic>).cast())
+          (name: b['name'] as String, days: (b['days'] as num).toDouble()),
+      ],
+    );
+  }
+
+  @override
+  Future<void> recordDeparture(String employeeId, DateTime? leftOn) =>
+      _api.post('/employees/$employeeId/archive', <String, dynamic>{
+        if (leftOn != null) 'leftOn': _day(leftOn),
+      });
+
+  @override
+  Future<void> restore(String employeeId) =>
+      _api.post('/employees/$employeeId/restore', const <String, dynamic>{});
 
   // Plannings et rapports : modules absents de l'API.
   @override

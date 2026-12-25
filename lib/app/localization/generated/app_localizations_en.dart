@@ -2214,4 +2214,175 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get failureLeaveOwnRequest =>
       'Your request must be handled by someone else.';
+
+  @override
+  String get leaveMoveDeparture => 'Balance on departure';
+
+  @override
+  String get leaveIssueMonthClosed =>
+      'Hours for this month are already closed: let the person preparing payroll know.';
+
+  @override
+  String get yearEndTitle => 'Year end';
+
+  @override
+  String get yearEndIntro =>
+      'All unused days carry over to the next year. You can decide on a maximum.';
+
+  @override
+  String yearEndBalances(int year) {
+    return 'Balances on 31 December $year';
+  }
+
+  @override
+  String get yearEndNotEnded =>
+      'This year has not ended, or its last month has not been credited yet.';
+
+  @override
+  String get yearEndLimitTitle => 'Limit carry-over (optional)';
+
+  @override
+  String get yearEndKeep => 'Maximum days kept';
+
+  @override
+  String get yearEndLegalHint =>
+      'Check the law and your contracts before removing earned days.';
+
+  @override
+  String get yearEndCompute => 'See who exceeds it';
+
+  @override
+  String get yearEndNobody => 'Nobody exceeds this maximum.';
+
+  @override
+  String get yearEndRemoved => 'Days to remove';
+
+  @override
+  String yearEndLine(String days, String removed) {
+    return '$days on 31 December · $removed';
+  }
+
+  @override
+  String get yearEndSpareHint =>
+      'Turn a line off to let this person keep all their days.';
+
+  @override
+  String yearEndConfirmTitle(String days) {
+    return 'Remove $days?';
+  }
+
+  @override
+  String yearEndConfirmMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count employees are affected. They will see this and its reason.',
+      one: 'One employee is affected. They will see this and its reason.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get yearEndConfirmAction => 'Remove these days';
+
+  @override
+  String get formerMembersTitle => 'Former employees';
+
+  @override
+  String get formerMembersEmpty => 'No departure recorded.';
+
+  @override
+  String get departureTitle => 'Record a departure';
+
+  @override
+  String get departureDate => 'Last working day';
+
+  @override
+  String departurePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count pending leave requests will be cancelled. Decide on them first if needed.',
+      one: 'One pending leave request will be cancelled. Decide on it first if needed.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String departureFuture(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count absences planned after this date will be cancelled and their days returned.',
+      one: 'One absence planned after this date will be cancelled and its days returned.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get departureBalance => 'Leave balance on departure';
+
+  @override
+  String get departureBalanceHint =>
+      'Last month counted pro rata. Jobely does not pay this balance: settle it with your accountant.';
+
+  @override
+  String get departureHint =>
+      'Access is cut immediately. The file, hours and leave are kept, and you can reinstate this person.';
+
+  @override
+  String get departureAction => 'Record the departure';
+
+  @override
+  String departureConfirmTitle(String name) {
+    return '$name is leaving?';
+  }
+
+  @override
+  String get departureConfirmMessage => 'Access will be cut and leave settled.';
+
+  @override
+  String departedOn(String date) {
+    return 'Left on $date. File kept.';
+  }
+
+  @override
+  String get departedNoDate => 'File archived before arrival.';
+
+  @override
+  String get restoreAction => 'Reinstate';
+
+  @override
+  String restoreConfirmTitle(String name) {
+    return 'Reinstate $name?';
+  }
+
+  @override
+  String get restoreConfirmMessage =>
+      'The account gets basic employee access again. Absences cancelled on departure do not come back.';
+
+  @override
+  String closingPendingAbsences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leave requests are still pending for this month.',
+      one: 'One leave request is still pending for this month.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get closingAbsencesChanged =>
+      'Absences for this month have changed since it was closed: check them before payroll.';
+
+  @override
+  String get failureDepartureSelf => 'You cannot record your own departure.';
+
+  @override
+  String get failureDepartureOwner =>
+      'An owner\'s departure cannot be recorded this way.';
 }

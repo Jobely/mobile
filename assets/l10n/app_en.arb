@@ -1027,5 +1027,116 @@
     }
   },
   "failureLeaveNotActionable": "This request has just been handled or can no longer be cancelled.",
-  "failureLeaveOwnRequest": "Your request must be handled by someone else."
+  "failureLeaveOwnRequest": "Your request must be handled by someone else.",
+  "leaveMoveDeparture": "Balance on departure",
+  "leaveIssueMonthClosed": "Hours for this month are already closed: let the person preparing payroll know.",
+  "yearEndTitle": "Year end",
+  "yearEndIntro": "All unused days carry over to the next year. You can decide on a maximum.",
+  "yearEndBalances": "Balances on 31 December {year}",
+  "@yearEndBalances": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "yearEndNotEnded": "This year has not ended, or its last month has not been credited yet.",
+  "yearEndLimitTitle": "Limit carry-over (optional)",
+  "yearEndKeep": "Maximum days kept",
+  "yearEndLegalHint": "Check the law and your contracts before removing earned days.",
+  "yearEndCompute": "See who exceeds it",
+  "yearEndNobody": "Nobody exceeds this maximum.",
+  "yearEndRemoved": "Days to remove",
+  "yearEndLine": "{days} on 31 December · {removed}",
+  "@yearEndLine": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "yearEndSpareHint": "Turn a line off to let this person keep all their days.",
+  "yearEndConfirmTitle": "Remove {days}?",
+  "@yearEndConfirmTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "yearEndConfirmMessage": "{count, plural, =1{One employee is affected. They will see this and its reason.} other{{count} employees are affected. They will see this and its reason.}}",
+  "@yearEndConfirmMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearEndConfirmAction": "Remove these days",
+  "formerMembersTitle": "Former employees",
+  "formerMembersEmpty": "No departure recorded.",
+  "departureTitle": "Record a departure",
+  "departureDate": "Last working day",
+  "departurePending": "{count, plural, =1{One pending leave request will be cancelled. Decide on it first if needed.} other{{count} pending leave requests will be cancelled. Decide on them first if needed.}}",
+  "@departurePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departureFuture": "{count, plural, =1{One absence planned after this date will be cancelled and its days returned.} other{{count} absences planned after this date will be cancelled and their days returned.}}",
+  "@departureFuture": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "departureBalance": "Leave balance on departure",
+  "departureBalanceHint": "Last month counted pro rata. Jobely does not pay this balance: settle it with your accountant.",
+  "departureHint": "Access is cut immediately. The file, hours and leave are kept, and you can reinstate this person.",
+  "departureAction": "Record the departure",
+  "departureConfirmTitle": "{name} is leaving?",
+  "@departureConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "departureConfirmMessage": "Access will be cut and leave settled.",
+  "departedOn": "Left on {date}. File kept.",
+  "@departedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "departedNoDate": "File archived before arrival.",
+  "restoreAction": "Reinstate",
+  "restoreConfirmTitle": "Reinstate {name}?",
+  "@restoreConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreConfirmMessage": "The account gets basic employee access again. Absences cancelled on departure do not come back.",
+  "closingPendingAbsences": "{count, plural, =1{One leave request is still pending for this month.} other{{count} leave requests are still pending for this month.}}",
+  "@closingPendingAbsences": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closingAbsencesChanged": "Absences for this month have changed since it was closed: check them before payroll.",
+  "failureDepartureSelf": "You cannot record your own departure.",
+  "failureDepartureOwner": "An owner's departure cannot be recorded this way."
 }

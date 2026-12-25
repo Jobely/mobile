@@ -380,6 +380,13 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
   Future<void> removeHoliday(String id) =>
       simulate(() => _holidays.removeWhere((Holiday h) => h.id == id));
 
+  @override
+  Future<List<YearEndType>> loadYearEnd(int year, {double? keepDays}) =>
+      notConfigured();
+
+  @override
+  Future<void> limitCarryOver(CarryOverLimit limit) => notConfigured();
+
   late final List<LeaveRequest> _requests = <LeaveRequest>[
     _request('l1', 'm1', 'Amina Koffi', 30, 34, LeaveStatus.pending, own: true),
     _request(
@@ -852,7 +859,18 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
   }, permission: 'attendance.review');
 
   @override
-  Future<List<TeamMember>> loadMembers() => simulate(
+  Future<Departure> previewDeparture(String employeeId, DateTime? leftOn) =>
+      notConfigured();
+
+  @override
+  Future<void> recordDeparture(String employeeId, DateTime? leftOn) =>
+      notConfigured();
+
+  @override
+  Future<void> restore(String employeeId) => notConfigured();
+
+  @override
+  Future<List<TeamMember>> loadMembers({bool departed = false}) => simulate(
     () => const <TeamMember>[
       TeamMember(
         id: 'm1',

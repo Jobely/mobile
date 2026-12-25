@@ -84,6 +84,42 @@ class ApiLeaveRepository implements LeaveRepository {
   Future<void> removeHoliday(String id) => _api.delete('/leave/holidays/$id');
 
   @override
+  Future<List<YearEndType>> loadYearEnd(int year, {double? keepDays}) async {
+    final JsonMap json = await _api.get(
+      '/leave/year-end/$year',
+      query: keepDays == null
+          ? null
+          : <String, String>{'keepDays': '$keepDays'},
+    );
+    return <YearEndType>[
+      for (final JsonMap t in _items(json, 'types'))
+        YearEndType(
+          id: t['id'] as String,
+          name: t['name'] as String,
+          ended: t['ended'] as bool,
+          members: <YearEndMember>[
+            for (final JsonMap e in _items(t, 'employees'))
+              YearEndMember(
+                id: e['id'] as String,
+                name: _name(e),
+                days: _days(e['days']),
+                excess: _days(e['excess']),
+              ),
+          ],
+        ),
+    ];
+  }
+
+  @override
+  Future<void> limitCarryOver(CarryOverLimit l) =>
+      _api.post('/leave/year-end/${l.year}', <String, dynamic>{
+        'typeId': l.typeId,
+        'keepDays': l.keepDays,
+        'employeeIds': l.employeeIds,
+        'reason': l.reason,
+      });
+
+  @override
   Future<List<LeaveType>> loadTypes() async => <LeaveType>[
     for (final JsonMap t in _items(await _api.get('/leave/types')))
       LeaveType(
@@ -113,6 +149,7 @@ class ApiLeaveRepository implements LeaveRepository {
             'overlap' => LeaveIssueType.overlap,
             'balance_insufficient' => LeaveIssueType.balanceInsufficient,
             'hours_declared' => LeaveIssueType.hoursDeclared,
+            'month_closed' => LeaveIssueType.monthClosed,
             _ => throw const AppFailure(AppFailureType.unknown),
           }, blocking: i['blocking'] as bool),
       ],
@@ -248,6 +285,7 @@ class ApiLeaveRepository implements LeaveRepository {
           : LeaveAdvice(
               balanceInsufficient: advice['balanceInsufficient'] as bool,
               hoursDeclared: advice['hoursDeclared'] as bool,
+              monthClosed: advice['monthClosed'] as bool,
               absentCount: advice['absentCount'] as int,
               absent: <TeamAbsence>[
                 for (final JsonMap a in _items(advice, 'absent'))
@@ -316,6 +354,7 @@ class ApiLeaveRepository implements LeaveRepository {
             'carry_over' => LeaveMovementType.carryOver,
             'expiry' => LeaveMovementType.expiry,
             'reversal' => LeaveMovementType.reversal,
+            'departure' => LeaveMovementType.departure,
             _ => throw const AppFailure(AppFailureType.unknown),
           },
           typeName: m['typeName'] as String,

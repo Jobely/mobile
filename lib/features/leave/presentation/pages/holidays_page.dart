@@ -16,6 +16,7 @@ import 'package:jobely/core/widgets/app_picker_fields.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_toggle_row.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/core/widgets/app_year_picker.dart';
 import 'package:jobely/features/leave/domain/leave_setup.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 
@@ -76,26 +77,9 @@ class _HolidaysPageState extends ConsumerState<HolidaysPage> {
           onPressed: _add,
         ),
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              IconButton(
-                tooltip: l10n.holidaysPreviousYear,
-                icon: const Icon(Icons.chevron_left_rounded),
-                onPressed: () => setState(() => _year--),
-              ),
-              Expanded(
-                child: Text(
-                  '$_year',
-                  textAlign: TextAlign.center,
-                  style: context.textStyles.titleMedium,
-                ),
-              ),
-              IconButton(
-                tooltip: l10n.holidaysNextYear,
-                icon: const Icon(Icons.chevron_right_rounded),
-                onPressed: () => setState(() => _year++),
-              ),
-            ],
+          AppYearPicker(
+            year: _year,
+            onChanged: (int y) => setState(() => _year = y),
           ),
           AppSpacing.gapLg,
           if (action.hasError && !action.isLoading) ...<Widget>[

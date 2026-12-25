@@ -73,4 +73,11 @@ class UnconfiguredLeaveRepository implements LeaveRepository {
 
   @override
   Future<void> removeHoliday(String id) => notConfigured();
+
+  @override
+  Future<List<YearEndType>> loadYearEnd(int year, {double? keepDays}) =>
+      notConfigured();
+
+  @override
+  Future<void> limitCarryOver(CarryOverLimit limit) => notConfigured();
 }

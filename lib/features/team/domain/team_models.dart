@@ -57,6 +57,8 @@ class EmployeeFile {
     this.managerName,
     this.contractLabel,
     this.arrivalDate,
+    this.departed = false,
+    this.departureDate,
     this.email,
     this.monthMinutes,
     this.leaveBalanceDays,
@@ -71,10 +73,33 @@ class EmployeeFile {
   final String? managerName;
   final String? contractLabel;
   final DateTime? arrivalDate;
+
+  /// Fiche archivée ; [departureDate] est `null` s'il n'avait pas commencé.
+  final bool departed;
+  final DateTime? departureDate;
   final String? email;
   final int? monthMinutes;
   final int? leaveBalanceDays;
   final int? disputedCount;
+}
+
+/// Effets d'un départ, calculés par le serveur avant de l'enregistrer.
+class Departure {
+  const Departure({
+    required this.leftOn,
+    required this.pendingRequests,
+    required this.futureAbsences,
+    required this.balances,
+  });
+
+  final DateTime? leftOn;
+
+  /// Demandes en attente et absences prévues après : annulées.
+  final int pendingRequests;
+  final int futureAbsences;
+
+  /// Soldes de congés à la date de départ ; vide si non autorisé.
+  final List<({String name, double days})> balances;
 }
 
 enum ShiftKind { work, leave, off }

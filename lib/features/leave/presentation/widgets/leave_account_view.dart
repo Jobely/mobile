@@ -71,6 +71,7 @@ class LeaveMovements extends StatelessWidget {
                   LeaveMovementType.carryOver => l10n.leaveMoveCarryOver,
                   LeaveMovementType.expiry => l10n.leaveMoveExpiry,
                   LeaveMovementType.reversal => l10n.leaveMoveReversal,
+                  LeaveMovementType.departure => l10n.leaveMoveDeparture,
                 },
                 subtitle: <String>[
                   <String>[

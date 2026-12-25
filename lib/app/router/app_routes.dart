@@ -103,6 +103,9 @@ abstract final class AppRoutes {
   static const String holidaysPath = '/leave/settings/holidays';
   static const String holidaysName = 'holidays';
 
+  static const String yearEndPath = '/leave/settings/year-end';
+  static const String yearEndName = 'yearEnd';
+
   static const String payrollPath = '/payroll';
   static const String payrollName = 'payroll';
 
@@ -133,6 +136,13 @@ abstract final class AppRoutes {
 
   static const String membersPath = '/team/members';
   static const String membersName = 'members';
+
+  static const String formerMembersPath = '/team/members/former';
+  static const String formerMembersName = 'formerMembers';
+
+  static const String departurePath = '/team/member/:id/departure';
+  static const String departureName = 'departure';
+  static String departureLocation(String id) => '/team/member/$id/departure';
 
   static const String memberHoursPath = '/team/member/:id/hours';
   static const String memberHoursName = 'memberHours';

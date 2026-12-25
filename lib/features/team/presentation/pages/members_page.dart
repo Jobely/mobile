@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
@@ -10,11 +11,13 @@ import 'package:jobely/core/utils/navigation_extensions.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_avatar.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
+import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_empty_state.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/team/domain/team_models.dart';
 import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 
@@ -37,6 +40,41 @@ class MembersPage extends ConsumerWidget {
               onTap: (TeamMember m) =>
                   context.push(AppRoutes.employeeLocation(m.id)),
             ),
+            if (ref.can(AppPermissions.employeesArchive)) ...<Widget>[
+              AppSpacing.gapLg,
+              AppButton(
+                variant: AppButtonVariant.tertiary,
+                label: context.l10n.formerMembersTitle,
+                onPressed: () => context.push(AppRoutes.formerMembersPath),
+              ),
+            ],
+          ],
+        ),
+      );
+}
+
+/// Collaborateurs partis : fiches conservées, à consulter ou réintégrer.
+class FormerMembersPage extends ConsumerWidget {
+  const FormerMembersPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      AppAsyncView<List<TeamMember>>(
+        value: ref.watch(formerMembersProvider),
+        scaffoldStates: true,
+        onRetry: () => ref.invalidate(formerMembersProvider),
+        builder: (BuildContext _, List<TeamMember> members) => AppFormPage(
+          onBack: () => context.popOrGo(AppRoutes.membersPath),
+          title: context.l10n.formerMembersTitle,
+          children: <Widget>[
+            if (members.isEmpty)
+              AppBanner(message: context.l10n.formerMembersEmpty)
+            else
+              _MemberList(
+                members: members,
+                onTap: (TeamMember m) =>
+                    context.push(AppRoutes.employeeLocation(m.id)),
+              ),
           ],
         ),
       );

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/constants/app_permissions.dart';
+import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
@@ -10,11 +11,15 @@ import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_avatar.dart';
+import 'package:jobely/core/widgets/app_banner.dart';
+import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_card.dart';
+import 'package:jobely/core/widgets/app_dialog.dart';
 import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_summary_card.dart';
+import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/team/domain/team_models.dart';
 import 'package:jobely/features/team/presentation/providers/team_providers.dart';
@@ -62,6 +67,7 @@ class EmployeePage extends ConsumerWidget {
             ],
           ),
           AppSpacing.gapXl,
+          if (e.departed) ...<Widget>[_Departed(employee: e), AppSpacing.gapMd],
           AppSummaryCard(
             entries: <AppSummaryEntry>[
               if (e.teamName != null)
@@ -165,15 +171,73 @@ class EmployeePage extends ConsumerWidget {
           showChevron: true,
           onTap: () => context.push(AppRoutes.memberLeaveLocation(e.id)),
         ),
-      if (ref.can(AppPermissions.organizationManage))
+      if (ref.can(AppPermissions.organizationManage) && !e.departed)
         AppListRow(
           title: l10n.managerAction,
           leading: const AppIconBadge(icon: Icons.supervisor_account_outlined),
           showChevron: true,
           onTap: () => context.push(AppRoutes.managerLocation(e.id)),
         ),
+      if (ref.can(AppPermissions.employeesArchive) && !e.departed)
+        AppListRow(
+          title: l10n.departureTitle,
+          leading: const AppIconBadge(icon: Icons.logout_rounded),
+          showChevron: true,
+          onTap: () => context.push(AppRoutes.departureLocation(e.id)),
+        ),
     ];
     if (rows.isEmpty) return const <Widget>[];
     return <Widget>[AppListCard(children: rows), AppSpacing.gapMd];
+  }
+}
+
+/// Fiche d'un collaborateur parti, et sa réintégration.
+class _Departed extends ConsumerWidget {
+  const _Departed({required this.employee});
+
+  final EmployeeFile employee;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final AsyncValue<void> action = ref.watch(memberStatusControllerProvider);
+    final DateTime? left = employee.departureDate;
+    return Column(
+      children: <Widget>[
+        AppBanner(
+          message: left == null
+              ? l10n.departedNoDate
+              : l10n.departedOn(context.formatDate(left)),
+        ),
+        if (action.hasError && !action.isLoading) ...<Widget>[
+          AppSpacing.gapMd,
+          AppBanner(
+            tone: AppTone.error,
+            message: errorMessage(action.error!, l10n),
+          ),
+        ],
+        if (ref.can(AppPermissions.employeesArchive)) ...<Widget>[
+          AppSpacing.gapMd,
+          AppButton(
+            variant: AppButtonVariant.secondary,
+            label: l10n.restoreAction,
+            isLoading: action.isLoading,
+            onPressed: () async {
+              final bool ok = await AppDialog.confirm(
+                context,
+                title: l10n.restoreConfirmTitle(employee.name),
+                message: l10n.restoreConfirmMessage,
+                confirmLabel: l10n.restoreAction,
+              );
+              if (ok) {
+                await ref
+                    .read(memberStatusControllerProvider.notifier)
+                    .restore(employee.id);
+              }
+            },
+          ),
+        ],
+      ],
+    );
   }
 }
