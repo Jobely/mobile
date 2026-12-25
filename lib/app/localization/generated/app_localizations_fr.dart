@@ -80,6 +80,57 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un mot de passe différent de l\'actuel.';
 
   @override
+  String get failureEmailNotVerified =>
+      'Confirmez d\'abord votre adresse e-mail, ou partagez un lien.';
+
+  @override
+  String get failureEmailAlreadyVerified =>
+      'Votre adresse e-mail est déjà confirmée.';
+
+  @override
+  String get failureCodeNotSent =>
+      'L\'e-mail n\'a pas pu être envoyé. Réessayez dans un instant.';
+
+  @override
+  String get emailVerifyTitle => 'Confirmez votre adresse e-mail';
+
+  @override
+  String emailVerifySent(String email) {
+    return 'Un code à 6 chiffres a été envoyé à $email. Il est valable 15 minutes. Pensez à regarder les courriers indésirables.';
+  }
+
+  @override
+  String emailVerifyIntro(String email) {
+    return 'Un code va être envoyé à $email.';
+  }
+
+  @override
+  String get emailVerifyWrong => 'Cette adresse n\'est pas la bonne ?';
+
+  @override
+  String get emailVerifiedDone => 'Adresse e-mail confirmée.';
+
+  @override
+  String get emailChangeTitle => 'Corriger l\'adresse';
+
+  @override
+  String get emailChangeMessage =>
+      'Un code sera envoyé à la nouvelle adresse. Elle remplacera l\'ancienne une fois le code saisi.';
+
+  @override
+  String emailUnverifiedNotice(String email) {
+    return 'Confirmez votre adresse $email : c\'est elle qui vous permet de retrouver votre compte si vous oubliez votre mot de passe.';
+  }
+
+  @override
+  String emailUnverifiedInvite(String email) {
+    return 'Confirmez votre adresse $email pour pouvoir envoyer des invitations par e-mail.';
+  }
+
+  @override
+  String get emailUnverifiedAction => 'Confirmer mon adresse';
+
+  @override
   String get failureRateLimited =>
       'Trop de tentatives. Réessayez dans quelques minutes.';
 
@@ -2265,7 +2316,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get confirmPasswordMessage =>
-      'Les rémunérations sont protégées. Il ne vous sera plus demandé pendant 10 minutes.';
+      'Cette action est protégée. Il ne vous sera plus demandé pendant 10 minutes.';
 
   @override
   String get compensationsTitle => 'Rémunérations';

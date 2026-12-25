@@ -85,6 +85,17 @@ class FakeAuthRepository implements AuthRepository {
     if (failure != null) throw failure!;
   }
 
+  @override
+  Future<String> sendEmailCode({String? newEmail}) async {
+    if (failure != null) throw failure!;
+    return newEmail ?? 'amina@entreprise.com';
+  }
+
+  @override
+  Future<void> confirmEmail(String code) async {
+    if (failure != null) throw failure!;
+  }
+
   AppSession? restored;
 
   @override

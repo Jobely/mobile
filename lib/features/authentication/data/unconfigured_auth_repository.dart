@@ -52,6 +52,13 @@ class UnconfiguredAuthRepository implements AuthRepository {
   Future<void> confirmPassword(String password) => Future<void>.error(_failure);
 
   @override
+  Future<String> sendEmailCode({String? newEmail}) =>
+      Future<String>.error(_failure);
+
+  @override
+  Future<void> confirmEmail(String code) => Future<void>.error(_failure);
+
+  @override
   Future<void> signOut() => Future<void>.error(_failure);
 
   @override

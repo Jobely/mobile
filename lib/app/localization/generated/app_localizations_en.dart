@@ -80,6 +80,57 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose a password different from the current one.';
 
   @override
+  String get failureEmailNotVerified =>
+      'Confirm your email address first, or share a link.';
+
+  @override
+  String get failureEmailAlreadyVerified =>
+      'Your email address is already confirmed.';
+
+  @override
+  String get failureCodeNotSent =>
+      'The email could not be sent. Please try again in a moment.';
+
+  @override
+  String get emailVerifyTitle => 'Confirm your email address';
+
+  @override
+  String emailVerifySent(String email) {
+    return 'A 6-digit code has been sent to $email. It is valid for 15 minutes. Remember to check your spam folder.';
+  }
+
+  @override
+  String emailVerifyIntro(String email) {
+    return 'A code will be sent to $email.';
+  }
+
+  @override
+  String get emailVerifyWrong => 'Wrong address?';
+
+  @override
+  String get emailVerifiedDone => 'Email address confirmed.';
+
+  @override
+  String get emailChangeTitle => 'Correct the address';
+
+  @override
+  String get emailChangeMessage =>
+      'A code will be sent to the new address. It replaces the old one once the code is entered.';
+
+  @override
+  String emailUnverifiedNotice(String email) {
+    return 'Confirm your address $email: it lets you recover your account if you forget your password.';
+  }
+
+  @override
+  String emailUnverifiedInvite(String email) {
+    return 'Confirm your address $email to be able to send invitations by email.';
+  }
+
+  @override
+  String get emailUnverifiedAction => 'Confirm my address';
+
+  @override
   String get failureRateLimited =>
       'Too many attempts. Please try again in a few minutes.';
 
@@ -2248,7 +2299,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmPasswordMessage =>
-      'Pay data is protected. You won\'t be asked again for 10 minutes.';
+      'This action is protected. You won\'t be asked again for 10 minutes.';
 
   @override
   String get compensationsTitle => 'Pay';

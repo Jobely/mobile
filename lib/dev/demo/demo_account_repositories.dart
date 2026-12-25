@@ -84,6 +84,17 @@ class DemoAuthRepository extends DemoBase implements AuthRepository {
   Future<void> confirmPassword(String password) => simulate(() {});
 
   @override
+  Future<String> sendEmailCode({String? newEmail}) =>
+      simulate(() => newEmail ?? 'demo@atelier-demo.com');
+
+  @override
+  Future<void> confirmEmail(String code) => simulate(() {
+    if (code != '123456') {
+      throw const AppFailure(AppFailureType.invalidCode);
+    }
+  });
+
+  @override
   Future<void> signOut() => simulate(() {});
 
   @override

@@ -221,6 +221,84 @@ abstract class AppLocalizations {
   /// **'Choisissez un mot de passe différent de l\'actuel.'**
   String get failurePasswordUnchanged;
 
+  /// No description provided for @failureEmailNotVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez d\'abord votre adresse e-mail, ou partagez un lien.'**
+  String get failureEmailNotVerified;
+
+  /// No description provided for @failureEmailAlreadyVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre adresse e-mail est déjà confirmée.'**
+  String get failureEmailAlreadyVerified;
+
+  /// No description provided for @failureCodeNotSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'e-mail n\'a pas pu être envoyé. Réessayez dans un instant.'**
+  String get failureCodeNotSent;
+
+  /// No description provided for @emailVerifyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez votre adresse e-mail'**
+  String get emailVerifyTitle;
+
+  /// No description provided for @emailVerifySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code à 6 chiffres a été envoyé à {email}. Il est valable 15 minutes. Pensez à regarder les courriers indésirables.'**
+  String emailVerifySent(String email);
+
+  /// No description provided for @emailVerifyIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code va être envoyé à {email}.'**
+  String emailVerifyIntro(String email);
+
+  /// No description provided for @emailVerifyWrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette adresse n\'est pas la bonne ?'**
+  String get emailVerifyWrong;
+
+  /// No description provided for @emailVerifiedDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail confirmée.'**
+  String get emailVerifiedDone;
+
+  /// No description provided for @emailChangeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger l\'adresse'**
+  String get emailChangeTitle;
+
+  /// No description provided for @emailChangeMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un code sera envoyé à la nouvelle adresse. Elle remplacera l\'ancienne une fois le code saisi.'**
+  String get emailChangeMessage;
+
+  /// No description provided for @emailUnverifiedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez votre adresse {email} : c\'est elle qui vous permet de retrouver votre compte si vous oubliez votre mot de passe.'**
+  String emailUnverifiedNotice(String email);
+
+  /// No description provided for @emailUnverifiedInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez votre adresse {email} pour pouvoir envoyer des invitations par e-mail.'**
+  String emailUnverifiedInvite(String email);
+
+  /// No description provided for @emailUnverifiedAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer mon adresse'**
+  String get emailUnverifiedAction;
+
   /// No description provided for @failureRateLimited.
   ///
   /// In fr, this message translates to:
@@ -3902,7 +3980,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmPasswordMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Les rémunérations sont protégées. Il ne vous sera plus demandé pendant 10 minutes.'**
+  /// **'Cette action est protégée. Il ne vous sera plus demandé pendant 10 minutes.'**
   String get confirmPasswordMessage;
 
   /// No description provided for @compensationsTitle.

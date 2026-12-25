@@ -11,6 +11,10 @@ class SessionNotifier extends Notifier<AppSession?> {
 
   void signOut() => state = null;
 
+  /// Le serveur a vérifié l'adresse ; [email] si elle vient d'être corrigée.
+  void emailVerified([String? email]) =>
+      state = state?.copyWith(emailVerified: true, email: email);
+
   /// Le serveur a refusé une opération faute d'abonnement actif.
   void restrictBilling() {
     final AppSession? session = state;

@@ -16,6 +16,8 @@ class AppSession {
     this.permissions = const <String>{},
     this.billingRestricted = false,
     this.passwordChangeRequired = false,
+    this.email = '',
+    this.emailVerified = true,
   });
 
   final String userId;
@@ -31,6 +33,12 @@ class AppSession {
 
   /// Mot de passe provisoire : le serveur refuse tout sauf son changement.
   final bool passwordChangeRequired;
+
+  /// Adresse du compte.
+  final String email;
+
+  /// Sans adresse vérifiée, le serveur refuse d'envoyer des invitations par e-mail.
+  final bool emailVerified;
 
   /// Change quand l'utilisateur ou l'entreprise change (jamais aux rafraîchissements).
   String get key => '$companyId/$userId';
@@ -50,16 +58,22 @@ class AppSession {
     return NavProfile.employee;
   }
 
-  AppSession copyWith({Set<String>? permissions, bool? billingRestricted}) =>
-      AppSession(
-        userId: userId,
-        displayName: displayName,
-        firstName: firstName,
-        roleLabel: roleLabel,
-        companyId: companyId,
-        teamName: teamName,
-        permissions: permissions ?? this.permissions,
-        billingRestricted: billingRestricted ?? this.billingRestricted,
-        passwordChangeRequired: passwordChangeRequired,
-      );
+  AppSession copyWith({
+    Set<String>? permissions,
+    bool? billingRestricted,
+    String? email,
+    bool? emailVerified,
+  }) => AppSession(
+    userId: userId,
+    displayName: displayName,
+    firstName: firstName,
+    roleLabel: roleLabel,
+    companyId: companyId,
+    teamName: teamName,
+    permissions: permissions ?? this.permissions,
+    billingRestricted: billingRestricted ?? this.billingRestricted,
+    passwordChangeRequired: passwordChangeRequired,
+    email: email ?? this.email,
+    emailVerified: emailVerified ?? this.emailVerified,
+  );
 }

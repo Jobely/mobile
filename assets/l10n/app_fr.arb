@@ -21,6 +21,47 @@
   "failureInvalidCode": "Code incorrect. Vérifiez les chiffres reçus.",
   "failureCodeExpired": "Ce code n'est plus valable. Demandez-en un nouveau.",
   "failurePasswordUnchanged": "Choisissez un mot de passe différent de l'actuel.",
+  "failureEmailNotVerified": "Confirmez d'abord votre adresse e-mail, ou partagez un lien.",
+  "failureEmailAlreadyVerified": "Votre adresse e-mail est déjà confirmée.",
+  "failureCodeNotSent": "L'e-mail n'a pas pu être envoyé. Réessayez dans un instant.",
+  "emailVerifyTitle": "Confirmez votre adresse e-mail",
+  "emailVerifySent": "Un code à 6 chiffres a été envoyé à {email}. Il est valable 15 minutes. Pensez à regarder les courriers indésirables.",
+  "@emailVerifySent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailVerifyIntro": "Un code va être envoyé à {email}.",
+  "@emailVerifyIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailVerifyWrong": "Cette adresse n'est pas la bonne ?",
+  "emailVerifiedDone": "Adresse e-mail confirmée.",
+  "emailChangeTitle": "Corriger l'adresse",
+  "emailChangeMessage": "Un code sera envoyé à la nouvelle adresse. Elle remplacera l'ancienne une fois le code saisi.",
+  "emailUnverifiedNotice": "Confirmez votre adresse {email} : c'est elle qui vous permet de retrouver votre compte si vous oubliez votre mot de passe.",
+  "@emailUnverifiedNotice": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailUnverifiedInvite": "Confirmez votre adresse {email} pour pouvoir envoyer des invitations par e-mail.",
+  "@emailUnverifiedInvite": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailUnverifiedAction": "Confirmer mon adresse",
   "failureRateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
   "failureNotConfigured": "Ce service n'est pas encore disponible.",
   "validationRequired": "Ce champ est obligatoire.",
@@ -1144,7 +1185,7 @@
   "employeeRolesNote": "L'effet est immédiat. Cette personne garde ses droits de collaborateur.",
   "failureOwnerHasAllRights": "Le propriétaire a déjà tous les droits.",
   "confirmPasswordTitle": "Confirmez votre mot de passe",
-  "confirmPasswordMessage": "Les rémunérations sont protégées. Il ne vous sera plus demandé pendant 10 minutes.",
+  "confirmPasswordMessage": "Cette action est protégée. Il ne vous sera plus demandé pendant 10 minutes.",
   "compensationsTitle": "Rémunérations",
   "compensationsUndefined": "À définir, si besoin",
   "compensationsUndefinedHint": "Rien n'est obligatoire : sans rémunération, une personne n'apparaît pas dans la paie.",

@@ -39,6 +39,12 @@ abstract interface class AuthRepository {
   /// Redonne le mot de passe avant une action sensible (salaire, paie).
   Future<void> confirmPassword(String password);
 
+  /// Envoie un code à l'adresse du compte, ou à [newEmail] qui la remplacera une
+  /// fois le code saisi (mot de passe redemandé). Retourne l'adresse utilisée.
+  Future<String> sendEmailCode({String? newEmail});
+
+  Future<void> confirmEmail(String code);
+
   Future<void> signOut();
 
   /// Session conservée sur l'appareil, relue auprès du serveur (droits et

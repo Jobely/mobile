@@ -27,19 +27,13 @@ class ApiAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> requestPasswordReset({required String email}) async {
-    try {
-      await _api.public(
-        'POST',
-        '/auth/password-reset',
-        body: <String, dynamic>{'email': email},
-      );
-    } on AppFailure catch (e) {
-      // Le message habituel propose de partager un lien : sans objet ici.
-      if (e.type != AppFailureType.emailNotSent) rethrow;
-      throw const AppFailure(AppFailureType.notConfigured);
-    }
-  }
+  Future<void> requestPasswordReset({required String email}) => _sendingCode(
+    () => _api.public(
+      'POST',
+      '/auth/password-reset',
+      body: <String, dynamic>{'email': email},
+    ),
+  );
 
   @override
   Future<String> verifyResetCode({
@@ -122,6 +116,29 @@ class ApiAuthRepository implements AuthRepository {
     '/auth/confirm-password',
     <String, dynamic>{'password': password},
   );
+
+  @override
+  Future<String> sendEmailCode({String? newEmail}) => _sendingCode(() async {
+    final JsonMap json = await _api.post('/me/email/code', <String, dynamic>{
+      'email': ?newEmail,
+    });
+    return json['email'] as String;
+  });
+
+  @override
+  Future<void> confirmEmail(String code) =>
+      _api.post('/me/email/verify', <String, dynamic>{'code': code});
+
+  /// Envoi non configuré : le message habituel propose de partager un lien, ce
+  /// qui est sans objet pour un code.
+  Future<T> _sendingCode<T>(Future<T> Function() send) async {
+    try {
+      return await send();
+    } on AppFailure catch (e) {
+      if (e.type != AppFailureType.emailNotSent) rethrow;
+      throw const AppFailure(AppFailureType.notConfigured);
+    }
+  }
 
   @override
   Future<void> signOut() async {

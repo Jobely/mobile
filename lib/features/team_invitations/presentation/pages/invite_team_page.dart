@@ -18,6 +18,7 @@ import 'package:jobely/core/widgets/app_progress_bar.dart';
 import 'package:jobely/core/widgets/app_step_progress.dart';
 import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/authentication/presentation/widgets/email_unverified_banner.dart';
 import 'package:jobely/features/team_invitations/domain/invitation_models.dart';
 import 'package:jobely/features/team_invitations/presentation/providers/invitation_providers.dart';
 import 'package:flutter/material.dart';
@@ -160,6 +161,7 @@ class _InviteTeamPageState extends ConsumerState<InviteTeamPage> {
             ],
           ),
           children: <Widget>[
+            const EmailUnverifiedBanner(),
             AppCard(
               child: Column(
                 children: <Widget>[

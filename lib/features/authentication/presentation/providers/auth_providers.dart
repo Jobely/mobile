@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/constants/app_durations.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/authentication/data/unconfigured_auth_repository.dart';
@@ -67,6 +68,56 @@ class ConfirmPasswordController extends AuthActionNotifier {
       await ref.read(authRepositoryProvider).confirmPassword(password);
       return true;
     });
+    return ok ?? false;
+  }
+}
+
+/// Envoie le code de vérification. `null` : échec.
+class SendEmailCodeController extends AuthActionNotifier {
+  Future<String?> submit({String? newEmail}) async {
+    final String? email = await run<String>(
+      () => ref.read(authRepositoryProvider).sendEmailCode(newEmail: newEmail),
+    );
+    if (email != null) ref.read(emailCodeSentProvider.notifier).sent(email);
+    return email;
+  }
+}
+
+/// Dernier envoi : rouvrir la page reprend ce code au lieu d'en redemander un
+/// (le serveur limite les envois).
+class EmailCodeSent extends Notifier<({String email, DateTime at})?> {
+  @override
+  ({String email, DateTime at})? build() {
+    ref.watch(sessionKeyProvider);
+    return null;
+  }
+
+  void sent(String email) => state = (email: email, at: DateTime.now());
+
+  /// Adresse d'un code encore utilisable.
+  String? get recentEmail {
+    final ({String email, DateTime at})? last = state;
+    return last != null &&
+            DateTime.now().difference(last.at) < AppDurations.emailCodeReuse
+        ? last.email
+        : null;
+  }
+}
+
+final NotifierProvider<EmailCodeSent, ({String email, DateTime at})?>
+emailCodeSentProvider =
+    NotifierProvider<EmailCodeSent, ({String email, DateTime at})?>(
+      EmailCodeSent.new,
+    );
+
+class ConfirmEmailController extends AuthActionNotifier {
+  /// [email] : adresse à laquelle le code a été envoyé.
+  Future<bool> submit(String code, {required String email}) async {
+    final bool? ok = await run<bool>(() async {
+      await ref.read(authRepositoryProvider).confirmEmail(code);
+      return true;
+    });
+    if (ok ?? false) ref.read(sessionProvider.notifier).emailVerified(email);
     return ok ?? false;
   }
 }
@@ -195,6 +246,18 @@ final AsyncNotifierProvider<ConfirmPasswordController, void>
 confirmPasswordControllerProvider =
     AsyncNotifierProvider.autoDispose<ConfirmPasswordController, void>(
       ConfirmPasswordController.new,
+    );
+
+final AsyncNotifierProvider<SendEmailCodeController, void>
+sendEmailCodeControllerProvider =
+    AsyncNotifierProvider.autoDispose<SendEmailCodeController, void>(
+      SendEmailCodeController.new,
+    );
+
+final AsyncNotifierProvider<ConfirmEmailController, void>
+confirmEmailControllerProvider =
+    AsyncNotifierProvider.autoDispose<ConfirmEmailController, void>(
+      ConfirmEmailController.new,
     );
 
 final AsyncNotifierProvider<SignOutController, void> signOutControllerProvider =

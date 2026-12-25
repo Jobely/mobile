@@ -21,6 +21,47 @@
   "failureInvalidCode": "Incorrect code. Check the digits you received.",
   "failureCodeExpired": "This code is no longer valid. Request a new one.",
   "failurePasswordUnchanged": "Choose a password different from the current one.",
+  "failureEmailNotVerified": "Confirm your email address first, or share a link.",
+  "failureEmailAlreadyVerified": "Your email address is already confirmed.",
+  "failureCodeNotSent": "The email could not be sent. Please try again in a moment.",
+  "emailVerifyTitle": "Confirm your email address",
+  "emailVerifySent": "A 6-digit code has been sent to {email}. It is valid for 15 minutes. Remember to check your spam folder.",
+  "@emailVerifySent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailVerifyIntro": "A code will be sent to {email}.",
+  "@emailVerifyIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailVerifyWrong": "Wrong address?",
+  "emailVerifiedDone": "Email address confirmed.",
+  "emailChangeTitle": "Correct the address",
+  "emailChangeMessage": "A code will be sent to the new address. It replaces the old one once the code is entered.",
+  "emailUnverifiedNotice": "Confirm your address {email}: it lets you recover your account if you forget your password.",
+  "@emailUnverifiedNotice": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailUnverifiedInvite": "Confirm your address {email} to be able to send invitations by email.",
+  "@emailUnverifiedInvite": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailUnverifiedAction": "Confirm my address",
   "failureRateLimited": "Too many attempts. Please try again in a few minutes.",
   "failureNotConfigured": "This service is not available yet.",
   "validationRequired": "This field is required.",
@@ -1106,7 +1147,7 @@
   "employeeRolesNote": "Takes effect immediately. This person keeps their employee rights.",
   "failureOwnerHasAllRights": "The owner already has every right.",
   "confirmPasswordTitle": "Confirm your password",
-  "confirmPasswordMessage": "Pay data is protected. You won't be asked again for 10 minutes.",
+  "confirmPasswordMessage": "This action is protected. You won't be asked again for 10 minutes.",
   "compensationsTitle": "Pay",
   "compensationsUndefined": "Not set yet",
   "compensationsUndefinedHint": "Nothing is mandatory: without pay details, a person does not appear in payroll.",

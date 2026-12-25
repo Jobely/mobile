@@ -20,6 +20,7 @@ import 'package:jobely/features/authentication/presentation/pages/login_page.dar
 import 'package:jobely/features/authentication/presentation/pages/password_updated_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/reset_password_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/verify_code_page.dart';
+import 'package:jobely/features/authentication/presentation/pages/verify_email_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/welcome_page.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
 import 'package:jobely/features/billing_admin/presentation/pages/billing_restricted_page.dart';
@@ -126,6 +127,7 @@ const List<String> _protectedPrefixes = <String>[
   '/admin',
   AppRoutes.restrictedPath,
   AppRoutes.changePasswordPath,
+  AppRoutes.verifyEmailPath,
 ];
 
 bool _isProtected(String location) {
@@ -173,9 +175,18 @@ class _RouterRefresh extends ChangeNotifier {
 /// Toutes les routes de l'application (écrans 1 à 46 de la maquette).
 final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
   final _RouterRefresh refresh = _RouterRefresh();
-  ref.listen<AppSession?>(
-    sessionProvider,
-    (AppSession? _, AppSession? __) => refresh.refresh(),
+  // Seulement ce dont dépend `sessionGuard` : une relecture du routeur rouvre la
+  // page que l'on est en train de fermer.
+  ref.listen(
+    sessionProvider.select(
+      (AppSession? s) => (
+        s?.key,
+        s?.passwordChangeRequired,
+        s?.billingRestricted,
+        s?.can(AppPermissions.subscriptionsManage),
+      ),
+    ),
+    (_, _) => refresh.refresh(),
   );
   ref.onDispose(refresh.dispose);
 
@@ -264,6 +275,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         name: AppRoutes.changePasswordName,
         builder: (BuildContext c, GoRouterState s) =>
             const ChangePasswordPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyEmailPath,
+        name: AppRoutes.verifyEmailName,
+        builder: (BuildContext c, GoRouterState s) => const VerifyEmailPage(),
       ),
       GoRoute(
         path: AppRoutes.privacyPath,
