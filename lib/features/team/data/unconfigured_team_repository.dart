@@ -28,7 +28,4 @@ class UnconfiguredTeamRepository implements TeamRepository {
 
   @override
   Future<TeamSchedule> loadSchedule() => notConfigured();
-
-  @override
-  Future<ReportsOverview> loadReports() => notConfigured();
 }

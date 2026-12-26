@@ -148,28 +148,3 @@ class TeamSchedule {
   /// Alertes de couverture calculées par le serveur.
   final List<String> alerts;
 }
-
-class ReportAnomaly {
-  const ReportAnomaly({required this.title, required this.needsReview});
-
-  final String title;
-  final bool needsReview;
-}
-
-class ReportsOverview {
-  const ReportsOverview({
-    required this.monthLabelDate,
-    required this.validatedMinutes,
-    required this.absenceDays,
-    required this.weeklyMinutes,
-    required this.anomalies,
-  });
-
-  final DateTime monthLabelDate;
-  final int validatedMinutes;
-  final int absenceDays;
-
-  /// Heures validées par semaine du mois.
-  final List<int> weeklyMinutes;
-  final List<ReportAnomaly> anomalies;
-}

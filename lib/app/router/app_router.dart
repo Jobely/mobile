@@ -83,7 +83,6 @@ import 'package:jobely/features/support/presentation/pages/contact_page.dart';
 import 'package:jobely/features/team/presentation/pages/departure_page.dart';
 import 'package:jobely/features/team/presentation/pages/employee_page.dart';
 import 'package:jobely/features/team/presentation/pages/members_page.dart';
-import 'package:jobely/features/team/presentation/pages/reports_page.dart';
 import 'package:jobely/features/team/presentation/pages/schedule_page.dart';
 import 'package:jobely/features/team/presentation/pages/team_page.dart';
 import 'package:jobely/features/team_invitations/presentation/pages/invite_team_page.dart';
@@ -135,7 +134,6 @@ const List<String> _protectedPrefixes = <String>[
   AppRoutes.payrollPath,
   AppRoutes.profilePath,
   AppRoutes.teamPath,
-  AppRoutes.reportsPath,
   AppRoutes.assistantPath,
   '/admin',
   AppRoutes.restrictedPath,
@@ -484,11 +482,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             ),
           ),
           GoRoute(
-            path: AppRoutes.reportsPath,
-            name: AppRoutes.reportsName,
+            path: AppRoutes.assistantPath,
+            name: AppRoutes.assistantName,
             builder: (BuildContext c, GoRouterState s) => guarded(
-              const <String>[AppPermissions.reportsView],
-              const ReportsPage(),
+              const <String>[AppPermissions.aiUse],
+              const AssistantPage(),
             ),
           ),
           GoRoute(
@@ -852,15 +850,6 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             AppPermissions.attendanceReview,
           ],
           const SchedulePage(),
-          scaffold: true,
-        ),
-      ),
-      GoRoute(
-        path: AppRoutes.assistantPath,
-        name: AppRoutes.assistantName,
-        builder: (BuildContext c, GoRouterState s) => guarded(
-          const <String>[AppPermissions.aiUse],
-          const AssistantPage(),
           scaffold: true,
         ),
       ),

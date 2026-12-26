@@ -14,14 +14,14 @@ void main() {
       tester,
       const RequirePermission(
         scaffold: true,
-        permissions: <String>['reports.view'],
+        permissions: <String>['audit.view'],
         child: Text('contenu protégé'),
       ),
       overrides: [sessionProvider.overrideWith(DemoSessionNotifier.new)],
     );
 
     expect(find.text('Accès non autorisé'), findsOneWidget);
-    expect(find.text('Permission requise : reports.view'), findsOneWidget);
+    expect(find.text('Permission requise : audit.view'), findsOneWidget);
     expect(find.text('contenu protégé'), findsNothing);
   });
 

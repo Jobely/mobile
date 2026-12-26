@@ -18,6 +18,4 @@ abstract interface class TeamRepository {
   Future<void> restore(String employeeId);
 
   Future<TeamSchedule> loadSchedule();
-
-  Future<ReportsOverview> loadReports();
 }

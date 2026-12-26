@@ -1091,12 +1091,6 @@ abstract class AppLocalizations {
   /// **'Équipe'**
   String get navTeam;
 
-  /// No description provided for @navReports.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rapports'**
-  String get navReports;
-
   /// No description provided for @navRoles.
   ///
   /// In fr, this message translates to:
@@ -1480,12 +1474,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Jobe'**
   String get assistantTitle;
-
-  /// No description provided for @assistantOpen.
-  ///
-  /// In fr, this message translates to:
-  /// **'Demander à Jobe'**
-  String get assistantOpen;
 
   /// No description provided for @assistantNotice.
   ///
@@ -2260,54 +2248,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Congé'**
   String get scheduleLeave;
-
-  /// No description provided for @reportsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rapports'**
-  String get reportsTitle;
-
-  /// No description provided for @reportsValidatedHours.
-  ///
-  /// In fr, this message translates to:
-  /// **'Heures validées'**
-  String get reportsValidatedHours;
-
-  /// No description provided for @reportsAbsences.
-  ///
-  /// In fr, this message translates to:
-  /// **'Absences'**
-  String get reportsAbsences;
-
-  /// No description provided for @reportsWeekly.
-  ///
-  /// In fr, this message translates to:
-  /// **'Heures par semaine'**
-  String get reportsWeekly;
-
-  /// No description provided for @reportsWeekShort.
-  ///
-  /// In fr, this message translates to:
-  /// **'S{week}'**
-  String reportsWeekShort(int week);
-
-  /// No description provided for @reportsAnomalies.
-  ///
-  /// In fr, this message translates to:
-  /// **'Anomalies détectées'**
-  String get reportsAnomalies;
-
-  /// No description provided for @reportsToReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'À vérifier'**
-  String get reportsToReview;
-
-  /// No description provided for @reportsChecked.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vérifié'**
-  String get reportsChecked;
 
   /// No description provided for @rolesTitle.
   ///

@@ -26,10 +26,10 @@ abstract final class AppPermissions {
   static const String payrollValidate = 'payroll.validate';
   static const String payrollExport = 'payroll.export';
   static const String paymentsTrack = 'payments.track.update';
-  static const String reportsView = 'reports.view';
   static const String companySettingsManage = 'company.settings.manage';
   static const String organizationManage = 'organization.manage';
   static const String rolesAssign = 'roles.assign';
+
   /// Jobe, l'assistant : propriétaire, administrateur, RH, chefs d'équipe.
   static const String aiUse = 'ai.use';
   static const String auditView = 'audit.view';

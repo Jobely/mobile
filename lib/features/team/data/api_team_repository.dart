@@ -157,10 +157,7 @@ class ApiTeamRepository implements TeamRepository {
   Future<void> restore(String employeeId) =>
       _api.post('/employees/$employeeId/restore', const <String, dynamic>{});
 
-  // Plannings et rapports : modules absents de l'API.
+  // Plannings : module absent de l'API.
   @override
   Future<TeamSchedule> loadSchedule() => notConfigured();
-
-  @override
-  Future<ReportsOverview> loadReports() => notConfigured();
 }

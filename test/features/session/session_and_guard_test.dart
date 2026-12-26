@@ -133,11 +133,37 @@ void main() {
   });
 
   group('navDestinationsFor', () {
-    test("5 onglets collaborateur et chef d'équipe, 4 pour paie et admin", () {
+    test('5 onglets pour un collaborateur, 4 pour les autres', () {
       expect(navDestinationsFor(NavProfile.employee), hasLength(5));
-      expect(navDestinationsFor(NavProfile.manager), hasLength(5));
-      expect(navDestinationsFor(NavProfile.finance), hasLength(4));
-      expect(navDestinationsFor(NavProfile.admin), hasLength(4));
+      for (final NavProfile p in <NavProfile>[
+        NavProfile.manager,
+        NavProfile.finance,
+        NavProfile.admin,
+      ]) {
+        expect(navDestinationsFor(p), hasLength(4));
+      }
+    });
+
+    test('Jobe au milieu, sauf pour un collaborateur', () {
+      for (final NavProfile p in <NavProfile>[
+        NavProfile.manager,
+        NavProfile.finance,
+        NavProfile.admin,
+      ]) {
+        final List<AppNavDestination> tabs = navDestinationsFor(
+          p,
+          assistant: true,
+        );
+        expect(tabs, hasLength(5));
+        expect(tabs[2].path, AppRoutes.assistantPath);
+      }
+      expect(
+        navDestinationsFor(
+          NavProfile.employee,
+          assistant: true,
+        ).map((AppNavDestination d) => d.path),
+        isNot(contains(AppRoutes.assistantPath)),
+      );
     });
 
     test("sans droit sur les absences, l'onglet Congés montre les siennes", () {

@@ -583,9 +583,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navTeam => 'Team';
 
   @override
-  String get navReports => 'Reports';
-
-  @override
   String get navRoles => 'Roles';
 
   @override
@@ -815,9 +812,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantTitle => 'Jobe';
-
-  @override
-  String get assistantOpen => 'Ask Jobe';
 
   @override
   String get assistantNotice =>
@@ -1293,32 +1287,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleLeave => 'Leave';
-
-  @override
-  String get reportsTitle => 'Reports';
-
-  @override
-  String get reportsValidatedHours => 'Validated hours';
-
-  @override
-  String get reportsAbsences => 'Absences';
-
-  @override
-  String get reportsWeekly => 'Hours per week';
-
-  @override
-  String reportsWeekShort(int week) {
-    return 'W$week';
-  }
-
-  @override
-  String get reportsAnomalies => 'Detected anomalies';
-
-  @override
-  String get reportsToReview => 'To review';
-
-  @override
-  String get reportsChecked => 'Checked';
 
   @override
   String get rolesTitle => 'Responsibilities';

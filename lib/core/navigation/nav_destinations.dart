@@ -45,12 +45,30 @@ AppNavDestination _settings() => AppNavDestination(
   label: (AppLocalizations l) => l.navSettings,
 );
 
+AppNavDestination _assistant() => AppNavDestination(
+  path: AppRoutes.assistantPath,
+  icon: Icons.auto_awesome_outlined,
+  selectedIcon: Icons.auto_awesome_rounded,
+  label: (AppLocalizations l) => l.assistantTitle,
+);
+
 /// Onglets selon le profil de navigation (maquettes 20 à 40). Sans droit de
 /// traiter les absences ([reviewsLeave]), l'onglet Congés montre les siennes.
+/// Avec [assistant], Jobe prend la place du milieu, sauf pour un collaborateur :
+/// il n'y a pas droit et a déjà cinq onglets.
 List<AppNavDestination> navDestinationsFor(
   NavProfile profile, {
   bool reviewsLeave = true,
+  bool assistant = false,
 }) {
+  final List<AppNavDestination> tabs = _tabsFor(profile, reviewsLeave);
+  if (assistant && profile != NavProfile.employee) {
+    tabs.insert(tabs.length ~/ 2, _assistant());
+  }
+  return tabs;
+}
+
+List<AppNavDestination> _tabsFor(NavProfile profile, bool reviewsLeave) {
   switch (profile) {
     case NavProfile.employee:
       return <AppNavDestination>[
@@ -84,12 +102,6 @@ List<AppNavDestination> navDestinationsFor(
           icon: Icons.beach_access_outlined,
           selectedIcon: Icons.beach_access_rounded,
           label: (AppLocalizations l) => l.navLeave,
-        ),
-        AppNavDestination(
-          path: AppRoutes.reportsPath,
-          icon: Icons.bar_chart_outlined,
-          selectedIcon: Icons.bar_chart_rounded,
-          label: (AppLocalizations l) => l.navReports,
         ),
         _profile(),
       ];

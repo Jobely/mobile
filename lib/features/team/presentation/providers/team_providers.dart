@@ -56,12 +56,6 @@ final FutureProvider<TeamSchedule> teamScheduleProvider =
       retry: noRetry,
     );
 
-final FutureProvider<ReportsOverview> reportsProvider =
-    FutureProvider.autoDispose<ReportsOverview>(
-      (Ref ref) => ref.read(teamRepositoryProvider).loadReports(),
-      retry: noRetry,
-    );
-
 /// Départ et réintégration d'un collaborateur.
 class MemberStatusController extends AsyncActionNotifier {
   TeamRepository get _repository => ref.read(teamRepositoryProvider);

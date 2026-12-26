@@ -346,7 +346,6 @@
   "navPay": "Pay",
   "navProfile": "Profile",
   "navTeam": "Team",
-  "navReports": "Reports",
   "navRoles": "Roles",
   "navSettings": "Settings",
   "commonSeeAll": "See all",
@@ -502,7 +501,6 @@
   "calendarLegendOther": "Other absence",
   "calendarLegendPending": "Dashed circle: request pending",
   "assistantTitle": "Jobe",
-  "assistantOpen": "Ask Jobe",
   "assistantNotice": "Jobe's answers are suggestions to check. It reads and advises, but never approves or changes anything.",
   "assistantEmpty": "Ask about hours, absences or what needs your attention.",
   "assistantHint": "Your question",
@@ -716,21 +714,6 @@
   "employeePrivacyNote": "Personal data is shown according to your permissions.",
   "scheduleTitle": "Schedule",
   "scheduleLeave": "Leave",
-  "reportsTitle": "Reports",
-  "reportsValidatedHours": "Validated hours",
-  "reportsAbsences": "Absences",
-  "reportsWeekly": "Hours per week",
-  "reportsWeekShort": "W{week}",
-  "@reportsWeekShort": {
-    "placeholders": {
-      "week": {
-        "type": "int"
-      }
-    }
-  },
-  "reportsAnomalies": "Detected anomalies",
-  "reportsToReview": "To review",
-  "reportsChecked": "Checked",
   "rolesTitle": "Responsibilities",
   "rolesNote": "The owner has every right. Every change is immediate and logged.",
   "subAdminTitle": "Subscription and billing",

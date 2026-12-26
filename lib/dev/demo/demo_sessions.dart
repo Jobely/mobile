@@ -34,7 +34,6 @@ abstract final class DemoSessions {
       AppPermissions.leaveView,
       AppPermissions.leaveRequest,
       AppPermissions.leaveReview,
-      AppPermissions.reportsView,
       AppPermissions.aiUse,
     },
   );
@@ -51,7 +50,6 @@ abstract final class DemoSessions {
       AppPermissions.payrollView,
       AppPermissions.payrollValidate,
       AppPermissions.payrollExport,
-      AppPermissions.reportsView,
     },
   );
 
@@ -70,7 +68,6 @@ abstract final class DemoSessions {
       AppPermissions.auditView,
       AppPermissions.rolesManage,
       AppPermissions.subscriptionsManage,
-      AppPermissions.reportsView,
       AppPermissions.aiUse,
     },
   );

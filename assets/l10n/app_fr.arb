@@ -346,7 +346,6 @@
   "navPay": "Paie",
   "navProfile": "Profil",
   "navTeam": "Équipe",
-  "navReports": "Rapports",
   "navRoles": "Rôles",
   "navSettings": "Réglages",
   "commonSeeAll": "Tout voir",
@@ -502,7 +501,6 @@
   "calendarLegendOther": "Autre absence",
   "calendarLegendPending": "Cercle en pointillé : demande en attente",
   "assistantTitle": "Jobe",
-  "assistantOpen": "Demander à Jobe",
   "assistantNotice": "Les réponses de Jobe sont des suggestions à vérifier. Il lit et conseille, mais ne valide et ne modifie rien.",
   "assistantEmpty": "Posez une question sur les heures, les absences ou ce qui vous attend.",
   "assistantHint": "Votre question",
@@ -716,21 +714,6 @@
   "employeePrivacyNote": "Les données personnelles sont affichées selon vos permissions.",
   "scheduleTitle": "Planning",
   "scheduleLeave": "Congé",
-  "reportsTitle": "Rapports",
-  "reportsValidatedHours": "Heures validées",
-  "reportsAbsences": "Absences",
-  "reportsWeekly": "Heures par semaine",
-  "reportsWeekShort": "S{week}",
-  "@reportsWeekShort": {
-    "placeholders": {
-      "week": {
-        "type": "int"
-      }
-    }
-  },
-  "reportsAnomalies": "Anomalies détectées",
-  "reportsToReview": "À vérifier",
-  "reportsChecked": "Vérifié",
   "rolesTitle": "Responsabilités",
   "rolesNote": "Le propriétaire a tous les droits. Chaque changement est immédiat et journalisé.",
   "subAdminTitle": "Abonnement et facturation",

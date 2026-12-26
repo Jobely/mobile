@@ -20,6 +20,11 @@ class AppNavShell extends ConsumerWidget {
     final List<AppNavDestination> destinations = navDestinationsFor(
       session?.navProfile ?? NavProfile.employee,
       reviewsLeave: session?.can(AppPermissions.leaveReview) ?? false,
+      // Inutile tant que l'accès est bloqué : le serveur refuserait tout.
+      assistant:
+          session != null &&
+          !session.billingRestricted &&
+          session.can(AppPermissions.aiUse),
     );
 
     int selected = 0;

@@ -151,7 +151,6 @@ class DevGalleryPage extends ConsumerWidget {
         const _Screen(31, "Congés de l'équipe", AppRoutes.teamLeavePath),
         _Screen(32, 'Fiche collaborateur', AppRoutes.employeeLocation('m1')),
         const _Screen(33, 'Planning', AppRoutes.teamSchedulePath),
-        const _Screen(34, 'Rapports', AppRoutes.reportsPath),
         const _Screen(35, 'Jobe, assistant', AppRoutes.assistantPath),
       ],
     ),

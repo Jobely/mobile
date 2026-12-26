@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
-import 'package:jobely/core/utils/navigation_extensions.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
@@ -119,10 +117,13 @@ class _AssistantPageState extends ConsumerState<AssistantPage> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(
-          onPressed: () => context.popOrGo(AppRoutes.homePath),
+        // Titre à la même hauteur que sur les autres onglets.
+        toolbarHeight: kToolbarHeight + AppSpacing.xl,
+        titleSpacing: AppSpacing.xl,
+        title: Text(
+          l10n.assistantTitle,
+          style: context.textStyles.headlineMedium,
         ),
-        title: Text(l10n.assistantTitle),
         actions: <Widget>[
           if (o != null &&
               (o.messages.isNotEmpty || (o.enabled && o.canEnable)))
@@ -245,7 +246,11 @@ class _AssistantPageState extends ConsumerState<AssistantPage> {
                 l10n.assistantIdeaAbsences,
               ])
                 ActionChip(
-                  label: Text(question),
+                  // Petit écran : réduite plutôt que coupée.
+                  label: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(question),
+                  ),
                   onPressed: busy ? null : () => _send(question),
                 ),
             ],

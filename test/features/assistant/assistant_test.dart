@@ -2,16 +2,20 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
+import 'package:jobely/features/session/domain/app_session.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/fake_api.dart';
 
-const Set<String> _lead = <String>{'ai.use'};
+/// Chef d'équipe : `ai.use` ne va jamais seul.
+const Set<String> _lead = <String>{'ai.use', 'attendance.review'};
 const JsonMap _nothing = <String, dynamic>{
   'hoursToReview': 0,
   'hoursToAnswer': 0,
@@ -117,13 +121,34 @@ Future<void> _ask(WidgetTester tester, String text) async {
 String _field(WidgetTester tester) =>
     tester.widget<TextField>(find.byType(TextField)).controller!.text;
 
+NavigationBar _bar(WidgetTester tester) =>
+    tester.widget<NavigationBar>(find.byType(NavigationBar));
+
+List<String> _tabs(WidgetTester tester) => <String>[
+  for (final Widget d in _bar(tester).destinations)
+    (d as NavigationDestination).label,
+];
+
+Finder _tab(String label) =>
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
+
+ProviderContainer _container(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(NavigationBar)));
+
 void main() {
-  group('bouton flottant', () {
-    testWidgets('ouvre Jobe depuis l\'accueil', (WidgetTester tester) async {
+  group('onglet', () {
+    testWidgets('au milieu de la barre, plus de bouton sur l\'accueil', (
+      WidgetTester tester,
+    ) async {
       await _open(tester, _Server(), location: AppRoutes.homePath);
-      await tester.tap(find.byType(FloatingActionButton));
+      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(_tabs(tester)[2], 'Jobe');
+      await tester.tap(_tab('Jobe'));
       await tester.pumpAndSettle();
       expect(find.text('Votre question'), findsOneWidget);
+      // La barre reste là, sur le bon onglet.
+      expect(_bar(tester).selectedIndex, 2);
+      expect(find.byType(BackButton), findsNothing);
     });
 
     testWidgets('absent, et page refusée, sans le droit', (
@@ -133,13 +158,70 @@ void main() {
       await _open(
         tester,
         server,
-        permissions: const <String>{'reports.view'},
-        location: AppRoutes.homePath,
+        permissions: const <String>{'attendance.review'},
       );
-      expect(find.byType(FloatingActionButton), findsNothing);
-      await _open(tester, server, permissions: const <String>{'reports.view'});
+      expect(_tabs(tester), hasLength(4));
+      expect(find.text('Jobe'), findsNothing);
       expect(find.text('Votre question'), findsNothing);
       expect(server.api.calls, isNot(contains('GET /assistant')));
+    });
+
+    testWidgets('absent quand l\'accès est bloqué', (
+      WidgetTester tester,
+    ) async {
+      await _open(tester, _Server(), location: AppRoutes.homePath);
+      _container(tester).read(sessionProvider.notifier).restrictBilling();
+      await tester.pumpAndSettle();
+      expect(find.text('Jobe'), findsNothing);
+    });
+
+    testWidgets('changer d\'onglet pendant l\'attente garde la réponse', (
+      WidgetTester tester,
+    ) async {
+      final _Server server = _Server()..gate = Completer<void>();
+      await _open(tester, server);
+      await _ask(tester, 'Qui est absent ?');
+      await tester.pump();
+      await tester.tap(_tab('Accueil'));
+      await tester.pumpAndSettle();
+      await tester.tap(_tab('Jobe'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Jobe prépare sa réponse…'), findsOneWidget);
+      server.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(server.asked, 1);
+      expect(find.text('Réponse 1'), findsOneWidget);
+    });
+
+    testWidgets('changer de compte pendant l\'attente ne montre rien', (
+      WidgetTester tester,
+    ) async {
+      final _Server server = _Server()..gate = Completer<void>();
+      await _open(tester, server);
+      await _ask(tester, 'Question privée');
+      await tester.pump();
+      await tester.tap(_tab('Accueil'));
+      await tester.pumpAndSettle();
+      _container(tester)
+          .read(sessionProvider.notifier)
+          .signedIn(
+            const AppSession(
+              userId: 'u2',
+              displayName: 'Sara Mensah',
+              firstName: 'Sara',
+              permissions: _lead,
+            ),
+          );
+      await tester.pumpAndSettle();
+      await tester.tap(_tab('Jobe'));
+      await tester.pumpAndSettle();
+      expect(find.text('Question privée'), findsNothing);
+      server.messages = <JsonMap>[];
+      server.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Question privée'), findsNothing);
+      expect(find.text('Réponse 1'), findsNothing);
     });
   });
 
@@ -336,7 +418,7 @@ void main() {
           'monthToClose': '2026-11',
         },
       ),
-      permissions: const <String>{'ai.use', 'attendance.submit'},
+      permissions: const <String>{..._lead, 'attendance.submit'},
     );
     expect(find.text('2 de vos déclarations à revoir'), findsOneWidget);
     expect(find.textContaining('2026 : mois à clôturer'), findsOneWidget);

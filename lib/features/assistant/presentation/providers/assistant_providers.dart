@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/assistant/data/unconfigured_assistant_repository.dart';
 import 'package:jobely/features/assistant/domain/assistant_models.dart';
 import 'package:jobely/features/assistant/domain/assistant_repository.dart';
+import 'package:jobely/features/session/presentation/session_provider.dart';
 
 final Provider<AssistantRepository> assistantRepositoryProvider =
     Provider<AssistantRepository>(
@@ -16,11 +18,18 @@ class AssistantChat extends AsyncNotifier<AssistantOverview> {
   AssistantRepository get _repository => ref.read(assistantRepositoryProvider);
 
   @override
-  Future<AssistantOverview> build() => _repository.load();
+  Future<AssistantOverview> build() {
+    // Gardée pendant une attente : jamais montrée à la personne suivante.
+    ref.watch(sessionKeyProvider);
+    return _repository.load();
+  }
 
   Future<void> send(String question) async {
     final AssistantOverview before = state.requireValue;
     if (before.pending != null) return;
+    // Changer d'onglet pendant l'attente ne perd pas la réponse.
+    final Ref ref = this.ref;
+    final KeepAliveLink link = ref.keepAlive();
     state = AsyncData<AssistantOverview>(before.waiting(question));
     try {
       final (:List<AssistantMessage> messages, :AssistantUsage usage) =
@@ -36,6 +45,8 @@ class AssistantChat extends AsyncNotifier<AssistantOverview> {
       // Réponse perdue en route : elle est bien dans la conversation.
       if (now != null && _received(before, now, question)) return;
       rethrow;
+    } finally {
+      link.close();
     }
   }
 

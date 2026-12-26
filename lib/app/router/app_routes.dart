@@ -279,9 +279,6 @@ abstract final class AppRoutes {
   static const String memberMonthName = 'memberMonth';
   static String memberMonthLocation(String id) => '/team/closing/$id';
 
-  static const String reportsPath = '/reports';
-  static const String reportsName = 'reports';
-
   static const String assistantPath = '/assistant';
   static const String assistantName = 'assistant';
 

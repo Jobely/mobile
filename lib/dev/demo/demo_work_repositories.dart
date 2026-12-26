@@ -1326,24 +1326,6 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
     ),
     permission: 'schedules.manage',
   );
-
-  @override
-  Future<ReportsOverview> loadReports() => simulate(
-    () => ReportsOverview(
-      monthLabelDate: DemoBase.today,
-      validatedMinutes: 412 * 60,
-      absenceDays: 9,
-      weeklyMinutes: const <int>[98 * 60, 104 * 60, 110 * 60, 100 * 60],
-      anomalies: const <ReportAnomaly>[
-        ReportAnomaly(
-          title: 'Heures supplémentaires inhabituelles',
-          needsReview: true,
-        ),
-        ReportAnomaly(title: 'Pauses manquantes', needsReview: false),
-      ],
-    ),
-    permission: 'reports.view',
-  );
 }
 
 class DemoAssistantRepository extends DemoBase implements AssistantRepository {
