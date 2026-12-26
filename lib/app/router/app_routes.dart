@@ -100,6 +100,8 @@ abstract final class AppRoutes {
 
   static const String declareHoursPath = '/hours/declare';
   static const String declareHoursName = 'declareHours';
+  static String declareHoursLocation(DateTime day) =>
+      '/hours/declare?date=${day.toIso8601String().substring(0, 10)}';
 
   static const String hoursEntryPath = '/hours/entry/:id';
   static const String hoursEntryName = 'hoursEntry';
@@ -108,6 +110,16 @@ abstract final class AppRoutes {
   static const String correctHoursPath = '/hours/entry/:id/correct';
   static const String correctHoursName = 'correctHours';
   static String correctHoursLocation(String id) => '/hours/entry/$id/correct';
+
+  static const String workCategoriesPath = '/hours/categories';
+  static const String workCategoriesName = 'workCategories';
+
+  static const String workCategoryPath = '/hours/categories/:id';
+  static const String workCategoryName = 'workCategory';
+  static String workCategoryLocation(String id) => '/hours/categories/$id';
+
+  /// À la place de l'identifiant, pour une création.
+  static const String newWorkCategory = 'new';
 
   static const String leavePath = '/leave';
   static const String leaveName = 'leave';

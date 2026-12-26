@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/leave/data/unconfigured_leave_repository.dart';
@@ -13,7 +14,11 @@ final Provider<LeaveRepository> leaveRepositoryProvider =
 /// Change après chaque opération : soldes, listes et compteurs se rechargent.
 class LeaveRevision extends Notifier<int> {
   @override
-  int build() => 0;
+  int build() {
+    // Les noms fournis par Jobely changent avec la langue du téléphone.
+    ref.listen(appLanguageProvider, (_, _) => bump());
+    return 0;
+  }
 
   void bump() => state++;
 }
@@ -34,10 +39,10 @@ final FutureProviderFamily<LeaveAccount, String?> leaveAccountProvider =
     }, retry: noRetry);
 
 final FutureProvider<LeaveSettings> leaveSettingsProvider =
-    FutureProvider.autoDispose<LeaveSettings>(
-      (Ref ref) => ref.read(leaveRepositoryProvider).loadSettings(),
-      retry: noRetry,
-    );
+    FutureProvider.autoDispose<LeaveSettings>((Ref ref) {
+      ref.watch(appLanguageProvider);
+      return ref.read(leaveRepositoryProvider).loadSettings();
+    }, retry: noRetry);
 
 final FutureProviderFamily<List<Holiday>, int> holidaysProvider = FutureProvider
     .autoDispose
@@ -51,12 +56,15 @@ final FutureProviderFamily<List<Holiday>, int> holidaysProvider = FutureProvider
 typedef YearEndQuery = ({int year, double? keepDays});
 
 final FutureProviderFamily<List<YearEndType>, YearEndQuery> yearEndProvider =
-    FutureProvider.autoDispose.family<List<YearEndType>, YearEndQuery>(
-      (Ref ref, YearEndQuery q) => ref
+    FutureProvider.autoDispose.family<List<YearEndType>, YearEndQuery>((
+      Ref ref,
+      YearEndQuery q,
+    ) {
+      ref.watch(appLanguageProvider);
+      return ref
           .read(leaveRepositoryProvider)
-          .loadYearEnd(q.year, keepDays: q.keepDays),
-      retry: noRetry,
-    );
+          .loadYearEnd(q.year, keepDays: q.keepDays);
+    }, retry: noRetry);
 
 /// Organisation des congés et correction des soldes.
 class LeaveSetupController extends AsyncActionNotifier {
@@ -113,10 +121,10 @@ leaveSetupControllerProvider =
     );
 
 final FutureProvider<List<LeaveType>> leaveTypesProvider =
-    FutureProvider.autoDispose<List<LeaveType>>(
-      (Ref ref) => ref.read(leaveRepositoryProvider).loadTypes(),
-      retry: noRetry,
-    );
+    FutureProvider.autoDispose<List<LeaveType>>((Ref ref) {
+      ref.watch(appLanguageProvider);
+      return ref.read(leaveRepositoryProvider).loadTypes();
+    }, retry: noRetry);
 
 /// Demandes d'un collaborateur ; `null` : l'utilisateur connecté.
 final FutureProviderFamily<List<LeaveRequest>, String?> leaveRequestsProvider =

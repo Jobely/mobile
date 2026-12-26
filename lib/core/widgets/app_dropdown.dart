@@ -19,6 +19,7 @@ class AppDropdown<T> extends StatelessWidget {
     this.hint,
     this.isRequired = true,
     this.enabled = true,
+    this.errorText,
     super.key,
   });
 
@@ -29,6 +30,9 @@ class AppDropdown<T> extends StatelessWidget {
   final ValueChanged<T?> onChanged;
   final bool isRequired;
   final bool enabled;
+
+  /// Erreur décidée par la page, en plus du champ obligatoire.
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +56,7 @@ class AppDropdown<T> extends StatelessWidget {
             isExpanded: true,
             icon: const Icon(Icons.expand_more_rounded),
             style: context.textStyles.bodyLarge,
-            decoration: InputDecoration(hintText: hint),
+            decoration: InputDecoration(hintText: hint, errorText: errorText),
             autovalidateMode: AutovalidateMode.onUserInteraction,
             validator: isRequired
                 ? (T? v) => v == null ? context.l10n.validationRequired : null

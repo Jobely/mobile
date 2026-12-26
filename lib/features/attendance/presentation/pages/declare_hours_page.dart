@@ -25,6 +25,7 @@ import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/presentation/hours_format.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
+import 'package:jobely/features/attendance/presentation/widgets/work_category_field.dart';
 
 /// Correction d'une déclaration existante : le même formulaire, prérempli.
 class CorrectHoursPage extends ConsumerWidget {
@@ -71,6 +72,7 @@ class DeclareHoursPage extends ConsumerStatefulWidget {
     this.entry,
     this.employeeId,
     this.employeeName,
+    this.day,
     super.key,
   });
 
@@ -81,6 +83,9 @@ class DeclareHoursPage extends ConsumerStatefulWidget {
   final String? employeeId;
   final String? employeeName;
 
+  /// Jour proposé (choisi dans le calendrier) ; ignoré s'il n'est pas déclarable.
+  final DateTime? day;
+
   bool get forOther => employeeName != null;
   bool get reasonRequired => forOther || (entry?.needsAnswer ?? false);
 
@@ -90,38 +95,59 @@ class DeclareHoursPage extends ConsumerStatefulWidget {
 
 class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _break = TextEditingController();
-  final TextEditingController _project = TextEditingController();
   final TextEditingController _comment = TextEditingController();
   final TextEditingController _reason = TextEditingController();
   late DateTime _date;
   TimeOfDay? _start;
   TimeOfDay? _end;
+  int _break = 0;
+
+  /// `null` tant que l'utilisateur n'a rien changé.
+  List<WorkCategory>? _chosen;
+  bool _categoryMissing = false;
   List<TimesheetIssue> _issues = const <TimesheetIssue>[];
 
   @override
   void initState() {
     super.initState();
     final TimesheetEntry? e = widget.entry;
-    _date = e?.date ?? DateUtils.dateOnly(DateTime.now());
+    final DateTime? day = widget.day;
+    _date =
+        e?.date ??
+        (day != null && TimesheetDraft.canDeclareOn(day)
+            ? DateUtils.dateOnly(day)
+            : DateUtils.dateOnly(DateTime.now()));
     if (e == null) return;
     _start = e.start.timeOfDay;
     _end = e.end.timeOfDay;
-    _break.text = e.breakMinutes == 0 ? '' : '${e.breakMinutes}';
-    _project.text = e.project ?? '';
+    _break = e.breakMinutes;
     _comment.text = e.comment ?? '';
   }
 
   @override
   void dispose() {
     _reason.dispose();
-    _break.dispose();
-    _project.dispose();
     _comment.dispose();
     super.dispose();
   }
 
   LocalTime _local(TimeOfDay t) => LocalTime(t.hour, t.minute);
+
+  /// Une seule catégorie proposée (« Général » au départ) : déjà choisie.
+  List<WorkCategory> _selected(List<WorkCategory>? offered) {
+    final List<WorkCategory> kept =
+        widget.entry?.categories ?? const <WorkCategory>[];
+    final List<WorkCategory>? chosen = _chosen;
+    if (chosen == null) {
+      return kept.isEmpty && offered?.length == 1 ? offered! : kept;
+    }
+    if (offered == null) return chosen;
+    // Désactivée pendant la saisie : elle disparaît du choix.
+    final Set<String> known = <String>{
+      for (final WorkCategory c in offered.followedBy(kept)) c.id,
+    };
+    return chosen.where((WorkCategory c) => known.contains(c.id)).toList();
+  }
 
   TimesheetDraft? _draft() {
     if (_start == null || _end == null) return null;
@@ -129,8 +155,10 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
       date: _date,
       start: _local(_start!),
       end: _local(_end!),
-      breakMinutes: int.tryParse(_break.text.trim()) ?? 0,
-      project: _project.text.trim().isEmpty ? null : _project.text.trim(),
+      breakMinutes: _break,
+      categories: _selected(ref.read(workCategoriesProvider).value),
+      // Ancien texte libre : une correction ne l'efface pas.
+      project: widget.entry?.project,
       comment: _comment.text.trim().isEmpty ? null : _comment.text.trim(),
     );
   }
@@ -141,8 +169,13 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
     final TimesheetDraft? draft = _draft();
     final List<TimesheetIssue> issues =
         draft?.validate() ?? const <TimesheetIssue>[];
-    setState(() => _issues = issues);
-    if (!formOk || draft == null || issues.isNotEmpty) return;
+    final bool noCategory = _selected(ref.read(workCategoriesProvider).value)
+        .isEmpty;
+    setState(() {
+      _issues = issues;
+      _categoryMissing = noCategory;
+    });
+    if (!formOk || draft == null || issues.isNotEmpty || noCategory) return;
     final HoursController controller = ref.read(
       hoursControllerProvider.notifier,
     );
@@ -163,6 +196,9 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
     if (!ok || !mounted) return;
     if (widget.forOther) {
       context.popOrGo(AppRoutes.memberHoursLocation(widget.employeeId!));
+    } else if (entry == null) {
+      // Retour au calendrier de l'accueil, ou à la liste des heures.
+      context.popOrGo(AppRoutes.hoursPath);
     } else {
       context.go(AppRoutes.hoursPath);
     }
@@ -173,6 +209,9 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
     final l10n = context.l10n;
     final AsyncValue<void> state = ref.watch(hoursControllerProvider);
     final bool loading = state.isLoading;
+    final AsyncValue<List<WorkCategory>> categories = ref.watch(
+      workCategoriesProvider,
+    );
     final TimesheetDraft? preview = _draft();
     final DateTime today = DateUtils.dateOnly(DateTime.now());
     // Un oubli découvert tard : les RH et le propriétaire, pour un autre.
@@ -203,7 +242,8 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
             ? l10n.declareSubmit
             : l10n.hoursCorrectSubmit,
         isLoading: loading,
-        onPressed: _submit,
+        // La catégorie choisie d'office n'est connue qu'une fois la liste lue.
+        onPressed: categories.isLoading ? null : _submit,
       ),
       children: <Widget>[
         Form(
@@ -261,43 +301,31 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
                   ),
                 ),
               AppSpacing.gapLg,
-              AppTextField(
+              AppDurationField(
                 label: l10n.declareBreak,
-                controller: _break,
+                minutes: _break,
+                zeroLabel: l10n.declareBreakNone,
                 enabled: !loading,
-                hint: '0',
-                keyboardType: TextInputType.number,
-                inputFormatters: <TextInputFormatter>[
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(3),
-                ],
-                suffixIcon: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Text(l10n.declareMinutesUnit),
-                ),
-                validator: (_) => null,
-                onChanged: (_) =>
-                    setState(() => _issues = const <TimesheetIssue>[]),
+                errorText: breakError,
+                onChanged: (int minutes) => setState(() {
+                  _break = minutes;
+                  _issues = const <TimesheetIssue>[];
+                }),
               ),
-              if (breakError != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.xs),
-                  child: Text(
-                    breakError,
-                    style: context.textStyles.bodySmall?.copyWith(
-                      color: context.colors.error,
-                    ),
-                  ),
-                ),
               AppSpacing.gapLg,
-              AppTextField(
-                label: l10n.declareProject,
-                controller: _project,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(120),
-                ],
+              WorkCategoryField(
+                offered: categories,
+                current: widget.entry?.categories ?? const <WorkCategory>[],
+                selected: _selected(categories.value),
                 enabled: !loading,
-                textInputAction: TextInputAction.next,
+                errorText: _categoryMissing
+                    ? l10n.declareCategoryRequired
+                    : null,
+                onChanged: (List<WorkCategory> c) => setState(() {
+                  _chosen = c;
+                  _categoryMissing = false;
+                }),
+                onRetry: () => ref.invalidate(workCategoriesProvider),
               ),
               AppSpacing.gapLg,
               AppTextField(
@@ -345,7 +373,7 @@ class _DeclareHoursPageState extends ConsumerState<DeclareHoursPage> {
             ),
           ),
         ],
-        if (_issues.isNotEmpty) ...<Widget>[
+        if (_issues.isNotEmpty || _categoryMissing) ...<Widget>[
           AppSpacing.gapLg,
           AppBanner(tone: AppTone.error, message: l10n.declareFixErrors),
         ],

@@ -10,6 +10,24 @@ enum TimesheetStatus {
   closed,
 }
 
+/// Catégorie de travail créée par l'entreprise, choisie en déclarant ses heures.
+class WorkCategory {
+  const WorkCategory({
+    required this.id,
+    required this.name,
+    this.isActive = true,
+  });
+
+  /// Règle du serveur : une au moins, trois au plus par déclaration.
+  static const int maxPerEntry = 3;
+
+  final String id;
+  final String name;
+
+  /// Désactivée : reste dans l'historique, n'est plus proposée.
+  final bool isActive;
+}
+
 class TimesheetEntry {
   const TimesheetEntry({
     required this.id,
@@ -29,6 +47,7 @@ class TimesheetEntry {
     this.onBehalfOf = false,
     this.submittedBy,
     this.reason,
+    this.categories = const <WorkCategory>[],
     this.project,
     this.comment,
   });
@@ -64,6 +83,11 @@ class TimesheetEntry {
   final bool onBehalfOf;
   final String? submittedBy;
   final String? reason;
+
+  /// Avec les noms qu'elles portaient à la déclaration.
+  final List<WorkCategory> categories;
+
+  /// Texte libre des anciennes déclarations, remplacé par les catégories.
   final String? project;
   final String? comment;
 
@@ -114,6 +138,7 @@ class TimesheetEvent {
     required this.durationMinutes,
     this.cancelled = false,
     this.onBehalfOf = false,
+    this.categories = const <WorkCategory>[],
     this.by,
     this.comment,
   });
@@ -127,6 +152,7 @@ class TimesheetEvent {
   final int durationMinutes;
   final bool cancelled;
   final bool onBehalfOf;
+  final List<WorkCategory> categories;
   final String? by;
   final String? comment;
 }
@@ -157,6 +183,7 @@ class TimesheetDraft {
     required this.start,
     required this.end,
     this.breakMinutes = 0,
+    this.categories = const <WorkCategory>[],
     this.project,
     this.comment,
   });
@@ -165,10 +192,19 @@ class TimesheetDraft {
   static const int maxDaysBack = 31;
   static const int maxSpanMinutes = 16 * 60;
 
+  /// Ni jour à venir, ni oubli trop ancien.
+  static bool canDeclareOn(DateTime day, {DateTime? now}) {
+    final DateTime n = now ?? DateTime.now();
+    final DateTime date = DateTime(day.year, day.month, day.day);
+    return !date.isAfter(DateTime(n.year, n.month, n.day)) &&
+        !date.isBefore(DateTime(n.year, n.month, n.day - maxDaysBack));
+  }
+
   final DateTime date;
   final LocalTime start;
   final LocalTime end;
   final int breakMinutes;
+  final List<WorkCategory> categories;
   final String? project;
   final String? comment;
 

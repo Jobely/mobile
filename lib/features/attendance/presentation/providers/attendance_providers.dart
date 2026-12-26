@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:jobely/core/errors/app_failure.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/attendance/data/unconfigured_attendance_repository.dart';
@@ -35,7 +36,11 @@ final NotifierProvider<WeekCursor, DateTime> weekCursorProvider =
 /// Change après chaque opération : tout écran d'heures se met à jour.
 class HoursRevision extends Notifier<int> {
   @override
-  int build() => 0;
+  int build() {
+    // Les noms fournis par Jobely changent avec la langue du téléphone.
+    ref.listen(appLanguageProvider, (_, _) => bump());
+    return 0;
+  }
 
   void bump() => state++;
 }
@@ -69,6 +74,58 @@ final FutureProvider<HoursTodo> hoursTodoProvider =
       ref.watch(hoursRevisionProvider);
       return ref.read(attendanceRepositoryProvider).loadTodo();
     }, retry: noRetry);
+
+/// Catégories proposées dans le formulaire d'heures.
+final FutureProvider<List<WorkCategory>> workCategoriesProvider =
+    FutureProvider.autoDispose<List<WorkCategory>>((Ref ref) {
+      ref.watch(appLanguageProvider);
+      return ref.read(attendanceRepositoryProvider).loadCategories();
+    }, retry: noRetry);
+
+/// Toutes les catégories, pour le propriétaire et les RH.
+final FutureProvider<List<WorkCategory>> allWorkCategoriesProvider =
+    FutureProvider.autoDispose<List<WorkCategory>>((Ref ref) {
+      ref.watch(appLanguageProvider);
+      return ref.read(attendanceRepositoryProvider).loadAllCategories();
+    }, retry: noRetry);
+
+class WorkCategoryController extends AsyncActionNotifier {
+  /// [before] est `null` pour une création.
+  Future<bool> save(
+    WorkCategory? before, {
+    required String name,
+    required bool isActive,
+  }) async {
+    final AttendanceRepository repository = ref.read(
+      attendanceRepositoryProvider,
+    );
+    final bool ok =
+        await run<bool>(() async {
+          if (before == null) {
+            await repository.createCategory(name);
+          } else {
+            await repository.updateCategory(
+              before,
+              WorkCategory(id: before.id, name: name, isActive: isActive),
+            );
+          }
+          return true;
+        }) ??
+        false;
+    if (ok) {
+      ref
+        ..invalidate(allWorkCategoriesProvider)
+        ..invalidate(workCategoriesProvider);
+    }
+    return ok;
+  }
+}
+
+final AsyncNotifierProvider<WorkCategoryController, void>
+workCategoryControllerProvider =
+    AsyncNotifierProvider.autoDispose<WorkCategoryController, void>(
+      WorkCategoryController.new,
+    );
 
 /// Premier jour du mois à clôturer (par défaut : le mois précédent).
 class MonthCursor extends Notifier<DateTime> {
@@ -163,6 +220,10 @@ class HoursController extends AsyncActionNotifier {
     // Recharger sur un simple échec réseau effacerait la saisie en cours.
     if (done || _outdated.contains(_failureType)) {
       ref.read(hoursRevisionProvider.notifier).bump();
+    }
+    // Désactivée pendant la saisie : relire la liste, sans perdre le reste.
+    if (_failureType == AppFailureType.workCategoryNotOffered) {
+      ref.invalidate(workCategoriesProvider);
     }
     return done;
   }

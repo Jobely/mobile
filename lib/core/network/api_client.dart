@@ -22,6 +22,7 @@ class ApiClient {
     this.onSubscriptionInactive,
     this.onMfaRequired,
     this.readDeviceLabel,
+    this.readLanguage,
     this.timeout = const Duration(seconds: 20),
   }) : _http = client ?? http.Client();
 
@@ -41,6 +42,9 @@ class ApiClient {
 
   /// Nom de cet appareil, pour que l'utilisateur le reconnaisse dans sa liste.
   final Future<String> Function()? readDeviceLabel;
+
+  /// Langue de l'application, pour les textes fournis par Jobely.
+  final String Function()? readLanguage;
   late final Future<String> _deviceLabel =
       readDeviceLabel?.call() ??
       Future<String>.value(defaultTargetPlatform.name);
@@ -199,6 +203,7 @@ class ApiClient {
           )
           ..headers.addAll(<String, String>{
             'accept': 'application/json',
+            'accept-language': readLanguage?.call() ?? 'fr',
             'x-device-label': await _deviceLabel,
             if (token != null) 'authorization': 'Bearer $token',
           });

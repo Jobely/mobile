@@ -7,6 +7,9 @@ abstract interface class AttendanceRepository {
   /// Ses propres heures, ou celles de [employeeId].
   Future<WeekHours> loadWeek(DateTime weekStart, {String? employeeId});
 
+  /// Bornes incluses, 62 jours au plus.
+  Future<WeekHours> loadRange(DateTime from, DateTime to, {String? employeeId});
+
   /// [onBehalf] : saisie pour un collaborateur, avec un motif obligatoire.
   Future<TimesheetEntry> submit(TimesheetDraft draft, {OnBehalf? onBehalf});
 
@@ -36,6 +39,17 @@ abstract interface class AttendanceRepository {
   });
 
   Future<HoursTodo> loadTodo();
+
+  /// Catégories de travail à choisir en déclarant ses heures.
+  Future<List<WorkCategory>> loadCategories();
+
+  /// Toutes, y compris désactivées : pour qui les gère.
+  Future<List<WorkCategory>> loadAllCategories();
+
+  Future<void> createCategory(String name);
+
+  /// Les heures déjà déclarées gardent l'ancien nom.
+  Future<void> updateCategory(WorkCategory before, WorkCategory after);
 
   /// Récapitulatif d'un mois ([month] : n'importe quel jour du mois).
   Future<MonthSummary> loadMonth(DateTime month);

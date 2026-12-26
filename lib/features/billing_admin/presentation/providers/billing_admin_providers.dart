@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/billing_admin/data/unconfigured_billing_repository.dart';
@@ -16,6 +17,7 @@ final FutureProvider<SubscriptionOverview> subscriptionOverviewProvider =
     FutureProvider.autoDispose<SubscriptionOverview>((Ref ref) {
       ref
         ..watch(sessionKeyProvider)
+        ..watch(appLanguageProvider)
         // Un paiement confirmé change la date et la formule.
         ..watch(paymentReceiptProvider);
       return ref.read(billingAdminRepositoryProvider).loadSubscription();

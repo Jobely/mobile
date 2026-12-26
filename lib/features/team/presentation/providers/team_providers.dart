@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
@@ -32,11 +33,13 @@ final FutureProvider<List<TeamMember>> formerMembersProvider =
 typedef DepartureQuery = ({String id, DateTime? leftOn});
 
 final FutureProviderFamily<Departure, DepartureQuery> departureProvider =
-    FutureProvider.autoDispose.family<Departure, DepartureQuery>(
-      (Ref ref, DepartureQuery q) =>
-          ref.read(teamRepositoryProvider).previewDeparture(q.id, q.leftOn),
-      retry: noRetry,
-    );
+    FutureProvider.autoDispose.family<Departure, DepartureQuery>((
+      Ref ref,
+      DepartureQuery q,
+    ) {
+      ref.watch(appLanguageProvider);
+      return ref.read(teamRepositoryProvider).previewDeparture(q.id, q.leftOn);
+    }, retry: noRetry);
 
 final FutureProviderFamily<EmployeeFile, String> employeeFileProvider =
     FutureProvider.autoDispose.family<EmployeeFile, String>((

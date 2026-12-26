@@ -140,6 +140,10 @@ extension FormattersContext on BuildContext {
       DateFormat.EEEE(_locale)
           .format(DateTime(2024, 1, day)); // le 1er janvier 2024 est un lundi
 
+  /// « lun. » (1) … « dim. » (7).
+  String formatWeekdayShort(int day) =>
+      DateFormat.E(_locale).format(DateTime(2024, 1, day));
+
   String formatDecimal(double value) =>
       NumberFormat.decimalPattern(_locale).format(value);
 

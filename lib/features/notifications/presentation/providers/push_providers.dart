@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/core/network/api_client.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/features/notifications/domain/push_messaging.dart';
 import 'package:jobely/features/notifications/presentation/providers/notification_providers.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
@@ -82,12 +83,7 @@ class PushController extends Notifier<PushStatus> {
         .registerDevice(
           installationId,
           ios: defaultTargetPlatform == TargetPlatform.iOS,
-          // Même choix que l'application : français, sauf téléphone en anglais.
-          language:
-              WidgetsBinding.instance.platformDispatcher.locale.languageCode ==
-                  'en'
-              ? 'en'
-              : 'fr',
+          language: ref.read(appLanguageProvider),
         );
     // La question n'est posée que si le serveur envoie vraiment.
     if (!enabled || !ref.mounted) return;

@@ -12,6 +12,8 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     required this.info,
     required this.infoContainer,
     required this.disabled,
+    required this.holiday,
+    required this.absences,
   });
 
   final Color success;
@@ -22,6 +24,17 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   final Color infoContainer;
   final Color disabled;
 
+  /// Calendrier : jour férié, puis une couleur pour chacun des premiers types
+  /// d'absence de l'entreprise.
+  final Color holiday;
+  final List<Color> absences;
+
+  static const List<Color> _absences = <Color>[
+    AppColors.absence1,
+    AppColors.absence2,
+    AppColors.absence3,
+  ];
+
   static const AppSemanticColors light = AppSemanticColors(
     success: AppColors.success,
     successContainer: AppColors.successSoft,
@@ -30,6 +43,8 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     info: AppColors.primaryDark,
     infoContainer: AppColors.primarySoft,
     disabled: AppColors.disabled,
+    holiday: AppColors.holiday,
+    absences: _absences,
   );
 
   static const AppSemanticColors dark = AppSemanticColors(
@@ -40,6 +55,8 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     info: AppColors.darkInfo,
     infoContainer: AppColors.darkInfoSoft,
     disabled: AppColors.darkTextSecondary,
+    holiday: AppColors.darkHoliday,
+    absences: _absences,
   );
 
   @override
@@ -51,6 +68,8 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     Color? info,
     Color? infoContainer,
     Color? disabled,
+    Color? holiday,
+    List<Color>? absences,
   }) {
     return AppSemanticColors(
       success: success ?? this.success,
@@ -60,6 +79,8 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
       info: info ?? this.info,
       infoContainer: infoContainer ?? this.infoContainer,
       disabled: disabled ?? this.disabled,
+      holiday: holiday ?? this.holiday,
+      absences: absences ?? this.absences,
     );
   }
 
@@ -82,6 +103,11 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
       info: Color.lerp(info, other.info, t)!,
       infoContainer: Color.lerp(infoContainer, other.infoContainer, t)!,
       disabled: Color.lerp(disabled, other.disabled, t)!,
+      holiday: Color.lerp(holiday, other.holiday, t)!,
+      absences: <Color>[
+        for (int i = 0; i < absences.length; i++)
+          Color.lerp(absences[i], other.absences[i], t)!,
+      ],
     );
   }
 }

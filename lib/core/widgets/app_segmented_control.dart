@@ -54,6 +54,7 @@ class AppSegmentedControl<T> extends StatelessWidget {
                     child: ExcludeSemantics(
                       child: Text(
                         segment.label,
+                        textAlign: TextAlign.center,
                         style: context.textStyles.bodyMedium?.copyWith(
                           fontWeight: segment.value == selected
                               ? FontWeight.w600

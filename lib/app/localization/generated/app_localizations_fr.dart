@@ -745,6 +745,83 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeDeclareHours => 'Déclarer mes heures';
 
   @override
+  String get calendarToday => 'Revenir à aujourd\'hui';
+
+  @override
+  String get calendarShowWeek => 'Réduire à une semaine';
+
+  @override
+  String get calendarShowMonth => 'Afficher tout le mois';
+
+  @override
+  String get calendarAddHours => 'Déclarer des heures pour ce jour';
+
+  @override
+  String get calendarWork => 'Temps de travail';
+
+  @override
+  String get calendarHoliday => 'Jour férié';
+
+  @override
+  String get calendarAllDay => 'Toute la journée';
+
+  @override
+  String get calendarNothing => 'Rien d\'enregistré pour ce jour.';
+
+  @override
+  String get calendarHoursFailed => 'Vos heures n\'ont pas pu être chargées.';
+
+  @override
+  String get calendarAbsencesFailed =>
+      'Vos absences et les jours fériés n\'ont pas pu être chargés : le calendrier est incomplet.';
+
+  @override
+  String get calendarChartTitle => 'Heures travaillées par semaine';
+
+  @override
+  String calendarChartTotal(String month, String total) {
+    return '$month · $total au total';
+  }
+
+  @override
+  String get calendarChartNote =>
+      'Toutes vos heures déclarées, confirmées ou non.';
+
+  @override
+  String get calendarLegendTitle => 'Couleurs et signes du calendrier';
+
+  @override
+  String get calendarLegendDays => 'Jours';
+
+  @override
+  String get calendarLegendHours => 'Heures';
+
+  @override
+  String get calendarLegendAbsences => 'Absences';
+
+  @override
+  String get calendarMarkFilled => 'Heures remplies, à confirmer';
+
+  @override
+  String get calendarMarkConfirmed => 'Heures confirmées';
+
+  @override
+  String get calendarMarkCorrection => 'Correction demandée';
+
+  @override
+  String get calendarMarkDisputed => 'Heures contestées';
+
+  @override
+  String get calendarLegendSelected => 'Jour choisi';
+
+  @override
+  String get calendarLegendOther => 'Autre absence';
+
+  @override
+  String get calendarLegendPending =>
+      'Cercle en pointillé : demande en attente';
+
+  @override
   String get assistantTitle => 'Assistant RH';
 
   @override
@@ -854,13 +931,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get declareBreak => 'Pause';
 
   @override
-  String get declareMinutesUnit => 'min';
-
-  @override
-  String get declareProject => 'Projet ou activité (facultatif)';
-
-  @override
-  String get declareComment => 'Commentaire (facultatif)';
+  String get declareComment => 'Note de description (facultatif)';
 
   @override
   String get declareEstimatedDuration => 'Durée estimée';
@@ -1024,6 +1095,70 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get teamHoursToReview => 'Déclarations à contrôler';
+
+  @override
+  String get teamLeavesToDecide => 'Absences à traiter';
+
+  @override
+  String get teamAbsentToday => 'Absents aujourd\'hui';
+
+  @override
+  String teamMembersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes',
+      one: '1 personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teamMemberAbsent(String name) {
+    return '$name, absent aujourd\'hui';
+  }
+
+  @override
+  String get teamInvite => 'Inviter';
+
+  @override
+  String get teamToReview => 'À contrôler';
+
+  @override
+  String get teamAwaiting => 'En attente';
+
+  @override
+  String teamDeclarationsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déclarations',
+      one: '1 déclaration',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teamShowMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Afficher $count autres personnes',
+      one: 'Afficher 1 autre personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teamBreak(String duration) {
+    return 'Pause $duration';
+  }
+
+  @override
+  String get teamManageTitle => 'Gérer';
 
   @override
   String get teamEmptyTitle => 'Tout est à jour';
@@ -1462,10 +1597,69 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hoursRange => 'Horaires';
 
   @override
-  String get hoursProject => 'Projet ou activité';
+  String get hoursProject => 'Projet';
 
   @override
-  String get hoursComment => 'Commentaire';
+  String get hoursComment => 'Note';
+
+  @override
+  String get declareBreakNone => 'Aucune';
+
+  @override
+  String get workCategoriesTitle => 'Activités';
+
+  @override
+  String get workCategoriesIntro =>
+      'Vos collaborateurs les choisissent dans une liste en déclarant leurs heures, au lieu de les écrire.';
+
+  @override
+  String get workCategoriesHint => 'De 1 à 3 activités.';
+
+  @override
+  String get declareCategoryRequired => 'Choisissez au moins une activité.';
+
+  @override
+  String get declareActivity => 'Activité';
+
+  @override
+  String get declareActivityChoose => 'Choisir une activité';
+
+  @override
+  String get declareActivityAnother => 'Ajouter une autre activité';
+
+  @override
+  String get declareActivityRemove => 'Retirer cette activité';
+
+  @override
+  String get failureLastWorkCategory =>
+      'Gardez au moins une activité proposée : il en faut une pour déclarer des heures.';
+
+  @override
+  String get workCategoryAdd => 'Ajouter une activité';
+
+  @override
+  String get workCategoryNameLabel => 'Nom';
+
+  @override
+  String get workCategoryInactive => 'Désactivée';
+
+  @override
+  String get workCategoryActive => 'Proposer cette activité';
+
+  @override
+  String get workCategoryActiveHint =>
+      'Désactivée, elle reste dans l\'historique mais n\'est plus proposée.';
+
+  @override
+  String get workCategoryRenameHint =>
+      'Les heures déjà déclarées gardent l\'ancien nom.';
+
+  @override
+  String get failureWorkCategoryNotOffered =>
+      'Une activité choisie n\'est plus proposée. Vérifiez votre choix, puis renvoyez.';
+
+  @override
+  String get failureWorkCategoryNameTaken => 'Une activité porte déjà ce nom.';
 
   @override
   String hoursOnBehalf(String name, String reason) {
@@ -4059,6 +4253,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get auditActTimePeriodReopen => 'Mois rouvert';
+
+  @override
+  String get auditActWorkCategoryCreate => 'Activité créée';
+
+  @override
+  String get auditActWorkCategoryUpdate => 'Activité modifiée';
 
   @override
   String get auditActLeaveRecord => 'Absence enregistrée';

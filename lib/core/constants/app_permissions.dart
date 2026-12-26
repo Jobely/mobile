@@ -11,6 +11,9 @@ abstract final class AppPermissions {
   static const String attendanceContest = 'attendance.contest';
   static const String attendanceApprove = 'attendance.approve';
   static const String attendanceClosePeriod = 'attendance.close_period';
+
+  /// Catégories de travail : propriétaire et RH.
+  static const String projectsManage = 'projects.manage';
   static const String schedulesManage = 'schedules.manage';
   static const String leaveView = 'leave.view';
   static const String leaveRequest = 'leave.request';

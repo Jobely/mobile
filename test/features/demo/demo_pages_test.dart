@@ -22,7 +22,9 @@ void main() {
     await settleDemo(tester);
 
     expect(find.text('Bonjour, Amina 👋'), findsOneWidget);
-    expect(find.text('Heures contestées'), findsOneWidget);
+    // À traiter, puis le signe expliqué dans la légende du calendrier.
+    expect(find.text('Heures contestées'), findsNWidgets(2));
+    expect(find.text('Couleurs et signes du calendrier'), findsOneWidget);
   });
 
   testWidgets('les congés de l\'équipe se traitent un par un', (

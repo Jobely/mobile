@@ -1,7 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
+import 'package:jobely/core/widgets/app_button.dart';
 
 Widget _pickerShell({
   required BuildContext context,
@@ -101,7 +103,7 @@ class AppDateField extends StatelessWidget {
   }
 }
 
-/// Sélecteur d'heure (feuille système).
+/// Sélecteur d'heure : on choisit sur le cadran, sans clavier.
 class AppTimeField extends StatelessWidget {
   const AppTimeField({
     required this.label,
@@ -144,10 +146,84 @@ class AppTimeField extends StatelessWidget {
                 final TimeOfDay? picked = await showTimePicker(
                   context: context,
                   initialTime: value ?? const TimeOfDay(hour: 9, minute: 0),
+                  initialEntryMode: TimePickerEntryMode.dialOnly,
                 );
                 if (picked != null) onChanged(picked);
               },
       ),
     );
   }
+}
+
+/// Sélecteur de durée : heures et minutes sur deux molettes, sans clavier.
+class AppDurationField extends StatelessWidget {
+  const AppDurationField({
+    required this.label,
+    required this.minutes,
+    required this.onChanged,
+    this.zeroLabel,
+    this.errorText,
+    this.enabled = true,
+    super.key,
+  });
+
+  final String label;
+  final int minutes;
+  final ValueChanged<int> onChanged;
+
+  /// Texte affiché pour une durée nulle.
+  final String? zeroLabel;
+  final String? errorText;
+  final bool enabled;
+
+  Future<void> _pick(BuildContext context) async {
+    int picked = minutes;
+    final bool? confirmed = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (BuildContext ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            0,
+            AppSpacing.xl,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(label, style: ctx.textStyles.titleLarge),
+              Center(
+                child: CupertinoTimerPicker(
+                  mode: CupertinoTimerPickerMode.hm,
+                  initialTimerDuration: Duration(minutes: minutes),
+                  onTimerDurationChanged: (Duration d) => picked = d.inMinutes,
+                ),
+              ),
+              AppSpacing.gapLg,
+              AppButton(
+                label: ctx.l10n.commonConfirm,
+                onPressed: () => Navigator.of(ctx).pop(true),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (confirmed ?? false) onChanged(picked);
+  }
+
+  @override
+  Widget build(BuildContext context) => _pickerShell(
+    context: context,
+    label: label,
+    valueText: minutes == 0 && zeroLabel != null
+        ? zeroLabel
+        : context.formatDuration(minutes),
+    icon: Icons.timer_outlined,
+    errorText: errorText,
+    onTap: enabled ? () => _pick(context) : null,
+  );
 }

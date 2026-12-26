@@ -467,6 +467,40 @@
   "homeLeaveBalance": "Solde de congés",
   "homeLeaveRequestAction": "Demander",
   "homeDeclareHours": "Déclarer mes heures",
+  "calendarToday": "Revenir à aujourd'hui",
+  "calendarShowWeek": "Réduire à une semaine",
+  "calendarShowMonth": "Afficher tout le mois",
+  "calendarAddHours": "Déclarer des heures pour ce jour",
+  "calendarWork": "Temps de travail",
+  "calendarHoliday": "Jour férié",
+  "calendarAllDay": "Toute la journée",
+  "calendarNothing": "Rien d'enregistré pour ce jour.",
+  "calendarHoursFailed": "Vos heures n'ont pas pu être chargées.",
+  "calendarAbsencesFailed": "Vos absences et les jours fériés n'ont pas pu être chargés : le calendrier est incomplet.",
+  "calendarChartTitle": "Heures travaillées par semaine",
+  "calendarChartTotal": "{month} · {total} au total",
+  "@calendarChartTotal": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarChartNote": "Toutes vos heures déclarées, confirmées ou non.",
+  "calendarLegendTitle": "Couleurs et signes du calendrier",
+  "calendarLegendDays": "Jours",
+  "calendarLegendHours": "Heures",
+  "calendarLegendAbsences": "Absences",
+  "calendarMarkFilled": "Heures remplies, à confirmer",
+  "calendarMarkConfirmed": "Heures confirmées",
+  "calendarMarkCorrection": "Correction demandée",
+  "calendarMarkDisputed": "Heures contestées",
+  "calendarLegendSelected": "Jour choisi",
+  "calendarLegendOther": "Autre absence",
+  "calendarLegendPending": "Cercle en pointillé : demande en attente",
   "assistantTitle": "Assistant RH",
   "assistantNotice": "Les réponses sont des suggestions à vérifier. L'assistant respecte vos permissions.",
   "assistantEmpty": "Posez une question sur les heures, les congés ou l'équipe.",
@@ -514,9 +548,7 @@
   "declareStart": "Début",
   "declareEnd": "Fin",
   "declareBreak": "Pause",
-  "declareMinutesUnit": "min",
-  "declareProject": "Projet ou activité (facultatif)",
-  "declareComment": "Commentaire (facultatif)",
+  "declareComment": "Note de description (facultatif)",
   "declareEstimatedDuration": "Durée estimée",
   "declareServerNote": "La durée officielle est confirmée par le serveur à l'envoi.",
   "declareSubmit": "Envoyer la déclaration",
@@ -578,6 +610,53 @@
       }
     }
   },
+  "teamHoursToReview": "Déclarations à contrôler",
+  "teamLeavesToDecide": "Absences à traiter",
+  "teamAbsentToday": "Absents aujourd'hui",
+  "teamMembersCount": "{count, plural, one{1 personne} other{{count} personnes}}",
+  "@teamMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamMemberAbsent": "{name}, absent aujourd'hui",
+  "@teamMemberAbsent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teamInvite": "Inviter",
+  "teamToReview": "À contrôler",
+  "teamAwaiting": "En attente",
+  "teamDeclarationsCount": "{count, plural, one{1 déclaration} other{{count} déclarations}}",
+  "@teamDeclarationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamShowMore": "{count, plural, one{Afficher 1 autre personne} other{Afficher {count} autres personnes}}",
+  "@teamShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "teamBreak": "Pause {duration}",
+  "@teamBreak": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "teamManageTitle": "Gérer",
   "teamEmptyTitle": "Tout est à jour",
   "teamEmptyMessage": "Aucune déclaration à contrôler pour le moment.",
   "teamConfirm": "Confirmer",
@@ -791,8 +870,26 @@
   },
   "hoursEntryTitle": "Détail des heures",
   "hoursRange": "Horaires",
-  "hoursProject": "Projet ou activité",
-  "hoursComment": "Commentaire",
+  "hoursProject": "Projet",
+  "hoursComment": "Note",
+  "declareBreakNone": "Aucune",
+  "workCategoriesTitle": "Activités",
+  "workCategoriesIntro": "Vos collaborateurs les choisissent dans une liste en déclarant leurs heures, au lieu de les écrire.",
+  "workCategoriesHint": "De 1 à 3 activités.",
+  "declareCategoryRequired": "Choisissez au moins une activité.",
+  "declareActivity": "Activité",
+  "declareActivityChoose": "Choisir une activité",
+  "declareActivityAnother": "Ajouter une autre activité",
+  "declareActivityRemove": "Retirer cette activité",
+  "failureLastWorkCategory": "Gardez au moins une activité proposée : il en faut une pour déclarer des heures.",
+  "workCategoryAdd": "Ajouter une activité",
+  "workCategoryNameLabel": "Nom",
+  "workCategoryInactive": "Désactivée",
+  "workCategoryActive": "Proposer cette activité",
+  "workCategoryActiveHint": "Désactivée, elle reste dans l'historique mais n'est plus proposée.",
+  "workCategoryRenameHint": "Les heures déjà déclarées gardent l'ancien nom.",
+  "failureWorkCategoryNotOffered": "Une activité choisie n'est plus proposée. Vérifiez votre choix, puis renvoyez.",
+  "failureWorkCategoryNameTaken": "Une activité porte déjà ce nom.",
   "hoursOnBehalf": "Saisie par {name}. Motif : {reason}",
   "@hoursOnBehalf": {
     "placeholders": {
@@ -2179,6 +2276,8 @@
   "auditActTimeEntrySelfConfirm": "Heures validées par leur auteur",
   "auditActTimePeriodClose": "Mois clôturé",
   "auditActTimePeriodReopen": "Mois rouvert",
+  "auditActWorkCategoryCreate": "Activité créée",
+  "auditActWorkCategoryUpdate": "Activité modifiée",
   "auditActLeaveRecord": "Absence enregistrée",
   "auditActLeaveSelfDecide": "Demande décidée par son auteur",
   "auditActLeaveCancel": "Absence annulée",

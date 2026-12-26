@@ -13,6 +13,7 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expanded = true,
+    this.compact = false,
     super.key,
   });
 
@@ -23,14 +24,25 @@ class AppButton extends StatelessWidget {
   final bool isLoading;
   final bool expanded;
 
+  /// Marges réduites, pour deux boutons côte à côte dans une carte.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
     final VoidCallback? effectiveOnPressed = isLoading ? null : onPressed;
     final Widget content = _content(context);
+    final ButtonStyle? style = compact
+        ? const ButtonStyle(
+            padding: WidgetStatePropertyAll<EdgeInsetsGeometry>(
+              EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            ),
+          )
+        : null;
 
     final Widget button = switch (variant) {
       AppButtonVariant.primary => FilledButton(
         onPressed: effectiveOnPressed,
+        style: style,
         child: content,
       ),
       AppButtonVariant.destructive => FilledButton(
@@ -38,15 +50,17 @@ class AppButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: context.colors.error,
           foregroundColor: context.colors.onError,
-        ),
+        ).merge(style),
         child: content,
       ),
       AppButtonVariant.secondary => OutlinedButton(
         onPressed: effectiveOnPressed,
+        style: style,
         child: content,
       ),
       AppButtonVariant.tertiary => TextButton(
         onPressed: effectiveOnPressed,
+        style: style,
         child: content,
       ),
     };

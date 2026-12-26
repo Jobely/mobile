@@ -115,6 +115,11 @@ class _Server {
             },
           ],
         },
+        '/work-categories' => <String, dynamic>{
+          'items': <JsonMap>[
+            <String, dynamic>{'id': 'c0', 'name': 'Général'},
+          ],
+        },
         '/time-entries' => <String, dynamic>{
           'declaredMinutes': 450,
           'items': <JsonMap>[_entry],

@@ -64,6 +64,7 @@ abstract final class DemoSessions {
       AppPermissions.employeesCreate,
       AppPermissions.employeesUpdate,
       AppPermissions.organizationManage,
+      AppPermissions.projectsManage,
       AppPermissions.rolesAssign,
       AppPermissions.auditView,
       AppPermissions.rolesManage,

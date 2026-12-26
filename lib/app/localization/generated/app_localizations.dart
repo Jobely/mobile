@@ -1331,6 +1331,150 @@ abstract class AppLocalizations {
   /// **'Déclarer mes heures'**
   String get homeDeclareHours;
 
+  /// No description provided for @calendarToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir à aujourd\'hui'**
+  String get calendarToday;
+
+  /// No description provided for @calendarShowWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réduire à une semaine'**
+  String get calendarShowWeek;
+
+  /// No description provided for @calendarShowMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher tout le mois'**
+  String get calendarShowMonth;
+
+  /// No description provided for @calendarAddHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarer des heures pour ce jour'**
+  String get calendarAddHours;
+
+  /// No description provided for @calendarWork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Temps de travail'**
+  String get calendarWork;
+
+  /// No description provided for @calendarHoliday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour férié'**
+  String get calendarHoliday;
+
+  /// No description provided for @calendarAllDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute la journée'**
+  String get calendarAllDay;
+
+  /// No description provided for @calendarNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien d\'enregistré pour ce jour.'**
+  String get calendarNothing;
+
+  /// No description provided for @calendarHoursFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos heures n\'ont pas pu être chargées.'**
+  String get calendarHoursFailed;
+
+  /// No description provided for @calendarAbsencesFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos absences et les jours fériés n\'ont pas pu être chargés : le calendrier est incomplet.'**
+  String get calendarAbsencesFailed;
+
+  /// No description provided for @calendarChartTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures travaillées par semaine'**
+  String get calendarChartTitle;
+
+  /// No description provided for @calendarChartTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} · {total} au total'**
+  String calendarChartTotal(String month, String total);
+
+  /// No description provided for @calendarChartNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes vos heures déclarées, confirmées ou non.'**
+  String get calendarChartNote;
+
+  /// No description provided for @calendarLegendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleurs et signes du calendrier'**
+  String get calendarLegendTitle;
+
+  /// No description provided for @calendarLegendDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours'**
+  String get calendarLegendDays;
+
+  /// No description provided for @calendarLegendHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures'**
+  String get calendarLegendHours;
+
+  /// No description provided for @calendarLegendAbsences.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absences'**
+  String get calendarLegendAbsences;
+
+  /// No description provided for @calendarMarkFilled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures remplies, à confirmer'**
+  String get calendarMarkFilled;
+
+  /// No description provided for @calendarMarkConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures confirmées'**
+  String get calendarMarkConfirmed;
+
+  /// No description provided for @calendarMarkCorrection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correction demandée'**
+  String get calendarMarkCorrection;
+
+  /// No description provided for @calendarMarkDisputed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures contestées'**
+  String get calendarMarkDisputed;
+
+  /// No description provided for @calendarLegendSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour choisi'**
+  String get calendarLegendSelected;
+
+  /// No description provided for @calendarLegendOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre absence'**
+  String get calendarLegendOther;
+
+  /// No description provided for @calendarLegendPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cercle en pointillé : demande en attente'**
+  String get calendarLegendPending;
+
   /// No description provided for @assistantTitle.
   ///
   /// In fr, this message translates to:
@@ -1529,22 +1673,10 @@ abstract class AppLocalizations {
   /// **'Pause'**
   String get declareBreak;
 
-  /// No description provided for @declareMinutesUnit.
-  ///
-  /// In fr, this message translates to:
-  /// **'min'**
-  String get declareMinutesUnit;
-
-  /// No description provided for @declareProject.
-  ///
-  /// In fr, this message translates to:
-  /// **'Projet ou activité (facultatif)'**
-  String get declareProject;
-
   /// No description provided for @declareComment.
   ///
   /// In fr, this message translates to:
-  /// **'Commentaire (facultatif)'**
+  /// **'Note de description (facultatif)'**
   String get declareComment;
 
   /// No description provided for @declareEstimatedDuration.
@@ -1828,6 +1960,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{Aucune déclaration à contrôler} one{1 déclaration à contrôler} other{{count} déclarations à contrôler}}'**
   String teamPendingCount(int count);
+
+  /// No description provided for @teamHoursToReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclarations à contrôler'**
+  String get teamHoursToReview;
+
+  /// No description provided for @teamLeavesToDecide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absences à traiter'**
+  String get teamLeavesToDecide;
+
+  /// No description provided for @teamAbsentToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Absents aujourd\'hui'**
+  String get teamAbsentToday;
+
+  /// No description provided for @teamMembersCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{1 personne} other{{count} personnes}}'**
+  String teamMembersCount(int count);
+
+  /// No description provided for @teamMemberAbsent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name}, absent aujourd\'hui'**
+  String teamMemberAbsent(String name);
+
+  /// No description provided for @teamInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter'**
+  String get teamInvite;
+
+  /// No description provided for @teamToReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'À contrôler'**
+  String get teamToReview;
+
+  /// No description provided for @teamAwaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get teamAwaiting;
+
+  /// No description provided for @teamDeclarationsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{1 déclaration} other{{count} déclarations}}'**
+  String teamDeclarationsCount(int count);
+
+  /// No description provided for @teamShowMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Afficher 1 autre personne} other{Afficher {count} autres personnes}}'**
+  String teamShowMore(int count);
+
+  /// No description provided for @teamBreak.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause {duration}'**
+  String teamBreak(String duration);
+
+  /// No description provided for @teamManageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer'**
+  String get teamManageTitle;
 
   /// No description provided for @teamEmptyTitle.
   ///
@@ -2594,14 +2798,122 @@ abstract class AppLocalizations {
   /// No description provided for @hoursProject.
   ///
   /// In fr, this message translates to:
-  /// **'Projet ou activité'**
+  /// **'Projet'**
   String get hoursProject;
 
   /// No description provided for @hoursComment.
   ///
   /// In fr, this message translates to:
-  /// **'Commentaire'**
+  /// **'Note'**
   String get hoursComment;
+
+  /// No description provided for @declareBreakNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get declareBreakNone;
+
+  /// No description provided for @workCategoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activités'**
+  String get workCategoriesTitle;
+
+  /// No description provided for @workCategoriesIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos collaborateurs les choisissent dans une liste en déclarant leurs heures, au lieu de les écrire.'**
+  String get workCategoriesIntro;
+
+  /// No description provided for @workCategoriesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'De 1 à 3 activités.'**
+  String get workCategoriesHint;
+
+  /// No description provided for @declareCategoryRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins une activité.'**
+  String get declareCategoryRequired;
+
+  /// No description provided for @declareActivity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get declareActivity;
+
+  /// No description provided for @declareActivityChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une activité'**
+  String get declareActivityChoose;
+
+  /// No description provided for @declareActivityAnother.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une autre activité'**
+  String get declareActivityAnother;
+
+  /// No description provided for @declareActivityRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cette activité'**
+  String get declareActivityRemove;
+
+  /// No description provided for @failureLastWorkCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez au moins une activité proposée : il en faut une pour déclarer des heures.'**
+  String get failureLastWorkCategory;
+
+  /// No description provided for @workCategoryAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une activité'**
+  String get workCategoryAdd;
+
+  /// No description provided for @workCategoryNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get workCategoryNameLabel;
+
+  /// No description provided for @workCategoryInactive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get workCategoryInactive;
+
+  /// No description provided for @workCategoryActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer cette activité'**
+  String get workCategoryActive;
+
+  /// No description provided for @workCategoryActiveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée, elle reste dans l\'historique mais n\'est plus proposée.'**
+  String get workCategoryActiveHint;
+
+  /// No description provided for @workCategoryRenameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les heures déjà déclarées gardent l\'ancien nom.'**
+  String get workCategoryRenameHint;
+
+  /// No description provided for @failureWorkCategoryNotOffered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une activité choisie n\'est plus proposée. Vérifiez votre choix, puis renvoyez.'**
+  String get failureWorkCategoryNotOffered;
+
+  /// No description provided for @failureWorkCategoryNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une activité porte déjà ce nom.'**
+  String get failureWorkCategoryNameTaken;
 
   /// No description provided for @hoursOnBehalf.
   ///
@@ -6784,6 +7096,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Mois rouvert'**
   String get auditActTimePeriodReopen;
+
+  /// No description provided for @auditActWorkCategoryCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité créée'**
+  String get auditActWorkCategoryCreate;
+
+  /// No description provided for @auditActWorkCategoryUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité modifiée'**
+  String get auditActWorkCategoryUpdate;
 
   /// No description provided for @auditActLeaveRecord.
   ///

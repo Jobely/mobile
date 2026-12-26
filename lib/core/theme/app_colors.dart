@@ -29,6 +29,14 @@ abstract final class AppColors {
   static const Color error = Color(0xFFB42318);
   static const Color errorSoft = Color(0xFFFEF3F2);
 
+  // Calendrier. Les trois teintes d'absence restent distinctes entre elles, sur
+  // fond clair et sombre, pour les daltoniens (vérifié par calcul).
+  static const Color absence1 = Color(0xFF0EA5E9);
+  static const Color absence2 = Color(0xFFA855F7);
+  static const Color absence3 = Color(0xFFDB2777);
+  static const Color holiday = Color(0xFF0D9488);
+  static const Color darkHoliday = Color(0xFF2DD4BF);
+
   // Mode sombre (proposition de la charte)
   static const Color darkBackground = Color(0xFF0B1020);
   static const Color darkSurface = Color(0xFF151B2E);

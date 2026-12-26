@@ -14,6 +14,7 @@ import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_metric_card.dart';
 import 'package:jobely/core/widgets/app_progress_bar.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
+import 'package:jobely/core/widgets/app_shortcut_grid.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
@@ -21,7 +22,9 @@ import 'package:jobely/features/attendance/presentation/providers/attendance_pro
 import 'package:jobely/features/authentication/presentation/widgets/email_unverified_banner.dart';
 import 'package:jobely/features/billing_admin/presentation/widgets/renewal_notice.dart';
 import 'package:jobely/features/home/domain/home_models.dart';
+import 'package:jobely/features/home/presentation/providers/calendar_providers.dart';
 import 'package:jobely/features/home/presentation/providers/home_providers.dart';
+import 'package:jobely/features/home/presentation/widgets/work_calendar.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/notifications/presentation/widgets/notification_bell.dart';
 import 'package:jobely/features/security/presentation/widgets/mfa_deadline_banner.dart';
@@ -53,6 +56,8 @@ class HomePage extends ConsumerWidget {
     final l10n = context.l10n;
     final AppSession? session = ref.watch(sessionProvider);
     final AsyncValue<HomeOverview> overview = ref.watch(homeOverviewProvider);
+    final bool canDeclare =
+        session?.can(AppPermissions.attendanceSubmit) ?? false;
 
     final Object? error = overview.error;
     if (error is AppFailure && error.type == AppFailureType.notConfigured) {
@@ -65,7 +70,10 @@ class HomePage extends ConsumerWidget {
       builder: (BuildContext _, HomeOverview data) => AppTabPage(
         subtitle: context.formatWeekdayDayMonth(DateTime.now()),
         title: l10n.homeGreeting(session?.firstName ?? ''),
-        onRefresh: () => ref.refresh(homeOverviewProvider.future),
+        onRefresh: () async {
+          if (canDeclare) await refreshCalendar(ref);
+          return ref.refresh(homeOverviewProvider.future);
+        },
         actions: const <Widget>[NotificationBell()],
         children: <Widget>[
           const EmailUnverifiedBanner(),
@@ -93,47 +101,41 @@ class HomePage extends ConsumerWidget {
             ),
             AppSpacing.gapXl,
           ],
-          AppMetricCard(
-            label: l10n.homeToday,
-            value: context.formatDuration(data.todayMinutes),
-          ),
-          AppSpacing.gapMd,
-          AppMetricCard(
-            label: l10n.homeThisWeek,
-            value: context.formatDuration(data.weekMinutes),
-            caption: l10n.homeWeekOf(
-              context.formatDuration(data.weekExpectedMinutes),
+          if (!canDeclare) ...<Widget>[
+            AppMetricCard(
+              label: l10n.homeToday,
+              value: context.formatDuration(data.todayMinutes),
             ),
-          ),
-          if (data.weekExpectedMinutes > 0) ...<Widget>[
-            AppSpacing.gapSm,
-            AppProgressBar(
-              value: data.weekMinutes / data.weekExpectedMinutes,
-              semanticLabel: l10n.homeThisWeek,
-            ),
-          ],
-          if (data.leaveBalanceDays != null) ...<Widget>[
             AppSpacing.gapMd,
             AppMetricCard(
-              label: l10n.homeLeaveBalance,
-              value: l10n.daysCount(data.leaveBalanceDays!),
-              actionLabel: l10n.homeLeaveRequestAction,
-              onAction: () => context.push(AppRoutes.requestLeavePath),
+              label: l10n.homeThisWeek,
+              value: context.formatDuration(data.weekMinutes),
+              caption: l10n.homeWeekOf(
+                context.formatDuration(data.weekExpectedMinutes),
+              ),
             ),
+            if (data.weekExpectedMinutes > 0) ...<Widget>[
+              AppSpacing.gapSm,
+              AppProgressBar(
+                value: data.weekMinutes / data.weekExpectedMinutes,
+                semanticLabel: l10n.homeThisWeek,
+              ),
+            ],
+            if (data.leaveBalanceDays != null) ...<Widget>[
+              AppSpacing.gapMd,
+              AppMetricCard(
+                label: l10n.homeLeaveBalance,
+                value: l10n.daysCount(data.leaveBalanceDays!),
+                actionLabel: l10n.homeLeaveRequestAction,
+                onAction: () => context.push(AppRoutes.requestLeavePath),
+              ),
+            ],
+            AppSpacing.gapXl,
           ],
-          AppSpacing.gapXl,
-          PermissionGate(
-            permission: AppPermissions.attendanceSubmit,
-            child: AppButton(
-              label: l10n.homeDeclareHours,
-              icon: Icons.add_rounded,
-              onPressed: () => context.push(AppRoutes.declareHoursPath),
-            ),
-          ),
           PermissionGate(
             permission: AppPermissions.reportsView,
             child: Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.sm),
+              padding: const EdgeInsets.only(bottom: AppSpacing.xl),
               child: AppButton(
                 variant: AppButtonVariant.secondary,
                 label: l10n.assistantTitle,
@@ -142,6 +144,8 @@ class HomePage extends ConsumerWidget {
               ),
             ),
           ),
+          // En dernier : la légende est le pied de page.
+          if (canDeclare) const WorkCalendar(),
         ],
       ),
     );
@@ -150,13 +154,13 @@ class HomePage extends ConsumerWidget {
 
 /// Accueil tant que le serveur ne fournit pas de vue d'ensemble : aucune donnée
 /// inventée, seulement les actions réellement disponibles.
-class _StarterHome extends StatelessWidget {
+class _StarterHome extends ConsumerWidget {
   const _StarterHome({required this.session});
 
   final AppSession? session;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final bool canInvite =
         session?.can(AppPermissions.employeesCreate) ?? false;
@@ -171,6 +175,10 @@ class _StarterHome extends StatelessWidget {
     final bool canPay =
         !(session?.billingRestricted ?? false) &&
         (session?.can(AppPermissions.payrollView) ?? false);
+    // Un collaborateur a déjà ses heures, congés et paie en onglets, et le
+    // calendrier sert à déclarer.
+    final bool shortcuts =
+        !(canDeclare && session?.navProfile == NavProfile.employee);
     final String firstName = session?.firstName ?? '';
     return AppTabPage(
       subtitle: session?.teamName,
@@ -180,6 +188,7 @@ class _StarterHome extends StatelessWidget {
       actions: <Widget>[
         if (!(session?.billingRestricted ?? false)) const NotificationBell(),
       ],
+      onRefresh: canDeclare ? () => refreshCalendar(ref) : null,
       children: <Widget>[
         const EmailUnverifiedBanner(),
         const MfaDeadlineBanner(),
@@ -190,63 +199,53 @@ class _StarterHome extends StatelessWidget {
             message: l10n.failureSubscriptionInactive,
           ),
         if (!(session?.billingRestricted ?? false)) const _Todo(),
-        if (canDeclare ||
-            canLeave ||
-            canPay ||
+        if (shortcuts && (canDeclare || canLeave || canPay) ||
             canInvite ||
             canBilling) ...<Widget>[
           AppSpacing.gapXl,
-          AppListCard(
-            children: <Widget>[
-              if (canDeclare) ...<Widget>[
-                AppListRow(
-                  title: l10n.homeDeclareHours,
-                  leading: const AppIconBadge(icon: Icons.more_time_rounded),
-                  showChevron: true,
+          AppShortcutGrid(
+            items: <AppShortcut>[
+              if (shortcuts && canDeclare) ...<AppShortcut>[
+                AppShortcut(
+                  icon: Icons.more_time_rounded,
+                  label: l10n.homeDeclareHours,
                   onTap: () => context.push(AppRoutes.declareHoursPath),
                 ),
-                AppListRow(
-                  title: l10n.hoursTitle,
-                  leading: const AppIconBadge(icon: Icons.schedule_outlined),
-                  showChevron: true,
+                AppShortcut(
+                  icon: Icons.schedule_outlined,
+                  label: l10n.hoursTitle,
                   onTap: () => context.go(AppRoutes.hoursPath),
                 ),
               ],
-              if (canLeave)
-                AppListRow(
-                  title: l10n.leaveTitle,
-                  leading: const AppIconBadge(
-                    icon: Icons.beach_access_outlined,
-                  ),
-                  showChevron: true,
+              if (shortcuts && canLeave)
+                AppShortcut(
+                  icon: Icons.beach_access_outlined,
+                  label: l10n.leaveTitle,
                   onTap: () => context.go(AppRoutes.leavePath),
                 ),
-              if (canPay)
-                AppListRow(
-                  title: l10n.payTitle,
-                  leading: const AppIconBadge(icon: Icons.payments_outlined),
-                  showChevron: true,
+              if (shortcuts && canPay)
+                AppShortcut(
+                  icon: Icons.payments_outlined,
+                  label: l10n.payTitle,
                   onTap: () => context.go(AppRoutes.payrollPath),
                 ),
               if (canInvite)
-                AppListRow(
-                  title: l10n.inviteTitle,
-                  leading: const AppIconBadge(
-                    icon: Icons.person_add_alt_1_outlined,
-                  ),
-                  showChevron: true,
+                AppShortcut(
+                  icon: Icons.person_add_alt_1_outlined,
+                  label: l10n.inviteTitle,
                   onTap: () => context.push(AppRoutes.inviteTeamPath),
                 ),
               if (canBilling)
-                AppListRow(
-                  title: l10n.subAdminTitle,
-                  leading: const AppIconBadge(icon: Icons.credit_card_outlined),
-                  showChevron: true,
+                AppShortcut(
+                  icon: Icons.credit_card_outlined,
+                  label: l10n.subAdminTitle,
                   onTap: () => context.push(AppRoutes.subscriptionAdminPath),
                 ),
             ],
           ),
+          if (canDeclare) AppSpacing.gapXl,
         ],
+        if (canDeclare) const WorkCalendar(),
       ],
     );
   }
@@ -266,40 +265,52 @@ class _Todo extends ConsumerWidget {
     final int leaves = ref.can(AppPermissions.leaveReview)
         ? ref.watch(leaveTodoProvider).value ?? 0
         : 0;
-    final List<Widget> rows = <Widget>[
-      if (hours != null) ...<Widget>[
+    final List<AppShortcut> items = <AppShortcut>[
+      if (hours != null) ...<AppShortcut>[
         for (final ({DateTime date, String id}) e in hours.toAnswer)
-          AppListRow(
-            title: l10n.homeHoursToAnswer,
-            subtitle: context.formatWeekdayDayMonth(e.date),
-            leading: const AppIconBadge(icon: Icons.reply_rounded),
-            showChevron: true,
+          AppShortcut(
+            icon: Icons.reply_rounded,
+            label: l10n.homeHoursToAnswer,
+            caption: context.formatWeekdayDayMonth(e.date),
             onTap: () => context.push(AppRoutes.hoursEntryLocation(e.id)),
           ),
         if (hours.toReview > 0)
-          AppListRow(
-            title: l10n.teamPendingCount(hours.toReview),
-            leading: const AppIconBadge(icon: Icons.fact_check_outlined),
-            showChevron: true,
+          AppShortcut(
+            icon: Icons.fact_check_outlined,
+            label: l10n.teamPendingCount(hours.toReview),
             onTap: () => context.go(AppRoutes.teamPath),
           ),
       ],
       if (leaves > 0)
-        AppListRow(
-          title: l10n.homeLeaveToDecide(leaves),
-          leading: const AppIconBadge(icon: Icons.beach_access_outlined),
-          showChevron: true,
+        AppShortcut(
+          icon: Icons.beach_access_outlined,
+          label: l10n.homeLeaveToDecide(leaves),
           onTap: () => context.go(AppRoutes.teamLeavePath),
         ),
     ];
-    if (rows.isEmpty) return const SizedBox.shrink();
+    if (items.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xl),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           AppSectionHeader(title: l10n.homeTodoTitle),
-          AppListCard(children: rows),
+          // Un collaborateur n'y voit que ses heures à revoir : une liste.
+          if (ref.watch(sessionProvider)?.navProfile == NavProfile.employee)
+            AppListCard(
+              children: <Widget>[
+                for (final AppShortcut i in items)
+                  AppListRow(
+                    title: i.label,
+                    subtitle: i.caption,
+                    leading: AppIconBadge(icon: i.icon),
+                    showChevron: true,
+                    onTap: i.onTap,
+                  ),
+              ],
+            )
+          else
+            AppShortcutGrid(items: items),
         ],
       ),
     );

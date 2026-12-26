@@ -42,6 +42,23 @@ class DemoAttendanceRepository extends DemoBase
   static int _id = 100;
 
   late final List<TimesheetEntry> _entries = <TimesheetEntry>[
+    // Trois semaines passées, confirmées sauf une journée à corriger ; le
+    // vendredi dernier est férié et le jeudi d'avant une permission.
+    for (int d = -21; d < 0; d++)
+      if ((d + 21) % 7 < 5 && d != -3 && d != -11)
+        TimesheetEntry(
+          id: 'p$d',
+          date: DemoBase.monday.add(Duration(days: d)),
+          start: const LocalTime(8, 30),
+          end: LocalTime(17, d.isEven ? 0 : 30),
+          breakMinutes: 60,
+          durationMinutes: d.isEven ? 450 : 480,
+          status: d == -5
+              ? TimesheetStatus.correctionRequested
+              : TimesheetStatus.confirmed,
+          editable: d == -5,
+          categories: _categories,
+        ),
     TimesheetEntry(
       id: 'e1',
       date: DemoBase.monday,
@@ -75,21 +92,32 @@ class DemoAttendanceRepository extends DemoBase
 
   @override
   Future<WeekHours> loadWeek(DateTime weekStart, {String? employeeId}) =>
-      simulate(() {
-        final bool current = weekStart == DemoBase.monday;
-        final List<TimesheetEntry> list = (current && !settings.emptyData)
-            ? List<TimesheetEntry>.of(_entries)
-            : <TimesheetEntry>[];
-        return WeekHours(
-          weekStart: weekStart,
-          weekEnd: weekStart.add(const Duration(days: 6)),
-          declaredMinutes: list.fold<int>(
-            0,
-            (int sum, TimesheetEntry e) => sum + e.durationMinutes,
-          ),
-          entries: list,
-        );
-      });
+      loadRange(
+        weekStart,
+        DateTime(weekStart.year, weekStart.month, weekStart.day + 6),
+      );
+
+  @override
+  Future<WeekHours> loadRange(
+    DateTime from,
+    DateTime to, {
+    String? employeeId,
+  }) => simulate(() {
+    final List<TimesheetEntry> list = <TimesheetEntry>[
+      if (!settings.emptyData)
+        for (final TimesheetEntry e in _entries)
+          if (!e.date.isBefore(from) && !e.date.isAfter(to)) e,
+    ];
+    return WeekHours(
+      weekStart: from,
+      weekEnd: to,
+      declaredMinutes: list.fold<int>(
+        0,
+        (int sum, TimesheetEntry e) => sum + e.durationMinutes,
+      ),
+      entries: list,
+    );
+  });
 
   @override
   Future<TimesheetEntry> submit(TimesheetDraft draft, {OnBehalf? onBehalf}) =>
@@ -104,10 +132,11 @@ class DemoAttendanceRepository extends DemoBase
           durationMinutes: draft.estimatedMinutes,
           status: TimesheetStatus.submitted,
           editable: true,
+          categories: draft.categories,
           project: draft.project,
           comment: draft.comment,
         );
-        if (!draft.date.isBefore(DemoBase.monday)) _entries.add(entry);
+        _entries.add(entry);
         return entry;
       });
 
@@ -162,6 +191,7 @@ class DemoAttendanceRepository extends DemoBase
       cancelled: cancel,
       version: old.version + 1,
       editable: true,
+      categories: d.categories,
       project: d.project,
       comment: d.comment,
     );
@@ -184,6 +214,7 @@ class DemoAttendanceRepository extends DemoBase
             start: entry.start,
             end: entry.end,
             breakMinutes: entry.breakMinutes,
+            categories: entry.categories,
           ),
           cancel: true,
         ),
@@ -202,6 +233,7 @@ class DemoAttendanceRepository extends DemoBase
       durationMinutes: e.durationMinutes,
       status: status,
       editable: status == TimesheetStatus.submitted,
+      categories: e.categories,
     );
   }
 
@@ -228,6 +260,38 @@ class DemoAttendanceRepository extends DemoBase
       toAnswer: <({String id, DateTime date})>[],
     ),
   );
+
+  final List<WorkCategory> _categories = <WorkCategory>[
+    const WorkCategory(id: 'c0', name: 'Général'),
+  ];
+
+  @override
+  Future<List<WorkCategory>> loadCategories() => simulate(
+    () => _categories.where((WorkCategory c) => c.isActive).toList(),
+  );
+
+  @override
+  Future<List<WorkCategory>> loadAllCategories() =>
+      simulate(() => List<WorkCategory>.of(_categories));
+
+  @override
+  Future<void> createCategory(String name) => simulate(
+    () =>
+        _categories.add(WorkCategory(id: 'c${_categories.length}', name: name)),
+  );
+
+  @override
+  Future<void> updateCategory(
+    WorkCategory before,
+    WorkCategory after,
+  ) => simulate(() {
+    if (!after.isActive &&
+        !_categories.any((WorkCategory c) => c.isActive && c.id != before.id)) {
+      throw const AppFailure(AppFailureType.lastWorkCategory);
+    }
+    _categories[_categories.indexWhere((WorkCategory c) => c.id == before.id)] =
+        after;
+  });
 
   // Clôture : non simulée, aucun profil de démo n'en a la permission.
   @override
@@ -277,6 +341,16 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
       maxDaysBack: 0,
     ),
     const LeaveTypeRules(
+      id: 'permission',
+      name: 'Permission',
+      isPaid: true,
+      requiresBalance: false,
+      needsApproval: true,
+      blocksOverdraw: false,
+      isConfidential: false,
+      maxDaysBack: 0,
+    ),
+    const LeaveTypeRules(
       id: 'sick',
       name: 'Maladie',
       isPaid: true,
@@ -287,7 +361,14 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
       maxDaysBack: 31,
     ),
   ];
-  final List<Holiday> _holidays = <Holiday>[];
+  final List<Holiday> _holidays = <Holiday>[
+    Holiday(
+      id: 'h1',
+      date: DemoBase.monday.subtract(const Duration(days: 3)),
+      name: 'Fête nationale',
+      halfDay: false,
+    ),
+  ];
 
   @override
   Future<LeaveAccount> loadAccount({String? employeeId}) => simulate(
@@ -396,6 +477,16 @@ class DemoLeaveRepository extends DemoBase implements LeaveRepository {
 
   late final List<LeaveRequest> _requests = <LeaveRequest>[
     _request('l1', 'm1', 'Amina Koffi', 30, 34, LeaveStatus.pending, own: true),
+    _request(
+      'l4',
+      'm1',
+      'Amina Koffi',
+      -10 - DemoBase.today.weekday,
+      -10 - DemoBase.today.weekday,
+      LeaveStatus.approved,
+      type: 'Permission',
+      own: true,
+    ),
     _request(
       'l2',
       'm1',

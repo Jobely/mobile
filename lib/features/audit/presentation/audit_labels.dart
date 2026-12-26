@@ -52,6 +52,8 @@ extension AuditEntryLabels on AuditEntry {
     'time_entry.self_confirm' => l10n.auditActTimeEntrySelfConfirm,
     'time_period.close' => l10n.auditActTimePeriodClose,
     'time_period.reopen' => l10n.auditActTimePeriodReopen,
+    'work_category.create' => l10n.auditActWorkCategoryCreate,
+    'work_category.update' => l10n.auditActWorkCategoryUpdate,
     'leave.record' => l10n.auditActLeaveRecord,
     'leave.self_decide' => l10n.auditActLeaveSelfDecide,
     'leave.cancel' => l10n.auditActLeaveCancel,

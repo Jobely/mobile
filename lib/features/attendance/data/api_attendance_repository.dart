@@ -18,7 +18,7 @@ class ApiAttendanceRepository implements AttendanceRepository {
         employeeId: employeeId,
       );
 
-  /// Bornes incluses.
+  @override
   Future<WeekHours> loadRange(
     DateTime from,
     DateTime to, {
@@ -123,6 +123,35 @@ class ApiAttendanceRepository implements AttendanceRepository {
   }
 
   @override
+  Future<List<WorkCategory>> loadCategories() =>
+      _loadCategories('/work-categories');
+
+  @override
+  Future<List<WorkCategory>> loadAllCategories() =>
+      _loadCategories('/work-categories/all');
+
+  Future<List<WorkCategory>> _loadCategories(String path) async {
+    final JsonMap json = await _api.get(path);
+    return _categories(json['items'] as List<dynamic>);
+  }
+
+  @override
+  Future<void> createCategory(String name) =>
+      _api.post('/work-categories', <String, dynamic>{'name': name});
+
+  /// N'envoie que ce qui change, sans écraser le réglage d'un autre.
+  @override
+  Future<void> updateCategory(WorkCategory before, WorkCategory after) async {
+    final JsonMap changes = <String, dynamic>{
+      if (after.name != before.name) 'name': after.name,
+      if (after.isActive != before.isActive) 'isActive': after.isActive,
+    };
+    if (changes.isNotEmpty) {
+      await _api.patch('/work-categories/${before.id}', changes);
+    }
+  }
+
+  @override
   Future<MonthSummary> loadMonth(DateTime month) async {
     final JsonMap json = await _api.get(_monthPath(month));
     return MonthSummary(
@@ -203,12 +232,22 @@ class ApiAttendanceRepository implements AttendanceRepository {
     _ => throw const AppFailure(AppFailureType.unknown),
   };
 
+  static List<WorkCategory> _categories(List<dynamic>? list) => <WorkCategory>[
+    for (final JsonMap c in (list ?? const <dynamic>[]).cast())
+      WorkCategory(
+        id: c['id'] as String,
+        name: c['name'] as String,
+        isActive: c['isActive'] as bool? ?? true,
+      ),
+  ];
+
   /// Heures locales, sans durée : le serveur la calcule.
   static JsonMap _body(TimesheetDraft d) => <String, dynamic>{
     'date': _day(d.date),
     'start': _time(d.start),
     'end': _time(d.end),
     'breakMinutes': d.breakMinutes,
+    'categoryIds': <String>[for (final WorkCategory c in d.categories) c.id],
     if (d.project != null) 'activity': d.project,
     if (d.comment != null) 'comment': d.comment,
   };
@@ -232,6 +271,7 @@ class ApiAttendanceRepository implements AttendanceRepository {
     onBehalfOf: e['onBehalf'] as bool,
     submittedBy: e['submittedBy'] as String?,
     reason: e['reason'] as String?,
+    categories: _categories(e['categories'] as List<dynamic>?),
     project: e['activity'] as String?,
     comment: e['comment'] as String?,
   );
@@ -258,6 +298,7 @@ class ApiAttendanceRepository implements AttendanceRepository {
       durationMinutes: hours['durationMinutes'] as int,
       cancelled: hours['cancelled'] as bool,
       onBehalfOf: e['onBehalf'] as bool,
+      categories: _categories(hours['categories'] as List<dynamic>?),
       by: e['by'] as String?,
       comment: e['comment'] as String?,
     );

@@ -11,6 +11,13 @@ class UnconfiguredAttendanceRepository implements AttendanceRepository {
       notConfigured();
 
   @override
+  Future<WeekHours> loadRange(
+    DateTime from,
+    DateTime to, {
+    String? employeeId,
+  }) => notConfigured();
+
+  @override
   Future<TimesheetEntry> submit(TimesheetDraft draft, {OnBehalf? onBehalf}) =>
       notConfigured();
 
@@ -44,6 +51,19 @@ class UnconfiguredAttendanceRepository implements AttendanceRepository {
 
   @override
   Future<HoursTodo> loadTodo() => notConfigured();
+
+  @override
+  Future<List<WorkCategory>> loadCategories() => notConfigured();
+
+  @override
+  Future<List<WorkCategory>> loadAllCategories() => notConfigured();
+
+  @override
+  Future<void> createCategory(String name) => notConfigured();
+
+  @override
+  Future<void> updateCategory(WorkCategory before, WorkCategory after) =>
+      notConfigured();
 
   @override
   Future<MonthSummary> loadMonth(DateTime month) => notConfigured();

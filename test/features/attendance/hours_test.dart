@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart' show CupertinoPicker;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -12,6 +13,7 @@ import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/core/theme/app_theme.dart';
+import 'package:jobely/core/widgets/app_picker_fields.dart';
 import 'package:jobely/features/attendance/data/api_attendance_repository.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/presentation/pages/declare_hours_page.dart';
@@ -21,11 +23,18 @@ import 'package:jobely/features/attendance/presentation/providers/attendance_pro
 
 import '../../helpers/fake_api.dart';
 
+JsonMap _category(String id, String name) => <String, dynamic>{
+  'id': id,
+  'name': name,
+};
+
 /// Serveur fictif d'une seule déclaration de nuit, modifiable.
 class _Server {
   int version = 1;
   bool cancelled = false;
   String start = '22:00';
+  List<JsonMap> offered = <JsonMap>[_category('c0', 'Général')];
+  List<JsonMap> chosen = <JsonMap>[];
   (int, JsonMap)? refusal;
 
   JsonMap get _hours => <String, dynamic>{
@@ -38,6 +47,7 @@ class _Server {
     'cancelled': cancelled,
     'activity': 'Chantier A',
     'comment': null,
+    'categories': chosen,
   };
 
   JsonMap get entry => <String, dynamic>{
@@ -71,6 +81,9 @@ class _Server {
 
   late final FakeApi api = FakeApi((http.Request r) async {
     if (r.url.path == '/auth/refresh') return (200, FakeApi.session(1));
+    if (r.url.path == '/work-categories') {
+      return (200, <String, dynamic>{'items': offered});
+    }
     if (r.method == 'GET' && r.url.path == '/time-entries') {
       return (
         200,
@@ -87,6 +100,10 @@ class _Server {
     }
     return (200, entry);
   });
+
+  JsonMap get lastSent => jsonDecode(
+    api.requests.lastWhere((http.Request r) => r.method == 'PUT').body,
+  ) as JsonMap;
 
   JsonMap get lastBody => jsonDecode(api.requests.last.body) as JsonMap;
 }
@@ -148,6 +165,9 @@ void main() {
               start: const LocalTime(22, 0),
               end: const LocalTime(6, 5),
               breakMinutes: 30,
+              categories: const <WorkCategory>[
+                WorkCategory(id: 'c0', name: 'Général'),
+              ],
               project: 'Chantier A',
             ),
           );
@@ -156,6 +176,7 @@ void main() {
         'start': '22:00',
         'end': '06:05',
         'breakMinutes': 30,
+        'categoryIds': <String>['c0'],
         'activity': 'Chantier A',
       });
       expect(e.durationMinutes, 450); // valeur du serveur
@@ -255,6 +276,7 @@ void main() {
       'start': '22:00',
       'end': '06:00',
       'breakMinutes': 30,
+      'categoryIds': <String>['c0'],
       'activity': 'Chantier A',
       'version': 1,
     });
@@ -269,7 +291,7 @@ void main() {
       final _Server s = _Server()
         ..refusal = (409, <String, dynamic>{'code': 'time_entry_overlap'});
       await _open(tester, s, AppRoutes.correctHoursLocation('e1'));
-      await tester.enterText(find.byType(TextFormField).at(1), 'Chantier B');
+      await tester.enterText(find.byType(TextFormField).first, 'Chantier B');
       await tester.tap(find.text('Enregistrer la correction'));
       await tester.pumpAndSettle();
       expect(
@@ -288,6 +310,184 @@ void main() {
       expect(find.text('21:00'), findsOneWidget);
     },
   );
+
+  Future<void> pickTime(WidgetTester tester, String label) async {
+    await tester.tap(find.bySemanticsLabel(label));
+    await tester.pumpAndSettle();
+    // Le cadran seulement : aucun moyen de passer à la saisie au clavier.
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    expect(find.byIcon(Icons.keyboard_outlined), findsNothing);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+  }
+
+  final Finder lists = find.byType(DropdownButton<String>);
+
+  /// Noms affichés dans les listes, dans l'ordre (`null` : rien de choisi).
+  List<String?> values(WidgetTester tester) => <String?>[
+    for (final DropdownButton<String> d
+        in tester.widgetList<DropdownButton<String>>(lists))
+      d.value,
+  ];
+
+  /// Ouvre la liste [index] et y choisit [name].
+  Future<void> choose(WidgetTester tester, int index, String name) async {
+    await tester.tap(lists.at(index));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(name).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('au départ : « Général » déjà choisie, pause à la molette', (
+    WidgetTester tester,
+  ) async {
+    final _Server s = _Server();
+    await _open(tester, s, AppRoutes.declareHoursPath);
+    expect(values(tester), <String>['c0']);
+    expect(find.text('Général'), findsOneWidget);
+    // Rien d'autre à choisir : pas de deuxième liste.
+    expect(find.text('Ajouter une autre activité'), findsNothing);
+    // Seule la note se saisit au clavier.
+    expect(find.byType(TextFormField), findsOneWidget);
+    expect(find.text('Aucune'), findsOneWidget);
+
+    await tester.tap(find.text('Aucune'));
+    await tester.pumpAndSettle();
+    final Finder wheels = find.byType(CupertinoPicker);
+    expect(wheels, findsNWidgets(2));
+    await tester.drag(wheels.last, const Offset(0, -32.0 * 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Confirmer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Aucune'), findsNothing);
+
+    await pickTime(tester, 'Début');
+    await pickTime(tester, 'Fin');
+    await tester.enterText(find.byType(TextFormField), 'Inventaire');
+    await tester.tap(find.text('Envoyer la déclaration'));
+    await tester.pumpAndSettle();
+    // Début égal à la fin : 24 h, refusé avant l'envoi.
+    expect(s.api.calls, isNot(contains('POST /time-entries')));
+
+    tester
+        .widget<AppTimeField>(find.byType(AppTimeField).last)
+        .onChanged(const TimeOfDay(hour: 17, minute: 30));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Envoyer la déclaration'));
+    await tester.pumpAndSettle();
+    final JsonMap sent = jsonDecode(
+      s.api.requests
+          .firstWhere(
+            (http.Request r) =>
+                r.method == 'POST' && r.url.path == '/time-entries',
+          )
+          .body,
+    ) as JsonMap;
+    expect(sent..remove('date'), <String, dynamic>{
+      'start': '09:00',
+      'end': '17:30',
+      'breakMinutes': 5,
+      'categoryIds': <String>['c0'],
+      'comment': 'Inventaire',
+    });
+  });
+
+  testWidgets('au moins une activité est obligatoire', (
+    WidgetTester tester,
+  ) async {
+    final _Server s = _Server()
+      ..offered = <JsonMap>[
+        _category('c0', 'Général'),
+        _category('c1', 'Vente'),
+      ];
+    await _open(tester, s, AppRoutes.correctHoursLocation('e1'));
+    const String missing = 'Choisissez au moins une activité.';
+    expect(find.text(missing), findsNothing);
+    await tester.tap(find.text('Enregistrer la correction'));
+    await tester.pumpAndSettle();
+    expect(find.text(missing), findsOneWidget);
+    expect(s.api.calls, isNot(contains('PUT /time-entries/e1')));
+
+    await choose(tester, 0, 'Vente');
+    expect(find.text(missing), findsNothing);
+    await tester.tap(find.text('Enregistrer la correction'));
+    await tester.pumpAndSettle();
+    expect(s.lastSent['categoryIds'], <String>['c1']);
+  });
+
+  testWidgets('trois activités au plus, envoyées avec la correction', (
+    WidgetTester tester,
+  ) async {
+    final _Server s = _Server()
+      ..offered = <JsonMap>[
+        _category('c0', 'Général'),
+        _category('c1', 'Vente'),
+        _category('c2', 'Stock'),
+        _category('c3', 'Accueil'),
+      ]
+      // Désactivée depuis : la correction peut la garder.
+      ..chosen = <JsonMap>[_category('old', 'Livraison')];
+    await _open(tester, s, AppRoutes.hoursEntryLocation('e1'));
+    expect(find.text('Livraison'), findsOneWidget);
+    await tester.tap(find.text('Corriger'));
+    await tester.pumpAndSettle();
+    expect(values(tester), <String>['old']);
+    expect(find.text('30 min'), findsOneWidget);
+
+    for (final (int i, String name) in <(int, String)>[
+      (1, 'Vente'),
+      (2, 'Stock'),
+    ]) {
+      await tester.tap(find.text('Ajouter une autre activité'));
+      await tester.pumpAndSettle();
+      expect(values(tester).last, isNull);
+      await choose(tester, i, name);
+    }
+    expect(values(tester), <String>['old', 'c1', 'c2']);
+    expect(find.text('Ajouter une autre activité'), findsNothing);
+
+    // Une activité déjà choisie n'est pas proposée dans une autre liste.
+    await tester.tap(lists.at(1));
+    await tester.pumpAndSettle();
+    expect(find.text('Général'), findsOneWidget);
+    expect(find.text('Stock'), findsOneWidget); // la troisième liste, fermée
+    await tester.tap(find.text('Vente').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Retirer cette activité').at(1));
+    await tester.pumpAndSettle();
+    expect(values(tester), <String>['old', 'c2']);
+    await tester.tap(find.text('Ajouter une autre activité'));
+    await tester.pumpAndSettle();
+    await choose(tester, 2, 'Accueil');
+
+    // Une activité retirée pendant la saisie : la liste est relue.
+    s
+      ..offered = s.offered.sublist(0, 3)
+      ..refusal = (
+        400,
+        <String, dynamic>{
+          'code': 'validation_error',
+          'fields': <JsonMap>[
+            <String, dynamic>{
+              'field': 'categoryIds',
+              'rules': <String>['categoryNotOffered'],
+            },
+          ],
+        },
+      );
+    await tester.tap(find.text('Enregistrer la correction'));
+    await tester.pumpAndSettle();
+    expect(s.lastSent['categoryIds'], <String>['old', 'c2', 'c3']);
+    expect(find.textContaining("n'est plus proposée"), findsOneWidget);
+    expect(find.text('Accueil'), findsNothing);
+
+    s.refusal = null;
+    await tester.tap(find.text('Enregistrer la correction'));
+    await tester.pumpAndSettle();
+    expect(s.lastSent['categoryIds'], <String>['old', 'c2']);
+    expect(find.text('Mes heures'), findsOneWidget);
+  });
 
   testWidgets('annuler exige un motif puis affiche 0 h', (
     WidgetTester tester,

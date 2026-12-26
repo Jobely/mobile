@@ -12,6 +12,7 @@ import 'package:jobely/features/attendance/presentation/pages/declare_hours_page
 import 'package:jobely/features/attendance/presentation/pages/hours_entry_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_history_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/month_closing_page.dart';
+import 'package:jobely/features/attendance/presentation/pages/work_categories_page.dart';
 import 'package:jobely/features/audit/presentation/pages/audit_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
 import 'package:jobely/features/authentication/presentation/pages/change_email_page.dart';
@@ -506,7 +507,9 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         name: AppRoutes.declareHoursName,
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.attendanceSubmit],
-          const DeclareHoursPage(),
+          DeclareHoursPage(
+            day: DateTime.tryParse(s.uri.queryParameters['date'] ?? ''),
+          ),
           scaffold: true,
         ),
       ),
@@ -521,6 +524,24 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         name: AppRoutes.correctHoursName,
         builder: (BuildContext c, GoRouterState s) =>
             CorrectHoursPage(entryId: s.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: AppRoutes.workCategoriesPath,
+        name: AppRoutes.workCategoriesName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.projectsManage],
+          const WorkCategoriesPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.workCategoryPath,
+        name: AppRoutes.workCategoryName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.projectsManage],
+          WorkCategoryPage(categoryId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
       ),
       GoRoute(
         path: AppRoutes.requestLeavePath,

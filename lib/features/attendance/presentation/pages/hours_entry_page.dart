@@ -191,6 +191,11 @@ class HoursEntryPage extends ConsumerWidget {
                   label: l10n.summaryAmountDuration,
                   value: context.formatDuration(e.durationMinutes),
                 ),
+                if (e.categories.isNotEmpty)
+                  AppSummaryEntry(
+                    label: l10n.workCategoriesTitle,
+                    value: e.categories.names,
+                  ),
                 if (e.project != null)
                   AppSummaryEntry(label: l10n.hoursProject, value: e.project!),
                 if (e.comment != null)
@@ -263,6 +268,7 @@ class HoursEntryPage extends ConsumerWidget {
       context.formatDate(h.at),
       context.formatTime(TimeOfDay.fromDateTime(h.at)),
     ].join(' · '),
+    if (h.categories.isNotEmpty) h.categories.names,
     if (h.comment != null) context.l10n.hoursQuote(h.comment!),
   ].join('\n');
 }

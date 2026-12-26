@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
@@ -16,7 +17,9 @@ final Provider<SubscriptionRepository> subscriptionRepositoryProvider =
 
 final FutureProvider<PlanCatalog> planCatalogProvider =
     FutureProvider<PlanCatalog>((Ref ref) {
-      ref.watch(sessionKeyProvider);
+      ref
+        ..watch(sessionKeyProvider)
+        ..watch(appLanguageProvider);
       return ref.read(subscriptionRepositoryProvider).loadPlans();
     }, retry: noRetry);
 
@@ -58,6 +61,7 @@ planSelectionProvider = NotifierProvider<PlanSelectionNotifier, PlanSelection>(
 
 final FutureProvider<CheckoutQuote> checkoutQuoteProvider =
     FutureProvider.autoDispose<CheckoutQuote>((Ref ref) {
+      ref.watch(appLanguageProvider);
       final PlanSelection selection = ref.watch(planSelectionProvider);
       if (selection.renewal) {
         return ref.read(subscriptionRepositoryProvider).prepareRenewal();
@@ -78,6 +82,7 @@ final FutureProvider<CheckoutQuote> renewalQuoteProvider =
     FutureProvider.autoDispose<CheckoutQuote>((Ref ref) {
       ref
         ..watch(sessionKeyProvider)
+        ..watch(appLanguageProvider)
         ..watch(paymentReceiptProvider);
       return ref.read(subscriptionRepositoryProvider).prepareRenewal();
     }, retry: noRetry);

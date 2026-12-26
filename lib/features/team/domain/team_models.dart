@@ -30,6 +30,16 @@ class TeamOverview {
 
   /// Renvoyées au collaborateur, en attente de sa réponse.
   final List<TeamTimesheet> waiting;
+
+  /// Regroupées par personne, dans l'ordre où elles arrivent.
+  static List<List<TeamTimesheet>> byMember(List<TeamTimesheet> items) {
+    final Map<String, List<TeamTimesheet>> groups =
+        <String, List<TeamTimesheet>>{};
+    for (final TeamTimesheet t in items) {
+      groups.putIfAbsent(t.memberId, () => <TeamTimesheet>[]).add(t);
+    }
+    return groups.values.toList();
+  }
 }
 
 class TeamMember {

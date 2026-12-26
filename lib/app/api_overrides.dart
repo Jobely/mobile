@@ -5,6 +5,7 @@ import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/core/network/api_config.dart';
 import 'package:jobely/core/network/device_label.dart';
 import 'package:jobely/core/network/token_store.dart';
+import 'package:jobely/core/providers/app_language.dart';
 import 'package:jobely/features/attendance/data/api_attendance_repository.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/audit/data/api_audit_repository.dart';
@@ -61,6 +62,7 @@ List<Override> apiOverrides({ApiClient? client}) => <Override>[
               ref.read(sessionProvider.notifier).restrictBilling(),
           onMfaRequired: () => ref.read(sessionProvider.notifier).requireMfa(),
           readDeviceLabel: readDeviceLabel,
+          readLanguage: () => ref.read(appLanguageProvider),
         ),
   ),
   authRepositoryProvider.overrideWith(
