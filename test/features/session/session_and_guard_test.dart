@@ -1,9 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jobely/app/router/app_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/navigation/nav_destinations.dart';
+import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/dev/demo/demo_sessions.dart';
+import 'package:jobely/features/session/data/api_session.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
+
+const JsonMap _me = <String, dynamic>{
+  'user': <String, dynamic>{'id': 'u', 'email': 'afi@exemple.test'},
+  'company': <String, dynamic>{'id': 'c', 'displayName': 'Atelier'},
+  'employee': null,
+  'permissions': <String>['employees.view'],
+  'subscriptionActive': true,
+};
 
 void main() {
   group('AppSession.navProfile', () {
@@ -12,6 +23,40 @@ void main() {
       expect(DemoSessions.manager.navProfile, NavProfile.manager);
       expect(DemoSessions.finance.navProfile, NavProfile.finance);
       expect(DemoSessions.admin.navProfile, NavProfile.admin);
+    });
+
+    test('une responsabilité limitée ouvre aussi « Mon équipe »', () {
+      AppSession session(Set<String> permissions, {bool seesOthers = false}) =>
+          AppSession(
+            userId: 'u',
+            displayName: 'Afi',
+            firstName: 'Afi',
+            permissions: permissions,
+            seesOthers: seesOthers,
+          );
+      const String view = AppPermissions.employeesView;
+      expect(session(<String>{view}).navProfile, NavProfile.employee);
+      expect(
+        session(<String>{view}, seesOthers: true).navProfile,
+        NavProfile.manager,
+      );
+      expect(
+        session(<String>{view, AppPermissions.projectsManage}).navProfile,
+        NavProfile.manager,
+      );
+    });
+
+    test('« voir les fiches » ne compte pas quand il ne vaut que pour soi', () {
+      bool seesOthers(String scopeRule) => sessionFromJson(<String, dynamic>{
+        ..._me,
+        'permissionGrants': <JsonMap>[
+          <String, dynamic>{'code': 'employees.view', 'scopeRule': scopeRule},
+          <String, dynamic>{'code': 'leave.view', 'scopeRule': 'company'},
+        ],
+      }).seesOthers;
+      expect(seesOthers('self'), isFalse);
+      expect(seesOthers('assignment'), isTrue);
+      expect(sessionFromJson(_me).seesOthers, isFalse);
     });
   });
 
@@ -88,11 +133,27 @@ void main() {
   });
 
   group('navDestinationsFor', () {
-    test('5 onglets collaborateur et responsable, 4 pour paie et admin', () {
+    test("5 onglets collaborateur et chef d'équipe, 4 pour paie et admin", () {
       expect(navDestinationsFor(NavProfile.employee), hasLength(5));
       expect(navDestinationsFor(NavProfile.manager), hasLength(5));
       expect(navDestinationsFor(NavProfile.finance), hasLength(4));
       expect(navDestinationsFor(NavProfile.admin), hasLength(4));
+    });
+
+    test("sans droit sur les absences, l'onglet Congés montre les siennes", () {
+      List<String> paths({required bool reviewsLeave}) => <String>[
+        for (final AppNavDestination d in navDestinationsFor(
+          NavProfile.manager,
+          reviewsLeave: reviewsLeave,
+        ))
+          d.path,
+      ];
+      expect(paths(reviewsLeave: true), contains(AppRoutes.teamLeavePath));
+      expect(paths(reviewsLeave: false), contains(AppRoutes.leavePath));
+      expect(
+        paths(reviewsLeave: false),
+        isNot(contains(AppRoutes.teamLeavePath)),
+      );
     });
 
     test("chaque onglet pointe vers une route de l'application", () {

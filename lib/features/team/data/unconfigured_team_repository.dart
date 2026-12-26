@@ -24,10 +24,6 @@ class UnconfiguredTeamRepository implements TeamRepository {
   Future<void> restore(String employeeId) => notConfigured();
 
   @override
-  Future<void> setManager(String employeeId, String? managerId) =>
-      notConfigured();
-
-  @override
   Future<EmployeeFile> loadEmployee(String id) => notConfigured();
 
   @override

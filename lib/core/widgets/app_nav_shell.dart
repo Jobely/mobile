@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/navigation/nav_destinations.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
@@ -18,6 +19,7 @@ class AppNavShell extends ConsumerWidget {
     final AppSession? session = ref.watch(sessionProvider);
     final List<AppNavDestination> destinations = navDestinationsFor(
       session?.navProfile ?? NavProfile.employee,
+      reviewsLeave: session?.can(AppPermissions.leaveReview) ?? false,
     );
 
     int selected = 0;

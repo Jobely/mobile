@@ -112,14 +112,23 @@ class _Server {
         200,
         <String, dynamic>{
           'items': <JsonMap>[
-            for (final String code in <String>[
-              'hr_manager',
-              'payroll_manager',
-              'finance_manager',
+            for (final (String code, String name) in <(String, String)>[
+              ('hr_manager', 'Responsable RH'),
+              ('payroll_manager', 'Responsable paie'),
+              ('finance_manager', 'Responsable finance'),
             ])
               <String, dynamic>{
+                'id': code,
                 'code': code,
-                'holders': <JsonMap>[if (hrHolders.contains(code)) _kossi],
+                'name': name,
+                'builtIn': true,
+                'active': true,
+                'rights': <String>[],
+                'extent': 'company',
+                'holders': <JsonMap>[
+                  if (hrHolders.contains(code))
+                    <String, dynamic>{..._kossi, 'groups': <JsonMap>[]},
+                ],
               },
           ],
         },
@@ -414,6 +423,7 @@ void main() {
     await _tap(tester, 'Enregistrer');
     expect(s.sent('PUT /roles/employees/m1'), <String, dynamic>{
       'roles': <String>['hr_manager'],
+      'groupRoles': <JsonMap>[],
     });
     await _open(tester, s, AppRoutes.rolesPath, permissions: _owner);
     expect(find.text('Kossi Mensah'), findsOneWidget);

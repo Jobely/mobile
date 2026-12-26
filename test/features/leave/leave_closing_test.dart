@@ -277,7 +277,7 @@ void main() {
       endsWith('-10'),
     );
     expect(find.textContaining('Fiche conservée'), findsOneWidget);
-    expect(find.text('Choisir son responsable'), findsNothing);
+    expect(find.text("Groupes et chefs d'équipe"), findsNothing);
     expect(find.text('Enregistrer un départ'), findsNothing);
   });
 

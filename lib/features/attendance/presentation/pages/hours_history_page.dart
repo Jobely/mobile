@@ -41,7 +41,7 @@ class HoursHistoryPage extends ConsumerWidget {
   );
 }
 
-/// Heures d'un collaborateur, pour son responsable, les RH ou le propriétaire.
+/// Heures d'un collaborateur, pour son chef d'équipe, les RH ou le propriétaire.
 class MemberHoursPage extends ConsumerWidget {
   const MemberHoursPage({required this.employeeId, super.key});
 

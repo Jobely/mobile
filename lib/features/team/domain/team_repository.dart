@@ -9,10 +9,6 @@ abstract interface class TeamRepository {
 
   Future<EmployeeFile> loadEmployee(String id);
 
-  /// Le responsable contrôle les heures de ses collaborateurs directs ;
-  /// `null` : aucun responsable.
-  Future<void> setManager(String employeeId, String? managerId);
-
   /// `null` : aujourd'hui, à l'heure de l'entreprise.
   Future<Departure> previewDeparture(String employeeId, DateTime? leftOn);
 

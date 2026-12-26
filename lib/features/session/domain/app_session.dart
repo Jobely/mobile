@@ -33,6 +33,7 @@ class AppSession {
     this.companyId = '',
     this.teamName,
     this.permissions = const <String>{},
+    this.seesOthers = false,
     this.billingRestricted = false,
     this.passwordChangeRequired = false,
     this.email = '',
@@ -47,6 +48,10 @@ class AppSession {
   final String companyId;
   final String? teamName;
   final Set<String> permissions;
+
+  /// Voit d'autres fiches que la sienne : chacun a « employees.view », mais le
+  /// plus souvent pour lui-même seulement.
+  final bool seesOthers;
 
   /// Abonnement en défaut de paiement : accès restreint progressivement.
   final bool billingRestricted;
@@ -80,7 +85,9 @@ class AppSession {
     }
     if (can(AppPermissions.payrollEstimateView)) return NavProfile.finance;
     if (can(AppPermissions.attendanceReview) ||
-        can(AppPermissions.leaveReview)) {
+        can(AppPermissions.leaveReview) ||
+        can(AppPermissions.projectsManage) ||
+        seesOthers) {
       return NavProfile.manager;
     }
     return NavProfile.employee;
@@ -100,6 +107,7 @@ class AppSession {
     companyId: companyId,
     teamName: teamName,
     permissions: permissions ?? this.permissions,
+    seesOthers: seesOthers,
     billingRestricted: billingRestricted ?? this.billingRestricted,
     passwordChangeRequired: passwordChangeRequired,
     email: email ?? this.email,

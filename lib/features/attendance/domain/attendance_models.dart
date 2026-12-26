@@ -91,7 +91,7 @@ class TimesheetEntry {
   final String? project;
   final String? comment;
 
-  /// Renvoyée par le responsable : le collaborateur doit répondre.
+  /// Renvoyée par le chef d'équipe : le collaborateur doit répondre.
   bool get needsAnswer =>
       status == TimesheetStatus.disputed ||
       status == TimesheetStatus.correctionRequested;
@@ -239,6 +239,6 @@ class HoursTodo {
   /// Déclarations à contrôler.
   final int toReview;
 
-  /// Ses déclarations renvoyées par le responsable, à traiter.
+  /// Ses déclarations renvoyées par le chef d'équipe, à traiter.
   final List<({String id, DateTime date})> toAnswer;
 }

@@ -3,7 +3,6 @@ import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
 import 'package:jobely/features/notifications/domain/notification_repository.dart';
 import 'package:jobely/features/notifications/domain/reminder_settings.dart';
-import 'package:jobely/features/roles/domain/role_models.dart';
 
 class ApiNotificationRepository implements NotificationRepository {
   const ApiNotificationRepository(this._api);
@@ -114,8 +113,6 @@ class ApiNotificationRepository implements NotificationRepository {
   static AppNotification _notification(JsonMap n) {
     final JsonMap? person = n['person'] as JsonMap?;
     final JsonMap data = n['data'] as JsonMap;
-    final List<dynamic> roles =
-        data['roles'] as List<dynamic>? ?? const <dynamic>[];
     final String? month = data['month'] as String?;
     return AppNotification(
       id: n['id'] as String,
@@ -132,10 +129,8 @@ class ApiNotificationRepository implements NotificationRepository {
       month: month == null ? null : _day('$month-01'),
       start: _day(data['start']),
       end: _day(data['end']),
-      roles: <AssignableRole>[
-        for (final AssignableRole r in AssignableRole.values)
-          if (roles.contains(r.code)) r,
-      ],
+      roleNames: (n['roleNames'] as List<dynamic>? ?? const <dynamic>[])
+          .cast<String>(),
     );
   }
 

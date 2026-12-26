@@ -1,5 +1,3 @@
-import 'package:jobely/features/roles/domain/role_models.dart';
-
 /// Ce que chacun peut couper sur son téléphone ; [code] : clé côté serveur.
 enum NotificationCategory {
   hours('hours'),
@@ -77,7 +75,7 @@ class AppNotification {
     this.month,
     this.start,
     this.end,
-    this.roles = const <AssignableRole>[],
+    this.roleNames = const <String>[],
   });
 
   final String id;
@@ -101,7 +99,10 @@ class AppNotification {
   final DateTime? month;
   final DateTime? start;
   final DateTime? end;
-  final List<AssignableRole> roles;
+
+  /// Responsabilités confiées, nommées par le serveur dans la langue du
+  /// téléphone.
+  final List<String> roleNames;
 
   AppNotification asRead() => AppNotification(
     id: id,
@@ -116,7 +117,7 @@ class AppNotification {
     month: month,
     start: start,
     end: end,
-    roles: roles,
+    roleNames: roleNames,
   );
 }
 

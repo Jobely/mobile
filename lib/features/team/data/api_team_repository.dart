@@ -75,7 +75,6 @@ class ApiTeamRepository implements TeamRepository {
   Future<EmployeeFile> loadEmployee(String id) async {
     final JsonMap e = await _api.get('/employees/$id');
     final WeekHours? month = await _monthHours(id);
-    final JsonMap? manager = e['manager'] as JsonMap?;
     final JsonMap? department = e['department'] as JsonMap?;
     final String? hiredOn = e['hiredOn'] as String?;
     final String? leftOn = e['leftOn'] as String?;
@@ -84,8 +83,17 @@ class ApiTeamRepository implements TeamRepository {
       name: _name(e),
       jobTitle: e['jobTitle'] as String?,
       teamName: department?['name'] as String?,
-      managerId: manager?['id'] as String?,
-      managerName: manager == null ? null : _name(manager),
+      groups: <({String name, List<String> leaders})>[
+        for (final JsonMap g
+            in (e['groups'] as List<dynamic>? ?? const <dynamic>[]).cast())
+          (
+            name: g['name'] as String,
+            leaders: <String>[
+              for (final JsonMap l in (g['leaders'] as List<dynamic>).cast())
+                _name(l),
+            ],
+          ),
+      ],
       arrivalDate: hiredOn == null ? null : DateTime.parse(hiredOn),
       departed: e['status'] == 'archived',
       departureDate: leftOn == null ? null : DateTime.parse(leftOn),
@@ -114,12 +122,6 @@ class ApiTeamRepository implements TeamRepository {
       return null;
     }
   }
-
-  @override
-  Future<void> setManager(String employeeId, String? managerId) => _api.put(
-    '/employees/$employeeId/manager',
-    <String, dynamic>{'managerId': managerId},
-  );
 
   static String _day(DateTime d) => d.toIso8601String().substring(0, 10);
 

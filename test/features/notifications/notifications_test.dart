@@ -27,6 +27,7 @@ Map<String, Object?> _item(
   String? person,
   String? subject,
   Map<String, Object?> data = const <String, Object?>{},
+  List<String> roleNames = const <String>[],
 }) => <String, Object?>{
   'id': id,
   'kind': kind,
@@ -38,6 +39,7 @@ Map<String, Object?> _item(
       : <String, String>{'id': 'm1', 'firstName': person, 'lastName': 'Mensah'},
   'subjectId': subject,
   'data': data,
+  'roleNames': roleNames,
 };
 
 class _Server {
@@ -163,6 +165,7 @@ void main() {
           data: <String, Object?>{
             'roles': <String>['hr_manager', 'finance_manager'],
           },
+          roleNames: <String>['Responsable RH', 'Responsable finance'],
         ),
         _item('6', 'futur.evenement'),
       ]),
@@ -238,7 +241,7 @@ void main() {
       _item('2', 'team.manager_changed', person: 'Kossi'),
     ]);
     await _open(tester, s);
-    await tester.tap(find.text('Votre responsable a changé'));
+    await tester.tap(find.text("Nouveau chef d'équipe"));
     await tester.pumpAndSettle();
     expect(find.text('Non lues · 1'), findsOneWidget); // rien d'autre à ouvrir
     await tester.tap(find.text('Votre absence est acceptée'));
@@ -260,7 +263,7 @@ void main() {
       _item('1', 'team.manager_changed', person: 'Kossi'),
     ])..failRead = true;
     await _open(tester, s);
-    await tester.tap(find.text('Votre responsable a changé'));
+    await tester.tap(find.text("Nouveau chef d'équipe"));
     await tester.pumpAndSettle();
     expect(find.text('Non lues · 1'), findsOneWidget);
     await tester.tap(find.text('Tout marquer comme lu'));
@@ -317,6 +320,7 @@ void main() {
           data: <String, Object?>{
             'roles': <String>['hr_manager'],
           },
+          roleNames: <String>['Responsable RH'],
         ),
       ]);
       await _open(tester, s);
@@ -377,7 +381,7 @@ void main() {
       expect(find.widgetWithText(Badge, '1'), findsOneWidget);
       await tester.tap(find.byTooltip('Notifications, 1 non lue'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Votre responsable a changé'));
+      await tester.tap(find.text("Nouveau chef d'équipe"));
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/features/notifications/domain/notification_models.dart';
-import 'package:jobely/features/roles/domain/role_models.dart';
-import 'package:jobely/features/roles/presentation/role_labels.dart';
 
 extension NotificationLabels on AppNotification {
   IconData get icon => switch (kind?.category) {
@@ -80,7 +78,7 @@ extension NotificationLabels on AppNotification {
         start == end
             ? context.formatWeekdayDayMonth(start!)
             : context.formatDateRange(start!, end!),
-      for (final AssignableRole r in roles) r.label(l10n),
+      ...roleNames,
     ].join(' · ');
   }
 }

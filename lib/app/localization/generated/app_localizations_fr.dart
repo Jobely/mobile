@@ -909,7 +909,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hoursEmptyMessage =>
-      'Déclarez vos heures pour qu\'elles soient contrôlées par votre responsable.';
+      'Déclarez vos heures pour qu\'elles soient contrôlées par votre chef d\'équipe.';
 
   @override
   String get hoursErrorBreakTooLong =>
@@ -951,7 +951,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get summaryAmountDuration => 'Durée';
 
   @override
-  String get disputeManagerDefault => 'votre responsable';
+  String get disputeManagerDefault => 'votre chef d\'équipe';
 
   @override
   String get leaveTitle => 'Mes congés';
@@ -1174,9 +1174,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get employeeTeam => 'Équipe';
 
   @override
-  String get employeeManager => 'Responsable';
-
-  @override
   String get employeeContract => 'Contrat';
 
   @override
@@ -1235,7 +1232,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rolesNote =>
-      'Le propriétaire a tous les droits. Le responsable d\'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.';
+      'Le propriétaire a tous les droits. Chaque changement est immédiat et journalisé.';
 
   @override
   String get subAdminTitle => 'Abonnement et facturation';
@@ -1753,7 +1750,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hoursReasonRequired =>
-      'Motif (visible par le collaborateur et son responsable)';
+      'Motif (visible par le collaborateur et son chef d\'équipe)';
 
   @override
   String hoursSentBack(String name, String reason) {
@@ -1826,32 +1823,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberHoursAction => 'Ses heures';
 
   @override
-  String get managerTitle => 'Responsable direct';
-
-  @override
-  String get managerAction => 'Choisir son responsable';
-
-  @override
-  String get managerNone => 'Aucun responsable';
-
-  @override
-  String get managerHint =>
-      'Le responsable voit et contrôle les heures de ses collaborateurs directs. Il doit avoir un compte.';
-
-  @override
   String get homeHoursToAnswer => 'Heures à revoir';
 
   @override
   String get failureHoursSelfReview =>
       'Vous avez saisi ces heures : une autre personne doit les contrôler.';
-
-  @override
-  String get failureManagerCycle =>
-      'Impossible : cette personne dépend déjà de ce collaborateur.';
-
-  @override
-  String get failureManagerNoAccount =>
-      'Cette personne n\'a pas encore de compte. Invitez-la d\'abord.';
 
   @override
   String get failureEmployeeNotFound =>
@@ -2042,11 +2018,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get leaveTypePaid => 'Absence payée';
 
   @override
-  String get leaveTypeConfidential => 'Masquer le type au responsable';
+  String get leaveTypeConfidential => 'Masquer le type au chef d\'équipe';
 
   @override
   String get leaveTypeConfidentialHint =>
-      'Le responsable voit « absent » et les dates. Les RH et le propriétaire voient tout.';
+      'Le chef d\'équipe voit « absent » et les dates. Les RH et le propriétaire voient tout.';
 
   @override
   String get leaveTypeBalance => 'Déduire d\'un solde de jours';
@@ -2164,7 +2140,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaveCommentHint =>
-      'Lu par votre responsable, les RH et le propriétaire. N\'y mettez pas de détail médical.';
+      'Lu par votre chef d\'équipe, les RH et le propriétaire. N\'y mettez pas de détail médical.';
 
   @override
   String get leaveCommentForOther => 'Motif (visible par le collaborateur)';
@@ -2178,7 +2154,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaveWaits =>
-      'Votre responsable, les RH ou le propriétaire décidera.';
+      'Votre chef d\'équipe, les RH ou le propriétaire décidera.';
 
   @override
   String get leaveIssueNoDay =>
@@ -2244,7 +2220,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get leaveCancelAsk =>
-      'Pour annuler une absence accordée, adressez-vous à votre responsable.';
+      'Pour annuler une absence accordée, adressez-vous à votre chef d\'équipe.';
 
   @override
   String get leaveEventSubmitted => 'Demande envoyée';
@@ -2483,21 +2459,245 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rolesChoosePerson => 'Confier une responsabilité';
 
   @override
-  String get roleHr => 'Responsable RH';
+  String get groupsTitle => 'Groupes';
+
+  @override
+  String get groupsManage => 'Groupes et chefs d\'équipe';
+
+  @override
+  String get groupsIntro =>
+      'Un chef d\'équipe voit et valide les heures et les absences des personnes de ses groupes. Le premier qui valide suffit.';
+
+  @override
+  String get groupsEmpty => 'Aucun groupe';
+
+  @override
+  String get groupsEmptyMessage =>
+      'Réunissez une ou plusieurs personnes et donnez-leur un ou plusieurs chefs d\'équipe.';
+
+  @override
+  String get groupsLeadersDisabled =>
+      'La responsabilité « Chef d\'équipe » est désactivée : les chefs d\'équipe n\'ont plus aucun droit.';
+
+  @override
+  String get groupAdd => 'Créer un groupe';
+
+  @override
+  String get groupNameLabel => 'Nom du groupe';
+
+  @override
+  String groupMembersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes',
+      one: '1 personne',
+      zero: 'Aucune personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupLeaders => 'Chefs d\'équipe';
+
+  @override
+  String get groupLeadersHint =>
+      'Une ou plusieurs personnes ayant un compte. Sans chef d\'équipe, les RH et le propriétaire valident.';
+
+  @override
+  String get groupLeadersChoose => 'Choisir les chefs d\'équipe';
+
+  @override
+  String get groupNoLeader => 'Aucun chef d\'équipe';
+
+  @override
+  String get groupMembers => 'Personnes du groupe';
+
+  @override
+  String get groupMembersHint =>
+      'Une personne peut être dans plusieurs groupes.';
+
+  @override
+  String get groupMembersChoose => 'Choisir les personnes';
+
+  @override
+  String get groupMembersRequired => 'Choisissez au moins une personne.';
+
+  @override
+  String get groupClose => 'Fermer ce groupe';
+
+  @override
+  String groupCloseTitle(String name) {
+    return 'Fermer « $name » ?';
+  }
+
+  @override
+  String get groupCloseMessage =>
+      'Les droits donnés sur ce groupe s\'arrêtent aussitôt. Les heures et les absences déjà validées ne changent pas.';
+
+  @override
+  String get roleTeamLeaderHint =>
+      'Voit et valide les heures et les absences des personnes de ses groupes.';
+
+  @override
+  String get roleTypeAdd => 'Créer une responsabilité';
+
+  @override
+  String get roleTypeNameLabel => 'Nom de la responsabilité';
+
+  @override
+  String get roleTypeRights => 'Ce qu\'elle permet';
+
+  @override
+  String get roleTypeRightsRequired => 'Cochez au moins un droit.';
+
+  @override
+  String get roleTypeNoPay =>
+      'Les salaires et la paie restent réservés aux responsables paie et finance.';
+
+  @override
+  String get roleRightHours => 'Contrôler les heures';
+
+  @override
+  String get roleRightHoursHint =>
+      'Confirmer, contester, demander une correction, saisir pour un autre';
+
+  @override
+  String get roleRightLeave => 'Traiter les absences';
+
+  @override
+  String get roleRightLeaveHint =>
+      'Accorder, refuser, annuler, saisir pour un autre';
+
+  @override
+  String get roleRightEmployees => 'Voir les fiches';
+
+  @override
+  String get roleRightEmployeesHint => 'Sans les salaires';
+
+  @override
+  String get roleRightActivities => 'Gérer les activités';
+
+  @override
+  String get roleRightActivitiesHint => 'Pour toute l\'entreprise seulement';
+
+  @override
+  String get roleRightInvite => 'Inviter des collaborateurs';
+
+  @override
+  String get roleRightInviteHint =>
+      'Pour toute l\'entreprise seulement ; permet aussi de voir les fiches';
+
+  @override
+  String get roleHolders => 'Confiée à';
+
+  @override
+  String rolesMoreHolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir $count autres personnes',
+      one: 'Voir 1 autre personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String roleNamesMore(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$names et $count autres',
+      one: '$names et 1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get roleWholeCompany => 'Toute l\'entreprise';
+
+  @override
+  String get roleExtent => 'S\'applique à';
+
+  @override
+  String get roleDisabled => 'Désactivée';
+
+  @override
+  String get roleDisabledHint =>
+      'Désactivée : ses droits sont suspendus. Ils reviennent si elle est réactivée.';
+
+  @override
+  String get roleDisable => 'Désactiver';
+
+  @override
+  String get roleEnable => 'Réactiver';
+
+  @override
+  String roleDisableTitle(String name) {
+    return 'Désactiver « $name » ?';
+  }
+
+  @override
+  String get roleDisableNobody =>
+      'Personne ne la porte. Elle ne sera plus proposée.';
+
+  @override
+  String roleDisableHolders(String names) {
+    return '$names : ces droits s\'arrêtent aussitôt. Ils reviennent si vous réactivez cette responsabilité.';
+  }
+
+  @override
+  String get failureLeaderNoAccount =>
+      'Cette personne n\'a pas encore de compte. Envoyez-lui d\'abord une invitation.';
+
+  @override
+  String get failureGroupNameTaken => 'Un groupe porte déjà ce nom.';
+
+  @override
+  String get failureRoleNameTaken => 'Une responsabilité porte déjà ce nom.';
+
+  @override
+  String get failureRoleDisabled =>
+      'Cette responsabilité est désactivée. Réactivez-la d\'abord.';
+
+  @override
+  String get failureRoleWholeCompany =>
+      'Un de ces droits vaut pour toute l\'entreprise : il ne se donne pas sur un groupe.';
+
+  @override
+  String get auditActRoleTypeCreated => 'Responsabilité créée';
+
+  @override
+  String get auditActRoleTypeChanged => 'Droits d\'une responsabilité modifiés';
+
+  @override
+  String get auditActRoleTypeDisabled => 'Responsabilité désactivée';
+
+  @override
+  String get auditActRoleTypeEnabled => 'Responsabilité réactivée';
+
+  @override
+  String get auditActGroupCreated => 'Groupe créé';
+
+  @override
+  String get auditActGroupChanged => 'Groupe modifié';
+
+  @override
+  String get auditActGroupArchived => 'Groupe fermé';
+
+  @override
+  String get auditActGroupLeaderAdded => 'Chef d\'équipe nommé';
+
+  @override
+  String get auditActGroupLeaderRemoved => 'Chef d\'équipe retiré';
 
   @override
   String get roleHrHint =>
       'Collaborateurs, heures, congés et clôture du mois. Ne voit pas les salaires.';
 
   @override
-  String get rolePayroll => 'Responsable paie';
-
-  @override
   String get rolePayrollHint =>
       'Voit et fixe les rémunérations, prépare la paie. Ne valide pas les montants définitifs.';
-
-  @override
-  String get roleFinance => 'Responsable finance';
 
   @override
   String get roleFinanceHint =>
@@ -3553,10 +3753,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notifPayPayout => 'Un versement a été noté';
 
   @override
-  String get notifManagerChanged => 'Votre responsable a changé';
+  String get notifManagerChanged => 'Nouveau chef d\'équipe';
 
   @override
-  String get notifMemberAssigned => 'Nouvelle personne dans votre équipe';
+  String get notifMemberAssigned => 'Votre équipe s\'agrandit';
 
   @override
   String get notifRoleGranted => 'Nouvelle responsabilité';
@@ -3628,7 +3828,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Paie disponible, versements, paies à valider';
 
   @override
-  String get notifCategoryTeamHint => 'Responsable, équipe, responsabilités';
+  String get notifCategoryTeamHint =>
+      'Chef d\'équipe, groupes, responsabilités';
 
   @override
   String get notifCategoryReminderHint =>

@@ -19,7 +19,7 @@ class _Server {
   bool canContest = true;
   bool editable = false;
   String? comment;
-  String? managerId;
+  List<JsonMap> groups = <JsonMap>[];
   int toReview = 1;
   (int, JsonMap)? refusal;
 
@@ -86,8 +86,6 @@ class _Server {
     if (path == '/auth/refresh') return (200, FakeApi.session(1));
     if (r.method != 'GET') {
       if (refusal != null) return refusal!;
-      final JsonMap body = jsonDecode(r.body) as JsonMap;
-      if (path.endsWith('/manager')) managerId = body['managerId'] as String?;
       if (path.endsWith('/confirm')) status = 'confirmed';
       return (200, _entry);
     }
@@ -137,7 +135,7 @@ class _Server {
           'workEmail': null,
           'hiredOn': null,
           'department': null,
-          'manager': managerId == null ? null : _person('m2', 'Marc', 'Dupont'),
+          'groups': groups,
         },
         _ => _entry,
       },
@@ -297,29 +295,27 @@ void main() {
     );
   });
 
-  testWidgets('choisir le responsable : personnes avec un compte seulement', (
+  testWidgets("la fiche montre les groupes et leurs chefs d'équipe", (
     WidgetTester tester,
   ) async {
     final _Server s = _Server();
     await _open(tester, s, AppRoutes.employeeLocation('m1'));
-    expect(find.text('Aucun responsable'), findsOneWidget);
-    await tester.tap(find.text('Choisir son responsable'));
-    await tester.pumpAndSettle();
-    expect(find.text('Paul Adjei'), findsNothing);
-    await tester.tap(find.text('Marc Dupont'));
-    await tester.pumpAndSettle();
-    expect(
-      jsonDecode(s.sent('PUT', '/employees/m1/manager').body),
-      <String, dynamic>{'managerId': 'm2'},
-    );
-    expect(find.text('Marc Dupont'), findsOneWidget); // de retour sur la fiche
+    expect(find.text('Aucun groupe'), findsOneWidget);
+    expect(find.text("Aucun chef d'équipe"), findsOneWidget);
 
-    s.refusal = (409, <String, dynamic>{'code': 'manager_cycle'});
-    await tester.tap(find.text('Choisir son responsable'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Aucun responsable'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('dépend déjà'), findsOneWidget);
+    s.groups = <JsonMap>[
+      for (final String name in <String>['Atelier', 'Chantier nord'])
+        <String, dynamic>{
+          'id': name,
+          'name': name,
+          'leaders': <JsonMap>[_Server._person('m2', 'Marc', 'Dupont')],
+        },
+    ];
+    await _open(tester, s, AppRoutes.employeeLocation('m1'));
+    expect(find.text('Atelier, Chantier nord'), findsOneWidget);
+    // Chef des deux groupes : nommé une seule fois.
+    expect(find.text('Marc Dupont'), findsOneWidget);
+    expect(find.text("Groupes et chefs d'équipe"), findsOneWidget);
   });
 
   testWidgets('déclarer pour un collaborateur exige un motif', (
@@ -335,7 +331,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Pour Kossi Mensah'), findsOneWidget);
     expect(find.textContaining('Motif (visible'), findsOneWidget);
-    // Responsable : 31 jours ; RH et propriétaire : sans cette limite.
+    // Chef d'équipe : 31 jours ; RH et propriétaire : sans cette limite.
     final DateTime now = DateTime.now();
     final DateTime month = DateTime(now.year, now.month, now.day - 31);
     expect(

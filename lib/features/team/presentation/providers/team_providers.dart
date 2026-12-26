@@ -92,20 +92,3 @@ memberStatusControllerProvider =
     AsyncNotifierProvider.autoDispose<MemberStatusController, void>(
       MemberStatusController.new,
     );
-
-class SetManagerController extends AsyncActionNotifier {
-  Future<bool> choose(String employeeId, String? managerId) async {
-    final bool? ok = await run<bool>(() async {
-      await ref.read(teamRepositoryProvider).setManager(employeeId, managerId);
-      return true;
-    });
-    if (ok ?? false) ref.invalidate(employeeFileProvider(employeeId));
-    return ok ?? false;
-  }
-}
-
-final AsyncNotifierProvider<SetManagerController, void>
-setManagerControllerProvider =
-    AsyncNotifierProvider.autoDispose<SetManagerController, void>(
-      SetManagerController.new,
-    );

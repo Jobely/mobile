@@ -6,9 +6,34 @@ class UnconfiguredRoleRepository implements RoleRepository {
   const UnconfiguredRoleRepository();
 
   @override
-  Future<RoleHolders> loadRoles() => notConfigured();
+  Future<List<RoleType>> loadRoles() => notConfigured();
 
   @override
-  Future<RoleHolders> setRoles(String employeeId, Set<AssignableRole> roles) =>
+  Future<void> saveType({
+    required String name,
+    required Set<RoleRight> rights,
+    String? id,
+  }) => notConfigured();
+
+  @override
+  Future<void> setTypeActive(String id, {required bool active}) =>
       notConfigured();
+
+  @override
+  Future<void> setRoles(String employeeId, RoleChoices choices) =>
+      notConfigured();
+
+  @override
+  Future<WorkGroups> loadGroups() => notConfigured();
+
+  @override
+  Future<void> saveGroup({
+    required String name,
+    required Set<String> memberIds,
+    required Set<String> leaderIds,
+    String? id,
+  }) => notConfigured();
+
+  @override
+  Future<void> closeGroup(String id) => notConfigured();
 }

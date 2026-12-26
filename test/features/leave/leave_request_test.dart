@@ -461,7 +461,7 @@ void main() {
     expect(find.text('Retirée'), findsOneWidget);
   });
 
-  testWidgets('absence accordée : le responsable annule avec un motif', (
+  testWidgets("absence accordée : le chef d'équipe annule avec un motif", (
     WidgetTester tester,
   ) async {
     final _Server server = _Server()

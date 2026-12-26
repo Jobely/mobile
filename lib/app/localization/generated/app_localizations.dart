@@ -1634,7 +1634,7 @@ abstract class AppLocalizations {
   /// No description provided for @hoursEmptyMessage.
   ///
   /// In fr, this message translates to:
-  /// **'Déclarez vos heures pour qu\'elles soient contrôlées par votre responsable.'**
+  /// **'Déclarez vos heures pour qu\'elles soient contrôlées par votre chef d\'équipe.'**
   String get hoursEmptyMessage;
 
   /// No description provided for @hoursErrorBreakTooLong.
@@ -1712,7 +1712,7 @@ abstract class AppLocalizations {
   /// No description provided for @disputeManagerDefault.
   ///
   /// In fr, this message translates to:
-  /// **'votre responsable'**
+  /// **'votre chef d\'équipe'**
   String get disputeManagerDefault;
 
   /// No description provided for @leaveTitle.
@@ -2057,12 +2057,6 @@ abstract class AppLocalizations {
   /// **'Équipe'**
   String get employeeTeam;
 
-  /// No description provided for @employeeManager.
-  ///
-  /// In fr, this message translates to:
-  /// **'Responsable'**
-  String get employeeManager;
-
   /// No description provided for @employeeContract.
   ///
   /// In fr, this message translates to:
@@ -2174,7 +2168,7 @@ abstract class AppLocalizations {
   /// No description provided for @rolesNote.
   ///
   /// In fr, this message translates to:
-  /// **'Le propriétaire a tous les droits. Le responsable d\'une équipe se choisit depuis la fiche de chaque collaborateur. Chaque changement est journalisé.'**
+  /// **'Le propriétaire a tous les droits. Chaque changement est immédiat et journalisé.'**
   String get rolesNote;
 
   /// No description provided for @subAdminTitle.
@@ -3074,7 +3068,7 @@ abstract class AppLocalizations {
   /// No description provided for @hoursReasonRequired.
   ///
   /// In fr, this message translates to:
-  /// **'Motif (visible par le collaborateur et son responsable)'**
+  /// **'Motif (visible par le collaborateur et son chef d\'équipe)'**
   String get hoursReasonRequired;
 
   /// No description provided for @hoursSentBack.
@@ -3209,30 +3203,6 @@ abstract class AppLocalizations {
   /// **'Ses heures'**
   String get memberHoursAction;
 
-  /// No description provided for @managerTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Responsable direct'**
-  String get managerTitle;
-
-  /// No description provided for @managerAction.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisir son responsable'**
-  String get managerAction;
-
-  /// No description provided for @managerNone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun responsable'**
-  String get managerNone;
-
-  /// No description provided for @managerHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le responsable voit et contrôle les heures de ses collaborateurs directs. Il doit avoir un compte.'**
-  String get managerHint;
-
   /// No description provided for @homeHoursToAnswer.
   ///
   /// In fr, this message translates to:
@@ -3244,18 +3214,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vous avez saisi ces heures : une autre personne doit les contrôler.'**
   String get failureHoursSelfReview;
-
-  /// No description provided for @failureManagerCycle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Impossible : cette personne dépend déjà de ce collaborateur.'**
-  String get failureManagerCycle;
-
-  /// No description provided for @failureManagerNoAccount.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette personne n\'a pas encore de compte. Invitez-la d\'abord.'**
-  String get failureManagerNoAccount;
 
   /// No description provided for @failureEmployeeNotFound.
   ///
@@ -3578,13 +3536,13 @@ abstract class AppLocalizations {
   /// No description provided for @leaveTypeConfidential.
   ///
   /// In fr, this message translates to:
-  /// **'Masquer le type au responsable'**
+  /// **'Masquer le type au chef d\'équipe'**
   String get leaveTypeConfidential;
 
   /// No description provided for @leaveTypeConfidentialHint.
   ///
   /// In fr, this message translates to:
-  /// **'Le responsable voit « absent » et les dates. Les RH et le propriétaire voient tout.'**
+  /// **'Le chef d\'équipe voit « absent » et les dates. Les RH et le propriétaire voient tout.'**
   String get leaveTypeConfidentialHint;
 
   /// No description provided for @leaveTypeBalance.
@@ -3800,7 +3758,7 @@ abstract class AppLocalizations {
   /// No description provided for @leaveCommentHint.
   ///
   /// In fr, this message translates to:
-  /// **'Lu par votre responsable, les RH et le propriétaire. N\'y mettez pas de détail médical.'**
+  /// **'Lu par votre chef d\'équipe, les RH et le propriétaire. N\'y mettez pas de détail médical.'**
   String get leaveCommentHint;
 
   /// No description provided for @leaveCommentForOther.
@@ -3824,7 +3782,7 @@ abstract class AppLocalizations {
   /// No description provided for @leaveWaits.
   ///
   /// In fr, this message translates to:
-  /// **'Votre responsable, les RH ou le propriétaire décidera.'**
+  /// **'Votre chef d\'équipe, les RH ou le propriétaire décidera.'**
   String get leaveWaits;
 
   /// No description provided for @leaveIssueNoDay.
@@ -3914,7 +3872,7 @@ abstract class AppLocalizations {
   /// No description provided for @leaveCancelAsk.
   ///
   /// In fr, this message translates to:
-  /// **'Pour annuler une absence accordée, adressez-vous à votre responsable.'**
+  /// **'Pour annuler une absence accordée, adressez-vous à votre chef d\'équipe.'**
   String get leaveCancelAsk;
 
   /// No description provided for @leaveEventSubmitted.
@@ -4247,11 +4205,377 @@ abstract class AppLocalizations {
   /// **'Confier une responsabilité'**
   String get rolesChoosePerson;
 
-  /// No description provided for @roleHr.
+  /// No description provided for @groupsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Responsable RH'**
-  String get roleHr;
+  /// **'Groupes'**
+  String get groupsTitle;
+
+  /// No description provided for @groupsManage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupes et chefs d\'équipe'**
+  String get groupsManage;
+
+  /// No description provided for @groupsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un chef d\'équipe voit et valide les heures et les absences des personnes de ses groupes. Le premier qui valide suffit.'**
+  String get groupsIntro;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun groupe'**
+  String get groupsEmpty;
+
+  /// No description provided for @groupsEmptyMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réunissez une ou plusieurs personnes et donnez-leur un ou plusieurs chefs d\'équipe.'**
+  String get groupsEmptyMessage;
+
+  /// No description provided for @groupsLeadersDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'La responsabilité « Chef d\'équipe » est désactivée : les chefs d\'équipe n\'ont plus aucun droit.'**
+  String get groupsLeadersDisabled;
+
+  /// No description provided for @groupAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un groupe'**
+  String get groupAdd;
+
+  /// No description provided for @groupNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du groupe'**
+  String get groupNameLabel;
+
+  /// No description provided for @groupMembersCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune personne} =1{1 personne} other{{count} personnes}}'**
+  String groupMembersCount(int count);
+
+  /// No description provided for @groupLeaders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chefs d\'équipe'**
+  String get groupLeaders;
+
+  /// No description provided for @groupLeadersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une ou plusieurs personnes ayant un compte. Sans chef d\'équipe, les RH et le propriétaire valident.'**
+  String get groupLeadersHint;
+
+  /// No description provided for @groupLeadersChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les chefs d\'équipe'**
+  String get groupLeadersChoose;
+
+  /// No description provided for @groupNoLeader.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun chef d\'équipe'**
+  String get groupNoLeader;
+
+  /// No description provided for @groupMembers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnes du groupe'**
+  String get groupMembers;
+
+  /// No description provided for @groupMembersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une personne peut être dans plusieurs groupes.'**
+  String get groupMembersHint;
+
+  /// No description provided for @groupMembersChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les personnes'**
+  String get groupMembersChoose;
+
+  /// No description provided for @groupMembersRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins une personne.'**
+  String get groupMembersRequired;
+
+  /// No description provided for @groupClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer ce groupe'**
+  String get groupClose;
+
+  /// No description provided for @groupCloseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer « {name} » ?'**
+  String groupCloseTitle(String name);
+
+  /// No description provided for @groupCloseMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les droits donnés sur ce groupe s\'arrêtent aussitôt. Les heures et les absences déjà validées ne changent pas.'**
+  String get groupCloseMessage;
+
+  /// No description provided for @roleTeamLeaderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voit et valide les heures et les absences des personnes de ses groupes.'**
+  String get roleTeamLeaderHint;
+
+  /// No description provided for @roleTypeAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une responsabilité'**
+  String get roleTypeAdd;
+
+  /// No description provided for @roleTypeNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la responsabilité'**
+  String get roleTypeNameLabel;
+
+  /// No description provided for @roleTypeRights.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qu\'elle permet'**
+  String get roleTypeRights;
+
+  /// No description provided for @roleTypeRightsRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez au moins un droit.'**
+  String get roleTypeRightsRequired;
+
+  /// No description provided for @roleTypeNoPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les salaires et la paie restent réservés aux responsables paie et finance.'**
+  String get roleTypeNoPay;
+
+  /// No description provided for @roleRightHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôler les heures'**
+  String get roleRightHours;
+
+  /// No description provided for @roleRightHoursHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer, contester, demander une correction, saisir pour un autre'**
+  String get roleRightHoursHint;
+
+  /// No description provided for @roleRightLeave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traiter les absences'**
+  String get roleRightLeave;
+
+  /// No description provided for @roleRightLeaveHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accorder, refuser, annuler, saisir pour un autre'**
+  String get roleRightLeaveHint;
+
+  /// No description provided for @roleRightEmployees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les fiches'**
+  String get roleRightEmployees;
+
+  /// No description provided for @roleRightEmployeesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans les salaires'**
+  String get roleRightEmployeesHint;
+
+  /// No description provided for @roleRightActivities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer les activités'**
+  String get roleRightActivities;
+
+  /// No description provided for @roleRightActivitiesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour toute l\'entreprise seulement'**
+  String get roleRightActivitiesHint;
+
+  /// No description provided for @roleRightInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inviter des collaborateurs'**
+  String get roleRightInvite;
+
+  /// No description provided for @roleRightInviteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour toute l\'entreprise seulement ; permet aussi de voir les fiches'**
+  String get roleRightInviteHint;
+
+  /// No description provided for @roleHolders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confiée à'**
+  String get roleHolders;
+
+  /// No description provided for @rolesMoreHolders.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Voir 1 autre personne} other{Voir {count} autres personnes}}'**
+  String rolesMoreHolders(int count);
+
+  /// No description provided for @roleNamesMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{{names} et 1 autre} other{{names} et {count} autres}}'**
+  String roleNamesMore(int count, String names);
+
+  /// No description provided for @roleWholeCompany.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute l\'entreprise'**
+  String get roleWholeCompany;
+
+  /// No description provided for @roleExtent.
+  ///
+  /// In fr, this message translates to:
+  /// **'S\'applique à'**
+  String get roleExtent;
+
+  /// No description provided for @roleDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get roleDisabled;
+
+  /// No description provided for @roleDisabledHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée : ses droits sont suspendus. Ils reviennent si elle est réactivée.'**
+  String get roleDisabledHint;
+
+  /// No description provided for @roleDisable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver'**
+  String get roleDisable;
+
+  /// No description provided for @roleEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get roleEnable;
+
+  /// No description provided for @roleDisableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver « {name} » ?'**
+  String roleDisableTitle(String name);
+
+  /// No description provided for @roleDisableNobody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne ne la porte. Elle ne sera plus proposée.'**
+  String get roleDisableNobody;
+
+  /// No description provided for @roleDisableHolders.
+  ///
+  /// In fr, this message translates to:
+  /// **'{names} : ces droits s\'arrêtent aussitôt. Ils reviennent si vous réactivez cette responsabilité.'**
+  String roleDisableHolders(String names);
+
+  /// No description provided for @failureLeaderNoAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne n\'a pas encore de compte. Envoyez-lui d\'abord une invitation.'**
+  String get failureLeaderNoAccount;
+
+  /// No description provided for @failureGroupNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un groupe porte déjà ce nom.'**
+  String get failureGroupNameTaken;
+
+  /// No description provided for @failureRoleNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une responsabilité porte déjà ce nom.'**
+  String get failureRoleNameTaken;
+
+  /// No description provided for @failureRoleDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette responsabilité est désactivée. Réactivez-la d\'abord.'**
+  String get failureRoleDisabled;
+
+  /// No description provided for @failureRoleWholeCompany.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un de ces droits vaut pour toute l\'entreprise : il ne se donne pas sur un groupe.'**
+  String get failureRoleWholeCompany;
+
+  /// No description provided for @auditActRoleTypeCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsabilité créée'**
+  String get auditActRoleTypeCreated;
+
+  /// No description provided for @auditActRoleTypeChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Droits d\'une responsabilité modifiés'**
+  String get auditActRoleTypeChanged;
+
+  /// No description provided for @auditActRoleTypeDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsabilité désactivée'**
+  String get auditActRoleTypeDisabled;
+
+  /// No description provided for @auditActRoleTypeEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsabilité réactivée'**
+  String get auditActRoleTypeEnabled;
+
+  /// No description provided for @auditActGroupCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe créé'**
+  String get auditActGroupCreated;
+
+  /// No description provided for @auditActGroupChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe modifié'**
+  String get auditActGroupChanged;
+
+  /// No description provided for @auditActGroupArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe fermé'**
+  String get auditActGroupArchived;
+
+  /// No description provided for @auditActGroupLeaderAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chef d\'équipe nommé'**
+  String get auditActGroupLeaderAdded;
+
+  /// No description provided for @auditActGroupLeaderRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chef d\'équipe retiré'**
+  String get auditActGroupLeaderRemoved;
 
   /// No description provided for @roleHrHint.
   ///
@@ -4259,23 +4583,11 @@ abstract class AppLocalizations {
   /// **'Collaborateurs, heures, congés et clôture du mois. Ne voit pas les salaires.'**
   String get roleHrHint;
 
-  /// No description provided for @rolePayroll.
-  ///
-  /// In fr, this message translates to:
-  /// **'Responsable paie'**
-  String get rolePayroll;
-
   /// No description provided for @rolePayrollHint.
   ///
   /// In fr, this message translates to:
   /// **'Voit et fixe les rémunérations, prépare la paie. Ne valide pas les montants définitifs.'**
   String get rolePayrollHint;
-
-  /// No description provided for @roleFinance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Responsable finance'**
-  String get roleFinance;
 
   /// No description provided for @roleFinanceHint.
   ///
@@ -5972,13 +6284,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifManagerChanged.
   ///
   /// In fr, this message translates to:
-  /// **'Votre responsable a changé'**
+  /// **'Nouveau chef d\'équipe'**
   String get notifManagerChanged;
 
   /// No description provided for @notifMemberAssigned.
   ///
   /// In fr, this message translates to:
-  /// **'Nouvelle personne dans votre équipe'**
+  /// **'Votre équipe s\'agrandit'**
   String get notifMemberAssigned;
 
   /// No description provided for @notifRoleGranted.
@@ -6080,7 +6392,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifCategoryTeamHint.
   ///
   /// In fr, this message translates to:
-  /// **'Responsable, équipe, responsabilités'**
+  /// **'Chef d\'équipe, groupes, responsabilités'**
   String get notifCategoryTeamHint;
 
   /// No description provided for @notifCategoryReminderHint.

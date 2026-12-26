@@ -23,7 +23,7 @@ import 'package:jobely/features/attendance/presentation/widgets/send_back_sheet.
 import 'package:jobely/features/attendance/presentation/widgets/timesheet_status_badge.dart';
 
 /// Écran 24 · Une déclaration : heures, historique complet, réponse du
-/// collaborateur et contrôle du responsable. Le serveur décide des actions.
+/// collaborateur et contrôle du chef d'équipe. Le serveur décide des actions.
 class HoursEntryPage extends ConsumerWidget {
   const HoursEntryPage({required this.entryId, super.key});
 

@@ -1,3 +1,4 @@
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 
@@ -23,6 +24,14 @@ AppSession sessionFromJson(JsonMap json) {
     roleLabel: employee?['jobTitle'] as String? ?? '',
     teamName: company['displayName'] as String,
     permissions: (json['permissions'] as List<dynamic>).cast<String>().toSet(),
+    seesOthers:
+        (json['permissionGrants'] as List<dynamic>? ?? const <dynamic>[])
+            .cast<JsonMap>()
+            .any(
+              (JsonMap g) =>
+                  g['code'] == AppPermissions.employeesView &&
+                  g['scopeRule'] != 'self',
+            ),
     billingRestricted: !(json['subscriptionActive'] as bool),
     passwordChangeRequired: json['passwordChangeRequired'] as bool? ?? false,
     email: email,

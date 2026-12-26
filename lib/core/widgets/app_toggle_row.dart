@@ -50,6 +50,7 @@ class AppToggleRow extends StatelessWidget {
                     ],
                   ),
                 ),
+                AppSpacing.gapMd,
                 Switch(value: value, onChanged: onChanged),
               ],
             ),

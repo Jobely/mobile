@@ -55,6 +55,8 @@ import 'package:jobely/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_settings_page.dart';
 import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
 import 'package:jobely/features/roles/presentation/pages/employee_roles_page.dart';
+import 'package:jobely/features/roles/presentation/pages/groups_page.dart';
+import 'package:jobely/features/roles/presentation/pages/role_type_page.dart';
 import 'package:jobely/features/roles/presentation/pages/roles_page.dart';
 import 'package:jobely/features/security/presentation/pages/company_security_page.dart';
 import 'package:jobely/features/security/presentation/pages/devices_page.dart';
@@ -812,11 +814,29 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         ),
       ),
       GoRoute(
-        path: AppRoutes.managerPath,
-        name: AppRoutes.managerName,
+        path: AppRoutes.groupsPath,
+        name: AppRoutes.groupsName,
         builder: (BuildContext c, GoRouterState s) => guarded(
           const <String>[AppPermissions.organizationManage],
-          ManagerPickerPage(employeeId: s.pathParameters['id'] ?? ''),
+          const GroupsPage(),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.groupPath,
+        name: AppRoutes.groupName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.organizationManage],
+          GroupPage(groupId: s.pathParameters['id']!),
+          scaffold: true,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.roleTypePath,
+        name: AppRoutes.roleTypeName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.rolesManage],
+          RoleTypePage(typeId: s.pathParameters['id']!),
           scaffold: true,
         ),
       ),

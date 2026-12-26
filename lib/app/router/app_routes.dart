@@ -247,9 +247,15 @@ abstract final class AppRoutes {
   static const String declareForName = 'declareFor';
   static String declareForLocation(String id) => '/team/member/$id/declare';
 
-  static const String managerPath = '/team/member/:id/manager';
-  static const String managerName = 'manager';
-  static String managerLocation(String id) => '/team/member/$id/manager';
+  static const String groupsPath = '/team/groups';
+  static const String groupsName = 'groups';
+
+  static const String groupPath = '/team/groups/:id';
+  static const String groupName = 'group';
+  static String groupLocation(String id) => '/team/groups/$id';
+
+  /// À la place d'un identifiant : groupe à créer.
+  static const String newGroup = 'new';
 
   static const String employeeRolesPath = '/team/member/:id/roles';
   static const String employeeRolesName = 'employeeRoles';
@@ -270,6 +276,13 @@ abstract final class AppRoutes {
 
   static const String rolesPath = '/admin/roles';
   static const String rolesName = 'roles';
+
+  static const String roleTypePath = '/admin/roles/:id';
+  static const String roleTypeName = 'roleType';
+  static String roleTypeLocation(String id) => '/admin/roles/$id';
+
+  /// À la place d'un identifiant : responsabilité à créer.
+  static const String newRoleType = 'new';
 
   static const String settingsPath = '/admin/settings';
   static const String settingsName = 'settings';

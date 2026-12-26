@@ -1129,17 +1129,15 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
   );
 
   @override
-  Future<void> setManager(String employeeId, String? managerId) =>
-      simulate(() {});
-
-  @override
   Future<EmployeeFile> loadEmployee(String id) => simulate(
     () => EmployeeFile(
       id: id,
       name: 'Amina Koffi',
       jobTitle: 'Technicienne atelier',
       teamName: 'Équipe Atelier',
-      managerName: 'Marc Dupont',
+      groups: const <({String name, List<String> leaders})>[
+        (name: 'Atelier', leaders: <String>['Marc Dupont']),
+      ],
       contractLabel: 'CDI · 35 h',
       arrivalDate: DateTime(DemoBase.today.year - 2, 3, 14),
       email: 'amina@atelier-demo.com',
@@ -1231,31 +1229,203 @@ class DemoAssistantRepository extends DemoBase implements AssistantRepository {
 class DemoRoleRepository extends DemoBase implements RoleRepository {
   DemoRoleRepository(super.ref);
 
-  final RoleHolders _holders = <AssignableRole, List<RoleHolder>>{
-    AssignableRole.hr: const <RoleHolder>[
-      RoleHolder(employeeId: 'm2', name: 'Sara Mensah'),
-    ],
-    AssignableRole.payroll: const <RoleHolder>[],
-    AssignableRole.finance: const <RoleHolder>[],
+  static const String _permission = 'roles.assign';
+
+  static const PersonRef _amina = (id: 'm1', name: 'Amina Koffi');
+  static const PersonRef _sara = (id: 'm2', name: 'Sara Mensah');
+  static const List<PersonRef> _people = <PersonRef>[
+    _amina,
+    _sara,
+    (id: 'm3', name: 'Paul Adjei'),
+  ];
+
+  int _next = 1;
+  List<WorkGroup> _groups = const <WorkGroup>[
+    WorkGroup(
+      id: 'g1',
+      name: 'Atelier',
+      members: _people,
+      leaders: <PersonRef>[_sara],
+    ),
+  ];
+  List<RoleType> _types = const <RoleType>[
+    RoleType(
+      id: 'r1',
+      code: RoleType.teamLeader,
+      name: "Chef d'équipe",
+      extent: RoleExtent.groups,
+    ),
+    RoleType(
+      id: 'r2',
+      code: 'hr_manager',
+      name: 'Responsable RH',
+      extent: RoleExtent.company,
+    ),
+    RoleType(
+      id: 'r3',
+      code: 'payroll_manager',
+      name: 'Responsable paie',
+      extent: RoleExtent.company,
+    ),
+    RoleType(
+      id: 'r4',
+      code: 'finance_manager',
+      name: 'Responsable finance',
+      extent: RoleExtent.company,
+    ),
+    RoleType(
+      id: 'r5',
+      code: 'c_demo',
+      name: 'Référent absences',
+      extent: RoleExtent.any,
+      builtIn: false,
+      rights: <RoleRight>{RoleRight.leave},
+    ),
+  ];
+  final Map<String, RoleChoices> _choices = <String, RoleChoices>{
+    _sara.id: <String, Set<String>>{'hr_manager': <String>{}},
   };
 
-  @override
-  Future<RoleHolders> loadRoles() =>
-      simulate(() => _holders, permission: 'roles.assign');
+  static List<PersonRef> _named(Set<String> ids) => <PersonRef>[
+    for (final PersonRef p in _people)
+      if (ids.contains(p.id)) p,
+  ];
+
+  List<RoleHolder> _holders(RoleType type) => <RoleHolder>[
+    if (type.code == RoleType.teamLeader)
+      for (final PersonRef p in _people)
+        if (_groups.any((WorkGroup g) => g.leaders.contains(p)))
+          RoleHolder(
+            employeeId: p.id,
+            name: p.name,
+            groups: <GroupRef>[
+              for (final WorkGroup g in _groups)
+                if (g.leaders.contains(p)) (id: g.id, name: g.name),
+            ],
+          ),
+    for (final PersonRef p in _people)
+      if (_choices[p.id]?[type.code] case final Set<String> groups)
+        RoleHolder(
+          employeeId: p.id,
+          name: p.name,
+          groups: <GroupRef>[
+            for (final WorkGroup g in _groups)
+              if (groups.contains(g.id)) (id: g.id, name: g.name),
+          ],
+        ),
+  ];
+
+  RoleType _copy(
+    RoleType t, {
+    String? name,
+    Set<RoleRight>? rights,
+    bool? active,
+  }) => RoleType(
+    id: t.id,
+    code: t.code,
+    name: name ?? t.name,
+    extent: t.builtIn ? t.extent : _extent(rights ?? t.rights),
+    builtIn: t.builtIn,
+    active: active ?? t.active,
+    rights: rights ?? t.rights,
+    holders: _holders(t),
+  );
+
+  static RoleExtent _extent(Set<RoleRight> rights) =>
+      rights.any((RoleRight r) => r.companyWide)
+      ? RoleExtent.company
+      : RoleExtent.any;
 
   @override
-  Future<RoleHolders> setRoles(String employeeId, Set<AssignableRole> roles) =>
-      simulate(() {
-        for (final AssignableRole r in AssignableRole.values) {
-          _holders[r] = <RoleHolder>[
-            for (final RoleHolder h in _holders[r]!)
-              if (h.employeeId != employeeId) h,
-            if (roles.contains(r))
-              RoleHolder(employeeId: employeeId, name: 'Amina Koffi'),
-          ];
-        }
-        return _holders;
-      }, permission: 'roles.assign');
+  Future<List<RoleType>> loadRoles() => simulate(
+    () => <RoleType>[for (final RoleType t in _types) _copy(t)],
+    permission: _permission,
+  );
+
+  @override
+  Future<void> saveType({
+    required String name,
+    required Set<RoleRight> rights,
+    String? id,
+  }) => simulate(() {
+    final String newId = 'n${_next++}';
+    _types = <RoleType>[
+      for (final RoleType t in _types)
+        t.id == id ? _copy(t, name: name, rights: rights) : t,
+      if (id == null)
+        RoleType(
+          id: newId,
+          code: 'c_$newId',
+          name: name,
+          extent: _extent(rights),
+          builtIn: false,
+          rights: rights,
+        ),
+    ];
+  }, permission: 'roles.manage');
+
+  @override
+  Future<void> setTypeActive(String id, {required bool active}) => simulate(() {
+    _types = <RoleType>[
+      for (final RoleType t in _types)
+        t.id == id ? _copy(t, active: active) : t,
+    ];
+  }, permission: 'roles.manage');
+
+  @override
+  Future<void> setRoles(String employeeId, RoleChoices choices) => simulate(() {
+    final Set<String> led = choices[RoleType.teamLeader] ?? const <String>{};
+    _groups = <WorkGroup>[
+      for (final WorkGroup g in _groups)
+        WorkGroup(
+          id: g.id,
+          name: g.name,
+          members: g.members,
+          leaders: <PersonRef>[
+            for (final PersonRef p in _people)
+              if (p.id == employeeId
+                  ? led.contains(g.id)
+                  : g.leaders.contains(p))
+                p,
+          ],
+        ),
+    ];
+    _choices[employeeId] = <String, Set<String>>{...choices}
+      ..remove(RoleType.teamLeader);
+  }, permission: _permission);
+
+  @override
+  Future<WorkGroups> loadGroups() => simulate(
+    () => WorkGroups(items: _groups, leadersActive: _types.first.active),
+    permission: 'organization.manage',
+  );
+
+  @override
+  Future<void> saveGroup({
+    required String name,
+    required Set<String> memberIds,
+    required Set<String> leaderIds,
+    String? id,
+  }) => simulate(() {
+    final WorkGroup saved = WorkGroup(
+      id: id ?? 'g${_next++}x',
+      name: name,
+      members: _named(memberIds),
+      leaders: _named(leaderIds),
+    );
+    _groups = <WorkGroup>[
+      for (final WorkGroup g in _groups) g.id == id ? saved : g,
+      if (id == null) saved,
+    ];
+  }, permission: 'organization.manage');
+
+  @override
+  Future<void> closeGroup(String id) => simulate(() {
+    _groups = <WorkGroup>[
+      for (final WorkGroup g in _groups)
+        if (g.id != id) g,
+    ];
+  }, permission: 'organization.manage');
 }
 
 class DemoCompensationRepository extends DemoBase

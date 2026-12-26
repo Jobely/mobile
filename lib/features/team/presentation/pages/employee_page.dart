@@ -42,106 +42,128 @@ class EmployeePage extends ConsumerWidget {
       value: file,
       scaffoldStates: true,
       onRetry: () => ref.invalidate(employeeFileProvider(employeeId)),
-      builder: (BuildContext _, EmployeeFile e) => AppFormPage(
-        onBack: () => context.popOrGo(AppRoutes.teamPath),
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              AppAvatar(name: e.name, size: AppDimensions.avatarLg),
-              AppSpacing.gapLg,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(e.name, style: context.textStyles.headlineMedium),
-                    if (e.jobTitle != null)
-                      Text(
-                        e.jobTitle!,
-                        style: context.textStyles.bodyMedium?.copyWith(
-                          color: context.colors.onSurfaceVariant,
+      builder: (BuildContext _, EmployeeFile e) {
+        final Set<String> leaders = <String>{
+          for (final ({String name, List<String> leaders}) g in e.groups)
+            ...g.leaders,
+        };
+        return AppFormPage(
+          onBack: () => context.popOrGo(AppRoutes.teamPath),
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                AppAvatar(name: e.name, size: AppDimensions.avatarLg),
+                AppSpacing.gapLg,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(e.name, style: context.textStyles.headlineMedium),
+                      if (e.jobTitle != null)
+                        Text(
+                          e.jobTitle!,
+                          style: context.textStyles.bodyMedium?.copyWith(
+                            color: context.colors.onSurfaceVariant,
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+              ],
+            ),
+            AppSpacing.gapXl,
+            if (e.departed) ...<Widget>[
+              _Departed(employee: e),
+              AppSpacing.gapMd,
             ],
-          ),
-          AppSpacing.gapXl,
-          if (e.departed) ...<Widget>[_Departed(employee: e), AppSpacing.gapMd],
-          AppSummaryCard(
-            entries: <AppSummaryEntry>[
-              if (e.teamName != null)
-                AppSummaryEntry(label: l10n.employeeTeam, value: e.teamName!),
-              AppSummaryEntry(
-                label: l10n.employeeManager,
-                value: e.managerName ?? l10n.managerNone,
-              ),
-              if (e.contractLabel != null)
-                AppSummaryEntry(
-                  label: l10n.employeeContract,
-                  value: e.contractLabel!,
-                ),
-              if (e.arrivalDate != null)
-                AppSummaryEntry(
-                  label: l10n.employeeArrival,
-                  value: context.formatDate(e.arrivalDate!),
-                ),
-              if (e.email != null)
-                AppSummaryEntry(label: l10n.authEmailLabel, value: e.email!),
-            ],
-          ),
-          AppSpacing.gapMd,
-          if (e.monthMinutes != null || e.leaveBalanceDays != null) ...<Widget>[
             AppSummaryCard(
               entries: <AppSummaryEntry>[
-                if (e.monthMinutes != null)
+                if (e.teamName != null)
+                  AppSummaryEntry(label: l10n.employeeTeam, value: e.teamName!),
+                AppSummaryEntry(
+                  label: l10n.groupsTitle,
+                  value: e.groups.isEmpty
+                      ? l10n.groupsEmpty
+                      : <String>[
+                          for (final ({String name, List<String> leaders}) g
+                              in e.groups)
+                            g.name,
+                        ].join(', '),
+                ),
+                AppSummaryEntry(
+                  label: l10n.groupLeaders,
+                  value: leaders.isEmpty
+                      ? l10n.groupNoLeader
+                      : leaders.join(', '),
+                ),
+                if (e.contractLabel != null)
                   AppSummaryEntry(
-                    label: l10n.employeeMonthHours,
-                    value: context.formatDuration(e.monthMinutes!),
+                    label: l10n.employeeContract,
+                    value: e.contractLabel!,
                   ),
-                if (e.leaveBalanceDays != null)
+                if (e.arrivalDate != null)
                   AppSummaryEntry(
-                    label: l10n.homeLeaveBalance,
-                    value: l10n.daysCount(e.leaveBalanceDays!),
+                    label: l10n.employeeArrival,
+                    value: context.formatDate(e.arrivalDate!),
                   ),
-                if (e.disputedCount != null)
-                  AppSummaryEntry(
-                    label: l10n.employeeDisputed,
-                    value: '${e.disputedCount}',
-                  ),
+                if (e.email != null)
+                  AppSummaryEntry(label: l10n.authEmailLabel, value: e.email!),
               ],
             ),
             AppSpacing.gapMd,
-          ],
-          ..._actions(context, ref, e),
-          if (!ref.can(AppPermissions.payrollEstimateView))
-            AppCard(
-              child: Row(
-                children: <Widget>[
-                  Icon(
-                    Icons.lock_outline_rounded,
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                  AppSpacing.gapMd,
-                  Expanded(
-                    child: Text(
-                      l10n.employeeCompensation,
-                      style: context.textStyles.bodyMedium,
+            if (e.monthMinutes != null ||
+                e.leaveBalanceDays != null) ...<Widget>[
+              AppSummaryCard(
+                entries: <AppSummaryEntry>[
+                  if (e.monthMinutes != null)
+                    AppSummaryEntry(
+                      label: l10n.employeeMonthHours,
+                      value: context.formatDuration(e.monthMinutes!),
                     ),
-                  ),
-                  Text(
-                    l10n.employeeRestricted,
-                    style: context.textStyles.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
+                  if (e.leaveBalanceDays != null)
+                    AppSummaryEntry(
+                      label: l10n.homeLeaveBalance,
+                      value: l10n.daysCount(e.leaveBalanceDays!),
                     ),
-                  ),
+                  if (e.disputedCount != null)
+                    AppSummaryEntry(
+                      label: l10n.employeeDisputed,
+                      value: '${e.disputedCount}',
+                    ),
                 ],
               ),
-            ),
-          AppSpacing.gapLg,
-          AppFootnote(l10n.employeePrivacyNote),
-        ],
-      ),
+              AppSpacing.gapMd,
+            ],
+            ..._actions(context, ref, e),
+            if (!ref.can(AppPermissions.payrollEstimateView))
+              AppCard(
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.lock_outline_rounded,
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                    AppSpacing.gapMd,
+                    Expanded(
+                      child: Text(
+                        l10n.employeeCompensation,
+                        style: context.textStyles.bodyMedium,
+                      ),
+                    ),
+                    Text(
+                      l10n.employeeRestricted,
+                      style: context.textStyles.bodyMedium?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            AppSpacing.gapLg,
+            AppFootnote(l10n.employeePrivacyNote),
+          ],
+        );
+      },
     );
   }
 
@@ -172,10 +194,10 @@ class EmployeePage extends ConsumerWidget {
         ),
       if (ref.can(AppPermissions.organizationManage) && !e.departed)
         AppListRow(
-          title: l10n.managerAction,
+          title: l10n.groupsManage,
           leading: const AppIconBadge(icon: Icons.supervisor_account_outlined),
           showChevron: true,
-          onTap: () => context.push(AppRoutes.managerLocation(e.id)),
+          onTap: () => context.push(AppRoutes.groupsPath),
         ),
       if (ref.can(AppPermissions.rolesAssign) && !e.departed)
         AppListRow(

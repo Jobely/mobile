@@ -4,7 +4,7 @@ import 'package:jobely/features/notifications/domain/notification_models.dart';
 
 /// Page à ouvrir. [tab] : page d'un onglet, qui remplace l'écran au lieu de
 /// s'empiler. [permission] : droit nécessaire, parfois reçu depuis la connexion
-/// (nouveau responsable, nouvelle responsabilité).
+/// (nouveau chef d'équipe, nouvelle responsabilité).
 typedef NotificationTarget = ({String location, bool tab, String? permission});
 
 extension NotificationTargets on AppNotification {

@@ -45,8 +45,12 @@ AppNavDestination _settings() => AppNavDestination(
   label: (AppLocalizations l) => l.navSettings,
 );
 
-/// Onglets selon le profil de navigation (maquettes 20 à 40).
-List<AppNavDestination> navDestinationsFor(NavProfile profile) {
+/// Onglets selon le profil de navigation (maquettes 20 à 40). Sans droit de
+/// traiter les absences ([reviewsLeave]), l'onglet Congés montre les siennes.
+List<AppNavDestination> navDestinationsFor(
+  NavProfile profile, {
+  bool reviewsLeave = true,
+}) {
   switch (profile) {
     case NavProfile.employee:
       return <AppNavDestination>[
@@ -76,7 +80,7 @@ List<AppNavDestination> navDestinationsFor(NavProfile profile) {
         _home(),
         _team(),
         AppNavDestination(
-          path: AppRoutes.teamLeavePath,
+          path: reviewsLeave ? AppRoutes.teamLeavePath : AppRoutes.leavePath,
           icon: Icons.beach_access_outlined,
           selectedIcon: Icons.beach_access_rounded,
           label: (AppLocalizations l) => l.navLeave,

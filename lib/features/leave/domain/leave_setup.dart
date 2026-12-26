@@ -113,7 +113,7 @@ class LeaveTypeRules {
   /// Solde insuffisant : refuser au lieu d'avertir.
   final bool blocksOverdraw;
 
-  /// Le responsable voit « absent », sans le type.
+  /// Le chef d'équipe voit « absent », sans le type.
   final bool isConfidential;
 
   /// `null` : aucun crédit automatique.

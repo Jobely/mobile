@@ -63,8 +63,7 @@ class EmployeeFile {
     required this.name,
     this.jobTitle,
     this.teamName,
-    this.managerId,
-    this.managerName,
+    this.groups = const <({String name, List<String> leaders})>[],
     this.contractLabel,
     this.arrivalDate,
     this.departed = false,
@@ -79,8 +78,9 @@ class EmployeeFile {
   final String name;
   final String? jobTitle;
   final String? teamName;
-  final String? managerId;
-  final String? managerName;
+
+  /// Groupes dont la personne fait partie, avec leurs chefs d'équipe.
+  final List<({String name, List<String> leaders})> groups;
   final String? contractLabel;
   final DateTime? arrivalDate;
 

@@ -142,6 +142,12 @@ class _TeamPageState extends ConsumerState<TeamPage> {
   List<AppShortcut> _tools(BuildContext context) {
     final l10n = context.l10n;
     return <AppShortcut>[
+      if (ref.can(AppPermissions.organizationManage))
+        AppShortcut(
+          icon: Icons.supervisor_account_outlined,
+          label: l10n.groupsTitle,
+          onTap: () => context.push(AppRoutes.groupsPath),
+        ),
       if (ref.can(AppPermissions.attendanceClosePeriod))
         AppShortcut(
           icon: Icons.event_available_outlined,
