@@ -5,12 +5,14 @@ import 'package:jobely/core/constants/app_limits.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
+import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
 import 'package:jobely/core/utils/validators.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
 import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_dropdown.dart';
 import 'package:jobely/core/widgets/app_error_state.dart';
+import 'package:jobely/core/widgets/app_footnote.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_password_field.dart';
@@ -42,7 +44,6 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
   String? _countryCode;
   String? _timeZone;
   String? _headcountId;
-  bool _defaultsApplied = false;
 
   @override
   void dispose() {
@@ -52,19 +53,6 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
     _email.dispose();
     _password.dispose();
     super.dispose();
-  }
-
-  void _applyDefaults(CompanySetupOptions options) {
-    if (_defaultsApplied) return;
-    _defaultsApplied = true;
-    final String? code = options.defaultCountryCode;
-    final CountryOption? country = options.countries
-        .where((CountryOption c) => c.code == code)
-        .firstOrNull;
-    if (country != null) {
-      _countryCode = country.code;
-      _timeZone = country.timeZones.firstOrNull;
-    }
   }
 
   String _headcountLabel(HeadcountRange range) {
@@ -121,7 +109,6 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
         ),
       ),
       data: (CompanySetupOptions data) {
-        _applyDefaults(data);
         final AsyncValue<void> state = ref.watch(
           createCompanyControllerProvider,
         );
@@ -156,6 +143,7 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
                   AppSpacing.gapLg,
                   AppDropdown<String>(
                     label: l10n.companyCountryLabel,
+                    hint: l10n.companyCountryHint,
                     enabled: !loading,
                     value: _countryCode,
                     items: <AppDropdownItem<String>>[
@@ -171,9 +159,22 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
                           .firstOrNull;
                     }),
                   ),
+                  if (country != null) ...<Widget>[
+                    AppSpacing.gapSm,
+                    AppFootnote.hint(
+                      l10n.companyCurrencyNote(
+                        AppFormatters.currencyLabel(
+                          country.currency,
+                          l10n.localeName,
+                        ),
+                      ),
+                    ),
+                  ],
                   AppSpacing.gapLg,
                   AppDropdown<String>(
                     label: l10n.companyTimeZoneLabel,
+                    // Sans pays, l'erreur est déjà affichée au-dessus.
+                    isRequired: country != null,
                     enabled: !loading && country != null,
                     value: _timeZone,
                     items: <AppDropdownItem<String>>[

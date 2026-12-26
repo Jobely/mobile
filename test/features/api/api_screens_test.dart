@@ -79,7 +79,6 @@ class _NoHeadcountRepository extends FakeCompanyRepository {
     final CompanySetupOptions o = await super.loadSetupOptions();
     return CompanySetupOptions(
       countries: o.countries,
-      defaultCountryCode: 'DE',
       headcountRanges: const <HeadcountRange>[],
     );
   }
@@ -233,8 +232,20 @@ void main() {
     await tester.enterText(fields.at(4), 'Motdepasse-2026');
     await tester.tap(find.widgetWithText(FilledButton, 'Continuer'));
     await tester.pumpAndSettle();
+    expect(repo.created, isNull); // pays pas encore choisi
+
+    final Finder country = find.text('Choisissez un pays');
+    await tester.ensureVisible(country);
+    await tester.pumpAndSettle();
+    await tester.tap(country, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Togo').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Continuer'));
+    await tester.pumpAndSettle();
     expect(find.text('formules'), findsOneWidget);
-    expect(repo.created?.currency, 'EUR');
+    expect(repo.created?.countryCode, 'TG');
+    expect(repo.created?.currency, 'XOF');
     expect(repo.created?.owner.email, 'awa@demo.test');
     expect(repo.created?.owner.lastName, 'Koffi');
     expect(repo.created?.headcountRangeId, isNull);

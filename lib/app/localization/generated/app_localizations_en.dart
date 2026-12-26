@@ -332,6 +332,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get companyCountryLabel => 'Country';
 
   @override
+  String get companyCountryHint => 'Choose a country';
+
+  @override
+  String companyCurrencyNote(String currency) {
+    return 'Currency: $currency. It will be used for pay and can\'t be changed later.';
+  }
+
+  @override
   String get companyTimeZoneLabel => 'Time zone';
 
   @override

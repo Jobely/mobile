@@ -125,7 +125,6 @@ class DemoCompanyRepository extends DemoBase implements CompanyRepository {
   @override
   Future<CompanySetupOptions> loadSetupOptions() => simulate(
     () => const CompanySetupOptions(
-      defaultCountryCode: 'DE',
       countries: <CountryOption>[
         CountryOption(
           code: 'DE',

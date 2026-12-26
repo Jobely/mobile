@@ -174,6 +174,15 @@
   "companyCreateSubtitle": "Le pays sert à préparer les règles de congés et de paie, et fixe la devise.",
   "companyNameLabel": "Nom de l'entreprise",
   "companyCountryLabel": "Pays",
+  "companyCountryHint": "Choisissez un pays",
+  "companyCurrencyNote": "Devise : {currency}. Elle servira pour les salaires et ne pourra plus être changée.",
+  "@companyCurrencyNote": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "companyTimeZoneLabel": "Fuseau horaire",
   "companyHeadcountLabel": "Nombre de collaborateurs",
   "companyHeadcountRange": "{min} à {max}",

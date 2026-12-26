@@ -24,19 +24,18 @@ class HeadcountRange {
   final int? max;
 }
 
-/// Options de configuration fournies par le backend.
+/// Options de configuration fournies par le backend. Aucun pays n'est proposé
+/// d'office : la région du téléphone est souvent fausse, et le pays fixe la devise.
 class CompanySetupOptions {
   const CompanySetupOptions({
     required this.countries,
     required this.headcountRanges,
-    this.defaultCountryCode,
   });
 
   final List<CountryOption> countries;
 
   /// Vide : la question n'est pas posée.
   final List<HeadcountRange> headcountRanges;
-  final String? defaultCountryCode;
 }
 
 class CompanyDraft {

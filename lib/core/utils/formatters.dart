@@ -52,6 +52,12 @@ abstract final class AppFormatters {
         name: currency,
       ).currencySymbol;
 
+  /// « F CFA (XOF) », ou le code seul quand la devise n'a pas d'autre symbole.
+  static String currencyLabel(String currency, String locale) {
+    final String symbol = currencySymbol(currency, locale);
+    return symbol == currency ? currency : '$symbol ($currency)';
+  }
+
   /// Décimales de la devise : 0 pour le franc CFA, 2 pour l'euro.
   static int decimalDigits(String currency) =>
       NumberFormat.simpleCurrency(name: currency).decimalDigits ?? 2;

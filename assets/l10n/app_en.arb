@@ -174,6 +174,15 @@
   "companyCreateSubtitle": "The country is used to prepare leave and payroll rules, and sets the currency.",
   "companyNameLabel": "Company name",
   "companyCountryLabel": "Country",
+  "companyCountryHint": "Choose a country",
+  "companyCurrencyNote": "Currency: {currency}. It will be used for pay and can't be changed later.",
+  "@companyCurrencyNote": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
   "companyTimeZoneLabel": "Time zone",
   "companyHeadcountLabel": "Number of collaborators",
   "companyHeadcountRange": "{min} to {max}",

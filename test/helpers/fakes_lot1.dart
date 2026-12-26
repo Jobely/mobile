@@ -14,13 +14,18 @@ class FakeCompanyRepository implements CompanyRepository {
   @override
   Future<CompanySetupOptions> loadSetupOptions() async =>
       const CompanySetupOptions(
-        defaultCountryCode: 'DE',
         countries: <CountryOption>[
           CountryOption(
             code: 'DE',
             name: 'Allemagne',
             currency: 'EUR',
             timeZones: <String>['Europe/Berlin'],
+          ),
+          CountryOption(
+            code: 'TG',
+            name: 'Togo',
+            currency: 'XOF',
+            timeZones: <String>['Africa/Lome'],
           ),
         ],
         headcountRanges: <HeadcountRange>[

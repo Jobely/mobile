@@ -659,6 +659,18 @@ abstract class AppLocalizations {
   /// **'Pays'**
   String get companyCountryLabel;
 
+  /// No description provided for @companyCountryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un pays'**
+  String get companyCountryHint;
+
+  /// No description provided for @companyCurrencyNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devise : {currency}. Elle servira pour les salaires et ne pourra plus être changée.'**
+  String companyCurrencyNote(String currency);
+
   /// No description provided for @companyTimeZoneLabel.
   ///
   /// In fr, this message translates to:

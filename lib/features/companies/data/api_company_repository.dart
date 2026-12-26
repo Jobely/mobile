@@ -22,7 +22,6 @@ class ApiCompanyRepository implements CompanyRepository {
       },
     );
     return CompanySetupOptions(
-      defaultCountryCode: locale.countryCode,
       headcountRanges: const <HeadcountRange>[],
       countries: <CountryOption>[
         for (final JsonMap c

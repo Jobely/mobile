@@ -22,8 +22,38 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Continuer'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ce champ est obligatoire.'), findsNWidgets(6));
+    expect(find.text('Ce champ est obligatoire.'), findsNWidgets(7));
     expect(repo.created, isNull);
+  });
+
+  testWidgets('aucun pays proposé ; la devise suit le pays choisi', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const CreateCompanyPage(),
+      overrides: [
+        companyRepositoryProvider.overrideWithValue(FakeCompanyRepository()),
+      ],
+    );
+    Future<void> choose(String field, String country) async {
+      await tester.ensureVisible(find.text(field));
+      await tester.tap(find.text(field), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(country).last);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.textContaining('Devise :'), findsNothing);
+    expect(find.text('Africa/Lome'), findsNothing);
+
+    await choose('Choisissez un pays', 'Togo');
+    expect(find.textContaining('Devise : F CFA (XOF).'), findsOneWidget);
+    expect(find.text('Africa/Lome'), findsOneWidget);
+
+    await choose('Togo', 'Allemagne');
+    expect(find.textContaining('Devise : € (EUR).'), findsOneWidget);
+    expect(find.text('Europe/Berlin'), findsOneWidget);
   });
 
   testWidgets("affiche l'erreur quand le service n'est pas configuré", (

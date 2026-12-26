@@ -336,6 +336,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get companyCountryLabel => 'Pays';
 
   @override
+  String get companyCountryHint => 'Choisissez un pays';
+
+  @override
+  String companyCurrencyNote(String currency) {
+    return 'Devise : $currency. Elle servira pour les salaires et ne pourra plus être changée.';
+  }
+
+  @override
   String get companyTimeZoneLabel => 'Fuseau horaire';
 
   @override
