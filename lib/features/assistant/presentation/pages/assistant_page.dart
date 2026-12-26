@@ -3,15 +3,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/theme/app_dimensions.dart';
-import 'package:jobely/core/theme/app_radius.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/navigation_extensions.dart';
+import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
+import 'package:jobely/core/widgets/app_button.dart';
+import 'package:jobely/core/widgets/app_dialog.dart';
+import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/assistant/domain/assistant_models.dart';
 import 'package:jobely/features/assistant/presentation/providers/assistant_providers.dart';
+import 'package:jobely/features/assistant/presentation/widgets/assistant_messages.dart';
+import 'package:jobely/features/assistant/presentation/widgets/assistant_todo.dart';
 
-/// Écran 35 · Assistant RH. Les réponses sont des suggestions à vérifier ;
-/// aucune décision sur rémunération, sanction ou droits n'est prise par l'IA.
+/// Écran 35 · Jobe, l'assistant des responsables. Ses réponses sont des
+/// suggestions à vérifier ; il ne valide et ne modifie rien.
 class AssistantPage extends ConsumerStatefulWidget {
   const AssistantPage({super.key});
 
@@ -21,27 +27,95 @@ class AssistantPage extends ConsumerStatefulWidget {
 
 class _AssistantPageState extends ConsumerState<AssistantPage> {
   final TextEditingController _input = TextEditingController();
+  final ScrollController _scroll = ScrollController();
+  Object? _error;
+  bool _saving = false;
 
   @override
   void dispose() {
     _input.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
-  Future<void> _send() async {
-    final String question = _input.text.trim();
+  AssistantChat get _chat => ref.read(assistantChatProvider.notifier);
+
+  Future<void> _send(String text) async {
+    final String question = text.trim();
     if (question.isEmpty) return;
     _input.clear();
-    final l10n = context.l10n;
-    await ref
-        .read(assistantChatProvider.notifier)
-        .send(question, (Object e) => errorMessage(e, l10n));
+    setState(() => _error = null);
+    try {
+      await _chat.send(question);
+    } on Object catch (e) {
+      if (!mounted) return;
+      // La question revient dans le champ : rien à retaper.
+      if (_input.text.isEmpty) _input.text = question;
+      setState(() => _error = e);
+    }
   }
+
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() {
+      _error = null;
+      _saving = true;
+    });
+    Object? error;
+    try {
+      await action();
+    } on Object catch (e) {
+      error = e;
+    }
+    if (!mounted) return;
+    setState(() {
+      _error = error;
+      _saving = false;
+    });
+  }
+
+  Future<void> _clear() async {
+    final l10n = context.l10n;
+    if (await AppDialog.confirm(
+      context,
+      title: l10n.assistantClearTitle,
+      message: l10n.assistantClearMessage,
+      confirmLabel: l10n.assistantClear,
+      isDestructive: true,
+    )) {
+      await _run(_chat.clear);
+    }
+  }
+
+  Future<void> _disable() async {
+    final l10n = context.l10n;
+    if (await AppDialog.confirm(
+      context,
+      title: l10n.assistantDisableTitle,
+      message: l10n.assistantDisableMessage,
+      confirmLabel: l10n.assistantDisable,
+    )) {
+      await _run(() => _chat.setEnabled(enabled: false));
+    }
+  }
+
+  void _scrollToEnd() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (_scroll.hasClients) {
+      _scroll.jumpTo(_scroll.position.maxScrollExtent);
+    }
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final ChatState chat = ref.watch(assistantChatProvider);
+    final AsyncValue<AssistantOverview> chat = ref.watch(assistantChatProvider);
+    ref.listen(assistantChatProvider, (_, AsyncValue<AssistantOverview> now) {
+      final AssistantOverview? o = now.value;
+      if (o != null && (o.messages.isNotEmpty || o.pending != null)) {
+        _scrollToEnd();
+      }
+    });
+    final AssistantOverview? o = chat.value;
+    final bool busy = _saving || o?.pending != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -49,6 +123,26 @@ class _AssistantPageState extends ConsumerState<AssistantPage> {
           onPressed: () => context.popOrGo(AppRoutes.homePath),
         ),
         title: Text(l10n.assistantTitle),
+        actions: <Widget>[
+          if (o != null &&
+              (o.messages.isNotEmpty || (o.enabled && o.canEnable)))
+            PopupMenuButton<VoidCallback>(
+              enabled: !busy,
+              onSelected: (VoidCallback action) => action(),
+              itemBuilder: (_) => <PopupMenuEntry<VoidCallback>>[
+                if (o.messages.isNotEmpty)
+                  PopupMenuItem<VoidCallback>(
+                    value: _clear,
+                    child: Text(l10n.assistantClear),
+                  ),
+                if (o.enabled && o.canEnable)
+                  PopupMenuItem<VoidCallback>(
+                    value: _disable,
+                    child: Text(l10n.assistantDisable),
+                  ),
+              ],
+            ),
+        ],
       ),
       body: SafeArea(
         child: Center(
@@ -56,114 +150,176 @@ class _AssistantPageState extends ConsumerState<AssistantPage> {
             constraints: const BoxConstraints(
               maxWidth: AppDimensions.maxContentWidth,
             ),
-            child: Column(
-              children: <Widget>[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.xl,
-                    AppSpacing.sm,
-                    AppSpacing.xl,
-                    AppSpacing.md,
-                  ),
-                  child: AppBanner(message: l10n.assistantNotice),
-                ),
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xl,
+            child: AppAsyncView<AssistantOverview>(
+              value: chat,
+              onRetry: () => ref.invalidate(assistantChatProvider),
+              builder: (_, AssistantOverview data) => Column(
+                children: <Widget>[
+                  Expanded(
+                    child: SingleChildScrollView(
+                      controller: _scroll,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xl,
+                        vertical: AppSpacing.sm,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: _content(data, busy: busy),
+                      ),
                     ),
-                    children: <Widget>[
-                      if (chat.messages.isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: AppSpacing.xl),
-                          child: Text(
-                            l10n.assistantEmpty,
-                            textAlign: TextAlign.center,
-                            style: context.textStyles.bodyMedium?.copyWith(
-                              color: context.colors.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
-                      for (final ChatMessage m in chat.messages)
-                        _Bubble(message: m),
-                      if (chat.isLoading)
-                        const Padding(
-                          padding: EdgeInsets.all(AppSpacing.lg),
-                          child: Center(
-                            child: SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.4,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: TextField(
-                          controller: _input,
-                          enabled: !chat.isLoading,
-                          textInputAction: TextInputAction.send,
-                          onSubmitted: (_) => _send(),
-                          decoration: InputDecoration(
-                            hintText: l10n.assistantHint,
-                          ),
-                        ),
+                  if (_error != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.xl,
+                        AppSpacing.sm,
+                        AppSpacing.xl,
+                        0,
                       ),
-                      AppSpacing.gapSm,
-                      IconButton.filled(
-                        tooltip: l10n.assistantSend,
-                        icon: const Icon(Icons.arrow_upward_rounded),
-                        onPressed: chat.isLoading ? null : _send,
+                      child: AppBanner(
+                        tone: AppTone.error,
+                        message: errorMessage(_error!, l10n),
                       ),
-                    ],
-                  ),
-                ),
-              ],
+                    ),
+                  if (data.ready)
+                    _Composer(
+                      input: _input,
+                      remaining: data.remaining,
+                      onSend: busy || data.remaining == 0 ? null : _send,
+                    ),
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+
+  List<Widget> _content(AssistantOverview data, {required bool busy}) {
+    final l10n = context.l10n;
+    final bool started = data.messages.isNotEmpty || data.pending != null;
+    return <Widget>[
+      if (!data.todo.isEmpty) ...<Widget>[
+        AssistantTodoList(todo: data.todo),
+        AppSpacing.gapXl,
+      ],
+      if (!data.available)
+        AppBanner(message: l10n.assistantUnavailable)
+      else if (!data.enabled && data.canEnable) ...<Widget>[
+        Text(l10n.assistantEnableTitle, style: context.textStyles.titleMedium),
+        AppSpacing.gapSm,
+        Text(
+          l10n.assistantEnableMessage,
+          style: context.textStyles.bodyMedium?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
+        AppSpacing.gapLg,
+        AppButton(
+          label: l10n.assistantEnable,
+          onPressed: busy
+              ? null
+              : () => _run(() => _chat.setEnabled(enabled: true)),
+        ),
+      ] else if (!data.enabled)
+        AppBanner(message: l10n.assistantAskOwner)
+      else ...<Widget>[
+        AppBanner(message: l10n.assistantNotice),
+        AppSpacing.gapLg,
+        if (!started && data.remaining != 0) ...<Widget>[
+          Text(
+            l10n.assistantEmpty,
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+          AppSpacing.gapMd,
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: <Widget>[
+              for (final String question in <String>[
+                l10n.assistantIdeaPriorities,
+                l10n.assistantIdeaMissingHours,
+                l10n.assistantIdeaAbsences,
+              ])
+                ActionChip(
+                  label: Text(question),
+                  onPressed: busy ? null : () => _send(question),
+                ),
+            ],
+          ),
+        ],
+      ],
+      if (started) AssistantMessages(overview: data),
+    ];
+  }
 }
 
-class _Bubble extends StatelessWidget {
-  const _Bubble({required this.message});
+/// Champ de saisie, rappel de confidentialité et messages restants.
+class _Composer extends StatelessWidget {
+  const _Composer({
+    required this.input,
+    required this.remaining,
+    required this.onSend,
+  });
 
-  final ChatMessage message;
+  /// Limite du serveur.
+  static const int _maxLength = 1000;
+
+  final TextEditingController input;
+  final int? remaining;
+  final void Function(String text)? onSend;
 
   @override
   Widget build(BuildContext context) {
-    final bool mine = message.author == ChatAuthor.user;
-    final ColorScheme c = context.colors;
-    final Color bg = mine
-        ? c.primary
-        : (message.isError ? c.errorContainer : c.secondaryContainer);
-    final Color fg = mine
-        ? c.onPrimary
-        : (message.isError ? c.onErrorContainer : c.onSecondaryContainer);
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: AppSpacing.sm),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
-          vertical: AppSpacing.md,
-        ),
-        constraints: const BoxConstraints(maxWidth: 320),
-        decoration: BoxDecoration(color: bg, borderRadius: AppRadius.lgAll),
-        child: Text(
-          message.text,
-          style: context.textStyles.bodyMedium?.copyWith(color: fg),
-        ),
+    final l10n = context.l10n;
+    final TextStyle? small = context.textStyles.bodySmall?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.xl,
+        AppSpacing.sm,
+        AppSpacing.xl,
+        AppSpacing.md,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          if (remaining != 0) ...<Widget>[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: <Widget>[
+                Expanded(
+                  child: TextField(
+                    controller: input,
+                    minLines: 1,
+                    maxLines: 4,
+                    maxLength: _maxLength,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      hintText: l10n.assistantHint,
+                      counterText: '',
+                    ),
+                  ),
+                ),
+                AppSpacing.gapSm,
+                IconButton.filled(
+                  tooltip: l10n.assistantSend,
+                  icon: const Icon(Icons.arrow_upward_rounded),
+                  onPressed: onSend == null ? null : () => onSend!(input.text),
+                ),
+              ],
+            ),
+            AppSpacing.gapSm,
+            Text(l10n.assistantPrivacy, style: small),
+          ],
+          if (remaining != null)
+            Text(l10n.assistantRemaining(remaining!), style: small),
+        ],
       ),
     );
   }

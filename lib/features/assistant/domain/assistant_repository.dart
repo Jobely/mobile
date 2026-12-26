@@ -1,12 +1,18 @@
-/// Réponse de l'assistant : toujours une suggestion à vérifier par un humain.
-class AssistantAnswer {
-  const AssistantAnswer({required this.text});
+import 'package:jobely/features/assistant/domain/assistant_models.dart';
 
-  final String text;
-}
-
-/// L'assistant applique les permissions de l'utilisateur côté serveur
-/// (aucun accès aux salaires sans permission).
+/// Jobe, l'assistant des responsables. Le serveur applique les droits de
+/// l'utilisateur et n'envoie jamais de salaire ni de motif d'absence à l'IA.
 abstract interface class AssistantRepository {
-  Future<AssistantAnswer> ask(String question);
+  Future<AssistantOverview> load();
+
+  /// Question enregistrée et réponse, avec les messages utilisés aujourd'hui.
+  Future<({List<AssistantMessage> messages, AssistantUsage usage})> ask(
+    String question,
+  );
+
+  /// Efface sa conversation ; ne rend pas de messages.
+  Future<void> clear();
+
+  /// Propriétaire seulement.
+  Future<AssistantOverview> setEnabled({required bool enabled});
 }

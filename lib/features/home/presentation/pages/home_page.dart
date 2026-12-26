@@ -9,7 +9,6 @@ import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
 import 'package:jobely/core/widgets/app_async_view.dart';
 import 'package:jobely/core/widgets/app_banner.dart';
-import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_metric_card.dart';
 import 'package:jobely/core/widgets/app_progress_bar.dart';
@@ -17,6 +16,7 @@ import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_shortcut_grid.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/assistant/presentation/widgets/assistant_button.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/authentication/presentation/widgets/email_unverified_banner.dart';
@@ -62,92 +62,84 @@ class HomePage extends ConsumerWidget {
 
     final Object? error = overview.error;
     if (error is AppFailure && error.type == AppFailureType.notConfigured) {
-      return _StarterHome(session: session);
+      return AssistantButtonOverlay(child: _StarterHome(session: session));
     }
 
-    return AppAsyncView<HomeOverview>(
-      value: overview,
-      onRetry: () => ref.invalidate(homeOverviewProvider),
-      builder: (BuildContext _, HomeOverview data) => AppTabPage(
-        subtitle: context.formatWeekdayDayMonth(DateTime.now()),
-        title: l10n.homeGreeting(session?.firstName ?? ''),
-        onRefresh: () async {
-          if (canDeclare) await refreshCalendar(ref);
-          return ref.refresh(homeOverviewProvider.future);
-        },
-        actions: const <Widget>[NotificationBell()],
-        children: <Widget>[
-          const EmailUnverifiedBanner(),
-          const MfaDeadlineBanner(),
-          const PermissionGate(
-            permission: AppPermissions.subscriptionsManage,
-            child: RenewalNotice(),
-          ),
-          if (data.todos.isNotEmpty) ...<Widget>[
-            AppSectionHeader(
-              title: l10n.homeTodoTitle,
-              actionLabel: l10n.commonSeeAll,
-              onAction: () => context.push(AppRoutes.notificationsPath),
+    return AssistantButtonOverlay(
+      child: AppAsyncView<HomeOverview>(
+        value: overview,
+        onRetry: () => ref.invalidate(homeOverviewProvider),
+        builder: (BuildContext _, HomeOverview data) => AppTabPage(
+          subtitle: context.formatWeekdayDayMonth(DateTime.now()),
+          title: l10n.homeGreeting(session?.firstName ?? ''),
+          onRefresh: () async {
+            if (canDeclare) await refreshCalendar(ref);
+            return ref.refresh(homeOverviewProvider.future);
+          },
+          actions: const <Widget>[NotificationBell()],
+          children: <Widget>[
+            const EmailUnverifiedBanner(),
+            const MfaDeadlineBanner(),
+            const PermissionGate(
+              permission: AppPermissions.subscriptionsManage,
+              child: RenewalNotice(),
             ),
-            AppListCard(
-              children: <Widget>[
-                for (final HomeTodo todo in data.todos)
-                  AppListRow(
-                    title: todo.title,
-                    subtitle: todo.subtitle,
-                    showChevron: true,
-                    onTap: () => _openTodo(context, todo),
-                  ),
-              ],
-            ),
-            AppSpacing.gapXl,
-          ],
-          if (!canDeclare) ...<Widget>[
-            AppMetricCard(
-              label: l10n.homeToday,
-              value: context.formatDuration(data.todayMinutes),
-            ),
-            AppSpacing.gapMd,
-            AppMetricCard(
-              label: l10n.homeThisWeek,
-              value: context.formatDuration(data.weekMinutes),
-              caption: l10n.homeWeekOf(
-                context.formatDuration(data.weekExpectedMinutes),
+            if (data.todos.isNotEmpty) ...<Widget>[
+              AppSectionHeader(
+                title: l10n.homeTodoTitle,
+                actionLabel: l10n.commonSeeAll,
+                onAction: () => context.push(AppRoutes.notificationsPath),
               ),
-            ),
-            if (data.weekExpectedMinutes > 0) ...<Widget>[
-              AppSpacing.gapSm,
-              AppProgressBar(
-                value: data.weekMinutes / data.weekExpectedMinutes,
-                semanticLabel: l10n.homeThisWeek,
+              AppListCard(
+                children: <Widget>[
+                  for (final HomeTodo todo in data.todos)
+                    AppListRow(
+                      title: todo.title,
+                      subtitle: todo.subtitle,
+                      showChevron: true,
+                      onTap: () => _openTodo(context, todo),
+                    ),
+                ],
               ),
+              AppSpacing.gapXl,
             ],
-            if (data.leaveBalanceDays != null) ...<Widget>[
+            if (!canDeclare) ...<Widget>[
+              AppMetricCard(
+                label: l10n.homeToday,
+                value: context.formatDuration(data.todayMinutes),
+              ),
               AppSpacing.gapMd,
               AppMetricCard(
-                label: l10n.homeLeaveBalance,
-                value: l10n.daysCount(data.leaveBalanceDays!),
-                actionLabel: l10n.homeLeaveRequestAction,
-                onAction: () => context.push(AppRoutes.requestLeavePath),
+                label: l10n.homeThisWeek,
+                value: context.formatDuration(data.weekMinutes),
+                caption: l10n.homeWeekOf(
+                  context.formatDuration(data.weekExpectedMinutes),
+                ),
               ),
+              if (data.weekExpectedMinutes > 0) ...<Widget>[
+                AppSpacing.gapSm,
+                AppProgressBar(
+                  value: data.weekMinutes / data.weekExpectedMinutes,
+                  semanticLabel: l10n.homeThisWeek,
+                ),
+              ],
+              if (data.leaveBalanceDays != null) ...<Widget>[
+                AppSpacing.gapMd,
+                AppMetricCard(
+                  label: l10n.homeLeaveBalance,
+                  value: l10n.daysCount(data.leaveBalanceDays!),
+                  actionLabel: l10n.homeLeaveRequestAction,
+                  onAction: () => context.push(AppRoutes.requestLeavePath),
+                ),
+              ],
+              AppSpacing.gapXl,
             ],
-            AppSpacing.gapXl,
+            // En dernier : la légende est le pied de page.
+            if (canDeclare) const WorkCalendar(),
+            if (showsAssistant(session))
+              const SizedBox(height: assistantButtonSpace),
           ],
-          PermissionGate(
-            permission: AppPermissions.reportsView,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.xl),
-              child: AppButton(
-                variant: AppButtonVariant.secondary,
-                label: l10n.assistantTitle,
-                icon: Icons.auto_awesome_outlined,
-                onPressed: () => context.push(AppRoutes.assistantPath),
-              ),
-            ),
-          ),
-          // En dernier : la légende est le pied de page.
-          if (canDeclare) const WorkCalendar(),
-        ],
+        ),
       ),
     );
   }
@@ -247,6 +239,8 @@ class _StarterHome extends ConsumerWidget {
           if (canDeclare) AppSpacing.gapXl,
         ],
         if (canDeclare) const WorkCalendar(),
+        if (showsAssistant(session))
+          const SizedBox(height: assistantButtonSpace),
       ],
     );
   }

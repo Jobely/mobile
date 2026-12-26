@@ -859,7 +859,7 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: AppRoutes.assistantPath,
         name: AppRoutes.assistantName,
         builder: (BuildContext c, GoRouterState s) => guarded(
-          const <String>[AppPermissions.reportsView],
+          const <String>[AppPermissions.aiUse],
           const AssistantPage(),
           scaffold: true,
         ),

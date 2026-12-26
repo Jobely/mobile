@@ -814,21 +814,124 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarLegendPending => 'Dashed circle: request pending';
 
   @override
-  String get assistantTitle => 'HR assistant';
+  String get assistantTitle => 'Jobe';
+
+  @override
+  String get assistantOpen => 'Ask Jobe';
 
   @override
   String get assistantNotice =>
-      'Answers are suggestions to verify. The assistant respects your permissions.';
+      'Jobe\'s answers are suggestions to check. It reads and advises, but never approves or changes anything.';
 
   @override
   String get assistantEmpty =>
-      'Ask a question about hours, leave or your team.';
+      'Ask about hours, absences or what needs your attention.';
 
   @override
   String get assistantHint => 'Your question';
 
   @override
   String get assistantSend => 'Send';
+
+  @override
+  String get assistantThinking => 'Jobe is preparing an answer…';
+
+  @override
+  String get assistantPrivacy =>
+      'Leave out private details such as health, pay or addresses.';
+
+  @override
+  String assistantRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages left today',
+      one: '1 message left today',
+      zero: 'You have used all your messages for today. Jobe is back tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assistantIdeaPriorities => 'What should I do first?';
+
+  @override
+  String get assistantIdeaMissingHours =>
+      'Who has days without hours this month?';
+
+  @override
+  String get assistantIdeaAbsences => 'Who will be away soon?';
+
+  @override
+  String assistantHoursToAnswer(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count of your entries to review',
+      one: '1 of your entries to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String assistantMonthToClose(String month) {
+    return '$month: month to close';
+  }
+
+  @override
+  String get assistantUnavailable => 'Jobe is not available yet.';
+
+  @override
+  String get assistantAskOwner =>
+      'Jobe is not turned on in your company. Only the owner can turn it on.';
+
+  @override
+  String get assistantEnableTitle => 'Turn on Jobe for your company?';
+
+  @override
+  String get assistantEnableMessage =>
+      'Jobe helps managers keep track of their team. To answer, it sends figures to an AI service (Cloudflare): hours, activities and absence dates. Names are replaced with codes. Pay and absence reasons are never sent.\n\nEveryone only gets what their rights allow, and only they can see their conversation. You can turn Jobe off at any time.';
+
+  @override
+  String get assistantEnable => 'Turn on Jobe';
+
+  @override
+  String get assistantDisable => 'Turn off Jobe';
+
+  @override
+  String get assistantDisableTitle => 'Turn off Jobe?';
+
+  @override
+  String get assistantDisableMessage =>
+      'Nobody in the company will be able to ask it questions. Conversations are deleted automatically after 30 days.';
+
+  @override
+  String get assistantClear => 'Clear conversation';
+
+  @override
+  String get assistantClearTitle => 'Clear the conversation?';
+
+  @override
+  String get assistantClearMessage =>
+      'Your questions and Jobe\'s answers will be deleted. Messages already used today still count.';
+
+  @override
+  String get failureAssistantLimit =>
+      'You have used all your messages for today. Jobe is back tomorrow.';
+
+  @override
+  String get failureAssistantExhausted =>
+      'Jobe has reached its limit for today and is back tomorrow. This message does not count.';
+
+  @override
+  String get failureAssistantUnavailable =>
+      'Jobe is not responding right now. This message does not count.';
+
+  @override
+  String get auditActAssistantEnabled => 'Jobe turned on';
+
+  @override
+  String get auditActAssistantDisabled => 'Jobe turned off';
 
   @override
   String get notificationsTitle => 'Notifications';

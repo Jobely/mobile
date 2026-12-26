@@ -501,11 +501,57 @@
   "calendarLegendSelected": "Selected day",
   "calendarLegendOther": "Other absence",
   "calendarLegendPending": "Dashed circle: request pending",
-  "assistantTitle": "HR assistant",
-  "assistantNotice": "Answers are suggestions to verify. The assistant respects your permissions.",
-  "assistantEmpty": "Ask a question about hours, leave or your team.",
+  "assistantTitle": "Jobe",
+  "assistantOpen": "Ask Jobe",
+  "assistantNotice": "Jobe's answers are suggestions to check. It reads and advises, but never approves or changes anything.",
+  "assistantEmpty": "Ask about hours, absences or what needs your attention.",
   "assistantHint": "Your question",
   "assistantSend": "Send",
+  "assistantThinking": "Jobe is preparing an answer…",
+  "assistantPrivacy": "Leave out private details such as health, pay or addresses.",
+  "assistantRemaining": "{count, plural, =0{You have used all your messages for today. Jobe is back tomorrow.} one{1 message left today} other{{count} messages left today}}",
+  "@assistantRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantIdeaPriorities": "What should I do first?",
+  "assistantIdeaMissingHours": "Who has days without hours this month?",
+  "assistantIdeaAbsences": "Who will be away soon?",
+  "assistantHoursToAnswer": "{count, plural, one{1 of your entries to review} other{{count} of your entries to review}}",
+  "@assistantHoursToAnswer": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantMonthToClose": "{month}: month to close",
+  "@assistantMonthToClose": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantUnavailable": "Jobe is not available yet.",
+  "assistantAskOwner": "Jobe is not turned on in your company. Only the owner can turn it on.",
+  "assistantEnableTitle": "Turn on Jobe for your company?",
+  "assistantEnableMessage": "Jobe helps managers keep track of their team. To answer, it sends figures to an AI service (Cloudflare): hours, activities and absence dates. Names are replaced with codes. Pay and absence reasons are never sent.\n\nEveryone only gets what their rights allow, and only they can see their conversation. You can turn Jobe off at any time.",
+  "assistantEnable": "Turn on Jobe",
+  "assistantDisable": "Turn off Jobe",
+  "assistantDisableTitle": "Turn off Jobe?",
+  "assistantDisableMessage": "Nobody in the company will be able to ask it questions. Conversations are deleted automatically after 30 days.",
+  "assistantClear": "Clear conversation",
+  "assistantClearTitle": "Clear the conversation?",
+  "assistantClearMessage": "Your questions and Jobe's answers will be deleted. Messages already used today still count.",
+  "failureAssistantLimit": "You have used all your messages for today. Jobe is back tomorrow.",
+  "failureAssistantExhausted": "Jobe has reached its limit for today and is back tomorrow. This message does not count.",
+  "failureAssistantUnavailable": "Jobe is not responding right now. This message does not count.",
+  "auditActAssistantEnabled": "Jobe turned on",
+  "auditActAssistantDisabled": "Jobe turned off",
   "notificationsTitle": "Notifications",
   "notifFilterAll": "All",
   "notifFilterUnread": "Unread · {count}",

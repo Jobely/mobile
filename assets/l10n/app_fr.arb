@@ -501,11 +501,57 @@
   "calendarLegendSelected": "Jour choisi",
   "calendarLegendOther": "Autre absence",
   "calendarLegendPending": "Cercle en pointillé : demande en attente",
-  "assistantTitle": "Assistant RH",
-  "assistantNotice": "Les réponses sont des suggestions à vérifier. L'assistant respecte vos permissions.",
-  "assistantEmpty": "Posez une question sur les heures, les congés ou l'équipe.",
+  "assistantTitle": "Jobe",
+  "assistantOpen": "Demander à Jobe",
+  "assistantNotice": "Les réponses de Jobe sont des suggestions à vérifier. Il lit et conseille, mais ne valide et ne modifie rien.",
+  "assistantEmpty": "Posez une question sur les heures, les absences ou ce qui vous attend.",
   "assistantHint": "Votre question",
   "assistantSend": "Envoyer",
+  "assistantThinking": "Jobe prépare sa réponse…",
+  "assistantPrivacy": "N'écrivez pas de détail privé : santé, salaire, adresse.",
+  "assistantRemaining": "{count, plural, =0{Vous avez utilisé tous vos messages du jour. Jobe revient demain.} one{1 message restant aujourd'hui} other{{count} messages restants aujourd'hui}}",
+  "@assistantRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantIdeaPriorities": "Que dois-je faire en priorité ?",
+  "assistantIdeaMissingHours": "Qui a des jours sans déclaration ce mois-ci ?",
+  "assistantIdeaAbsences": "Qui sera absent prochainement ?",
+  "assistantHoursToAnswer": "{count, plural, one{1 de vos déclarations à revoir} other{{count} de vos déclarations à revoir}}",
+  "@assistantHoursToAnswer": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assistantMonthToClose": "{month} : mois à clôturer",
+  "@assistantMonthToClose": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantUnavailable": "Jobe n'est pas encore disponible.",
+  "assistantAskOwner": "Jobe n'est pas activé dans votre entreprise. Seul le propriétaire peut l'activer.",
+  "assistantEnableTitle": "Activer Jobe pour votre entreprise ?",
+  "assistantEnableMessage": "Jobe aide les responsables à suivre leur équipe. Pour répondre, il envoie des chiffres à un service d'IA (Cloudflare) : heures, activités et dates d'absence. Les noms sont remplacés par des codes. Les salaires et les motifs d'absence ne sont jamais envoyés.\n\nChacun n'obtient que ce que ses droits permettent, et sa conversation n'est visible que de lui. Vous pouvez désactiver Jobe à tout moment.",
+  "assistantEnable": "Activer Jobe",
+  "assistantDisable": "Désactiver Jobe",
+  "assistantDisableTitle": "Désactiver Jobe ?",
+  "assistantDisableMessage": "Plus personne dans l'entreprise ne pourra lui poser de question. Les conversations s'effacent d'elles-mêmes après 30 jours.",
+  "assistantClear": "Effacer la conversation",
+  "assistantClearTitle": "Effacer la conversation ?",
+  "assistantClearMessage": "Vos questions et les réponses de Jobe seront supprimées. Les messages déjà utilisés aujourd'hui restent décomptés.",
+  "failureAssistantLimit": "Vous avez utilisé tous vos messages du jour. Jobe revient demain.",
+  "failureAssistantExhausted": "Jobe a atteint sa limite du jour et revient demain. Ce message n'est pas décompté.",
+  "failureAssistantUnavailable": "Jobe ne répond pas pour le moment. Ce message n'est pas décompté.",
+  "auditActAssistantEnabled": "Jobe activé",
+  "auditActAssistantDisabled": "Jobe désactivé",
   "notificationsTitle": "Notifications",
   "notifFilterAll": "Toutes",
   "notifFilterUnread": "Non lues · {count}",

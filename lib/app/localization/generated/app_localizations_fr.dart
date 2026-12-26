@@ -822,21 +822,124 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cercle en pointillé : demande en attente';
 
   @override
-  String get assistantTitle => 'Assistant RH';
+  String get assistantTitle => 'Jobe';
+
+  @override
+  String get assistantOpen => 'Demander à Jobe';
 
   @override
   String get assistantNotice =>
-      'Les réponses sont des suggestions à vérifier. L\'assistant respecte vos permissions.';
+      'Les réponses de Jobe sont des suggestions à vérifier. Il lit et conseille, mais ne valide et ne modifie rien.';
 
   @override
   String get assistantEmpty =>
-      'Posez une question sur les heures, les congés ou l\'équipe.';
+      'Posez une question sur les heures, les absences ou ce qui vous attend.';
 
   @override
   String get assistantHint => 'Votre question';
 
   @override
   String get assistantSend => 'Envoyer';
+
+  @override
+  String get assistantThinking => 'Jobe prépare sa réponse…';
+
+  @override
+  String get assistantPrivacy =>
+      'N\'écrivez pas de détail privé : santé, salaire, adresse.';
+
+  @override
+  String assistantRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages restants aujourd\'hui',
+      one: '1 message restant aujourd\'hui',
+      zero: 'Vous avez utilisé tous vos messages du jour. Jobe revient demain.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get assistantIdeaPriorities => 'Que dois-je faire en priorité ?';
+
+  @override
+  String get assistantIdeaMissingHours =>
+      'Qui a des jours sans déclaration ce mois-ci ?';
+
+  @override
+  String get assistantIdeaAbsences => 'Qui sera absent prochainement ?';
+
+  @override
+  String assistantHoursToAnswer(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de vos déclarations à revoir',
+      one: '1 de vos déclarations à revoir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String assistantMonthToClose(String month) {
+    return '$month : mois à clôturer';
+  }
+
+  @override
+  String get assistantUnavailable => 'Jobe n\'est pas encore disponible.';
+
+  @override
+  String get assistantAskOwner =>
+      'Jobe n\'est pas activé dans votre entreprise. Seul le propriétaire peut l\'activer.';
+
+  @override
+  String get assistantEnableTitle => 'Activer Jobe pour votre entreprise ?';
+
+  @override
+  String get assistantEnableMessage =>
+      'Jobe aide les responsables à suivre leur équipe. Pour répondre, il envoie des chiffres à un service d\'IA (Cloudflare) : heures, activités et dates d\'absence. Les noms sont remplacés par des codes. Les salaires et les motifs d\'absence ne sont jamais envoyés.\n\nChacun n\'obtient que ce que ses droits permettent, et sa conversation n\'est visible que de lui. Vous pouvez désactiver Jobe à tout moment.';
+
+  @override
+  String get assistantEnable => 'Activer Jobe';
+
+  @override
+  String get assistantDisable => 'Désactiver Jobe';
+
+  @override
+  String get assistantDisableTitle => 'Désactiver Jobe ?';
+
+  @override
+  String get assistantDisableMessage =>
+      'Plus personne dans l\'entreprise ne pourra lui poser de question. Les conversations s\'effacent d\'elles-mêmes après 30 jours.';
+
+  @override
+  String get assistantClear => 'Effacer la conversation';
+
+  @override
+  String get assistantClearTitle => 'Effacer la conversation ?';
+
+  @override
+  String get assistantClearMessage =>
+      'Vos questions et les réponses de Jobe seront supprimées. Les messages déjà utilisés aujourd\'hui restent décomptés.';
+
+  @override
+  String get failureAssistantLimit =>
+      'Vous avez utilisé tous vos messages du jour. Jobe revient demain.';
+
+  @override
+  String get failureAssistantExhausted =>
+      'Jobe a atteint sa limite du jour et revient demain. Ce message n\'est pas décompté.';
+
+  @override
+  String get failureAssistantUnavailable =>
+      'Jobe ne répond pas pour le moment. Ce message n\'est pas décompté.';
+
+  @override
+  String get auditActAssistantEnabled => 'Jobe activé';
+
+  @override
+  String get auditActAssistantDisabled => 'Jobe désactivé';
 
   @override
   String get notificationsTitle => 'Notifications';

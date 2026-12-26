@@ -93,6 +93,11 @@ const Map<String, AppFailureType> _types = <String, AppFailureType>{
   'mfa_reset_by_support': AppFailureType.mfaResetBySupport,
   'mfa_not_configured': AppFailureType.notConfigured,
   'current_device': AppFailureType.currentDevice,
+  'assistant_disabled': AppFailureType.assistantDisabled,
+  'assistant_limit_reached': AppFailureType.assistantLimit,
+  'assistant_exhausted': AppFailureType.assistantExhausted,
+  'assistant_unavailable': AppFailureType.assistantUnavailable,
+  'assistant_not_configured': AppFailureType.notConfigured,
 };
 
 /// Règles de saisie que seul le serveur peut vérifier (heure de l'entreprise).

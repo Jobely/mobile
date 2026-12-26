@@ -5,6 +5,7 @@ import 'package:jobely/core/domain/local_time.dart';
 import 'package:jobely/core/domain/money.dart';
 import 'package:jobely/core/domain/shared_document.dart';
 import 'package:jobely/dev/demo/demo_base.dart';
+import 'package:jobely/features/assistant/domain/assistant_models.dart';
 import 'package:jobely/features/assistant/domain/assistant_repository.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/domain/attendance_repository.dart';
@@ -1348,15 +1349,51 @@ class DemoTeamRepository extends DemoBase implements TeamRepository {
 class DemoAssistantRepository extends DemoBase implements AssistantRepository {
   DemoAssistantRepository(super.ref);
 
-  @override
-  Future<AssistantAnswer> ask(String question) => simulate(
-    () => const AssistantAnswer(
-      text:
-          "Suggestion (démo) : trois déclarations de la semaine dépassent 9 h. "
-          'Vérifiez-les avant de les confirmer.',
-    ),
-    delay: const Duration(milliseconds: 900),
+  static const int _limit = 10;
+  final List<AssistantMessage> _messages = <AssistantMessage>[];
+  bool _enabled = false;
+  int _used = 0;
+
+  AssistantOverview get _overview => AssistantOverview(
+    available: true,
+    enabled: _enabled,
+    canEnable: true,
+    usage: (used: _used, limit: _limit),
+    todo: const AssistantTodo(hoursToReview: 3, leaveToReview: 1),
+    messages: List<AssistantMessage>.of(_messages),
   );
+
+  @override
+  Future<AssistantOverview> load() => simulate(() => _overview);
+
+  @override
+  Future<({List<AssistantMessage> messages, AssistantUsage usage})> ask(
+    String question,
+  ) => simulate(() {
+    if (_used >= _limit) throw const AppFailure(AppFailureType.assistantLimit);
+    _used++;
+    final List<AssistantMessage> added = <AssistantMessage>[
+      AssistantMessage(id: 'q$_used', mine: true, text: question),
+      AssistantMessage(
+        id: 'a$_used',
+        mine: false,
+        text:
+            'Réponse de démonstration : trois déclarations attendent votre '
+            'contrôle, dont une de plus de 9 h. Vérifiez-les avant de confirmer.',
+      ),
+    ];
+    _messages.addAll(added);
+    return (messages: added, usage: (used: _used, limit: _limit));
+  }, delay: const Duration(milliseconds: 900));
+
+  @override
+  Future<void> clear() => simulate(_messages.clear);
+
+  @override
+  Future<AssistantOverview> setEnabled({required bool enabled}) => simulate(() {
+    _enabled = enabled;
+    return _overview;
+  });
 }
 
 class DemoRoleRepository extends DemoBase implements RoleRepository {

@@ -84,6 +84,13 @@ class ApiClient {
   Future<JsonMap> post(String path, [JsonMap? body]) =>
       _json('POST', path, body: body);
 
+  /// Pour une réponse que le serveur met plus longtemps à préparer.
+  Future<JsonMap> postSlow(
+    String path,
+    JsonMap body, {
+    required Duration timeout,
+  }) => _json('POST', path, body: body, timeout: timeout);
+
   Future<JsonMap> put(String path, JsonMap body) =>
       _json('PUT', path, body: body);
 
@@ -119,18 +126,28 @@ class ApiClient {
     String path, {
     JsonMap? body,
     Map<String, String>? query,
-  }) async =>
-      _decode(await _authorized(method, path, body: body, query: query));
+    Duration? timeout,
+  }) async => _decode(
+    await _authorized(method, path, body: body, query: query, timeout: timeout),
+  );
 
   Future<http.Response> _authorized(
     String method,
     String path, {
     JsonMap? body,
     Map<String, String>? query,
+    Duration? timeout,
   }) async {
     final String token = await _token();
     try {
-      return await _send(method, path, body: body, query: query, token: token);
+      return await _send(
+        method,
+        path,
+        body: body,
+        query: query,
+        token: token,
+        timeout: timeout,
+      );
     } on AppFailure catch (e) {
       if (e.type == AppFailureType.subscriptionInactive) {
         onSubscriptionInactive?.call();
@@ -145,6 +162,7 @@ class ApiClient {
       body: body,
       query: query,
       token: await _token(rejected: token),
+      timeout: timeout,
     );
   }
 
@@ -195,6 +213,7 @@ class ApiClient {
     JsonMap? body,
     Map<String, String>? query,
     String? token,
+    Duration? timeout,
   }) async {
     final http.Request request =
         http.Request(
@@ -217,7 +236,7 @@ class ApiClient {
       response = await _http
           .send(request)
           .then(http.Response.fromStream)
-          .timeout(timeout);
+          .timeout(timeout ?? this.timeout);
     } on Exception {
       // Hors ligne, délai dépassé, certificat refusé : aucun détail affiché.
       throw const AppFailure(AppFailureType.network);

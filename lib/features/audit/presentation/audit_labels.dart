@@ -27,6 +27,8 @@ extension AuditEntryLabels on AuditEntry {
       l10n.auditActAccountRecoveryCodesRenewed,
     'account.device_disconnected' => l10n.auditActAccountDeviceDisconnected,
     'account.data_exported' => l10n.auditActAccountDataExported,
+    'assistant.enabled' => l10n.auditActAssistantEnabled,
+    'assistant.disabled' => l10n.auditActAssistantDisabled,
     'security.mfa_policy_changed' => l10n.auditActSecurityMfaPolicyChanged,
     'roles.changed' => l10n.auditActRolesChanged,
     'roles.type_created' => l10n.auditActRoleTypeCreated,

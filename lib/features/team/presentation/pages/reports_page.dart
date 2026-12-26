@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
+import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/theme/app_spacing.dart';
 import 'package:jobely/core/utils/context_extensions.dart';
 import 'package:jobely/core/utils/formatters.dart';
@@ -15,6 +16,7 @@ import 'package:jobely/core/widgets/app_metric_card.dart';
 import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/session/presentation/permission_gate.dart';
 import 'package:jobely/features/team/domain/team_models.dart';
 import 'package:jobely/features/team/presentation/providers/team_providers.dart';
 
@@ -74,12 +76,17 @@ class ReportsPage extends ConsumerWidget {
               ],
             ),
           ],
-          AppSpacing.gapXl,
-          AppButton(
-            variant: AppButtonVariant.secondary,
-            label: l10n.assistantTitle,
-            icon: Icons.auto_awesome_outlined,
-            onPressed: () => context.push(AppRoutes.assistantPath),
+          PermissionGate(
+            permission: AppPermissions.aiUse,
+            child: Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.xl),
+              child: AppButton(
+                variant: AppButtonVariant.secondary,
+                label: l10n.assistantOpen,
+                icon: Icons.auto_awesome_outlined,
+                onPressed: () => context.push(AppRoutes.assistantPath),
+              ),
+            ),
           ),
         ],
       ),

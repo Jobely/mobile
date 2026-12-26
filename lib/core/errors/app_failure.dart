@@ -90,6 +90,10 @@ enum AppFailureType {
   mfaEnableFirst,
   mfaResetBySupport,
   currentDevice,
+  assistantDisabled,
+  assistantLimit,
+  assistantExhausted,
+  assistantUnavailable,
   unknown,
 }
 
@@ -192,6 +196,10 @@ class AppFailure implements Exception {
     AppFailureType.mfaEnableFirst => l10n.failureMfaEnableFirst,
     AppFailureType.mfaResetBySupport => l10n.failureMfaResetBySupport,
     AppFailureType.currentDevice => l10n.failureCurrentDevice,
+    AppFailureType.assistantDisabled => l10n.assistantAskOwner,
+    AppFailureType.assistantLimit => l10n.failureAssistantLimit,
+    AppFailureType.assistantExhausted => l10n.failureAssistantExhausted,
+    AppFailureType.assistantUnavailable => l10n.failureAssistantUnavailable,
     AppFailureType.unknown => l10n.stateErrorGeneric,
   };
 }

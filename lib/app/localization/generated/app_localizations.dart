@@ -1478,19 +1478,25 @@ abstract class AppLocalizations {
   /// No description provided for @assistantTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Assistant RH'**
+  /// **'Jobe'**
   String get assistantTitle;
+
+  /// No description provided for @assistantOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander à Jobe'**
+  String get assistantOpen;
 
   /// No description provided for @assistantNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Les réponses sont des suggestions à vérifier. L\'assistant respecte vos permissions.'**
+  /// **'Les réponses de Jobe sont des suggestions à vérifier. Il lit et conseille, mais ne valide et ne modifie rien.'**
   String get assistantNotice;
 
   /// No description provided for @assistantEmpty.
   ///
   /// In fr, this message translates to:
-  /// **'Posez une question sur les heures, les congés ou l\'équipe.'**
+  /// **'Posez une question sur les heures, les absences ou ce qui vous attend.'**
   String get assistantEmpty;
 
   /// No description provided for @assistantHint.
@@ -1504,6 +1510,150 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyer'**
   String get assistantSend;
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe prépare sa réponse…'**
+  String get assistantThinking;
+
+  /// No description provided for @assistantPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'N\'écrivez pas de détail privé : santé, salaire, adresse.'**
+  String get assistantPrivacy;
+
+  /// No description provided for @assistantRemaining.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Vous avez utilisé tous vos messages du jour. Jobe revient demain.} one{1 message restant aujourd\'hui} other{{count} messages restants aujourd\'hui}}'**
+  String assistantRemaining(int count);
+
+  /// No description provided for @assistantIdeaPriorities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que dois-je faire en priorité ?'**
+  String get assistantIdeaPriorities;
+
+  /// No description provided for @assistantIdeaMissingHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui a des jours sans déclaration ce mois-ci ?'**
+  String get assistantIdeaMissingHours;
+
+  /// No description provided for @assistantIdeaAbsences.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui sera absent prochainement ?'**
+  String get assistantIdeaAbsences;
+
+  /// No description provided for @assistantHoursToAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{1 de vos déclarations à revoir} other{{count} de vos déclarations à revoir}}'**
+  String assistantHoursToAnswer(int count);
+
+  /// No description provided for @assistantMonthToClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'{month} : mois à clôturer'**
+  String assistantMonthToClose(String month);
+
+  /// No description provided for @assistantUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe n\'est pas encore disponible.'**
+  String get assistantUnavailable;
+
+  /// No description provided for @assistantAskOwner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe n\'est pas activé dans votre entreprise. Seul le propriétaire peut l\'activer.'**
+  String get assistantAskOwner;
+
+  /// No description provided for @assistantEnableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer Jobe pour votre entreprise ?'**
+  String get assistantEnableTitle;
+
+  /// No description provided for @assistantEnableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe aide les responsables à suivre leur équipe. Pour répondre, il envoie des chiffres à un service d\'IA (Cloudflare) : heures, activités et dates d\'absence. Les noms sont remplacés par des codes. Les salaires et les motifs d\'absence ne sont jamais envoyés.\n\nChacun n\'obtient que ce que ses droits permettent, et sa conversation n\'est visible que de lui. Vous pouvez désactiver Jobe à tout moment.'**
+  String get assistantEnableMessage;
+
+  /// No description provided for @assistantEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer Jobe'**
+  String get assistantEnable;
+
+  /// No description provided for @assistantDisable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver Jobe'**
+  String get assistantDisable;
+
+  /// No description provided for @assistantDisableTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactiver Jobe ?'**
+  String get assistantDisableTitle;
+
+  /// No description provided for @assistantDisableMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus personne dans l\'entreprise ne pourra lui poser de question. Les conversations s\'effacent d\'elles-mêmes après 30 jours.'**
+  String get assistantDisableMessage;
+
+  /// No description provided for @assistantClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la conversation'**
+  String get assistantClear;
+
+  /// No description provided for @assistantClearTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la conversation ?'**
+  String get assistantClearTitle;
+
+  /// No description provided for @assistantClearMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos questions et les réponses de Jobe seront supprimées. Les messages déjà utilisés aujourd\'hui restent décomptés.'**
+  String get assistantClearMessage;
+
+  /// No description provided for @failureAssistantLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez utilisé tous vos messages du jour. Jobe revient demain.'**
+  String get failureAssistantLimit;
+
+  /// No description provided for @failureAssistantExhausted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe a atteint sa limite du jour et revient demain. Ce message n\'est pas décompté.'**
+  String get failureAssistantExhausted;
+
+  /// No description provided for @failureAssistantUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe ne répond pas pour le moment. Ce message n\'est pas décompté.'**
+  String get failureAssistantUnavailable;
+
+  /// No description provided for @auditActAssistantEnabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe activé'**
+  String get auditActAssistantEnabled;
+
+  /// No description provided for @auditActAssistantDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jobe désactivé'**
+  String get auditActAssistantDisabled;
 
   /// No description provided for @notificationsTitle.
   ///

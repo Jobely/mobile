@@ -35,6 +35,7 @@ abstract final class DemoSessions {
       AppPermissions.leaveRequest,
       AppPermissions.leaveReview,
       AppPermissions.reportsView,
+      AppPermissions.aiUse,
     },
   );
 
@@ -70,6 +71,7 @@ abstract final class DemoSessions {
       AppPermissions.rolesManage,
       AppPermissions.subscriptionsManage,
       AppPermissions.reportsView,
+      AppPermissions.aiUse,
     },
   );
 
