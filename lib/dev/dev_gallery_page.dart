@@ -83,6 +83,8 @@ class DevGalleryPage extends ConsumerWidget {
           'Politique de confidentialité',
           AppRoutes.privacyPath,
         ),
+        const _Screen(18, "Conditions d'utilisation", AppRoutes.termsPath),
+        const _Screen(29, 'Supprimer son compte', AppRoutes.deleteAccountPath),
         const _Screen(19, "Contacter l'équipe", AppRoutes.contactSalesPath),
       ],
     ),

@@ -685,12 +685,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activateChoosePassword => 'Choose a password';
 
   @override
-  String get activateAcceptPrivacy => 'I have read the Jobely privacy policy.';
-
-  @override
-  String get activateReadPrivacy => 'Read the privacy policy';
-
-  @override
   String get activateButton => 'Activate my account';
 
   @override
@@ -1587,10 +1581,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get contactNoMailApp =>
       'No mail app could be opened on this device. Copy the address above to write to us.';
-
-  @override
-  String get failurePrivacyPolicyChanged =>
-      'The privacy policy has just changed. Read it again, then tick the box again.';
 
   @override
   String get changePasswordImposed =>
@@ -4790,4 +4780,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auditActDataRequestRefused => 'Correction refused';
+
+  @override
+  String get termsTitle => 'Terms of use';
+
+  @override
+  String get activateAcceptTexts =>
+      'I accept Jobely\'s terms of use and have read its privacy policy.';
+
+  @override
+  String get companyLegalAgreement =>
+      'By creating your company, you accept the terms of use and confirm that you have read the privacy policy.';
+
+  @override
+  String get failureLegalTextChanged =>
+      'The terms of use or the privacy policy have just changed. Read them again, then confirm.';
+
+  @override
+  String get failureCompanyDeletionPlanned =>
+      'The company is going to be deleted: cancel the deletion before paying.';
+
+  @override
+  String get failureDeletionChanged =>
+      'The effects of the deletion have just changed. Read them again before confirming.';
+
+  @override
+  String get deletionTitle => 'Delete my account';
+
+  @override
+  String get deletionDone => 'Your account is deleted.';
+
+  @override
+  String get deletionCancel => 'Cancel the deletion';
+
+  @override
+  String get deletionSchedule => 'Schedule the deletion';
+
+  @override
+  String get deletionAccountErased =>
+      'Your email address, password, devices, notifications and conversations with Jobe are erased right away.';
+
+  @override
+  String deletionAccountKept(String company) {
+    return 'Your file, hours, absences and pay stay with $company, which needs them for its records.';
+  }
+
+  @override
+  String get deletionAccountNotified => 'HR and the owner are notified.';
+
+  @override
+  String get deletionAccountFinal =>
+      'This is permanent. To come back, you will need a new invitation.';
+
+  @override
+  String deletionCompanyTitle(String company) {
+    return 'Delete my account and $company';
+  }
+
+  @override
+  String deletionCompanyText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You are the only owner: the company is deleted with your account. This affects $count people.',
+      one: 'You are the only owner: the company is deleted with your account.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deletionCompanyDelay(int days) {
+    return 'For $days days, everything keeps working and you can cancel.';
+  }
+
+  @override
+  String get deletionCompanyNotified =>
+      'Everyone is notified today, so they can keep a copy of their data.';
+
+  @override
+  String get deletionCompanyErased =>
+      'Then everything is erased: files, hours, absences, pay and accounts.';
+
+  @override
+  String get deletionCompanyInvoices =>
+      'Only the company name and its invoices are kept, for accounting.';
+
+  @override
+  String get deletionCompanyPayments =>
+      'No payment can be made until then. A period already paid for is not refunded.';
+
+  @override
+  String get deletionPlannedTitle => 'Deletion planned';
+
+  @override
+  String deletionPlannedText(String company, String date) {
+    return 'Your account and all data of $company will be erased on $date. Until then, everything works and you can cancel.';
+  }
+
+  @override
+  String deletionNotice(String company, String date) {
+    return 'The company $company will be deleted from Jobely on $date, along with the whole team\'s data.';
+  }
+
+  @override
+  String get notifAccountDeleted => 'Account deleted by its holder';
+
+  @override
+  String get notifCompanyDeletion => 'The company is going to be deleted';
+
+  @override
+  String notifCompanyDeletionBody(String date) {
+    return 'Planned for $date. Export your data before then.';
+  }
+
+  @override
+  String get notifCompanyDeletionCancelled => 'Company deletion cancelled';
+
+  @override
+  String get notifCompanyDeletionCancelledBody => 'Nothing is erased.';
+
+  @override
+  String get auditActCompanyDeletionPlanned => 'Company deletion requested';
 }

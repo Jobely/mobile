@@ -691,13 +691,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get activateChoosePassword => 'Choisissez un mot de passe';
 
   @override
-  String get activateAcceptPrivacy =>
-      'J\'ai lu la politique de confidentialité de Jobely.';
-
-  @override
-  String get activateReadPrivacy => 'Lire la politique de confidentialité';
-
-  @override
   String get activateButton => 'Activer mon compte';
 
   @override
@@ -1600,10 +1593,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get contactNoMailApp =>
       'Aucune messagerie n\'a pu être ouverte sur cet appareil. Copiez l\'adresse ci-dessus pour nous écrire.';
-
-  @override
-  String get failurePrivacyPolicyChanged =>
-      'La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.';
 
   @override
   String get changePasswordImposed =>
@@ -4847,4 +4836,129 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get auditActDataRequestRefused => 'Rectification refusée';
+
+  @override
+  String get termsTitle => 'Conditions d\'utilisation';
+
+  @override
+  String get activateAcceptTexts =>
+      'J\'accepte les conditions d\'utilisation et j\'ai lu la politique de confidentialité de Jobely.';
+
+  @override
+  String get companyLegalAgreement =>
+      'En créant votre entreprise, vous acceptez les conditions d\'utilisation et vous avez pris connaissance de la politique de confidentialité.';
+
+  @override
+  String get failureLegalTextChanged =>
+      'Les conditions d\'utilisation ou la politique de confidentialité viennent de changer. Relisez-les, puis validez de nouveau.';
+
+  @override
+  String get failureCompanyDeletionPlanned =>
+      'L\'entreprise va être supprimée : annulez la suppression avant de payer.';
+
+  @override
+  String get failureDeletionChanged =>
+      'Les effets de la suppression viennent de changer. Relisez-les avant de confirmer.';
+
+  @override
+  String get deletionTitle => 'Supprimer mon compte';
+
+  @override
+  String get deletionDone => 'Votre compte est supprimé.';
+
+  @override
+  String get deletionCancel => 'Annuler la suppression';
+
+  @override
+  String get deletionSchedule => 'Programmer la suppression';
+
+  @override
+  String get deletionAccountErased =>
+      'Votre adresse e-mail, votre mot de passe, vos appareils, vos notifications et vos échanges avec Jobe sont effacés tout de suite.';
+
+  @override
+  String deletionAccountKept(String company) {
+    return 'Votre fiche, vos heures, vos absences et votre paie restent chez $company, qui en a besoin pour ses registres.';
+  }
+
+  @override
+  String get deletionAccountNotified =>
+      'Les RH et le propriétaire sont prévenus.';
+
+  @override
+  String get deletionAccountFinal =>
+      'C\'est définitif. Pour revenir, il faudra une nouvelle invitation.';
+
+  @override
+  String deletionCompanyTitle(String company) {
+    return 'Supprimer mon compte et $company';
+  }
+
+  @override
+  String deletionCompanyText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vous êtes le seul propriétaire : l\'entreprise est supprimée avec votre compte. Cela concerne $count personnes.',
+      one: 'Vous êtes le seul propriétaire : l\'entreprise est supprimée avec votre compte.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deletionCompanyDelay(int days) {
+    return 'Pendant $days jours, tout continue de fonctionner et vous pouvez annuler.';
+  }
+
+  @override
+  String get deletionCompanyNotified =>
+      'Chacun est prévenu aujourd\'hui, pour garder une copie de ses données.';
+
+  @override
+  String get deletionCompanyErased =>
+      'Ensuite, tout est effacé : fiches, heures, absences, paie et comptes.';
+
+  @override
+  String get deletionCompanyInvoices =>
+      'Seuls le nom de l\'entreprise et ses factures sont gardés, pour la comptabilité.';
+
+  @override
+  String get deletionCompanyPayments =>
+      'Aucun paiement n\'est possible d\'ici là. Une période déjà payée n\'est pas remboursée.';
+
+  @override
+  String get deletionPlannedTitle => 'Suppression prévue';
+
+  @override
+  String deletionPlannedText(String company, String date) {
+    return 'Votre compte et toutes les données de $company seront effacés le $date. D\'ici là, tout fonctionne et vous pouvez annuler.';
+  }
+
+  @override
+  String deletionNotice(String company, String date) {
+    return 'L\'entreprise $company sera supprimée de Jobely le $date, avec les données de toute l\'équipe.';
+  }
+
+  @override
+  String get notifAccountDeleted => 'Compte supprimé par son titulaire';
+
+  @override
+  String get notifCompanyDeletion => 'L\'entreprise va être supprimée';
+
+  @override
+  String notifCompanyDeletionBody(String date) {
+    return 'Prévue le $date. Exportez vos données avant cette date.';
+  }
+
+  @override
+  String get notifCompanyDeletionCancelled =>
+      'Suppression de l\'entreprise annulée';
+
+  @override
+  String get notifCompanyDeletionCancelledBody => 'Rien n\'est effacé.';
+
+  @override
+  String get auditActCompanyDeletionPlanned =>
+      'Suppression de l\'entreprise demandée';
 }

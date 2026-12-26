@@ -1,3 +1,4 @@
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 
 /// Contrat d'accès à l'authentification. Le backend est l'autorité unique :
@@ -32,7 +33,7 @@ abstract interface class AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   });
 
@@ -90,7 +91,7 @@ class InvitationPreview {
     required this.companyName,
     required this.email,
     this.accountExists = false,
-    this.privacyPolicyVersion,
+    this.legal,
   });
 
   final String companyName;
@@ -99,6 +100,6 @@ class InvitationPreview {
   /// L'invité a déjà un compte Jobely : son mot de passe actuel est demandé.
   final bool accountExists;
 
-  /// Version de la politique que l'invité déclare avoir lue, à renvoyer.
-  final String? privacyPolicyVersion;
+  /// Textes que l'invité déclare accepter, à renvoyer.
+  final LegalVersions? legal;
 }

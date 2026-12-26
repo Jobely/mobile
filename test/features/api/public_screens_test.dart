@@ -4,6 +4,7 @@ import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/pages/activate_account_page.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/support/domain/support_models.dart';
 import 'package:jobely/features/support/domain/support_repository.dart';
@@ -15,25 +16,25 @@ import '../../helpers/pump_app.dart';
 
 /// La politique change entre l'ouverture de l'écran et l'activation.
 class _ChangingPolicy extends FakeAuthRepository {
-  final List<String?> sent = <String?>[];
+  final List<LegalVersions?> sent = <LegalVersions?>[];
 
   @override
   Future<InvitationPreview> loadInvitation(String token) async =>
       InvitationPreview(
         companyName: 'Atelier',
         email: 'kossi@demo.test',
-        privacyPolicyVersion: sent.isEmpty ? 'v1' : 'v2',
+        legal: (terms: 't1', privacy: sent.isEmpty ? 'v1' : 'v2'),
       );
 
   @override
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) async {
-    sent.add(privacyPolicyVersion);
-    throw const AppFailure(AppFailureType.privacyPolicyChanged);
+    sent.add(legal);
+    throw const AppFailure(AppFailureType.legalTextChanged);
   }
 }
 
@@ -53,7 +54,7 @@ class _ProtectedAccount extends FakeAuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) async {
     codes.add(code);
@@ -104,8 +105,8 @@ void main() {
     await tester.pump();
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(repo.sent, <String>['v1']);
-    expect(find.textContaining('vient de changer'), findsOneWidget);
+    expect(repo.sent, <LegalVersions>[(terms: 't1', privacy: 'v1')]);
+    expect(find.textContaining('viennent de changer'), findsOneWidget);
     expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isFalse);
     await tester.tap(button);
     await tester.pumpAndSettle();
@@ -116,7 +117,8 @@ void main() {
     await tester.pump();
     await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(repo.sent, <String>['v1', 'v2']);
+    expect(repo.sent.last, (terms: 't1', privacy: 'v2'));
+    expect(find.text("Conditions d'utilisation"), findsOneWidget);
   });
 
   testWidgets('activation : le code est demandé si le compte est protégé', (

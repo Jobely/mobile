@@ -37,20 +37,23 @@ enum NotificationKind {
   invitationAccepted('team.invitation_accepted', NotificationCategory.team),
   dataRequested('team.data_requested', NotificationCategory.team),
   dataAnswered('team.data_answered', NotificationCategory.team),
+  accountDeleted('team.account_deleted', NotificationCategory.team),
   remindHours('reminder.hours_missing', NotificationCategory.reminder),
   remindHoursReview('reminder.hours_to_review', NotificationCategory.reminder),
   remindLeaveReview('reminder.leave_to_review', NotificationCategory.reminder),
   remindMonth('reminder.month_to_close', NotificationCategory.reminder),
   newLogin('security.new_login', null),
   mfaRequired('security.mfa_required', null),
-  mfaReset('security.mfa_reset', null);
+  mfaReset('security.mfa_reset', null),
+  companyDeletionPlanned('company.deletion_planned', null),
+  companyDeletionCancelled('company.deletion_cancelled', null);
 
   const NotificationKind(this.code, this.category);
 
   /// Identifiant côté serveur.
   final String code;
 
-  /// `null` : sécurité du compte, impossible à couper.
+  /// `null` : sécurité du compte ou avenir de l'entreprise, impossible à couper.
   final NotificationCategory? category;
 
   static NotificationKind? fromCode(String code) {

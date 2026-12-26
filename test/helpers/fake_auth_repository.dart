@@ -1,5 +1,6 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 
 class FakeAuthRepository implements AuthRepository {
@@ -57,7 +58,7 @@ class FakeAuthRepository implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) async {
     if (failure != null) throw failure!;

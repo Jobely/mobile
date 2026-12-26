@@ -12,6 +12,7 @@ AppSession sessionFromJson(JsonMap json) {
   final JsonMap? employee = json['employee'] as JsonMap?;
   final JsonMap? mfa = json['mfa'] as JsonMap?;
   final String? deadline = mfa?['deadline'] as String?;
+  final JsonMap? deletion = json['deletion'] as JsonMap?;
   final String email = user['email'] as String;
   final String firstName = employee?['firstName'] as String? ?? '';
   return AppSession(
@@ -45,6 +46,12 @@ AppSession sessionFromJson(JsonMap json) {
                 ? null
                 : DateTime.parse(deadline).toLocal(),
             setupRequired: mfa['setupRequired'] as bool,
+          ),
+    deletion: deletion == null
+        ? null
+        : (
+            at: DateTime.parse(deletion['at'] as String).toLocal(),
+            mine: deletion['mine'] as bool,
           ),
   );
 }

@@ -16,6 +16,7 @@ import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_shortcut_grid.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/account_deletion/presentation/widgets/company_deletion_banner.dart';
 import 'package:jobely/features/attendance/domain/attendance_models.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/authentication/presentation/widgets/email_unverified_banner.dart';
@@ -76,6 +77,7 @@ class HomePage extends ConsumerWidget {
         },
         actions: const <Widget>[NotificationBell()],
         children: <Widget>[
+          const CompanyDeletionBanner(),
           const EmailUnverifiedBanner(),
           const MfaDeadlineBanner(),
           const PermissionGate(
@@ -178,6 +180,7 @@ class _StarterHome extends ConsumerWidget {
       ],
       onRefresh: canDeclare ? () => refreshCalendar(ref) : null,
       children: <Widget>[
+        const CompanyDeletionBanner(),
         const EmailUnverifiedBanner(),
         const MfaDeadlineBanner(),
         if (canBilling) const RenewalNotice(),

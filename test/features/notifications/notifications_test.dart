@@ -216,6 +216,7 @@ void main() {
       NotificationKind.invitationAccepted: '/team/member/m1',
       NotificationKind.dataRequested: '/team/data-requests',
       NotificationKind.dataAnswered: '/profile/corrections',
+      NotificationKind.accountDeleted: '/team/member/m1',
       NotificationKind.remindHours: '/hours',
       NotificationKind.remindHoursReview: '/team',
       NotificationKind.remindLeaveReview: '/team/leave',
@@ -223,6 +224,8 @@ void main() {
       NotificationKind.newLogin: '/profile/devices',
       NotificationKind.mfaRequired: '/profile/two-step',
       NotificationKind.mfaReset: '/profile/two-step',
+      NotificationKind.companyDeletionPlanned: '/profile',
+      NotificationKind.companyDeletionCancelled: null,
     };
     for (final NotificationKind k in NotificationKind.values) {
       expect(expected.containsKey(k), isTrue, reason: k.code);

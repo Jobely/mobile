@@ -5,6 +5,7 @@ import 'package:jobely/core/providers/async_action_notifier.dart';
 import 'package:jobely/core/providers/provider_options.dart';
 import 'package:jobely/features/authentication/data/unconfigured_auth_repository.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 
@@ -100,7 +101,7 @@ class ActivateAccountController extends AuthActionNotifier {
   Future<bool> submit({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) async {
     final AppSession? session = await run<AppSession>(
@@ -109,7 +110,7 @@ class ActivateAccountController extends AuthActionNotifier {
           .activateAccount(
             token: token,
             password: password,
-            privacyPolicyVersion: privacyPolicyVersion,
+            legal: legal,
             code: code,
           ),
     );

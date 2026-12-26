@@ -4,6 +4,8 @@ import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/authentication/data/api_auth_repository.dart';
 import 'package:jobely/features/companies/domain/company_repository.dart';
 import 'package:jobely/features/companies/domain/company_setup.dart';
+import 'package:jobely/features/legal/data/api_legal_repository.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 
 class ApiCompanyRepository implements CompanyRepository {
@@ -14,14 +16,18 @@ class ApiCompanyRepository implements CompanyRepository {
   @override
   Future<CompanySetupOptions> loadSetupOptions() async {
     final Locale locale = PlatformDispatcher.instance.locale;
-    final JsonMap json = await _api.public(
-      'GET',
-      '/reference/countries',
-      query: <String, String>{
-        'lang': locale.languageCode == 'en' ? 'en' : 'fr',
-      },
-    );
+    final (JsonMap json, LegalVersions legal) = await (
+      _api.public(
+        'GET',
+        '/reference/countries',
+        query: <String, String>{
+          'lang': locale.languageCode == 'en' ? 'en' : 'fr',
+        },
+      ),
+      loadLegalVersions(_api),
+    ).wait;
     return CompanySetupOptions(
+      legal: legal,
       headcountRanges: const <HeadcountRange>[],
       countries: <CountryOption>[
         for (final JsonMap c
@@ -52,6 +58,7 @@ class ApiCompanyRepository implements CompanyRepository {
           'ownerLastName': draft.owner.lastName,
           'email': draft.owner.email,
           'password': draft.owner.password,
+          ...legalVersionsToJson(draft.legal),
         },
       ),
     );

@@ -8,5 +8,6 @@ class UnconfiguredLegalRepository implements LegalRepository {
   const UnconfiguredLegalRepository();
 
   @override
-  Future<PrivacyPolicy> loadPrivacyPolicy(Locale locale) => notConfigured();
+  Future<LegalText> load(LegalDocument document, Locale locale) =>
+      notConfigured();
 }

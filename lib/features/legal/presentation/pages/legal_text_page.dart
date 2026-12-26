@@ -12,25 +12,30 @@ import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/legal/presentation/providers/legal_providers.dart';
 
-/// Écran 18 · Politique de confidentialité (texte fourni par le serveur).
-class PrivacyPolicyPage extends ConsumerWidget {
-  const PrivacyPolicyPage({super.key});
+/// Écran 18 · Politique de confidentialité, ou conditions d'utilisation.
+class LegalTextPage extends ConsumerWidget {
+  const LegalTextPage({required this.document, super.key});
+
+  final LegalDocument document;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final Locale locale = Localizations.localeOf(context);
-    final AsyncValue<PrivacyPolicy> policy = ref.watch(
-      privacyPolicyProvider(locale),
+    final LegalRequest request = (
+      document: document,
+      locale: Localizations.localeOf(context),
     );
 
-    return AppAsyncView<PrivacyPolicy>(
-      value: policy,
+    return AppAsyncView<LegalText>(
+      value: ref.watch(legalTextProvider(request)),
       scaffoldStates: true,
-      onRetry: () => ref.invalidate(privacyPolicyProvider(locale)),
-      builder: (BuildContext _, PrivacyPolicy data) => AppFormPage(
+      onRetry: () => ref.invalidate(legalTextProvider(request)),
+      builder: (BuildContext _, LegalText data) => AppFormPage(
         onBack: () => context.popOrGo(AppRoutes.welcomePath),
-        title: l10n.privacyTitle,
+        title: switch (document) {
+          LegalDocument.terms => l10n.termsTitle,
+          LegalDocument.privacy => l10n.privacyTitle,
+        },
         subtitle: l10n.privacyUpdated(context.formatDate(data.lastUpdated)),
         bottom: AppButton(
           label: l10n.privacyUnderstood,

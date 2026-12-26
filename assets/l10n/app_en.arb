@@ -437,8 +437,6 @@
     }
   },
   "activateChoosePassword": "Choose a password",
-  "activateAcceptPrivacy": "I have read the Jobely privacy policy.",
-  "activateReadPrivacy": "Read the privacy policy",
   "activateButton": "Activate my account",
   "privacyTitle": "Privacy policy",
   "privacyUpdated": "Last updated: {date}",
@@ -816,7 +814,6 @@
   "contactCopyEmail": "Copy address",
   "contactEmailCopied": "Address copied",
   "contactNoMailApp": "No mail app could be opened on this device. Copy the address above to write to us.",
-  "failurePrivacyPolicyChanged": "The privacy policy has just changed. Read it again, then tick the box again.",
   "changePasswordImposed": "You are signed in with a temporary password. Replace it with your own to open your workspace.",
   "changePasswordOtherSessions": "Your other devices will be signed out.",
   "changePasswordCurrent": "Current password",
@@ -2480,5 +2477,90 @@
   "auditActDataRequestCreated": "Correction requested",
   "auditActDataRequestWithdrawn": "Correction request withdrawn",
   "auditActDataRequestAccepted": "Correction accepted",
-  "auditActDataRequestRefused": "Correction refused"
+  "auditActDataRequestRefused": "Correction refused",
+  "termsTitle": "Terms of use",
+  "activateAcceptTexts": "I accept Jobely's terms of use and have read its privacy policy.",
+  "companyLegalAgreement": "By creating your company, you accept the terms of use and confirm that you have read the privacy policy.",
+  "failureLegalTextChanged": "The terms of use or the privacy policy have just changed. Read them again, then confirm.",
+  "failureCompanyDeletionPlanned": "The company is going to be deleted: cancel the deletion before paying.",
+  "failureDeletionChanged": "The effects of the deletion have just changed. Read them again before confirming.",
+  "deletionTitle": "Delete my account",
+  "deletionDone": "Your account is deleted.",
+  "deletionCancel": "Cancel the deletion",
+  "deletionSchedule": "Schedule the deletion",
+  "deletionAccountErased": "Your email address, password, devices, notifications and conversations with Jobe are erased right away.",
+  "deletionAccountKept": "Your file, hours, absences and pay stay with {company}, which needs them for its records.",
+  "@deletionAccountKept": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionAccountNotified": "HR and the owner are notified.",
+  "deletionAccountFinal": "This is permanent. To come back, you will need a new invitation.",
+  "deletionCompanyTitle": "Delete my account and {company}",
+  "@deletionCompanyTitle": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionCompanyText": "{count, plural, =1{You are the only owner: the company is deleted with your account.} other{You are the only owner: the company is deleted with your account. This affects {count} people.}}",
+  "@deletionCompanyText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deletionCompanyDelay": "For {days} days, everything keeps working and you can cancel.",
+  "@deletionCompanyDelay": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "deletionCompanyNotified": "Everyone is notified today, so they can keep a copy of their data.",
+  "deletionCompanyErased": "Then everything is erased: files, hours, absences, pay and accounts.",
+  "deletionCompanyInvoices": "Only the company name and its invoices are kept, for accounting.",
+  "deletionCompanyPayments": "No payment can be made until then. A period already paid for is not refunded.",
+  "deletionPlannedTitle": "Deletion planned",
+  "deletionPlannedText": "Your account and all data of {company} will be erased on {date}. Until then, everything works and you can cancel.",
+  "@deletionPlannedText": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionNotice": "The company {company} will be deleted from Jobely on {date}, along with the whole team's data.",
+  "@deletionNotice": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAccountDeleted": "Account deleted by its holder",
+  "notifCompanyDeletion": "The company is going to be deleted",
+  "notifCompanyDeletionBody": "Planned for {date}. Export your data before then.",
+  "@notifCompanyDeletionBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCompanyDeletionCancelled": "Company deletion cancelled",
+  "notifCompanyDeletionCancelledBody": "Nothing is erased.",
+  "auditActCompanyDeletionPlanned": "Company deletion requested"
 }

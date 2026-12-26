@@ -10,10 +10,12 @@ import 'package:jobely/features/legal/domain/legal_repository.dart';
 final Provider<LegalRepository> legalRepositoryProvider =
     Provider<LegalRepository>((Ref ref) => const UnconfiguredLegalRepository());
 
+typedef LegalRequest = ({LegalDocument document, Locale locale});
+
 /// Texte dans la langue affichée.
-final FutureProviderFamily<PrivacyPolicy, Locale> privacyPolicyProvider =
-    FutureProvider.autoDispose.family<PrivacyPolicy, Locale>(
-      (Ref ref, Locale locale) =>
-          ref.read(legalRepositoryProvider).loadPrivacyPolicy(locale),
+final FutureProviderFamily<LegalText, LegalRequest> legalTextProvider =
+    FutureProvider.autoDispose.family<LegalText, LegalRequest>(
+      (Ref ref, LegalRequest r) =>
+          ref.read(legalRepositoryProvider).load(r.document, r.locale),
       retry: noRetry,
     );

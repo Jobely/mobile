@@ -23,6 +23,7 @@ import 'package:jobely/core/widgets/app_text_field.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/companies/domain/company_setup.dart';
 import 'package:jobely/features/companies/presentation/providers/company_providers.dart';
+import 'package:jobely/features/legal/presentation/widgets/legal_links.dart';
 import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'package:flutter/material.dart';
 
@@ -76,6 +77,7 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
                 .currency,
             timeZone: _timeZone!,
             headcountRangeId: _headcountId,
+            legal: options.legal,
             owner: OwnerDraft(
               firstName: _firstName.text.trim(),
               lastName: _lastName.text.trim(),
@@ -84,7 +86,13 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
             ),
           ),
         );
-    if (!ok || !mounted) return;
+    if (!mounted) return;
+    final Object? error = ref.read(createCompanyControllerProvider).error;
+    if (error is AppFailure && error.type == AppFailureType.legalTextChanged) {
+      // Versions à jour pour le prochain essai ; la saisie reste.
+      ref.invalidate(companySetupOptionsProvider);
+    }
+    if (!ok) return;
     context.go(
       ref.read(sessionProvider)?.emailVerified ?? true
           ? AppRoutes.plansPath
@@ -267,6 +275,9 @@ class _CreateCompanyPageState extends ConsumerState<CreateCompanyPage> {
                 ],
               ),
             ),
+            AppSpacing.gapXl,
+            AppFootnote.hint(l10n.companyLegalAgreement),
+            const LegalLinks(),
             if (state.hasError && !loading) ...<Widget>[
               AppSpacing.gapLg,
               AppBanner(

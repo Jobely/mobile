@@ -6,6 +6,7 @@ import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/widgets/app_nav_shell.dart';
 import 'package:jobely/dev/dev_config.dart';
 import 'package:jobely/dev/dev_gallery_page.dart';
+import 'package:jobely/features/account_deletion/presentation/pages/delete_account_page.dart';
 import 'package:jobely/features/assistant/presentation/pages/assistant_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/declare_hours_page.dart';
 import 'package:jobely/features/attendance/presentation/pages/hours_entry_page.dart';
@@ -39,7 +40,8 @@ import 'package:jobely/features/leave/presentation/pages/my_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/request_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/team_leave_page.dart';
 import 'package:jobely/features/leave/presentation/pages/year_end_page.dart';
-import 'package:jobely/features/legal/presentation/pages/privacy_policy_page.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
+import 'package:jobely/features/legal/presentation/pages/legal_text_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/notification_settings_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/notifications_page.dart';
 import 'package:jobely/features/notifications/presentation/pages/reminders_page.dart';
@@ -159,22 +161,25 @@ String? signInGuard(String location, SignInRequest? request) =>
       _ => null,
     };
 
+bool _isLegal(String location) =>
+    location == AppRoutes.privacyPath || location == AppRoutes.termsPath;
+
 /// Garde de session : l'espace connecté exige une session ; un mot de passe
 /// provisoire se change avant toute autre chose, puis la double authentification
 /// s'active si l'entreprise l'exige et que le délai est passé ; en cas de défaut de paiement,
 /// l'administrateur est dirigé vers l'écran de régularisation.
 String? sessionGuard(String location, AppSession? session) {
   if (session != null && session.passwordChangeRequired) {
-    return location == AppRoutes.changePasswordPath ||
-            location == AppRoutes.privacyPath
+    return location == AppRoutes.changePasswordPath || _isLegal(location)
         ? null
         : AppRoutes.changePasswordPath;
   }
   if (session != null && session.mfa.setupRequired) {
     return location == AppRoutes.mfaPath ||
             location == AppRoutes.mfaSetupPath ||
-            location == AppRoutes.privacyPath ||
-            location == AppRoutes.contactSalesPath
+            location == AppRoutes.deleteAccountPath ||
+            location == AppRoutes.contactSalesPath ||
+            _isLegal(location)
         ? null
         : AppRoutes.mfaPath;
   }
@@ -183,6 +188,7 @@ String? sessionGuard(String location, AppSession? session) {
   if (session.billingRestricted &&
       session.can(AppPermissions.subscriptionsManage) &&
       location != AppRoutes.restrictedPath &&
+      location != AppRoutes.deleteAccountPath &&
       location != AppRoutes.changePasswordPath) {
     return AppRoutes.restrictedPath;
   }
@@ -347,7 +353,19 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       GoRoute(
         path: AppRoutes.privacyPath,
         name: AppRoutes.privacyName,
-        builder: (BuildContext c, GoRouterState s) => const PrivacyPolicyPage(),
+        builder: (BuildContext c, GoRouterState s) =>
+            const LegalTextPage(document: LegalDocument.privacy),
+      ),
+      GoRoute(
+        path: AppRoutes.termsPath,
+        name: AppRoutes.termsName,
+        builder: (BuildContext c, GoRouterState s) =>
+            const LegalTextPage(document: LegalDocument.terms),
+      ),
+      GoRoute(
+        path: AppRoutes.deleteAccountPath,
+        name: AppRoutes.deleteAccountName,
+        builder: (BuildContext c, GoRouterState s) => const DeleteAccountPage(),
       ),
       GoRoute(
         path: AppRoutes.contactSalesPath,

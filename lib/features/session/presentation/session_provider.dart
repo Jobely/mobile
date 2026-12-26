@@ -19,6 +19,10 @@ class SessionNotifier extends Notifier<AppSession?> {
     mfa: MfaStatus(enabled: true, recoveryCodesLeft: recoveryCodesLeft),
   );
 
+  /// Suppression de l'entreprise demandée, ou annulée (`null`).
+  void companyDeletion(CompanyDeletion? deletion) =>
+      state = state?.copyWith(deletion: () => deletion);
+
   /// Le serveur a refusé une opération : la double authentification est
   /// devenue obligatoire depuis la connexion.
   void requireMfa() {

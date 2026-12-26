@@ -437,8 +437,6 @@
     }
   },
   "activateChoosePassword": "Choisissez un mot de passe",
-  "activateAcceptPrivacy": "J'ai lu la politique de confidentialité de Jobely.",
-  "activateReadPrivacy": "Lire la politique de confidentialité",
   "activateButton": "Activer mon compte",
   "privacyTitle": "Politique de confidentialité",
   "privacyUpdated": "Dernière mise à jour : {date}",
@@ -854,7 +852,6 @@
   "contactCopyEmail": "Copier l'adresse",
   "contactEmailCopied": "Adresse copiée",
   "contactNoMailApp": "Aucune messagerie n'a pu être ouverte sur cet appareil. Copiez l'adresse ci-dessus pour nous écrire.",
-  "failurePrivacyPolicyChanged": "La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.",
   "changePasswordImposed": "Vous êtes connecté(e) avec un mot de passe provisoire. Remplacez-le par le vôtre pour accéder à votre espace.",
   "changePasswordOtherSessions": "Vos autres appareils seront déconnectés.",
   "changePasswordCurrent": "Mot de passe actuel",
@@ -2549,5 +2546,90 @@
   "auditActDataRequestCreated": "Rectification demandée",
   "auditActDataRequestWithdrawn": "Demande de rectification retirée",
   "auditActDataRequestAccepted": "Rectification acceptée",
-  "auditActDataRequestRefused": "Rectification refusée"
+  "auditActDataRequestRefused": "Rectification refusée",
+  "termsTitle": "Conditions d'utilisation",
+  "activateAcceptTexts": "J'accepte les conditions d'utilisation et j'ai lu la politique de confidentialité de Jobely.",
+  "companyLegalAgreement": "En créant votre entreprise, vous acceptez les conditions d'utilisation et vous avez pris connaissance de la politique de confidentialité.",
+  "failureLegalTextChanged": "Les conditions d'utilisation ou la politique de confidentialité viennent de changer. Relisez-les, puis validez de nouveau.",
+  "failureCompanyDeletionPlanned": "L'entreprise va être supprimée : annulez la suppression avant de payer.",
+  "failureDeletionChanged": "Les effets de la suppression viennent de changer. Relisez-les avant de confirmer.",
+  "deletionTitle": "Supprimer mon compte",
+  "deletionDone": "Votre compte est supprimé.",
+  "deletionCancel": "Annuler la suppression",
+  "deletionSchedule": "Programmer la suppression",
+  "deletionAccountErased": "Votre adresse e-mail, votre mot de passe, vos appareils, vos notifications et vos échanges avec Jobe sont effacés tout de suite.",
+  "deletionAccountKept": "Votre fiche, vos heures, vos absences et votre paie restent chez {company}, qui en a besoin pour ses registres.",
+  "@deletionAccountKept": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionAccountNotified": "Les RH et le propriétaire sont prévenus.",
+  "deletionAccountFinal": "C'est définitif. Pour revenir, il faudra une nouvelle invitation.",
+  "deletionCompanyTitle": "Supprimer mon compte et {company}",
+  "@deletionCompanyTitle": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionCompanyText": "{count, plural, =1{Vous êtes le seul propriétaire : l'entreprise est supprimée avec votre compte.} other{Vous êtes le seul propriétaire : l'entreprise est supprimée avec votre compte. Cela concerne {count} personnes.}}",
+  "@deletionCompanyText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deletionCompanyDelay": "Pendant {days} jours, tout continue de fonctionner et vous pouvez annuler.",
+  "@deletionCompanyDelay": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "deletionCompanyNotified": "Chacun est prévenu aujourd'hui, pour garder une copie de ses données.",
+  "deletionCompanyErased": "Ensuite, tout est effacé : fiches, heures, absences, paie et comptes.",
+  "deletionCompanyInvoices": "Seuls le nom de l'entreprise et ses factures sont gardés, pour la comptabilité.",
+  "deletionCompanyPayments": "Aucun paiement n'est possible d'ici là. Une période déjà payée n'est pas remboursée.",
+  "deletionPlannedTitle": "Suppression prévue",
+  "deletionPlannedText": "Votre compte et toutes les données de {company} seront effacés le {date}. D'ici là, tout fonctionne et vous pouvez annuler.",
+  "@deletionPlannedText": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deletionNotice": "L'entreprise {company} sera supprimée de Jobely le {date}, avec les données de toute l'équipe.",
+  "@deletionNotice": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAccountDeleted": "Compte supprimé par son titulaire",
+  "notifCompanyDeletion": "L'entreprise va être supprimée",
+  "notifCompanyDeletionBody": "Prévue le {date}. Exportez vos données avant cette date.",
+  "@notifCompanyDeletionBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCompanyDeletionCancelled": "Suppression de l'entreprise annulée",
+  "notifCompanyDeletionCancelledBody": "Rien n'est effacé.",
+  "auditActCompanyDeletionPlanned": "Suppression de l'entreprise demandée"
 }

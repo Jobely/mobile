@@ -4,6 +4,7 @@ import 'package:jobely/core/domain/money.dart';
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/dev/demo/demo_base.dart';
 import 'package:jobely/dev/demo/demo_sessions.dart';
+import 'package:jobely/features/account_deletion/domain/account_deletion.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/companies/domain/company_repository.dart';
 import 'package:jobely/features/companies/domain/company_setup.dart';
@@ -88,7 +89,7 @@ class DemoAuthRepository extends DemoBase implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) => simulate(() => DemoSessions.employee);
 
@@ -315,26 +316,56 @@ class DemoLegalRepository extends DemoBase implements LegalRepository {
   DemoLegalRepository(super.ref);
 
   @override
-  Future<PrivacyPolicy> loadPrivacyPolicy(Locale locale) => simulate(
-    () => PrivacyPolicy(
+  Future<LegalText> load(LegalDocument document, Locale locale) => simulate(
+    () => LegalText(
       lastUpdated: DemoBase.today.subtract(const Duration(days: 40)),
       summary: 'Texte de démonstration : le contenu juridique réel est fourni et versionné par le serveur.',
-      sections: const <PolicySection>[
-        PolicySection(
+      sections: const <LegalSection>[
+        LegalSection(
           title: 'Données collectées',
           body: 'Exemple de contenu pour valider la mise en page.',
         ),
-        PolicySection(
+        LegalSection(
           title: 'Durée de conservation',
           body: 'Exemple de contenu pour valider la mise en page.',
         ),
-        PolicySection(
+        LegalSection(
           title: 'Vos droits',
           body: "Accès, rectification, suppression : exemple de contenu.",
         ),
       ],
     ),
   );
+}
+
+class DemoAccountDeletionRepository extends DemoBase
+    implements AccountDeletionRepository {
+  DemoAccountDeletionRepository(super.ref);
+
+  static const int _days = 30;
+  DateTime? _plannedAt;
+
+  @override
+  Future<AccountDeletion> load() => simulate(
+    () => AccountDeletion(
+      days: _days,
+      plannedAt: _plannedAt,
+      companies: <DeletedCompany>[
+        if (ref.read(sessionProvider)?.isOwner ?? false)
+          const DeletedCompany(name: 'Atelier Démo', people: 12),
+      ],
+    ),
+  );
+
+  @override
+  Future<DateTime?> request() => simulate(
+    () => _plannedAt = ref.read(sessionProvider)?.isOwner ?? false
+        ? DemoBase.today.add(const Duration(days: _days))
+        : null,
+  );
+
+  @override
+  Future<void> cancel() => simulate(() => _plannedAt = null);
 }
 
 class DemoSupportRepository extends DemoBase implements SupportRepository {

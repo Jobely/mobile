@@ -81,6 +81,12 @@ abstract final class AppRoutes {
   static const String changeEmailPath = '/email/change';
   static const String changeEmailName = 'changeEmail';
 
+  static const String deleteAccountPath = '/profile/delete';
+  static const String deleteAccountName = 'deleteAccount';
+
+  static const String termsPath = '/terms';
+  static const String termsName = 'terms';
+
   static const String privacyPath = '/privacy';
   static const String privacyName = 'privacy';
 

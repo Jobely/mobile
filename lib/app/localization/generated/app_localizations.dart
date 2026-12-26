@@ -1235,18 +1235,6 @@ abstract class AppLocalizations {
   /// **'Choisissez un mot de passe'**
   String get activateChoosePassword;
 
-  /// No description provided for @activateAcceptPrivacy.
-  ///
-  /// In fr, this message translates to:
-  /// **'J\'ai lu la politique de confidentialité de Jobely.'**
-  String get activateAcceptPrivacy;
-
-  /// No description provided for @activateReadPrivacy.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lire la politique de confidentialité'**
-  String get activateReadPrivacy;
-
   /// No description provided for @activateButton.
   ///
   /// In fr, this message translates to:
@@ -2776,12 +2764,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucune messagerie n\'a pu être ouverte sur cet appareil. Copiez l\'adresse ci-dessus pour nous écrire.'**
   String get contactNoMailApp;
-
-  /// No description provided for @failurePrivacyPolicyChanged.
-  ///
-  /// In fr, this message translates to:
-  /// **'La politique de confidentialité vient de changer. Relisez-la, puis cochez la case de nouveau.'**
-  String get failurePrivacyPolicyChanged;
 
   /// No description provided for @changePasswordImposed.
   ///
@@ -8073,6 +8055,186 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rectification refusée'**
   String get auditActDataRequestRefused;
+
+  /// No description provided for @termsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d\'utilisation'**
+  String get termsTitle;
+
+  /// No description provided for @activateAcceptTexts.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'accepte les conditions d\'utilisation et j\'ai lu la politique de confidentialité de Jobely.'**
+  String get activateAcceptTexts;
+
+  /// No description provided for @companyLegalAgreement.
+  ///
+  /// In fr, this message translates to:
+  /// **'En créant votre entreprise, vous acceptez les conditions d\'utilisation et vous avez pris connaissance de la politique de confidentialité.'**
+  String get companyLegalAgreement;
+
+  /// No description provided for @failureLegalTextChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les conditions d\'utilisation ou la politique de confidentialité viennent de changer. Relisez-les, puis validez de nouveau.'**
+  String get failureLegalTextChanged;
+
+  /// No description provided for @failureCompanyDeletionPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'entreprise va être supprimée : annulez la suppression avant de payer.'**
+  String get failureCompanyDeletionPlanned;
+
+  /// No description provided for @failureDeletionChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les effets de la suppression viennent de changer. Relisez-les avant de confirmer.'**
+  String get failureDeletionChanged;
+
+  /// No description provided for @deletionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get deletionTitle;
+
+  /// No description provided for @deletionDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte est supprimé.'**
+  String get deletionDone;
+
+  /// No description provided for @deletionCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la suppression'**
+  String get deletionCancel;
+
+  /// No description provided for @deletionSchedule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmer la suppression'**
+  String get deletionSchedule;
+
+  /// No description provided for @deletionAccountErased.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre adresse e-mail, votre mot de passe, vos appareils, vos notifications et vos échanges avec Jobe sont effacés tout de suite.'**
+  String get deletionAccountErased;
+
+  /// No description provided for @deletionAccountKept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre fiche, vos heures, vos absences et votre paie restent chez {company}, qui en a besoin pour ses registres.'**
+  String deletionAccountKept(String company);
+
+  /// No description provided for @deletionAccountNotified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les RH et le propriétaire sont prévenus.'**
+  String get deletionAccountNotified;
+
+  /// No description provided for @deletionAccountFinal.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est définitif. Pour revenir, il faudra une nouvelle invitation.'**
+  String get deletionAccountFinal;
+
+  /// No description provided for @deletionCompanyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte et {company}'**
+  String deletionCompanyTitle(String company);
+
+  /// No description provided for @deletionCompanyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Vous êtes le seul propriétaire : l\'entreprise est supprimée avec votre compte.} other{Vous êtes le seul propriétaire : l\'entreprise est supprimée avec votre compte. Cela concerne {count} personnes.}}'**
+  String deletionCompanyText(int count);
+
+  /// No description provided for @deletionCompanyDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pendant {days} jours, tout continue de fonctionner et vous pouvez annuler.'**
+  String deletionCompanyDelay(int days);
+
+  /// No description provided for @deletionCompanyNotified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chacun est prévenu aujourd\'hui, pour garder une copie de ses données.'**
+  String get deletionCompanyNotified;
+
+  /// No description provided for @deletionCompanyErased.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ensuite, tout est effacé : fiches, heures, absences, paie et comptes.'**
+  String get deletionCompanyErased;
+
+  /// No description provided for @deletionCompanyInvoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuls le nom de l\'entreprise et ses factures sont gardés, pour la comptabilité.'**
+  String get deletionCompanyInvoices;
+
+  /// No description provided for @deletionCompanyPayments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun paiement n\'est possible d\'ici là. Une période déjà payée n\'est pas remboursée.'**
+  String get deletionCompanyPayments;
+
+  /// No description provided for @deletionPlannedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression prévue'**
+  String get deletionPlannedTitle;
+
+  /// No description provided for @deletionPlannedText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte et toutes les données de {company} seront effacés le {date}. D\'ici là, tout fonctionne et vous pouvez annuler.'**
+  String deletionPlannedText(String company, String date);
+
+  /// No description provided for @deletionNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'entreprise {company} sera supprimée de Jobely le {date}, avec les données de toute l\'équipe.'**
+  String deletionNotice(String company, String date);
+
+  /// No description provided for @notifAccountDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte supprimé par son titulaire'**
+  String get notifAccountDeleted;
+
+  /// No description provided for @notifCompanyDeletion.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'entreprise va être supprimée'**
+  String get notifCompanyDeletion;
+
+  /// No description provided for @notifCompanyDeletionBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévue le {date}. Exportez vos données avant cette date.'**
+  String notifCompanyDeletionBody(String date);
+
+  /// No description provided for @notifCompanyDeletionCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression de l\'entreprise annulée'**
+  String get notifCompanyDeletionCancelled;
+
+  /// No description provided for @notifCompanyDeletionCancelledBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien n\'est effacé.'**
+  String get notifCompanyDeletionCancelledBody;
+
+  /// No description provided for @auditActCompanyDeletionPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suppression de l\'entreprise demandée'**
+  String get auditActCompanyDeletionPlanned;
 }
 
 class _AppLocalizationsDelegate

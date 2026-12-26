@@ -1,6 +1,8 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/core/network/api_client.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/legal/data/api_legal_repository.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/data/api_session.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 
@@ -92,7 +94,10 @@ class ApiAuthRepository implements AuthRepository {
       companyName: json['companyName'] as String,
       email: json['email'] as String,
       accountExists: json['accountExists'] as bool,
-      privacyPolicyVersion: json['privacyPolicyVersion'] as String,
+      legal: (
+        terms: json['termsVersion'] as String,
+        privacy: json['privacyPolicyVersion'] as String,
+      ),
     );
   }
 
@@ -100,7 +105,7 @@ class ApiAuthRepository implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) async {
     await _api.openSession(
@@ -110,7 +115,7 @@ class ApiAuthRepository implements AuthRepository {
         body: <String, dynamic>{
           'token': token,
           'password': password,
-          'privacyPolicyVersion': privacyPolicyVersion,
+          ...legalVersionsToJson(legal),
           'code': ?code,
         },
       ),

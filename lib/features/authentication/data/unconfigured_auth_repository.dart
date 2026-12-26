@@ -1,5 +1,6 @@
 import 'package:jobely/core/errors/app_failure.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 
 /// Implémentation temporaire tant que l'API d'authentification n'est pas définie.
@@ -41,7 +42,7 @@ class UnconfiguredAuthRepository implements AuthRepository {
   Future<AppSession> activateAccount({
     required String token,
     required String password,
-    String? privacyPolicyVersion,
+    LegalVersions? legal,
     String? code,
   }) => Future<AppSession>.error(_failure);
 

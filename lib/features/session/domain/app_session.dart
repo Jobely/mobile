@@ -22,6 +22,10 @@ class MfaStatus {
   final bool setupRequired;
 }
 
+/// Suppression prévue de l'entreprise ; `mine` : demandée par cette personne,
+/// seule à pouvoir l'annuler.
+typedef CompanyDeletion = ({DateTime at, bool mine});
+
 /// Session de l'utilisateur connecté. Les permissions viennent du serveur ;
 /// elles ne servent ici qu'à masquer ou désactiver l'interface.
 class AppSession {
@@ -39,6 +43,7 @@ class AppSession {
     this.email = '',
     this.emailVerified = true,
     this.mfa = const MfaStatus(),
+    this.deletion,
   });
 
   final String userId;
@@ -66,6 +71,8 @@ class AppSession {
   final bool emailVerified;
 
   final MfaStatus mfa;
+
+  final CompanyDeletion? deletion;
 
   /// Change quand l'utilisateur ou l'entreprise change (jamais aux rafraîchissements).
   String get key => '$companyId/$userId';
@@ -99,6 +106,7 @@ class AppSession {
     String? email,
     bool? emailVerified,
     MfaStatus? mfa,
+    CompanyDeletion? Function()? deletion,
   }) => AppSession(
     userId: userId,
     displayName: displayName,
@@ -113,5 +121,6 @@ class AppSession {
     email: email ?? this.email,
     emailVerified: emailVerified ?? this.emailVerified,
     mfa: mfa ?? this.mfa,
+    deletion: deletion == null ? this.deletion : deletion(),
   );
 }

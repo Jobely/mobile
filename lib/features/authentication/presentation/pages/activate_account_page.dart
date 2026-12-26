@@ -12,7 +12,6 @@ import 'package:jobely/core/widgets/app_button.dart';
 import 'package:jobely/core/widgets/app_checkbox_field.dart';
 import 'package:jobely/core/widgets/app_failure_view.dart';
 import 'package:jobely/core/widgets/app_form_page.dart';
-import 'package:jobely/core/widgets/app_link.dart';
 import 'package:jobely/core/widgets/app_loader.dart';
 import 'package:jobely/core/widgets/app_password_field.dart';
 import 'package:jobely/core/widgets/app_second_factor_field.dart';
@@ -21,6 +20,8 @@ import 'package:jobely/core/widgets/app_tone.dart';
 import 'package:jobely/features/authentication/domain/auth_repository.dart';
 import 'package:jobely/features/authentication/presentation/providers/auth_providers.dart';
 import 'package:jobely/features/authentication/presentation/widgets/new_password_fields.dart';
+import 'package:jobely/features/legal/domain/legal_models.dart';
+import 'package:jobely/features/legal/presentation/widgets/legal_links.dart';
 
 /// Écran 17 · Activation du compte d'un collaborateur invité.
 /// Le jeton vient du lien reçu par e-mail (`/activate#token=…`).
@@ -60,7 +61,7 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
         .submit(
           token: widget.token,
           password: _password.text,
-          privacyPolicyVersion: invitation.privacyPolicyVersion,
+          legal: invitation.legal,
           code: _needsCode ? _code.text.trim() : null,
         );
     if (!mounted) return;
@@ -69,8 +70,7 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
     if (error is AppFailure && error.type == AppFailureType.mfaCodeRequired) {
       setState(() => _needsCode = true);
     }
-    if (error is AppFailure &&
-        error.type == AppFailureType.privacyPolicyChanged) {
+    if (error is AppFailure && error.type == AppFailureType.legalTextChanged) {
       // Nouvelle version à lire : la case est à cocher de nouveau.
       setState(() => _accepted = false);
       ref.invalidate(invitationPreviewProvider(widget.token));
@@ -140,18 +140,15 @@ class _ActivateAccountPageState extends ConsumerState<ActivateAccountPage> {
                 ],
                 AppSpacing.gapLg,
                 AppCheckboxField(
-                  // Nouvelle version de la politique : case décochée.
-                  key: ValueKey<String?>(data.privacyPolicyVersion),
-                  label: l10n.activateAcceptPrivacy,
+                  // Nouvelle version d'un texte : case décochée.
+                  key: ValueKey<LegalVersions?>(data.legal),
+                  label: l10n.activateAcceptTexts,
                   value: _accepted,
                   enabled: !loading,
                   requiredMessage: l10n.validationRequired,
                   onChanged: (bool v) => _accepted = v,
                 ),
-                AppLink(
-                  label: l10n.activateReadPrivacy,
-                  onPressed: () => context.push(AppRoutes.privacyPath),
-                ),
+                const LegalLinks(),
               ],
             ),
           ),

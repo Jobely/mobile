@@ -56,6 +56,21 @@ void main() {
     expect(find.text('Europe/Berlin'), findsOneWidget);
   });
 
+  testWidgets('les textes à accepter sont cités, avec leurs liens', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const CreateCompanyPage(),
+      overrides: [
+        companyRepositoryProvider.overrideWithValue(FakeCompanyRepository()),
+      ],
+    );
+    expect(find.textContaining('vous acceptez les conditions'), findsOneWidget);
+    expect(find.text("Conditions d'utilisation"), findsOneWidget);
+    expect(find.text('Politique de confidentialité'), findsOneWidget);
+  });
+
   testWidgets("affiche l'erreur quand le service n'est pas configuré", (
     WidgetTester tester,
   ) async {

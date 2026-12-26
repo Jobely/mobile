@@ -1,3 +1,5 @@
+import 'package:jobely/features/legal/domain/legal_models.dart';
+
 /// Pays proposé à la création d'entreprise, avec ses fuseaux horaires.
 class CountryOption {
   const CountryOption({
@@ -30,12 +32,16 @@ class CompanySetupOptions {
   const CompanySetupOptions({
     required this.countries,
     required this.headcountRanges,
+    this.legal,
   });
 
   final List<CountryOption> countries;
 
   /// Vide : la question n'est pas posée.
   final List<HeadcountRange> headcountRanges;
+
+  /// Textes en vigueur, à accepter en créant l'entreprise.
+  final LegalVersions? legal;
 }
 
 class CompanyDraft {
@@ -46,6 +52,7 @@ class CompanyDraft {
     required this.timeZone,
     required this.owner,
     this.headcountRangeId,
+    this.legal,
   });
 
   final String name;
@@ -54,6 +61,7 @@ class CompanyDraft {
   final String timeZone;
   final OwnerDraft owner;
   final String? headcountRangeId;
+  final LegalVersions? legal;
 }
 
 /// Compte du propriétaire, créé en même temps que l'entreprise.

@@ -122,6 +122,7 @@ void main() {
                 email: 'awa@demo.test',
                 password: 'Motdepasse-2026',
               ),
+              legal: (terms: 't3', privacy: 'p6'),
             ),
           );
       expect(sent, <String, dynamic>{
@@ -134,6 +135,8 @@ void main() {
         'ownerLastName': 'Koffi',
         'email': 'awa@demo.test',
         'password': 'Motdepasse-2026',
+        'termsVersion': 't3',
+        'privacyPolicyVersion': 'p6',
       });
       expect(api.tokens.value, 'r7');
       expect(session.displayName, 'Awa Koffi');
@@ -155,7 +158,21 @@ void main() {
       },
     );
 
-    test('activation : la version de la politique lue est renvoyée', () async {
+    test('inscription : les versions des textes viennent du serveur', () async {
+      final FakeApi api = _api(<String, Object? Function(JsonMap)>{
+        'GET /reference/countries': (_) => <String, dynamic>{
+          'items': <JsonMap>[],
+        },
+        'GET /legal/terms': (_) => <String, dynamic>{'version': 't3'},
+        'GET /legal/privacy-policy': (_) => <String, dynamic>{'version': 'p6'},
+      }, token: null);
+      expect(
+        (await ApiCompanyRepository(api.client).loadSetupOptions()).legal,
+        (terms: 't3', privacy: 'p6'),
+      );
+    });
+
+    test('activation : les versions des textes lus sont renvoyées', () async {
       JsonMap? sent;
       final FakeApi api = _api(<String, Object? Function(JsonMap)>{
         'POST /invitations/preview': (_) => <String, dynamic>{
@@ -163,24 +180,21 @@ void main() {
           'email': 'kossi@demo.test',
           'accountExists': false,
           'privacyPolicyVersion': 'v2',
+          'termsVersion': 't2',
         },
         'POST /invitations/accept': (JsonMap b) {
           sent = b;
-          return (409, 'privacy_policy_changed');
+          return (409, 'terms_changed');
         },
       }, token: null);
       final ApiAuthRepository repo = ApiAuthRepository(api.client);
-      final String? version = (await repo.loadInvitation('t'))
-          .privacyPolicyVersion;
+      final LegalVersions? legal = (await repo.loadInvitation('t')).legal;
       await expectLater(
-        repo.activateAccount(
-          token: 't',
-          password: 'p',
-          privacyPolicyVersion: version,
-        ),
-        _fails(AppFailureType.privacyPolicyChanged),
+        repo.activateAccount(token: 't', password: 'p', legal: legal),
+        _fails(AppFailureType.legalTextChanged),
       );
       expect(sent?['privacyPolicyVersion'], 'v2');
+      expect(sent?['termsVersion'], 't2');
     });
 
     test('mot de passe provisoire : signalé, puis remplacé', () async {
@@ -497,8 +511,8 @@ void main() {
           ],
         },
       }, token: null);
-      final PrivacyPolicy policy = await ApiLegalRepository(api.client)
-          .loadPrivacyPolicy(const Locale('en'));
+      final LegalText policy = await ApiLegalRepository(api.client)
+          .load(LegalDocument.privacy, const Locale('en'));
       expect(policy.sections.single.title, 'Titre');
       expect(policy.lastUpdated, DateTime(2026, 12, 24));
       expect(api.requests.single.url.queryParameters['lang'], 'en');

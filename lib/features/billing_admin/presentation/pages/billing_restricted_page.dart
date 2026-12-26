@@ -87,6 +87,12 @@ class BillingRestrictedPage extends ConsumerWidget {
               onPressed: () => exportMyData(context, ref),
             ),
             AppSpacing.gapSm,
+            AppButton(
+              variant: AppButtonVariant.tertiary,
+              label: l10n.deletionTitle,
+              onPressed: () => context.push(AppRoutes.deleteAccountPath),
+            ),
+            AppSpacing.gapSm,
             const SignOutButton(),
           ],
         ),

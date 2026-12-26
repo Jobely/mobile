@@ -13,12 +13,19 @@ import 'package:jobely/features/session/presentation/session_provider.dart';
 import 'fake_api.dart';
 
 class _Session extends SessionNotifier {
-  _Session(this._permissions, this._email, this._emailVerified, this._mfa);
+  _Session(
+    this._permissions,
+    this._email,
+    this._emailVerified,
+    this._mfa,
+    this._deletion,
+  );
 
   final Set<String> _permissions;
   final String _email;
   final bool _emailVerified;
   final MfaStatus _mfa;
+  final CompanyDeletion? _deletion;
 
   @override
   AppSession? build() => AppSession(
@@ -29,6 +36,8 @@ class _Session extends SessionNotifier {
     email: _email,
     emailVerified: _emailVerified,
     mfa: _mfa,
+    teamName: 'Atelier',
+    deletion: _deletion,
   );
 }
 
@@ -43,6 +52,7 @@ Future<void> openApp(
   String email = '',
   bool emailVerified = true,
   MfaStatus mfa = const MfaStatus(),
+  CompanyDeletion? deletion,
   bool signedIn = true,
 }) async {
   tester.view
@@ -54,7 +64,7 @@ Future<void> openApp(
       if (api != null) ...apiOverrides(client: api.client),
       if (signedIn)
         sessionProvider.overrideWith(
-          () => _Session(permissions, email, emailVerified, mfa),
+          () => _Session(permissions, email, emailVerified, mfa, deletion),
         ),
       ...overrides,
     ],

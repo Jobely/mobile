@@ -14,7 +14,7 @@ extension NotificationTargets on AppNotification {
         location == null
         ? null
         : (location: location, tab: false, permission: permission);
-    NotificationTarget tab(String location, String permission) =>
+    NotificationTarget tab(String location, String? permission) =>
         (location: location, tab: true, permission: permission);
 
     switch (kind) {
@@ -60,6 +60,7 @@ extension NotificationTargets on AppNotification {
           permission: AppPermissions.attendanceReview,
         );
       case NotificationKind.invitationAccepted:
+      case NotificationKind.accountDeleted:
         return page(
           _with(AppRoutes.employeeLocation, personId),
           permission: AppPermissions.employeesView,
@@ -87,6 +88,10 @@ extension NotificationTargets on AppNotification {
       case NotificationKind.mfaRequired:
       case NotificationKind.mfaReset:
         return page(AppRoutes.mfaPath);
+      // Pour en garder une copie à temps.
+      case NotificationKind.companyDeletionPlanned:
+        return tab(AppRoutes.profilePath, null);
+      case NotificationKind.companyDeletionCancelled:
       case NotificationKind.managerChanged:
       case NotificationKind.roleGranted:
       case null:

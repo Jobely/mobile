@@ -179,9 +179,22 @@ class ProfilePage extends ConsumerWidget {
                 onTap: () => context.push(AppRoutes.ownDataRequestsPath),
               ),
               AppListRow(
+                title: l10n.termsTitle,
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.termsPath),
+              ),
+              AppListRow(
                 title: l10n.privacyTitle,
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.privacyPath),
+              ),
+              AppListRow(
+                title: l10n.deletionTitle,
+                subtitle: session?.deletion?.mine ?? false
+                    ? l10n.deletionPlannedTitle
+                    : null,
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.deleteAccountPath),
               ),
             ],
           ),

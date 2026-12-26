@@ -4,6 +4,7 @@ import 'package:jobely/dev/demo/demo_account_repositories.dart';
 import 'package:jobely/dev/demo/demo_security_repository.dart';
 import 'package:jobely/dev/demo/demo_sessions.dart';
 import 'package:jobely/dev/demo/demo_work_repositories.dart';
+import 'package:jobely/features/account_deletion/presentation/providers/account_deletion_providers.dart';
 import 'package:jobely/features/assistant/presentation/providers/assistant_providers.dart';
 import 'package:jobely/features/attendance/presentation/providers/attendance_providers.dart';
 import 'package:jobely/features/audit/presentation/providers/audit_providers.dart';
@@ -55,6 +56,9 @@ List<Override> demoOverrides() => <Override>[
   homeRepositoryProvider.overrideWith((Ref r) => DemoHomeRepository(r)),
   notificationRepositoryProvider.overrideWith(
     (Ref r) => DemoNotificationRepository(r),
+  ),
+  accountDeletionRepositoryProvider.overrideWith(
+    (Ref r) => DemoAccountDeletionRepository(r),
   ),
   personalDataRepositoryProvider.overrideWith(
     (Ref r) => DemoPersonalDataRepository(r),

@@ -38,6 +38,7 @@ extension NotificationLabels on AppNotification {
       NotificationKind.invitationAccepted => l10n.notifInvitationAccepted,
       NotificationKind.dataRequested => l10n.notifDataRequested,
       NotificationKind.dataAnswered => l10n.notifDataAnswered,
+      NotificationKind.accountDeleted => l10n.notifAccountDeleted,
       NotificationKind.remindHours => l10n.notifRemindHours,
       NotificationKind.remindHoursReview => l10n.notifRemindHoursReview,
       NotificationKind.remindLeaveReview => l10n.notifRemindLeaveReview,
@@ -45,6 +46,9 @@ extension NotificationLabels on AppNotification {
       NotificationKind.newLogin => l10n.notifNewLogin,
       NotificationKind.mfaRequired => l10n.notifMfaRequired,
       NotificationKind.mfaReset => l10n.notifMfaReset,
+      NotificationKind.companyDeletionPlanned => l10n.notifCompanyDeletion,
+      NotificationKind.companyDeletionCancelled =>
+        l10n.notifCompanyDeletionCancelled,
       null => l10n.notifUnknown,
     };
   }
@@ -60,6 +64,10 @@ extension NotificationLabels on AppNotification {
         return l10n.notifMfaRequiredBody;
       case NotificationKind.mfaReset:
         return l10n.notifMfaResetBody;
+      case NotificationKind.companyDeletionCancelled:
+        return l10n.notifCompanyDeletionCancelledBody;
+      case NotificationKind.companyDeletionPlanned when date != null:
+        return l10n.notifCompanyDeletionBody(context.formatDate(date!));
       default:
         break;
     }

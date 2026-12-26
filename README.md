@@ -33,6 +33,11 @@ Inscription, connexion, reprise de session, déconnexion, formules, devis, paiem
 - L'en-tête `accept-language` suit la langue des écrans (`appLanguageProvider`) : le serveur traduit les textes fournis par Jobely, jamais ceux saisis par l'entreprise. Un fournisseur qui affiche ces noms observe `appLanguageProvider`, pour se relire quand la langue du téléphone change.
 - L'en-tête `x-device-label` donne le modèle de l'appareil, jamais le nom choisi par la personne.
 
+## Textes légaux et suppression du compte
+- Conditions d'utilisation et politique de confidentialité viennent du serveur. L'inscription et l'activation renvoient les versions affichées (`LegalVersions`), gardées comme preuve d'accord.
+- Profil → « Supprimer mon compte » (exigé par Google Play et l'App Store) : le serveur décide de l'effet, l'écran l'écrit avant le mot de passe. La page reste ouverte malgré un abonnement terminé ou une protection exigée.
+- `deletion` de `GET /me` : l'entreprise va être supprimée ; l'accueil prévient chacun.
+
 ## Notifications sur le téléphone
 - **Android** : console Firebase, application Android `com.jobely.app`, télécharger `google-services.json` dans `android/app/`. Il n'est pas commité (dépôt public) ; sans lui, l'application se compile et fonctionne sans notification sur le téléphone. L'appareil doit avoir les services Google.
 - **iPhone, à compléter avec le compte Apple Developer** : application iOS `com.jobely.app` dans Firebase, `GoogleService-Info.plist` à ajouter à la cible Runner dans Xcode, capacité « Push Notifications » sur l'identifiant, clé APNs (`.p8`) à déposer dans Firebase. Le code, les droits (`Runner.entitlements`) et `Info.plist` sont prêts.

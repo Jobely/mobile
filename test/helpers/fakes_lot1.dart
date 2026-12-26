@@ -32,6 +32,7 @@ class FakeCompanyRepository implements CompanyRepository {
           HeadcountRange(id: 'r1', min: 1, max: 10),
           HeadcountRange(id: 'r2', min: 250),
         ],
+        legal: (terms: 't1', privacy: 'p1'),
       );
 
   @override
