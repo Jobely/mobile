@@ -27,6 +27,8 @@ import 'package:jobely/features/payroll/domain/contribution.dart';
 import 'package:jobely/features/payroll/domain/contribution_repository.dart';
 import 'package:jobely/features/payroll/domain/pay_month.dart';
 import 'package:jobely/features/payroll/domain/payroll_repository.dart';
+import 'package:jobely/features/personal_data/domain/data_request.dart';
+import 'package:jobely/features/personal_data/domain/personal_data_repository.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
 import 'package:jobely/features/profile/domain/profile_repository.dart';
 import 'package:jobely/features/roles/domain/role_models.dart';
@@ -1023,9 +1025,140 @@ class DemoProfileRepository extends DemoBase implements ProfileRepository {
   @override
   Future<void> setBiometric({required bool enabled}) =>
       simulate(() => _biometric = enabled);
+}
+
+class DemoPersonalDataRepository extends DemoBase
+    implements PersonalDataRepository {
+  DemoPersonalDataRepository(super.ref);
+
+  static const String _me = 'Amina Koffi';
+
+  final Map<FileField, String?> _file = <FileField, String?>{
+    FileField.firstName: 'Amina',
+    FileField.lastName: 'Koffi',
+    FileField.jobTitle: 'Couturière',
+    FileField.workEmail: 'amina@demo.test',
+    FileField.workPhone: null,
+    FileField.employeeNumber: 'A-014',
+    FileField.hiredOn: '2024-03-04',
+  };
+
+  late List<TeamDataRequest> _all = <TeamDataRequest>[
+    TeamDataRequest(
+      request: DataRequest(
+        id: 'd1',
+        field: FileField.jobTitle,
+        value: "Cheffe d'atelier",
+        status: DataRequestStatus.received,
+        receivedAt: DemoBase.monday,
+        dueAt: DemoBase.monday.add(const Duration(days: 30)),
+      ),
+      employeeId: 'm2',
+      employeeName: 'Sara Mensah',
+      archived: false,
+      own: false,
+      canDecide: true,
+      current: 'Couturière',
+    ),
+  ];
+
+  OwnDataRequests get _own => OwnDataRequests(
+    file: Map<FileField, String?>.of(_file),
+    items: <DataRequest>[
+      for (final TeamDataRequest r in _all)
+        if (r.own) r.request,
+    ],
+  );
 
   @override
-  Future<void> requestDataExport() => simulate(() {});
+  Future<SharedDocument> export(String lang) => notConfigured();
+
+  @override
+  Future<OwnDataRequests> loadOwn() => simulate(() => _own);
+
+  @override
+  Future<OwnDataRequests> create({
+    FileField? field,
+    String? value,
+    String? message,
+  }) => simulate(() {
+    final DateTime now = DateTime.now();
+    _all = <TeamDataRequest>[
+      ..._all,
+      TeamDataRequest(
+        request: DataRequest(
+          id: 'd${_all.length + 1}',
+          field: field,
+          value: value,
+          message: message,
+          status: DataRequestStatus.received,
+          receivedAt: now,
+          dueAt: now.add(const Duration(days: 30)),
+        ),
+        employeeId: 'm1',
+        employeeName: _me,
+        archived: false,
+        own: true,
+        canDecide: false,
+        current: _file[field],
+      ),
+    ];
+    return _own;
+  });
+
+  @override
+  Future<OwnDataRequests> withdraw(String id) => simulate(() {
+    _close(id, DataRequestStatus.withdrawn, null);
+    return _own;
+  });
+
+  @override
+  Future<List<TeamDataRequest>> loadTeam({required bool closed}) => simulate(
+    () => <TeamDataRequest>[
+      for (final TeamDataRequest r in _all)
+        if (r.request.status.isOpen != closed) r,
+    ],
+  );
+
+  @override
+  Future<int> countToHandle() =>
+      simulate(() => _all.where((TeamDataRequest r) => r.canDecide).length);
+
+  @override
+  Future<void> accept(String id, {String? answer}) =>
+      simulate(() => _close(id, DataRequestStatus.fulfilled, answer));
+
+  @override
+  Future<void> refuse(String id, String reason) =>
+      simulate(() => _close(id, DataRequestStatus.rejected, reason));
+
+  void _close(String id, DataRequestStatus status, String? answer) =>
+      _all = <TeamDataRequest>[
+        for (final TeamDataRequest r in _all)
+          if (r.request.id != id)
+            r
+          else
+            TeamDataRequest(
+              request: DataRequest(
+                id: id,
+                field: r.request.field,
+                value: r.request.value,
+                message: r.request.message,
+                status: status,
+                receivedAt: r.request.receivedAt,
+                dueAt: r.request.dueAt,
+                closedAt: DateTime.now(),
+                answer: answer,
+                handledBy: r.own ? null : _me,
+              ),
+              employeeId: r.employeeId,
+              employeeName: r.employeeName,
+              archived: r.archived,
+              own: r.own,
+              canDecide: false,
+              current: r.current,
+            ),
+      ];
 }
 
 class DemoTeamRepository extends DemoBase implements TeamRepository {

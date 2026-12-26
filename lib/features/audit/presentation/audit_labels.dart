@@ -26,6 +26,7 @@ extension AuditEntryLabels on AuditEntry {
     'account.recovery_codes_renewed' =>
       l10n.auditActAccountRecoveryCodesRenewed,
     'account.device_disconnected' => l10n.auditActAccountDeviceDisconnected,
+    'account.data_exported' => l10n.auditActAccountDataExported,
     'security.mfa_policy_changed' => l10n.auditActSecurityMfaPolicyChanged,
     'roles.changed' => l10n.auditActRolesChanged,
     'roles.type_created' => l10n.auditActRoleTypeCreated,
@@ -78,6 +79,10 @@ extension AuditEntryLabels on AuditEntry {
     'group.leader_added' => l10n.auditActGroupLeaderAdded,
     'group.leader_removed' => l10n.auditActGroupLeaderRemoved,
     'employee.manager_changed' => l10n.auditActEmployeeManagerChanged,
+    'data_request.created' => l10n.auditActDataRequestCreated,
+    'data_request.withdrawn' => l10n.auditActDataRequestWithdrawn,
+    'data_request.accepted' => l10n.auditActDataRequestAccepted,
+    'data_request.refused' => l10n.auditActDataRequestRefused,
     'invitation.created' => l10n.auditActInvitationCreated,
     'invitation.email_failed' => l10n.auditActInvitationEmailFailed,
     'invitation.revoked' => l10n.auditActInvitationRevoked,

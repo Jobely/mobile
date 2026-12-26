@@ -8,17 +8,21 @@ import 'package:jobely/features/authentication/presentation/providers/auth_provi
 
 /// Exécute une action sensible (salaire, paie). Si le serveur redemande le mot
 /// de passe, l'affiche puis recommence une seule fois.
+/// [always] : le demande à chaque fois, même s'il vient d'être confirmé.
 /// [failure] : l'échec de la dernière tentative.
 Future<bool> runWithPassword(
   BuildContext context, {
   required Future<bool> Function() action,
   required Object? Function() failure,
+  bool always = false,
 }) async {
-  if (await action()) return true;
-  final Object? error = failure();
-  final bool needsPassword =
-      error is AppFailure && error.type == AppFailureType.stepUpRequired;
-  if (!needsPassword || !context.mounted) return false;
+  if (!always) {
+    if (await action()) return true;
+    final Object? error = failure();
+    final bool needsPassword =
+        error is AppFailure && error.type == AppFailureType.stepUpRequired;
+    if (!needsPassword || !context.mounted) return false;
+  }
   final bool? confirmed = await showDialog<bool>(
     context: context,
     builder: (_) => const _ConfirmPasswordDialog(),

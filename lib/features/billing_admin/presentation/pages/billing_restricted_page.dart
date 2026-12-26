@@ -13,8 +13,10 @@ import 'package:jobely/core/widgets/app_form_page.dart';
 import 'package:jobely/core/widgets/app_list.dart';
 import 'package:jobely/core/widgets/app_status_view.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/authentication/presentation/widgets/protected_document.dart';
 import 'package:jobely/features/billing_admin/domain/billing_models.dart';
 import 'package:jobely/features/billing_admin/presentation/providers/billing_admin_providers.dart';
+import 'package:jobely/features/personal_data/presentation/widgets/export_my_data.dart';
 import 'package:jobely/features/profile/presentation/widgets/sign_out_button.dart';
 
 /// Écran 40 · Accès restreint après un défaut de paiement : les données sont
@@ -77,6 +79,13 @@ class BillingRestrictedPage extends ConsumerWidget {
                 },
               ),
             ],
+            AppSpacing.gapSm,
+            AppButton(
+              variant: AppButtonVariant.tertiary,
+              label: l10n.profileExportData,
+              isLoading: ref.watch(documentControllerProvider).isLoading,
+              onPressed: () => exportMyData(context, ref),
+            ),
             AppSpacing.gapSm,
             const SignOutButton(),
           ],

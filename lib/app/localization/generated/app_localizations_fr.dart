@@ -4551,4 +4551,218 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get auditActCompanyProvisioned => 'Entreprise créée';
+
+  @override
+  String get profileExportHint => 'Un PDF de vos données, paies comprises';
+
+  @override
+  String get profileRectificationHint =>
+      'Faire corriger une information inexacte';
+
+  @override
+  String get validationUnchanged =>
+      'Indiquez une valeur différente de l\'actuelle.';
+
+  @override
+  String get dataOwnIntro =>
+      'Touchez l\'information à corriger et indiquez la bonne valeur. Votre fiche change dès que la demande est acceptée.';
+
+  @override
+  String get dataFileTitle => 'Ma fiche';
+
+  @override
+  String get dataFieldJobTitle => 'Fonction';
+
+  @override
+  String get dataFieldWorkEmail => 'E-mail professionnel';
+
+  @override
+  String get dataFieldWorkPhone => 'Téléphone professionnel';
+
+  @override
+  String get dataFieldEmployeeNumber => 'Matricule';
+
+  @override
+  String get dataFieldHiredOn => 'Date d\'embauche';
+
+  @override
+  String get dataFieldOther => 'Autre information';
+
+  @override
+  String get dataFieldOtherHint => 'Heures, absences, paie…';
+
+  @override
+  String get dataNotSet => 'Non renseigné';
+
+  @override
+  String get dataMyRequests => 'Mes demandes';
+
+  @override
+  String get dataMyRequestsEmpty => 'Aucune demande pour le moment.';
+
+  @override
+  String get dataStatusPending => 'En attente';
+
+  @override
+  String get dataStatusAccepted => 'Acceptée';
+
+  @override
+  String get dataStatusHandled => 'Traitée';
+
+  @override
+  String get dataStatusRefused => 'Refusée';
+
+  @override
+  String get dataStatusWithdrawn => 'Retirée';
+
+  @override
+  String get dataCurrentValue => 'Valeur actuelle';
+
+  @override
+  String get dataNewValue => 'Bonne valeur';
+
+  @override
+  String get dataRequestedValue => 'Valeur demandée';
+
+  @override
+  String get dataToClear => 'À effacer';
+
+  @override
+  String get dataClearHint =>
+      'Laissez vide pour faire effacer cette information.';
+
+  @override
+  String get dataClearDate => 'Effacer la date';
+
+  @override
+  String get dataMessageOptional => 'Précision (facultatif)';
+
+  @override
+  String get dataMessageLabel => 'Que faut-il corriger ?';
+
+  @override
+  String get dataOtherIntro =>
+      'Dites ce qui est inexact et ce qu\'il faudrait lire à la place, avec la date, l\'absence ou la paie concernée.';
+
+  @override
+  String get dataSend => 'Envoyer la demande';
+
+  @override
+  String get dataSent => 'Demande envoyée.';
+
+  @override
+  String dataAnswerBefore(String date) {
+    return 'Réponse attendue avant le $date';
+  }
+
+  @override
+  String dataAnswerLate(String date) {
+    return 'En retard : réponse attendue avant le $date';
+  }
+
+  @override
+  String dataHandledBy(String name, String date) {
+    return 'Par $name, le $date';
+  }
+
+  @override
+  String get dataTeamTitle => 'Demandes de rectification';
+
+  @override
+  String get dataToHandle => 'À traiter';
+
+  @override
+  String get dataHandled => 'Terminées';
+
+  @override
+  String get dataToHandleEmpty => 'Aucune demande à traiter.';
+
+  @override
+  String get dataHandledEmpty => 'Aucune demande terminée.';
+
+  @override
+  String get dataAccept => 'Accepter';
+
+  @override
+  String get dataAcceptTitle => 'Corriger la fiche ?';
+
+  @override
+  String dataAcceptMessage(
+    String name,
+    String field,
+    String current,
+    String value,
+  ) {
+    return '$name · $field : « $current » devient « $value ».';
+  }
+
+  @override
+  String dataAcceptClear(String name, String field, String current) {
+    return '$name · $field : « $current » sera effacé.';
+  }
+
+  @override
+  String get dataMarkHandled => 'Marquer comme traitée';
+
+  @override
+  String get dataMarkHandledHint =>
+      'Corrigez d\'abord les heures, l\'absence ou la paie concernée dans son écran.';
+
+  @override
+  String get dataMarkHandledLabel =>
+      'Ce que vous avez fait (lu par la personne)';
+
+  @override
+  String get dataRefuseReason => 'Motif (lu par la personne)';
+
+  @override
+  String get dataOwnNote =>
+      'C\'est votre demande : quelqu\'un d\'autre doit la traiter.';
+
+  @override
+  String get dataArchivedNote =>
+      'Cette personne est partie : sa fiche ne change plus, la demande peut seulement être refusée.';
+
+  @override
+  String homeDataRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rectifications à traiter',
+      one: '1 rectification à traiter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get failureEmployeeNumberTaken =>
+      'Ce matricule est déjà celui d\'une autre personne.';
+
+  @override
+  String get failureDataRequestClosed => 'Cette demande est déjà terminée.';
+
+  @override
+  String get failureDataRequestPending =>
+      'Une demande est déjà en attente pour cette information.';
+
+  @override
+  String get notifDataRequested => 'Rectification demandée';
+
+  @override
+  String get notifDataAnswered => 'Réponse à votre demande de rectification';
+
+  @override
+  String get auditActAccountDataExported => 'Données personnelles exportées';
+
+  @override
+  String get auditActDataRequestCreated => 'Rectification demandée';
+
+  @override
+  String get auditActDataRequestWithdrawn => 'Demande de rectification retirée';
+
+  @override
+  String get auditActDataRequestAccepted => 'Rectification acceptée';
+
+  @override
+  String get auditActDataRequestRefused => 'Rectification refusée';
 }

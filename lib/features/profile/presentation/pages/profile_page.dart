@@ -16,6 +16,8 @@ import 'package:jobely/core/widgets/app_section_header.dart';
 import 'package:jobely/core/widgets/app_tab_page.dart';
 import 'package:jobely/core/widgets/app_toggle_row.dart';
 import 'package:jobely/core/widgets/app_tone.dart';
+import 'package:jobely/features/authentication/presentation/widgets/protected_document.dart';
+import 'package:jobely/features/personal_data/presentation/widgets/export_my_data.dart';
 import 'package:jobely/features/profile/domain/profile_models.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/profile/presentation/widgets/sign_out_button.dart';
@@ -55,6 +57,7 @@ class ProfilePage extends ConsumerWidget {
     final AppSession? session = ref.watch(sessionProvider);
     final AsyncValue<ProfileOverview> profile = ref.watch(profileProvider);
     final bool busy = ref.watch(securitySettingsControllerProvider).isLoading;
+    final bool exporting = ref.watch(documentControllerProvider).isLoading;
 
     return AppAsyncView<ProfileOverview>(
       value: profile,
@@ -159,31 +162,21 @@ class ProfilePage extends ConsumerWidget {
             children: <Widget>[
               AppListRow(
                 title: l10n.profileExportData,
+                subtitle: l10n.profileExportHint,
+                trailing: exporting
+                    ? const SizedBox.square(
+                        dimension: AppDimensions.iconSm,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : null,
                 showChevron: true,
-                onTap: busy
-                    ? null
-                    : () async {
-                        await _run(
-                          context,
-                          ref,
-                          (SecuritySettingsController c) => c.exportData(),
-                        );
-                        if (context.mounted &&
-                            !ref
-                                .read(securitySettingsControllerProvider)
-                                .hasError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.profileExportRequested),
-                            ),
-                          );
-                        }
-                      },
+                onTap: exporting ? null : () => exportMyData(context, ref),
               ),
               AppListRow(
                 title: l10n.profileRectification,
+                subtitle: l10n.profileRectificationHint,
                 showChevron: true,
-                onTap: () => context.push(AppRoutes.profilePendingPath),
+                onTap: () => context.push(AppRoutes.ownDataRequestsPath),
               ),
               AppListRow(
                 title: l10n.privacyTitle,

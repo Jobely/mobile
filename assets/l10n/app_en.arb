@@ -2321,5 +2321,125 @@
   "auditActSubscriptionRenewal": "Renewal requested",
   "auditActSubscriptionCancel": "Subscription end requested",
   "auditActSubscriptionResume": "Subscription resumed",
-  "auditActCompanyProvisioned": "Company created"
+  "auditActCompanyProvisioned": "Company created",
+  "profileExportHint": "A PDF of your data, including your pay",
+  "profileRectificationHint": "Have incorrect information fixed",
+  "validationUnchanged": "Enter a value different from the current one.",
+  "dataOwnIntro": "Tap the information to fix and enter the right value. Your file changes as soon as the request is accepted.",
+  "dataFileTitle": "My file",
+  "dataFieldJobTitle": "Job title",
+  "dataFieldWorkEmail": "Work email",
+  "dataFieldWorkPhone": "Work phone",
+  "dataFieldEmployeeNumber": "Employee number",
+  "dataFieldHiredOn": "Hire date",
+  "dataFieldOther": "Other information",
+  "dataFieldOtherHint": "Hours, absences, pay…",
+  "dataNotSet": "Not provided",
+  "dataMyRequests": "My requests",
+  "dataMyRequestsEmpty": "No requests yet.",
+  "dataStatusPending": "Pending",
+  "dataStatusAccepted": "Accepted",
+  "dataStatusHandled": "Handled",
+  "dataStatusRefused": "Refused",
+  "dataStatusWithdrawn": "Withdrawn",
+  "dataCurrentValue": "Current value",
+  "dataNewValue": "Right value",
+  "dataRequestedValue": "Requested value",
+  "dataToClear": "To be cleared",
+  "dataClearHint": "Leave empty to have this information cleared.",
+  "dataClearDate": "Clear the date",
+  "dataMessageOptional": "Details (optional)",
+  "dataMessageLabel": "What needs fixing?",
+  "dataOtherIntro": "Say what is incorrect and what it should say instead, with the date, absence or pay concerned.",
+  "dataSend": "Send the request",
+  "dataSent": "Request sent.",
+  "dataAnswerBefore": "Answer expected before {date}",
+  "@dataAnswerBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAnswerLate": "Overdue: answer expected before {date}",
+  "@dataAnswerLate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataHandledBy": "By {name}, on {date}",
+  "@dataHandledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataTeamTitle": "Correction requests",
+  "dataToHandle": "To handle",
+  "dataHandled": "Closed",
+  "dataToHandleEmpty": "No requests to handle.",
+  "dataHandledEmpty": "No closed requests.",
+  "dataAccept": "Accept",
+  "dataAcceptTitle": "Update the file?",
+  "dataAcceptMessage": "{name} · {field}: “{current}” becomes “{value}”.",
+  "@dataAcceptMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAcceptClear": "{name} · {field}: “{current}” will be cleared.",
+  "@dataAcceptClear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "dataMarkHandled": "Mark as handled",
+  "dataMarkHandledHint": "First fix the hours, absence or pay concerned on its own screen.",
+  "dataMarkHandledLabel": "What you did (the person will read it)",
+  "dataRefuseReason": "Reason (the person will read it)",
+  "dataOwnNote": "This is your request: someone else must handle it.",
+  "dataArchivedNote": "This person has left: their file no longer changes, the request can only be refused.",
+  "homeDataRequests": "{count, plural, one{1 correction to handle} other{{count} corrections to handle}}",
+  "@homeDataRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureEmployeeNumberTaken": "This employee number already belongs to someone else.",
+  "failureDataRequestClosed": "This request is already closed.",
+  "failureDataRequestPending": "A request is already pending for this information.",
+  "notifDataRequested": "Correction requested",
+  "notifDataAnswered": "Answer to your correction request",
+  "auditActAccountDataExported": "Personal data exported",
+  "auditActDataRequestCreated": "Correction requested",
+  "auditActDataRequestWithdrawn": "Correction request withdrawn",
+  "auditActDataRequestAccepted": "Correction accepted",
+  "auditActDataRequestRefused": "Correction refused"
 }

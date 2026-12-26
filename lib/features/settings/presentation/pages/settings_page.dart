@@ -50,6 +50,13 @@ class SettingsPage extends ConsumerWidget {
                 showChevron: true,
                 onTap: () => context.push(AppRoutes.auditPath),
               ),
+            if (session?.can(AppPermissions.dataRequestsManage) ?? false)
+              AppListRow(
+                title: l10n.dataTeamTitle,
+                leading: const AppIconBadge(icon: Icons.edit_note_rounded),
+                showChevron: true,
+                onTap: () => context.push(AppRoutes.dataRequestsPath),
+              ),
             if (session?.can(AppPermissions.projectsManage) ?? false)
               AppListRow(
                 title: l10n.workCategoriesTitle,

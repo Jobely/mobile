@@ -204,8 +204,19 @@ abstract final class AppRoutes {
   static const String profilePath = '/profile';
   static const String profileName = 'profile';
 
-  static const String profilePendingPath = '/profile/more';
-  static const String profilePendingName = 'profileMore';
+  static const String ownDataRequestsPath = '/profile/corrections';
+  static const String ownDataRequestsName = 'ownDataRequests';
+
+  static const String newDataRequestPath = '/profile/corrections/new/:field';
+  static const String newDataRequestName = 'newDataRequest';
+  static String newDataRequestLocation(String field) =>
+      '/profile/corrections/new/$field';
+
+  /// À la place d'une information de la fiche : demande libre.
+  static const String otherData = 'other';
+
+  static const String dataRequestsPath = '/team/data-requests';
+  static const String dataRequestsName = 'dataRequests';
 
   static const String teamPath = '/team';
   static const String teamName = 'team';

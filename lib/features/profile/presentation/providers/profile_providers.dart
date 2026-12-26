@@ -25,14 +25,6 @@ class SecuritySettingsController extends AsyncActionNotifier {
     if (ok ?? false) ref.invalidate(profileProvider);
     return ok ?? false;
   }
-
-  Future<bool> exportData() async {
-    final bool? ok = await run<bool>(() async {
-      await ref.read(profileRepositoryProvider).requestDataExport();
-      return true;
-    });
-    return ok ?? false;
-  }
 }
 
 final AsyncNotifierProvider<SecuritySettingsController, void>

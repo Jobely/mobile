@@ -18,6 +18,7 @@ enum ValidationError {
   invalidCardNumber,
   invalidCardExpiry,
   invalidSecurityCode,
+  unchanged,
 }
 
 typedef Validator = ValidationError? Function(String? value);
@@ -251,5 +252,6 @@ extension ValidationErrorMessage on ValidationError {
     ValidationError.invalidCardNumber => l10n.validationCardNumberInvalid,
     ValidationError.invalidCardExpiry => l10n.validationCardExpiryInvalid,
     ValidationError.invalidSecurityCode => l10n.validationSecurityCodeInvalid,
+    ValidationError.unchanged => l10n.validationUnchanged,
   };
 }

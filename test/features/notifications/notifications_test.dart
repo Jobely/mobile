@@ -214,6 +214,8 @@ void main() {
       NotificationKind.memberAssigned: '/team/member/m1',
       NotificationKind.roleGranted: null,
       NotificationKind.invitationAccepted: '/team/member/m1',
+      NotificationKind.dataRequested: '/team/data-requests',
+      NotificationKind.dataAnswered: '/profile/corrections',
       NotificationKind.remindHours: '/hours',
       NotificationKind.remindHoursReview: '/team',
       NotificationKind.remindLeaveReview: '/team/leave',

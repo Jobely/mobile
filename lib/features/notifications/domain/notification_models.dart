@@ -35,6 +35,8 @@ enum NotificationKind {
   memberAssigned('team.member_assigned', NotificationCategory.team),
   roleGranted('team.role_granted', NotificationCategory.team),
   invitationAccepted('team.invitation_accepted', NotificationCategory.team),
+  dataRequested('team.data_requested', NotificationCategory.team),
+  dataAnswered('team.data_answered', NotificationCategory.team),
   remindHours('reminder.hours_missing', NotificationCategory.reminder),
   remindHoursReview('reminder.hours_to_review', NotificationCategory.reminder),
   remindLeaveReview('reminder.leave_to_review', NotificationCategory.reminder),

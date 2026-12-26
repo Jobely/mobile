@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:jobely/app/router/app_routes.dart';
 import 'package:jobely/core/constants/app_permissions.dart';
 import 'package:jobely/core/widgets/app_nav_shell.dart';
-import 'package:jobely/core/widgets/app_pending_page.dart';
 import 'package:jobely/dev/dev_config.dart';
 import 'package:jobely/dev/dev_gallery_page.dart';
 import 'package:jobely/features/assistant/presentation/pages/assistant_page.dart';
@@ -53,6 +52,10 @@ import 'package:jobely/features/payroll/presentation/pages/pay_month_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/pay_sheet_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:jobely/features/payroll/presentation/pages/payroll_settings_page.dart';
+import 'package:jobely/features/personal_data/domain/data_request.dart';
+import 'package:jobely/features/personal_data/presentation/pages/data_requests_page.dart';
+import 'package:jobely/features/personal_data/presentation/pages/new_data_request_page.dart';
+import 'package:jobely/features/personal_data/presentation/pages/own_data_page.dart';
 import 'package:jobely/features/profile/presentation/pages/profile_page.dart';
 import 'package:jobely/features/roles/presentation/pages/employee_roles_page.dart';
 import 'package:jobely/features/roles/presentation/pages/groups_page.dart';
@@ -895,9 +898,25 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
             const BillingRestrictedPage(),
       ),
       GoRoute(
-        path: AppRoutes.profilePendingPath,
-        name: AppRoutes.profilePendingName,
-        builder: (BuildContext c, GoRouterState s) => const AppPendingPage(),
+        path: AppRoutes.ownDataRequestsPath,
+        name: AppRoutes.ownDataRequestsName,
+        builder: (BuildContext c, GoRouterState s) => const OwnDataPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.newDataRequestPath,
+        name: AppRoutes.newDataRequestName,
+        builder: (BuildContext c, GoRouterState s) => NewDataRequestPage(
+          field: FileField.fromCode(s.pathParameters['field']),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.dataRequestsPath,
+        name: AppRoutes.dataRequestsName,
+        builder: (BuildContext c, GoRouterState s) => guarded(
+          const <String>[AppPermissions.dataRequestsManage],
+          const DataRequestsPage(),
+          scaffold: true,
+        ),
       ),
     ],
   );

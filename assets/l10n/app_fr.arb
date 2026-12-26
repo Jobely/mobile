@@ -2390,5 +2390,125 @@
   "auditActSubscriptionRenewal": "Renouvellement demandé",
   "auditActSubscriptionCancel": "Fin de l'abonnement demandée",
   "auditActSubscriptionResume": "Abonnement repris",
-  "auditActCompanyProvisioned": "Entreprise créée"
+  "auditActCompanyProvisioned": "Entreprise créée",
+  "profileExportHint": "Un PDF de vos données, paies comprises",
+  "profileRectificationHint": "Faire corriger une information inexacte",
+  "validationUnchanged": "Indiquez une valeur différente de l'actuelle.",
+  "dataOwnIntro": "Touchez l'information à corriger et indiquez la bonne valeur. Votre fiche change dès que la demande est acceptée.",
+  "dataFileTitle": "Ma fiche",
+  "dataFieldJobTitle": "Fonction",
+  "dataFieldWorkEmail": "E-mail professionnel",
+  "dataFieldWorkPhone": "Téléphone professionnel",
+  "dataFieldEmployeeNumber": "Matricule",
+  "dataFieldHiredOn": "Date d'embauche",
+  "dataFieldOther": "Autre information",
+  "dataFieldOtherHint": "Heures, absences, paie…",
+  "dataNotSet": "Non renseigné",
+  "dataMyRequests": "Mes demandes",
+  "dataMyRequestsEmpty": "Aucune demande pour le moment.",
+  "dataStatusPending": "En attente",
+  "dataStatusAccepted": "Acceptée",
+  "dataStatusHandled": "Traitée",
+  "dataStatusRefused": "Refusée",
+  "dataStatusWithdrawn": "Retirée",
+  "dataCurrentValue": "Valeur actuelle",
+  "dataNewValue": "Bonne valeur",
+  "dataRequestedValue": "Valeur demandée",
+  "dataToClear": "À effacer",
+  "dataClearHint": "Laissez vide pour faire effacer cette information.",
+  "dataClearDate": "Effacer la date",
+  "dataMessageOptional": "Précision (facultatif)",
+  "dataMessageLabel": "Que faut-il corriger ?",
+  "dataOtherIntro": "Dites ce qui est inexact et ce qu'il faudrait lire à la place, avec la date, l'absence ou la paie concernée.",
+  "dataSend": "Envoyer la demande",
+  "dataSent": "Demande envoyée.",
+  "dataAnswerBefore": "Réponse attendue avant le {date}",
+  "@dataAnswerBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAnswerLate": "En retard : réponse attendue avant le {date}",
+  "@dataAnswerLate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataHandledBy": "Par {name}, le {date}",
+  "@dataHandledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dataTeamTitle": "Demandes de rectification",
+  "dataToHandle": "À traiter",
+  "dataHandled": "Terminées",
+  "dataToHandleEmpty": "Aucune demande à traiter.",
+  "dataHandledEmpty": "Aucune demande terminée.",
+  "dataAccept": "Accepter",
+  "dataAcceptTitle": "Corriger la fiche ?",
+  "dataAcceptMessage": "{name} · {field} : « {current} » devient « {value} ».",
+  "@dataAcceptMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAcceptClear": "{name} · {field} : « {current} » sera effacé.",
+  "@dataAcceptClear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "dataMarkHandled": "Marquer comme traitée",
+  "dataMarkHandledHint": "Corrigez d'abord les heures, l'absence ou la paie concernée dans son écran.",
+  "dataMarkHandledLabel": "Ce que vous avez fait (lu par la personne)",
+  "dataRefuseReason": "Motif (lu par la personne)",
+  "dataOwnNote": "C'est votre demande : quelqu'un d'autre doit la traiter.",
+  "dataArchivedNote": "Cette personne est partie : sa fiche ne change plus, la demande peut seulement être refusée.",
+  "homeDataRequests": "{count, plural, one{1 rectification à traiter} other{{count} rectifications à traiter}}",
+  "@homeDataRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failureEmployeeNumberTaken": "Ce matricule est déjà celui d'une autre personne.",
+  "failureDataRequestClosed": "Cette demande est déjà terminée.",
+  "failureDataRequestPending": "Une demande est déjà en attente pour cette information.",
+  "notifDataRequested": "Rectification demandée",
+  "notifDataAnswered": "Réponse à votre demande de rectification",
+  "auditActAccountDataExported": "Données personnelles exportées",
+  "auditActDataRequestCreated": "Rectification demandée",
+  "auditActDataRequestWithdrawn": "Demande de rectification retirée",
+  "auditActDataRequestAccepted": "Rectification acceptée",
+  "auditActDataRequestRefused": "Rectification refusée"
 }

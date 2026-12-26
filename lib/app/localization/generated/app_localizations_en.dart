@@ -4497,4 +4497,215 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auditActCompanyProvisioned => 'Company created';
+
+  @override
+  String get profileExportHint => 'A PDF of your data, including your pay';
+
+  @override
+  String get profileRectificationHint => 'Have incorrect information fixed';
+
+  @override
+  String get validationUnchanged =>
+      'Enter a value different from the current one.';
+
+  @override
+  String get dataOwnIntro =>
+      'Tap the information to fix and enter the right value. Your file changes as soon as the request is accepted.';
+
+  @override
+  String get dataFileTitle => 'My file';
+
+  @override
+  String get dataFieldJobTitle => 'Job title';
+
+  @override
+  String get dataFieldWorkEmail => 'Work email';
+
+  @override
+  String get dataFieldWorkPhone => 'Work phone';
+
+  @override
+  String get dataFieldEmployeeNumber => 'Employee number';
+
+  @override
+  String get dataFieldHiredOn => 'Hire date';
+
+  @override
+  String get dataFieldOther => 'Other information';
+
+  @override
+  String get dataFieldOtherHint => 'Hours, absences, pay…';
+
+  @override
+  String get dataNotSet => 'Not provided';
+
+  @override
+  String get dataMyRequests => 'My requests';
+
+  @override
+  String get dataMyRequestsEmpty => 'No requests yet.';
+
+  @override
+  String get dataStatusPending => 'Pending';
+
+  @override
+  String get dataStatusAccepted => 'Accepted';
+
+  @override
+  String get dataStatusHandled => 'Handled';
+
+  @override
+  String get dataStatusRefused => 'Refused';
+
+  @override
+  String get dataStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get dataCurrentValue => 'Current value';
+
+  @override
+  String get dataNewValue => 'Right value';
+
+  @override
+  String get dataRequestedValue => 'Requested value';
+
+  @override
+  String get dataToClear => 'To be cleared';
+
+  @override
+  String get dataClearHint => 'Leave empty to have this information cleared.';
+
+  @override
+  String get dataClearDate => 'Clear the date';
+
+  @override
+  String get dataMessageOptional => 'Details (optional)';
+
+  @override
+  String get dataMessageLabel => 'What needs fixing?';
+
+  @override
+  String get dataOtherIntro =>
+      'Say what is incorrect and what it should say instead, with the date, absence or pay concerned.';
+
+  @override
+  String get dataSend => 'Send the request';
+
+  @override
+  String get dataSent => 'Request sent.';
+
+  @override
+  String dataAnswerBefore(String date) {
+    return 'Answer expected before $date';
+  }
+
+  @override
+  String dataAnswerLate(String date) {
+    return 'Overdue: answer expected before $date';
+  }
+
+  @override
+  String dataHandledBy(String name, String date) {
+    return 'By $name, on $date';
+  }
+
+  @override
+  String get dataTeamTitle => 'Correction requests';
+
+  @override
+  String get dataToHandle => 'To handle';
+
+  @override
+  String get dataHandled => 'Closed';
+
+  @override
+  String get dataToHandleEmpty => 'No requests to handle.';
+
+  @override
+  String get dataHandledEmpty => 'No closed requests.';
+
+  @override
+  String get dataAccept => 'Accept';
+
+  @override
+  String get dataAcceptTitle => 'Update the file?';
+
+  @override
+  String dataAcceptMessage(
+    String name,
+    String field,
+    String current,
+    String value,
+  ) {
+    return '$name · $field: “$current” becomes “$value”.';
+  }
+
+  @override
+  String dataAcceptClear(String name, String field, String current) {
+    return '$name · $field: “$current” will be cleared.';
+  }
+
+  @override
+  String get dataMarkHandled => 'Mark as handled';
+
+  @override
+  String get dataMarkHandledHint =>
+      'First fix the hours, absence or pay concerned on its own screen.';
+
+  @override
+  String get dataMarkHandledLabel => 'What you did (the person will read it)';
+
+  @override
+  String get dataRefuseReason => 'Reason (the person will read it)';
+
+  @override
+  String get dataOwnNote =>
+      'This is your request: someone else must handle it.';
+
+  @override
+  String get dataArchivedNote =>
+      'This person has left: their file no longer changes, the request can only be refused.';
+
+  @override
+  String homeDataRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corrections to handle',
+      one: '1 correction to handle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get failureEmployeeNumberTaken =>
+      'This employee number already belongs to someone else.';
+
+  @override
+  String get failureDataRequestClosed => 'This request is already closed.';
+
+  @override
+  String get failureDataRequestPending =>
+      'A request is already pending for this information.';
+
+  @override
+  String get notifDataRequested => 'Correction requested';
+
+  @override
+  String get notifDataAnswered => 'Answer to your correction request';
+
+  @override
+  String get auditActAccountDataExported => 'Personal data exported';
+
+  @override
+  String get auditActDataRequestCreated => 'Correction requested';
+
+  @override
+  String get auditActDataRequestWithdrawn => 'Correction request withdrawn';
+
+  @override
+  String get auditActDataRequestAccepted => 'Correction accepted';
+
+  @override
+  String get auditActDataRequestRefused => 'Correction refused';
 }

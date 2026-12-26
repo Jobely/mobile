@@ -36,6 +36,8 @@ extension NotificationLabels on AppNotification {
       NotificationKind.memberAssigned => l10n.notifMemberAssigned,
       NotificationKind.roleGranted => l10n.notifRoleGranted,
       NotificationKind.invitationAccepted => l10n.notifInvitationAccepted,
+      NotificationKind.dataRequested => l10n.notifDataRequested,
+      NotificationKind.dataAnswered => l10n.notifDataAnswered,
       NotificationKind.remindHours => l10n.notifRemindHours,
       NotificationKind.remindHoursReview => l10n.notifRemindHoursReview,
       NotificationKind.remindLeaveReview => l10n.notifRemindLeaveReview,

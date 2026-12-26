@@ -31,6 +31,9 @@ abstract final class AppPermissions {
   static const String organizationManage = 'organization.manage';
   static const String rolesAssign = 'roles.assign';
   static const String auditView = 'audit.view';
+
+  /// Demandes de rectification : propriétaire et RH.
+  static const String dataRequestsManage = 'data_requests.manage';
   static const String rolesManage = 'roles.manage';
   static const String subscriptionsManage = 'subscriptions.manage';
 }

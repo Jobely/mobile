@@ -184,6 +184,12 @@ class _TeamPageState extends ConsumerState<TeamPage> {
           label: l10n.leaveSettingsTitle,
           onTap: () => context.push(AppRoutes.leaveSettingsPath),
         ),
+      if (ref.can(AppPermissions.dataRequestsManage))
+        AppShortcut(
+          icon: Icons.edit_note_rounded,
+          label: l10n.dataTeamTitle,
+          onTap: () => context.push(AppRoutes.dataRequestsPath),
+        ),
     ];
   }
 }

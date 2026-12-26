@@ -7600,6 +7600,371 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Entreprise créée'**
   String get auditActCompanyProvisioned;
+
+  /// No description provided for @profileExportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un PDF de vos données, paies comprises'**
+  String get profileExportHint;
+
+  /// No description provided for @profileRectificationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire corriger une information inexacte'**
+  String get profileRectificationHint;
+
+  /// No description provided for @validationUnchanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez une valeur différente de l\'actuelle.'**
+  String get validationUnchanged;
+
+  /// No description provided for @dataOwnIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez l\'information à corriger et indiquez la bonne valeur. Votre fiche change dès que la demande est acceptée.'**
+  String get dataOwnIntro;
+
+  /// No description provided for @dataFileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma fiche'**
+  String get dataFileTitle;
+
+  /// No description provided for @dataFieldJobTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fonction'**
+  String get dataFieldJobTitle;
+
+  /// No description provided for @dataFieldWorkEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail professionnel'**
+  String get dataFieldWorkEmail;
+
+  /// No description provided for @dataFieldWorkPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone professionnel'**
+  String get dataFieldWorkPhone;
+
+  /// No description provided for @dataFieldEmployeeNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matricule'**
+  String get dataFieldEmployeeNumber;
+
+  /// No description provided for @dataFieldHiredOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date d\'embauche'**
+  String get dataFieldHiredOn;
+
+  /// No description provided for @dataFieldOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre information'**
+  String get dataFieldOther;
+
+  /// No description provided for @dataFieldOtherHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heures, absences, paie…'**
+  String get dataFieldOtherHint;
+
+  /// No description provided for @dataNotSet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non renseigné'**
+  String get dataNotSet;
+
+  /// No description provided for @dataMyRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes demandes'**
+  String get dataMyRequests;
+
+  /// No description provided for @dataMyRequestsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande pour le moment.'**
+  String get dataMyRequestsEmpty;
+
+  /// No description provided for @dataStatusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente'**
+  String get dataStatusPending;
+
+  /// No description provided for @dataStatusAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acceptée'**
+  String get dataStatusAccepted;
+
+  /// No description provided for @dataStatusHandled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Traitée'**
+  String get dataStatusHandled;
+
+  /// No description provided for @dataStatusRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée'**
+  String get dataStatusRefused;
+
+  /// No description provided for @dataStatusWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirée'**
+  String get dataStatusWithdrawn;
+
+  /// No description provided for @dataCurrentValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valeur actuelle'**
+  String get dataCurrentValue;
+
+  /// No description provided for @dataNewValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonne valeur'**
+  String get dataNewValue;
+
+  /// No description provided for @dataRequestedValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valeur demandée'**
+  String get dataRequestedValue;
+
+  /// No description provided for @dataToClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'À effacer'**
+  String get dataToClear;
+
+  /// No description provided for @dataClearHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour faire effacer cette information.'**
+  String get dataClearHint;
+
+  /// No description provided for @dataClearDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la date'**
+  String get dataClearDate;
+
+  /// No description provided for @dataMessageOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Précision (facultatif)'**
+  String get dataMessageOptional;
+
+  /// No description provided for @dataMessageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que faut-il corriger ?'**
+  String get dataMessageLabel;
+
+  /// No description provided for @dataOtherIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dites ce qui est inexact et ce qu\'il faudrait lire à la place, avec la date, l\'absence ou la paie concernée.'**
+  String get dataOtherIntro;
+
+  /// No description provided for @dataSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la demande'**
+  String get dataSend;
+
+  /// No description provided for @dataSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée.'**
+  String get dataSent;
+
+  /// No description provided for @dataAnswerBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse attendue avant le {date}'**
+  String dataAnswerBefore(String date);
+
+  /// No description provided for @dataAnswerLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard : réponse attendue avant le {date}'**
+  String dataAnswerLate(String date);
+
+  /// No description provided for @dataHandledBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par {name}, le {date}'**
+  String dataHandledBy(String name, String date);
+
+  /// No description provided for @dataTeamTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demandes de rectification'**
+  String get dataTeamTitle;
+
+  /// No description provided for @dataToHandle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get dataToHandle;
+
+  /// No description provided for @dataHandled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminées'**
+  String get dataHandled;
+
+  /// No description provided for @dataToHandleEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande à traiter.'**
+  String get dataToHandleEmpty;
+
+  /// No description provided for @dataHandledEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune demande terminée.'**
+  String get dataHandledEmpty;
+
+  /// No description provided for @dataAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get dataAccept;
+
+  /// No description provided for @dataAcceptTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger la fiche ?'**
+  String get dataAcceptTitle;
+
+  /// No description provided for @dataAcceptMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {field} : « {current} » devient « {value} ».'**
+  String dataAcceptMessage(
+    String name,
+    String field,
+    String current,
+    String value,
+  );
+
+  /// No description provided for @dataAcceptClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · {field} : « {current} » sera effacé.'**
+  String dataAcceptClear(String name, String field, String current);
+
+  /// No description provided for @dataMarkHandled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme traitée'**
+  String get dataMarkHandled;
+
+  /// No description provided for @dataMarkHandledHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corrigez d\'abord les heures, l\'absence ou la paie concernée dans son écran.'**
+  String get dataMarkHandledHint;
+
+  /// No description provided for @dataMarkHandledLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous avez fait (lu par la personne)'**
+  String get dataMarkHandledLabel;
+
+  /// No description provided for @dataRefuseReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (lu par la personne)'**
+  String get dataRefuseReason;
+
+  /// No description provided for @dataOwnNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est votre demande : quelqu\'un d\'autre doit la traiter.'**
+  String get dataOwnNote;
+
+  /// No description provided for @dataArchivedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette personne est partie : sa fiche ne change plus, la demande peut seulement être refusée.'**
+  String get dataArchivedNote;
+
+  /// No description provided for @homeDataRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{1 rectification à traiter} other{{count} rectifications à traiter}}'**
+  String homeDataRequests(int count);
+
+  /// No description provided for @failureEmployeeNumberTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce matricule est déjà celui d\'une autre personne.'**
+  String get failureEmployeeNumberTaken;
+
+  /// No description provided for @failureDataRequestClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande est déjà terminée.'**
+  String get failureDataRequestClosed;
+
+  /// No description provided for @failureDataRequestPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une demande est déjà en attente pour cette information.'**
+  String get failureDataRequestPending;
+
+  /// No description provided for @notifDataRequested.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rectification demandée'**
+  String get notifDataRequested;
+
+  /// No description provided for @notifDataAnswered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse à votre demande de rectification'**
+  String get notifDataAnswered;
+
+  /// No description provided for @auditActAccountDataExported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données personnelles exportées'**
+  String get auditActAccountDataExported;
+
+  /// No description provided for @auditActDataRequestCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rectification demandée'**
+  String get auditActDataRequestCreated;
+
+  /// No description provided for @auditActDataRequestWithdrawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande de rectification retirée'**
+  String get auditActDataRequestWithdrawn;
+
+  /// No description provided for @auditActDataRequestAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rectification acceptée'**
+  String get auditActDataRequestAccepted;
+
+  /// No description provided for @auditActDataRequestRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rectification refusée'**
+  String get auditActDataRequestRefused;
 }
 
 class _AppLocalizationsDelegate

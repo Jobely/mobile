@@ -10,7 +10,4 @@ class UnconfiguredProfileRepository implements ProfileRepository {
 
   @override
   Future<void> setBiometric({required bool enabled}) => notConfigured();
-
-  @override
-  Future<void> requestDataExport() => notConfigured();
 }

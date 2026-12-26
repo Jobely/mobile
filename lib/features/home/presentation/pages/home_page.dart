@@ -27,6 +27,7 @@ import 'package:jobely/features/home/presentation/providers/home_providers.dart'
 import 'package:jobely/features/home/presentation/widgets/work_calendar.dart';
 import 'package:jobely/features/leave/presentation/providers/leave_providers.dart';
 import 'package:jobely/features/notifications/presentation/widgets/notification_bell.dart';
+import 'package:jobely/features/personal_data/presentation/providers/personal_data_providers.dart';
 import 'package:jobely/features/security/presentation/widgets/mfa_deadline_banner.dart';
 import 'package:jobely/features/session/domain/app_session.dart';
 import 'package:jobely/features/session/presentation/permission_gate.dart';
@@ -251,7 +252,8 @@ class _StarterHome extends ConsumerWidget {
   }
 }
 
-/// Heures renvoyées à corriger, heures d'équipe à contrôler, congés à décider.
+/// Heures renvoyées à corriger, heures d'équipe à contrôler, congés et
+/// rectifications à décider.
 class _Todo extends ConsumerWidget {
   const _Todo();
 
@@ -264,6 +266,9 @@ class _Todo extends ConsumerWidget {
         : null;
     final int leaves = ref.can(AppPermissions.leaveReview)
         ? ref.watch(leaveTodoProvider).value ?? 0
+        : 0;
+    final int corrections = ref.can(AppPermissions.dataRequestsManage)
+        ? ref.watch(dataRequestTodoProvider).value ?? 0
         : 0;
     final List<AppShortcut> items = <AppShortcut>[
       if (hours != null) ...<AppShortcut>[
@@ -286,6 +291,12 @@ class _Todo extends ConsumerWidget {
           icon: Icons.beach_access_outlined,
           label: l10n.homeLeaveToDecide(leaves),
           onTap: () => context.go(AppRoutes.teamLeavePath),
+        ),
+      if (corrections > 0)
+        AppShortcut(
+          icon: Icons.edit_note_rounded,
+          label: l10n.homeDataRequests(corrections),
+          onTap: () => context.push(AppRoutes.dataRequestsPath),
         ),
     ];
     if (items.isEmpty) return const SizedBox.shrink();

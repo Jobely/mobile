@@ -17,6 +17,7 @@ import 'package:jobely/features/notifications/presentation/providers/notificatio
 import 'package:jobely/features/payroll/presentation/providers/compensation_providers.dart';
 import 'package:jobely/features/payroll/presentation/providers/contribution_providers.dart';
 import 'package:jobely/features/payroll/presentation/providers/payroll_providers.dart';
+import 'package:jobely/features/personal_data/presentation/providers/personal_data_providers.dart';
 import 'package:jobely/features/profile/presentation/providers/profile_providers.dart';
 import 'package:jobely/features/roles/presentation/providers/role_providers.dart';
 import 'package:jobely/features/security/presentation/providers/security_providers.dart';
@@ -54,6 +55,9 @@ List<Override> demoOverrides() => <Override>[
   homeRepositoryProvider.overrideWith((Ref r) => DemoHomeRepository(r)),
   notificationRepositoryProvider.overrideWith(
     (Ref r) => DemoNotificationRepository(r),
+  ),
+  personalDataRepositoryProvider.overrideWith(
+    (Ref r) => DemoPersonalDataRepository(r),
   ),
   profileRepositoryProvider.overrideWith((Ref r) => DemoProfileRepository(r)),
   teamRepositoryProvider.overrideWith((Ref r) => DemoTeamRepository(r)),
