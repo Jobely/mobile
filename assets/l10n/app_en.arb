@@ -2328,6 +2328,7 @@
   "auditActTimeEntrySelfConfirm": "Own hours approved",
   "auditActTimePeriodClose": "Month closed",
   "auditActTimePeriodReopen": "Month reopened",
+  "auditActReportsExported": "Hours and absences exported",
   "auditActWorkCategoryCreate": "Activity created",
   "auditActWorkCategoryUpdate": "Activity updated",
   "auditActLeaveRecord": "Absence recorded",

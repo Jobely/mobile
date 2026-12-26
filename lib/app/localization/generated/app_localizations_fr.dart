@@ -4535,6 +4535,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get auditActTimePeriodReopen => 'Mois rouvert';
 
   @override
+  String get auditActReportsExported => 'Export des heures et des absences';
+
+  @override
   String get auditActWorkCategoryCreate => 'Activité créée';
 
   @override

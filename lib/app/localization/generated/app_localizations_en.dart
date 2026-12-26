@@ -4481,6 +4481,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auditActTimePeriodReopen => 'Month reopened';
 
   @override
+  String get auditActReportsExported => 'Hours and absences exported';
+
+  @override
   String get auditActWorkCategoryCreate => 'Activity created';
 
   @override

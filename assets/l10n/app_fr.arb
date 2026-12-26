@@ -2397,6 +2397,7 @@
   "auditActTimeEntrySelfConfirm": "Heures validées par leur auteur",
   "auditActTimePeriodClose": "Mois clôturé",
   "auditActTimePeriodReopen": "Mois rouvert",
+  "auditActReportsExported": "Export des heures et des absences",
   "auditActWorkCategoryCreate": "Activité créée",
   "auditActWorkCategoryUpdate": "Activité modifiée",
   "auditActLeaveRecord": "Absence enregistrée",

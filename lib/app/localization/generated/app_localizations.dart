@@ -7511,6 +7511,12 @@ abstract class AppLocalizations {
   /// **'Mois rouvert'**
   String get auditActTimePeriodReopen;
 
+  /// No description provided for @auditActReportsExported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export des heures et des absences'**
+  String get auditActReportsExported;
+
   /// No description provided for @auditActWorkCategoryCreate.
   ///
   /// In fr, this message translates to:
